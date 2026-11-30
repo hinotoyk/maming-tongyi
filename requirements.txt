@@ -1,3 +1,6 @@
-# Python 依赖（管线只用标准库 + 这两个；docx xlsx 走 zipfile/xml 自己解）
+# Python 依赖（docx / xlsx / .doc 全部自己解，不额外装库）
+# 这份要和 pipeline/selfcheck.py 对得上：CI 只装它，漏一个就得跑到一半才发现。
 beautifulsoup4>=4.12
 lxml>=5.0
+# common.py 的简体列逐字派生用（不能整句 zh-cn），缺了 s2 直接 ImportError
+zhconv>=1.4

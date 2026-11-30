@@ -61,6 +61,11 @@ jobs:
       - name: 安装依赖
         run: pip install -r requirements.txt
 
+      # 先花 5 秒把每个模块 import 一遍：漏包/语法错在这里就停，
+      # 不要等到冷缓存跑满 60 分钟的 s2 才炸
+      - name: 依赖自检
+        run: python pipeline/selfcheck.py
+
       # 抓取原件在 cache/（不入库）：命中缓存就不用把 660+ 篇公告重抓一遍
       - name: 恢复抓取缓存
         uses: actions/cache@v4
