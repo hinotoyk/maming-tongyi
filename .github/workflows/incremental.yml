@@ -79,15 +79,19 @@ jobs:
       # 种子内容：cache/docs（660 份公告原件 + manifest.csv）、all_titles.json、
       # jbis/pedigree、archive.csv —— 都是「重新抓一遍很贵」的东西。
       # 之后的增量新文档会随 actions/cache 累积，种子只在缓存丢了时才用到。
-      - name: 恢复状态种子（缓存未命中时）
+      #
+      # 判据是「公告份数」而不是「cache/docs 是否存在」：上一次失败运行存下来的缓存
+      # 只有 2 份公告，目录存在但内容残缺，按存在性判断会跳过种子（2026-11-30 实测踩到）。
+      - name: 恢复状态种子（缓存不完整时）
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if [ -d cache/docs ]; then
-            echo "缓存已恢复，跳过种子"
+          n=$(find cache/docs -maxdepth 1 -mindepth 1 -type d 2>/dev/null | wc -l)
+          if [ "$n" -ge 300 ]; then
+            echo "缓存已恢复（$n 份公告），跳过种子"
             exit 0
           fi
-          echo "缓存未命中，下载种子"
+          echo "缓存只有 $n 份公告，用种子补齐"
           gh release download pipeline-seed --pattern cache-seed.tar.gz --clobber
           tar xzf cache-seed.tar.gz
           rm -f cache-seed.tar.gz
