@@ -28,7 +28,9 @@
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
+import os
 import random
 import re
 import statistics
@@ -72,6 +74,9 @@ class Policy:
 POLICIES: dict[str, Policy] = {
     # 起始间隔 = cache/http/ratelimit-report.md 的「建议间隔」（IMPL.md §3.6：
     # 下一批的间隔以报告为准，而不是沿用上一批的手感值）。
+    # GraphQL（POST）比静态页更贵，单独一档：慢一点、少重试，撞风控直接停。
+    # 必须排在 hkjc.com 之前——policy_for 按字典顺序取第一个后缀匹配。
+    "cld.hkjc.com": Policy(floor=3.0, ceiling=30.0, max_retries=1),
     "hkjc.com": Policy(floor=2.5, ceiling=30.0),
     "jbis.or.jp": Policy(floor=10.0, ceiling=60.0, breaker=4, cooldown=1800.0),
     "netkeiba.com": Policy(floor=5.0, ceiling=45.0),
@@ -130,6 +135,7 @@ class Reply:
     signal: str = ""              # 具体是哪条规则命中，写进流水
     interval: float = 0.0         # 本次生效的间隔（含抖动后的实际等待）
     attempts: int = 1
+    method: str = "GET"           # 只用于流水复盘；get() 一律 GET
     effective: str = ""           # 跟随跳转后的最终地址（存档提交靠它取 /web/{ts}/）
 
     @property
@@ -237,6 +243,42 @@ class Guard:
         return self._fetch(url, timeout=timeout, accept_language=accept_language,
                            want_body=want_body, dest=None)
 
+    def post(
+        self,
+        url: str,
+        *,
+        json_body: dict | list | str | None = None,
+        data: bytes | None = None,
+        content_type: str = "application/json",
+        headers: dict[str, str] | None = None,
+        timeout: int = 90,
+        want_body: bool = True,
+    ) -> Reply:
+        """POST（GraphQL 等）。与 get() 共用同一套限速、风控判定、退避与流水。
+
+        为什么单独一个方法而不是给 get() 加参数：get() 的调用点遍布 S2/S2b/S4b，
+        改签名风险大于收益；POST 目前只有 GraphQL 一个用途，独立入口更好审。
+        风控判定差别只有一条：POST 的 400 若是 JSON 正文，判 badrequest 而非 throttle
+        （GraphQL 查询写错也是 400，不能当节奏问题抬间隔）。
+
+        headers 只用于站点要求的同源标识（Origin/Referer）等业务头，
+        不允许塞 UA/代理类字段——换 UA 是红线。
+        """
+        if json_body is not None and data is not None:
+            raise ValueError("json_body 与 data 只能给一个")
+        if headers:
+            banned = {k.lower() for k in headers} & {"user-agent", "x-forwarded-for", "x-real-ip"}
+            if banned:
+                raise ValueError(f"post() 不允许覆盖身份头：{sorted(banned)}")
+        if json_body is not None:
+            payload = (json_body if isinstance(json_body, str)
+                       else json.dumps(json_body, ensure_ascii=False)).encode("utf-8")
+        else:
+            payload = data or b""
+        return self._fetch(url, timeout=timeout, accept_language="", want_body=want_body,
+                           dest=None, method="POST", payload=payload,
+                           content_type=content_type, extra_headers=headers)
+
     def download(self, url: str, dest: Path, *, timeout: int = 180) -> Reply:
         """附件下载：直接落盘，不把 docx 读进内存；仍然记流水、照样限速。"""
         dest = Path(dest)
@@ -255,6 +297,10 @@ class Guard:
         accept_language: str,
         want_body: bool,
         dest: Path | None,
+        method: str = "GET",
+        payload: bytes | None = None,
+        content_type: str = "",
+        extra_headers: dict[str, str] | None = None,
     ) -> Reply:
         host = re.sub(r"^https?://", "", url).split("/")[0]
         pol = policy_for(host)
@@ -267,9 +313,13 @@ class Guard:
             wait = self._respect_interval(host, pol, st)
             last = self._once(url, host, timeout=timeout,
                               accept_language=accept_language,
-                              want_body=want_body, dest=dest)
+                              want_body=want_body, dest=dest,
+                              method=method, payload=payload,
+                              content_type=content_type,
+                              extra_headers=extra_headers)
             last.interval = round(wait, 2)
             last.attempts = total_attempts
+            last.method = method
 
             self._apply_outcome(host, pol, st, last)
             self._log(host, last)
@@ -323,13 +373,37 @@ class Guard:
         accept_language: str,
         want_body: bool,
         dest: Path | None,
+        method: str = "GET",
+        payload: bytes | None = None,
+        content_type: str = "",
+        extra_headers: dict[str, str] | None = None,
     ) -> Reply:
         hdr_file = Path(tempfile.mkstemp(prefix="ng-h-", suffix=".txt")[1])
         body_file = dest or Path(tempfile.mkstemp(prefix="ng-b-", suffix=".bin")[1])
+
+        # POST 载荷走临时文件（--data-binary @file），不把 JSON 塞进命令行：
+        # GraphQL 查询里常带引号与换行，命令行转义在不同 shell 下行为不一致。
+        data_file: Path | None = None
+        if method != "GET":
+            fd, dp = tempfile.mkstemp(prefix="ng-d-", suffix=".bin")
+            with os.fdopen(fd, "wb") as f:
+                f.write(payload or b"")
+            data_file = Path(dp)
+
         cmd = [
             "curl", "-sS", "-L", "--max-time", str(timeout),
             "-A", UA,
             "-H", "Accept-Language: " + (accept_language or "zh-HK,zh;q=0.9,en;q=0.8"),
+        ]
+        if method != "GET":
+            cmd += ["-X", method]
+            if data_file is not None:
+                if content_type:
+                    cmd += ["-H", "Content-Type: " + content_type]
+                cmd += ["--data-binary", "@" + str(data_file)]
+        for k, v in (extra_headers or {}).items():
+            cmd += ["-H", f"{k}: {v}"]
+        cmd += [
             "-o", str(body_file), "-D", str(hdr_file),
             "-w", "%{http_code} %{time_total} %{size_download} %{url_effective}",
             url,
@@ -355,11 +429,26 @@ class Guard:
                 body = body_file.read_bytes()
             except OSError:
                 body = b""
+            # GraphQL 端点无视 Accept-Encoding、恒返回 gzip（实测 content-encoding: gzip）。
+            # curl 没加 --compressed 就不会解，这里按魔数兜一层；只影响内存里的 body，
+            # 落盘文件（dest）与 GET 行为都不动。
+            enc = (headers.get("content-encoding") or "").lower()
+            if body[:2] == b"\x1f\x8b" and "gzip" in enc:
+                try:
+                    body = gzip.decompress(body)
+                except OSError:
+                    pass
 
         outcome, signal = self._classify(url, status, headers, body, p.returncode,
-                                        body_file if dest is None else None)
+                                        body_file if dest is None else None,
+                                        method=method)
 
         # 清理临时件（dest 是调用方的文件，不能删）
+        if data_file is not None:
+            try:
+                data_file.unlink()
+            except OSError:
+                pass
         if dest is None:
             for f in (hdr_file, body_file):
                 try:
@@ -373,7 +462,8 @@ class Guard:
                 pass
 
         return Reply(url=url, status=status, body=body, headers=headers,
-                     latency_ms=latency_ms, outcome=outcome, signal=signal, effective=effective)
+                     latency_ms=latency_ms, outcome=outcome, signal=signal,
+                     method=method, effective=effective)
 
     @staticmethod
     def _classify(
@@ -383,6 +473,7 @@ class Guard:
         body: bytes,
         rc: int,
         body_path: Path | None,
+        method: str = "GET",
     ) -> tuple[str, str]:
         if rc != 0 and status == 0:
             # curl: 28 超时 / 6 DNS / 7 连接 / 35 TLS / 52 空回包
@@ -392,6 +483,10 @@ class Guard:
             return ("throttle", "http-429")
         if status == 403:
             return ("throttle", "http-403")
+        if status == 400 and method == "POST" and body.lstrip()[:1] in (b"{", b"["):
+            # GraphQL 查询/参数写错也是 400，且正文是 JSON errors。这类错重试没有意义，
+            # 更不能当节奏问题抬间隔——否则一次查询拼错就把整站间隔顶上去。
+            return ("badrequest", "graphql-400")
         if status == 400:
             # HKJC 的快请求签名：不是参数错，是节奏错（实测，见 docs/IMPL.md）
             return ("throttle", "http-400" if "hkjc.com" in url else "http-400-other")
@@ -454,6 +549,7 @@ class Guard:
             "epoch": round(time.time(), 3),
             "host": host,
             "url": r.url,
+            "method": r.method,
             "status": r.status,
             "latency_ms": r.latency_ms,
             "bytes": int(r.headers.get("bytes") or len(r.body)),

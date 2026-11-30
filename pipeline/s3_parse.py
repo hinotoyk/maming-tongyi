@@ -424,11 +424,15 @@ def num_out(v):
 
 
 def dedupe_same_race(races: list[dict], entries: list[dict], report: dict[str, dict]) -> tuple[list[dict], list[dict]]:
-    """同一场赛事被两份公告覆盖时只留一份。
+    """同一场赛事被两份公告覆盖时并成一场，**名单取并集**。
 
     实测：HKJC 先发「XX賽馬日 – 名單」（一天多場，含正赛那张表），再发「XX – 名單」（单场）。
-    两份公告的赛期 / 场次 / 途程 / 马场完全相同，就是同一场。留单场那份（表格更纯），
-    另一份记进 parse_report，不删证据。
+    两份公告的赛期 / 场次 / 途程 / 马场完全相同，就是同一场。
+
+    2026-11-30 修：原来只留一份、另一份的名单整份丢掉，而挑选顺序是先看「uid 有没有
+    后缀」再看行数——结果早期那份纯名单（无档位/骑师/磅重）常常赢过几天后的排位表。
+    现在改成：赛事行按「行数多的优先」挑主记录，名单按 (马号, 马 uid) 取并集，
+    同号同马时用对方的非空字段补全。这样「宣佈」的港译与「最後宣佈」的档位/骑师都在。
     """
     groups: dict[tuple, list[dict]] = {}
     for r in races:
@@ -436,27 +440,122 @@ def dedupe_same_race(races: list[dict], entries: list[dict], report: dict[str, d
             groups.setdefault((r["race_date"], r["session"], r["distance"], r.get("venue")), []).append(r)
 
     drop: set[str] = set()
+    by_race: dict[str, list[dict]] = {}
+    for e in entries:
+        by_race.setdefault(e["race_uid"], []).append(e)
+
     for group in groups.values():
         if len(group) < 2:
             continue
-        best = max(group, key=lambda r: (not r.get("uid_suffixed"),
+        best = max(group, key=lambda r: (r["entries_count"] or 0,
+                                         not r.get("uid_suffixed"),
                                          r["table_count"] == 1,
-                                         r["entries_count"] or 0,
                                          r["announce_date"]))
+        kept = by_race.setdefault(best["race_uid"], [])
+        def _key(e: dict) -> tuple:
+            # 马 uid 最稳：早期「宣佈」名单没有马号，跟排位表对不上号就会重复成两行
+            return ("uid", e["horse_uid"]) if e.get("horse_uid") else \
+                   ("no", e.get("saddle_no") or "", e.get("horse_zh") or e.get("horse_en") or "")
+        index = {_key(e): e for e in kept}
         for r in group:
             if r is best:
                 continue
+            for e in by_race.get(r["race_uid"], []):
+                key = _key(e)
+                tgt = index.get(key)
+                if tgt is None:
+                    moved = dict(e)
+                    moved["race_uid"] = best["race_uid"]
+                    kept.append(moved)
+                    index[key] = moved
+                else:
+                    for f, v in e.items():
+                        if not tgt.get(f) and v:
+                            tgt[f] = v
             drop.add(r["race_uid"])
             rep = report.get(r["race_uid"])
             if rep:
                 rep["problems"] = ";".join(filter(None, [rep["problems"], f"duplicate-of:{best['race_uid']}"]))
-                rep["entries"] = 0
+        best["entries_count"] = len(kept)
+
     if not drop:
         return races, entries
-    kept = [r for r in races if r["race_uid"] not in drop]
-    kept_entries = [e for e in entries if e["race_uid"] not in drop]
-    print(f"同一赛事双公告：合并 {len(drop)} 场（保留单场公告）")
-    return kept, kept_entries
+    kept_races = [r for r in races if r["race_uid"] not in drop]
+    kept_entries = [e for r in kept_races for e in by_race.get(r["race_uid"], [])]
+    print(f"同一赛事双公告：合并 {len(drop)} 场（名单取并集，保留 {len(kept_entries)} 行）")
+    return kept_races, kept_entries
+
+
+def _gap_days(a: str, b: str) -> int:
+    from datetime import date
+    try:
+        return abs((date.fromisoformat(a) - date.fromisoformat(b)).days)
+    except (TypeError, ValueError):
+        return 10 ** 6
+
+
+def fill_facts_from_siblings(races: list[dict], entries: list[dict],
+                             report: dict[str, dict], *, thr: float = 0.8,
+                             max_gap: int = 21) -> tuple[list[dict], list[dict]]:
+    """缺赛期/途程的场次，从**同一赛事的另一场**补齐。
+
+    为什么会有缺的：`XX – 宣佈出賽馬匹名單` 这类早期公告是纯名单页（内联表连信息行
+    都没有），页面里根本没有赛期与途程——实测 654 篇里 85 篇如此，展开后 205 场缺
+    `race_date`、192 场缺 `distance`。这些场次和几天后那份「最後宣佈…及排位」是同一场，
+    只是 uid 不同（后者带日期后缀），`dedupe_same_race` 因为缺日期归不进同一组，于是
+    库里会留下一场完整 + 一场无日期的孪生。
+
+    判据只用公告自身数据，不外求：**同赛事名的马名集合重合 ≥80%**，且两场公告发布日
+    相差 ≤21 天。补的是 race_date / race_time / session / venue / venue_country /
+    course / distance / surface 这些「一场赛事恒定」的字段，不碰 entries。
+    补上的场次在 parse_report 里记 `facts-from:<uid>`，可回溯；补不上就照旧报缺。
+    """
+    names: dict[str, set[str]] = {}
+    for e in entries:
+        en = (e.get("horse_en") or "").strip().lower()
+        if en:
+            names.setdefault(e["race_uid"], set()).add(en)
+
+    donors = [r for r in races if r.get("race_date") and r.get("distance")]
+    if not donors:
+        return races, entries
+
+    FILL = ("race_date", "race_time", "session", "venue", "venue_country",
+            "course", "distance", "surface")
+    filled = 0
+    for r in races:
+        if r.get("race_date") and r.get("distance"):
+            continue
+        mine = names.get(r["race_uid"]) or set()
+        if not mine:
+            continue
+        best, score = None, 0.0
+        for d in donors:
+            if d["race_uid"] == r["race_uid"]:
+                continue
+            if _gap_days(d.get("announce_date", ""), r.get("announce_date", "")) > max_gap:
+                continue
+            other = names.get(d["race_uid"]) or set()
+            if not other:
+                continue
+            ov = len(mine & other) / max(len(mine), 1)
+            if ov > score:
+                best, score = d, ov
+        if best is None or score < thr:
+            continue
+        got = [k for k in FILL if not r.get(k) and best.get(k)]
+        if not got:
+            continue
+        for k in got:
+            r[k] = best[k]
+        filled += 1
+        rep = report.get(r["race_uid"])
+        if rep is not None:
+            rep["problems"] = ";".join(filter(None, [rep["problems"],
+                                                     f"facts-from:{best['race_uid']}({score:.0%})"]))
+    if filled:
+        print(f"缺赛期/途程：按马名重合从同一赛事补齐 {filled} 场")
+    return races, entries
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -498,6 +597,7 @@ def main(argv: list[str] | None = None) -> int:
         if n % 100 == 0:
             print(f"  … 已解析 {n}/{len(manifest)} 篇（{len(races)} 场）", flush=True)
 
+    races, entries = fill_facts_from_siblings(races, entries, race_report)
     races, entries = dedupe_same_race(races, entries, race_report)
 
     C.write_csv(C.RACES_CSV, races, RACE_FIELDS)

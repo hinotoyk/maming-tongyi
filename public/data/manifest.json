@@ -1,18 +1,18 @@
 {
  "v": "names/v3",
- "generated_at": "2026-11-27T10:56:01+08:00",
- "updated": "2026-11-27",
+ "generated_at": "2026-11-30T16:54:03+08:00",
+ "updated": "2026-11-30",
  "counts": {
-  "horses": 21502,
-  "races": 2883,
-  "persons": 3643,
-  "names": 28028,
+  "horses": 21620,
+  "races": 2804,
+  "persons": 3674,
+  "names": 28098,
   "aliases": 2,
   "pedigree": 3003
  },
  "curation": {
-  "curated": 3008,
-  "pending": 18494,
+  "curated": 3009,
+  "pending": 18611,
   "policy": "抓取全量、译名只维护日本籍（horse.curation = curated）",
   "regions": [
    {
@@ -22,7 +22,7 @@
    },
    {
     "region": "日本",
-    "announcements": 235,
+    "announcements": 236,
     "status": "curated"
    },
    {
@@ -71,13 +71,13 @@
     "status": "pending"
    },
    {
-    "region": "南美",
+    "region": "其他/待核对",
     "announcements": 6,
     "status": "pending"
    },
    {
-    "region": "其他/待核对",
-    "announcements": 2,
+    "region": "南美",
+    "announcements": 6,
     "status": "pending"
    },
    {
@@ -97,5 +97,5 @@
   "all": "search/all.json",
   "rows": "search/rows.json"
  },
- "index_total": 956
+ "index_total": 961
 }

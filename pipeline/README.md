@@ -7,8 +7,9 @@
 
 | 阶段 | 脚本 | 输入 | 输出 | 状态 |
 | --- | --- | --- | --- | --- |
-| S0-1 | `s0_enumerate_all.py` | 香港赛马会赛马新闻 API | `cache/all_titles.json`（19,368 条标题） | ✅ 已跑通 |
-| S1 | `s1_classify.py` | `cache/all_titles.json` | `data-src/hkjc_entries_index.csv`（956 条，全量入队） | ✅ 已跑通 |
+| S0-1 | `s0_enumerate_all.py` | 香港赛马会赛马新闻 API | `cache/all_titles.json`（19,432 条标题） | ✅ 已跑通（支持 `--since/--until/--merge` 增量） |
+| S0b | `simulcast.py` | 官方 CMS 的越洋 `Entries` 节点 | `data-src/simulcast_entries.csv` | ✅ 已跑通（契约见 `docs/SOURCES.md`） |
+| S1 | `s1_classify.py` | `cache/all_titles.json` | `data-src/hkjc_entries_index.csv`（961 条，全量入队） | ✅ 已跑通 |
 | 共用 | `common.py` | — | 路径 / CSV / slug / 简体派生 / 表头与名单表解析 | ✅ |
 | 共用 | `jbis.py` | — | JBIS 三个页面的抓取与解析（检索 / 基本情報 / 5 代血統），出网仍走 netguard | ✅ |
 | S2 | `s2_fetch_docs.py` | 索引 CSV（**956 条全量，不按地区过滤**） | `cache/docs/{race_uid}/` + `manifest.csv` | ✅ 小批量跑通 |
@@ -20,11 +21,42 @@
 | 建库 | `build_db.py` | 上述 CSV | `cache/maming.sqlite` | ✅ |
 | S5 | `s5_export.py` | SQLite + JBIS + 覆盖层 | `public/data/`（分片 + manifest + 搜索索引） | ✅ |
 | S7 | `check_data.py` | 全量产物 | 通过 / exit 1 | ✅ |
+| 编排 | `daily.py` | 两个游标 + 上述阶段 | 前进一步 / 补 N 天 | ✅ |
+
+## 定时增量（GitHub Actions）
+
+`.github/workflows/incremental.yml` 每天香港时间 02:00 跑一次 `pipeline/daily.py`，
+也可以 `workflow_dispatch` 手动触发补历史（`days` 填天数）。
+
+**两条管道各自记游标**，互不等：
+
+```
+data-src/state/cursors.json
+  news       —— 已经处理完的最后一天（新闻公告）
+  simulcast  —— 已经处理完的最后一天（越洋排位表）
+```
+
+每次从 `last_date + 1` 开始、前进一天；`--days N` 一次补 N 天。为什么分开：
+CMS 的排位表赛前 3–5 天就发布，新闻公告要赛前 1–2 天才发，串成一条只会互相等。
+另外排位表是**赛前**产物，所以 CMS 那条即便游标追平了，每天仍会 `--ahead 21`
+刷新今天起三周（游标只负责历史回补，不负责新鲜度）。
+
+```bash
+python pipeline/daily.py                       # 两条管道各前进一天
+python pipeline/daily.py --pipeline news       # 只跑新闻
+python pipeline/daily.py --days 7              # 补 7 天
+python pipeline/daily.py --date 2026-11-28     # 指定某天，读写游标
+python pipeline/daily.py --fast                # 只抓解析，跳过 JBIS/建库/导出
+```
+
+提交用 `GITHUB_TOKEN`，而它推的提交不会触发别的 workflow（GitHub 的防递归规则），
+所以工作流末尾会显式 `gh workflow run deploy.yml` 叫起站点构建。
 
 ## 跑法
 
 ```bash
-python pipeline/s0_enumerate_all.py   # 约 6.5 分钟，194 页，2s/请求
+python pipeline/s0_enumerate_all.py   # 全量约 8 分钟，194 页
+python pipeline/s0_enumerate_all.py --since 2026-11-25 --merge   # 增量（每天跑这个）
 python pipeline/s1_classify.py        # 秒级
 
 python pipeline/s2_fetch_docs.py --region 日本        # 抓正文 + 附件（断点续抓）

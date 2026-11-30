@@ -1,0 +1,125 @@
+name: 增量更新
+
+# 两条管道各自按日游标前进，游标在 data-src/state/cursors.json（入库）：
+#   news       —— 赛马新闻公告（s0 → s1 → s2 → s3 → s3b → s4 → build_db → s5）
+#   simulcast  —— 官方 CMS 的越洋排位表（pipeline/simulcast.py）
+# 一次跑一天。要补历史就用 workflow_dispatch 手动触发，days 填天数。
+# 推送到 main 之后会触发 deploy.yml 重新构建站点（28,589 页 SSG，约 5–15 分钟）。
+
+on:
+  schedule:
+    # UTC 18:00 = 香港时间次日 02:00，赛马日结束后跑，避开白天高峰
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+    inputs:
+      pipeline:
+        description: "跑哪条管道"
+        type: choice
+        options: [both, news, simulcast]
+        default: both
+      days:
+        description: "本次最多前进几天（补历史时调大）"
+        type: string
+        default: "1"
+      date:
+        description: "只跑指定某天（YYYY-MM-DD，留空则按游标）"
+        type: string
+        default: ""
+      ahead:
+        description: "CMS 管道顺带刷新未来 N 天"
+        type: string
+        default: "21"
+      fast:
+        description: "只抓取解析，跳过 JBIS / 建库 / 导出"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: incremental
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: 安装依赖
+        run: pip install -r requirements.txt
+
+      # 抓取原件在 cache/（不入库）：命中缓存就不用把 660+ 篇公告重抓一遍
+      - name: 恢复抓取缓存
+        uses: actions/cache@v4
+        with:
+          path: cache
+          key: hkjc-cache-${{ github.run_id }}
+          restore-keys: |
+            hkjc-cache-
+
+      - name: 增量跑
+        env:
+          PIPELINE: ${{ inputs.pipeline || 'both' }}
+          DAYS: ${{ inputs.days || '1' }}
+          ONLY_DATE: ${{ inputs.date }}
+          AHEAD: ${{ inputs.ahead || '21' }}
+          FAST: ${{ inputs.fast }}
+        run: |
+          ARGS=(--pipeline "$PIPELINE" --days "$DAYS" --ahead "$AHEAD" --verify)
+          if [ -n "$ONLY_DATE" ]; then ARGS+=(--date "$ONLY_DATE"); fi
+          if [ "$FAST" = "true" ]; then ARGS+=(--fast); fi
+          python pipeline/daily.py "${ARGS[@]}"
+
+      - name: 风控体检
+        if: always()
+        run: python pipeline/netguard.py report || true
+
+      - name: 提交结果
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data-src public/data pipeline
+          if git diff --cached --quiet; then
+            echo "没有变更，跳过提交" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, pathlib
+          st = json.loads(pathlib.Path("data-src/state/cursors.json").read_text(encoding="utf-8"))
+          print("### 游标")
+          print(f"- news: `{st.get('news', {}).get('last_date')}`")
+          print(f"- simulcast: `{st.get('simulcast', {}).get('last_date')}`")
+          PY
+          CURSOR=$(python -c "import json;print(json.load(open('data-src/state/cursors.json'))['news']['last_date'])")
+          git commit -m "chore(data): 增量更新至 ${CURSOR}" -m "由 .github/workflows/incremental.yml 自动提交：news 与 simulcast 两条管道各自按日游标前进。"
+          git push
+
+      # 用 GITHUB_TOKEN 推的提交不会触发其他 workflow（防递归），所以站点构建要显式叫起来
+      - name: 触发站点构建
+        if: success()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --ref main
+
+      - name: 保留运行日志
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: incremental-log-${{ github.run_id }}
+          path: |
+            cache/http/ratelimit-report.md
+            cache/parse_report.csv
+          if-no-files-found: ignore
+          retention-days: 14

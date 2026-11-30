@@ -1,7 +1,7 @@
 {
 "_meta": {
 "schema": "names/v3",
-"updated": "2026-11-27",
+"updated": "2026-11-30",
 "count": 500,
 "kind": "persons"
 },
@@ -2382,7 +2382,9 @@
 "saf-sunset-riot",
 "saf-swiatek",
 "saf-taxi-to-the-moon",
+"saf-the-ultimate-king",
 "saf-triple-time",
+"saf-whatsdamatterwithu",
 "saf-wish-list"
 ],
 "counterpart": []
@@ -3433,6 +3435,7 @@
 "saf-pomodoro-s-jet",
 "saf-pray-for-rain",
 "saf-pritti-victory",
+"saf-pumpkin-pie",
 "saf-red-hot-miss",
 "saf-reign-on-impact",
 "saf-rodriguez",
@@ -3441,6 +3444,7 @@
 "saf-sea-master",
 "saf-shampompo-shampizi",
 "saf-she-s-a-bomber",
+"saf-tomyris",
 "saf-virginia-sweet"
 ],
 "counterpart": []
@@ -3896,8 +3900,8 @@
 "uid": "j-b-marx-jacobson",
 "role": "jockey",
 "role_cn": "骑手",
-"nationality": "JPN",
-"nationality_cn": "日本",
+"nationality": "",
+"nationality_cn": "—",
 "names": {
 "original": "B Marx-Jacobson",
 "en": "B Marx-Jacobson",
@@ -3908,7 +3912,14 @@
 "variants": []
 },
 "horses": [
-"saf-catfish"
+"saf-antonio-gaudi",
+"saf-ariovistus",
+"saf-caesar-s-ransom",
+"saf-catfish",
+"saf-impressive",
+"saf-one-state",
+"saf-solar-sail",
+"saf-trip-of-faith"
 ],
 "counterpart": []
 },
@@ -6660,6 +6671,9 @@
 "saf-deo-juvente",
 "saf-down-to-business",
 "saf-field-marshal",
+"saf-good-day-sunshine",
+"saf-greaterix",
+"saf-greek-heritage",
 "saf-hotarubi",
 "saf-immediate-edge",
 "saf-jan-van-goyen",
@@ -6678,10 +6692,12 @@
 "saf-okavango",
 "saf-oxalis-gold",
 "saf-pressonregardless",
+"saf-rising-eagle",
 "saf-royal-tiara",
 "saf-secretary-bird",
 "saf-smarten-up",
 "saf-speedpoint",
+"saf-splittheeights",
 "saf-spring-man",
 "saf-star-express",
 "saf-stormwatch",
@@ -6916,9 +6932,11 @@
 "saf-clairwood-rose",
 "saf-dance-variety",
 "saf-danish-dynamite",
+"saf-day-two",
 "saf-dream-destiny",
 "saf-except-temptation",
 "saf-faustino",
+"saf-field-marshal",
 "saf-fire-attack",
 "saf-flying-first-class",
 "saf-go-grayson-go",
@@ -6927,7 +6945,9 @@
 "saf-green-diamond",
 "saf-happy-holly",
 "saf-hat-s-queen",
+"saf-imposing",
 "saf-just-carter",
+"saf-kaalvoet",
 "saf-kelp-forest",
 "saf-kingdundee",
 "saf-kisshoten",
@@ -6946,6 +6966,7 @@
 "saf-nocturnal-flight",
 "saf-parisian-walkway",
 "saf-pistol-pete",
+"saf-precocious",
 "saf-princess-anastasia",
 "saf-prom-queen",
 "saf-purple-pitcher",
@@ -7750,6 +7771,8 @@
 "saf-my-best-shot",
 "saf-queen-laurie",
 "saf-second-base",
+"saf-the-playboy-bomber",
+"saf-the-specialist",
 "saf-zip-code"
 ],
 "counterpart": []
@@ -9615,8 +9638,8 @@
 "nationality": "",
 "nationality_cn": "—",
 "names": {
-"original": "C Stone-Walsh",
-"en": "C Stone-Walsh",
+"original": "Conor Stone-Walsh",
+"en": "Conor Stone-Walsh",
 "hk": "司徒偉旋",
 "sc": "司徒伟旋",
 "own": null,
@@ -9624,7 +9647,7 @@
 "variants": [
 {
 "field": "en",
-"value": "Conor Stone-Walsh"
+"value": "C Stone-Walsh"
 }
 ]
 },
@@ -10364,6 +10387,7 @@
 "saf-bacchus",
 "saf-bartholdi",
 "saf-battle-force",
+"saf-battleground",
 "saf-bavarian-beauty",
 "saf-beataboutthebush",
 "saf-bereave",
@@ -10381,9 +10405,11 @@
 "saf-doublemint",
 "saf-dyce",
 "saf-educator",
+"saf-epiphany",
 "saf-formagear",
 "saf-foudre",
 "saf-french-flame",
+"saf-get-up",
 "saf-gimme-a-prince",
 "saf-gimmeanotherchance",
 "saf-give-me-everything",
@@ -10395,14 +10421,17 @@
 "saf-i-salute-you",
 "saf-imperial-ruby",
 "saf-keukenhof",
+"saf-king-pelles",
 "saf-laguna-verde",
 "saf-leaving-las-vegas",
 "saf-let-s-go-now",
 "saf-litigation",
+"saf-lucky-awesome",
 "saf-lucrative",
 "saf-magic-tattoo",
 "saf-main-defender",
 "saf-master-fuego",
+"saf-master-spy",
 "saf-mercury-rising",
 "saf-meridius",
 "saf-minogue",
@@ -10770,6 +10799,26 @@
 "horses": [
 "fr-brave-shiina",
 "fr-nobody-s"
+],
+"counterpart": []
+},
+{
+"uid": "j-d-ramkhalawon",
+"role": "jockey",
+"role_cn": "骑手",
+"nationality": "",
+"nationality_cn": "—",
+"names": {
+"original": "D Ramkhalawon",
+"en": "D Ramkhalawon",
+"hk": "拉姆卡",
+"sc": "拉姆卡",
+"own": null,
+"alias": [],
+"variants": []
+},
+"horses": [
+"saf-dylan-s-champ"
 ],
 "counterpart": []
 },
@@ -11424,6 +11473,26 @@
 "gb-mighty-ulysses",
 "nz-dirty-grin",
 "nz-ocean-billy"
+],
+"counterpart": []
+},
+{
+"uid": "j-damyan-pillay",
+"role": "jockey",
+"role_cn": "骑手",
+"nationality": "",
+"nationality_cn": "—",
+"names": {
+"original": "Damyan Pillay",
+"en": "Damyan Pillay",
+"hk": "碧雷鷹",
+"sc": "碧雷鹰",
+"own": null,
+"alias": [],
+"variants": []
+},
+"horses": [
+"saf-i-am-invictus"
 ],
 "counterpart": []
 },
@@ -13226,6 +13295,27 @@
 },
 "horses": [
 "saf-chilly-winter"
+],
+"counterpart": []
+},
+{
+"uid": "j-dezahn-louw",
+"role": "jockey",
+"role_cn": "骑手",
+"nationality": "",
+"nationality_cn": "—",
+"names": {
+"original": "Dezahn Louw",
+"en": "Dezahn Louw",
+"hk": "迪洛域",
+"sc": "迪洛域",
+"own": null,
+"alias": [],
+"variants": []
+},
+"horses": [
+"saf-carnelo",
+"saf-madison-valley"
 ],
 "counterpart": []
 },
@@ -15230,8 +15320,8 @@
 "uid": "j-fergus-sweeney",
 "role": "jockey",
 "role_cn": "骑手",
-"nationality": "",
-"nationality_cn": "—",
+"nationality": "JPN",
+"nationality_cn": "日本",
 "names": {
 "original": "Fergus Sweeney",
 "en": "Fergus Sweeney",
@@ -16241,6 +16331,26 @@
 "counterpart": []
 },
 {
+"uid": "j-g-samo-burthia",
+"role": "jockey",
+"role_cn": "骑手",
+"nationality": "",
+"nationality_cn": "—",
+"names": {
+"original": "G Samo-Burthia",
+"en": "G Samo-Burthia",
+"hk": "布緹雅",
+"sc": "布缇雅",
+"own": null,
+"alias": [],
+"variants": []
+},
+"horses": [
+"saf-sunset-warrior"
+],
+"counterpart": []
+},
+{
 "uid": "j-g-t-de-prevaux",
 "role": "jockey",
 "role_cn": "骑手",
@@ -16604,6 +16714,7 @@
 "saf-seeking-the-stars",
 "saf-sentbydestiny",
 "saf-shango",
+"saf-sheriff-bill-brown",
 "saf-siddeley",
 "saf-simply-majestic",
 "saf-sohot-sowhat",
@@ -16619,6 +16730,7 @@
 "saf-tudor-rose",
 "saf-vikram",
 "saf-vj-s-angel",
+"saf-whistle-the-tune",
 "saf-wild-intent",
 "saf-william-west",
 "saf-world-series"
@@ -17150,10 +17262,16 @@
 "sc": "董景特",
 "own": null,
 "alias": [],
-"variants": []
+"variants": [
+{
+"field": "en",
+"value": "G Dookhit"
+}
+]
 },
 "horses": [
-"saf-gaelic-dancer"
+"saf-gaelic-dancer",
+"saf-shoreybomba"
 ],
 "counterpart": []
 },
@@ -20183,6 +20301,7 @@
 "saf-lord-caro",
 "saf-lord-william",
 "saf-mr-gonzales",
+"saf-regeneration",
 "saf-scented-mistress",
 "saf-shifting-path"
 ],
@@ -20492,167 +20611,6 @@
 },
 "horses": [
 "nz-moss-n-dale"
-],
-"counterpart": []
-},
-{
-"uid": "j-jack-mitchell",
-"role": "jockey",
-"role_cn": "骑手",
-"nationality": "",
-"nationality_cn": "—",
-"names": {
-"original": "Jack Mitchell",
-"en": "Jack Mitchell",
-"hk": "馬卓堯",
-"sc": "马卓尧",
-"own": null,
-"alias": [],
-"variants": []
-},
-"horses": [
-"fr-exoplanet",
-"fr-rashford",
-"fr-sisfahan",
-"gb-al-barez",
-"gb-bakeel",
-"gb-biniorella-bay",
-"gb-bowland-park",
-"gb-carntop",
-"gb-chipstead",
-"gb-choisya",
-"gb-clarendon-house",
-"gb-dark-dreamer",
-"gb-documenting",
-"gb-don-t-tell-claire",
-"gb-equality",
-"gb-establish",
-"gb-festive-star",
-"gb-jack-s-point",
-"gb-movin-time",
-"gb-new-kingdom",
-"gb-purosangue",
-"gb-rumba-numba",
-"gb-sandbeck",
-"gb-sea-emily-run",
-"gb-shadow-dance",
-"gb-timeforshowcasing",
-"gb-wait-to-excel",
-"gb-white-lake",
-"ger-elmo",
-"ger-hochkonig",
-"ger-horwart",
-"ger-spezialist",
-"ger-straight",
-"ger-stugardia",
-"ire-al-karrar",
-"ire-angelic-divas",
-"ire-arqoob",
-"ire-barley",
-"ire-bass-player",
-"ire-celsius",
-"ire-daysofourlives",
-"ire-democracy-dilemma",
-"ire-double-or-bubble",
-"ire-enola-grey",
-"ire-faisal-road",
-"ire-indalo",
-"ire-it-s-chico-time",
-"ire-juan-de-montalban",
-"ire-kylian",
-"ire-lightning-jock",
-"ire-mahboobah",
-"ire-miss-carol-ann",
-"ire-raadobarg",
-"ire-rogue-millennium",
-"ire-royal-champion",
-"ire-saddadd",
-"ire-shamlaan",
-"ire-silenciosa",
-"ire-sirius-a",
-"ire-tyrrhenian-sea",
-"ire-war-hawk",
-"ire-west-wind-blows",
-"ire-ziggy-s-missile",
-"us-kenzai-warrior"
-],
-"counterpart": []
-},
-{
-"uid": "j-jack-nicholls",
-"role": "jockey",
-"role_cn": "骑手",
-"nationality": "",
-"nationality_cn": "—",
-"names": {
-"original": "Jack Nicholls",
-"en": "Jack Nicholls",
-"hk": "歷港新",
-"sc": "历港新",
-"own": null,
-"alias": [],
-"variants": []
-},
-"horses": [
-"gb-brazen-bolt",
-"gb-fast-track-harry",
-"gb-holloway-boy",
-"gb-jumbeau",
-"gb-sky-secret",
-"gb-stargazed",
-"gb-tees-spirit",
-"ire-craven-force",
-"ire-diamont-katie",
-"ire-kentucky-river",
-"ire-korker",
-"ire-liberty-lane",
-"ire-maw-lam",
-"ire-miss-yechance",
-"ire-pendella",
-"ire-thankfully"
-],
-"counterpart": []
-},
-{
-"uid": "j-jackie-beriman",
-"role": "jockey",
-"role_cn": "骑手",
-"nationality": "",
-"nationality_cn": "—",
-"names": {
-"original": "Jackie Beriman",
-"en": "Jackie Beriman",
-"hk": "白穎敏",
-"sc": "白颖敏",
-"own": null,
-"alias": [],
-"variants": []
-},
-"horses": [
-"au-rick-s-cafe",
-"au-tiger-fox"
-],
-"counterpart": [
-"t-jackie-beriman"
-]
-},
-{
-"uid": "j-jackson-murphy",
-"role": "jockey",
-"role_cn": "骑手",
-"nationality": "",
-"nationality_cn": "—",
-"names": {
-"original": "Jackson Murphy",
-"en": "Jackson Murphy",
-"hk": "莫業寬",
-"sc": "莫业宽",
-"own": null,
-"alias": [],
-"variants": []
-},
-"horses": [
-"au-oxford-blue"
 ],
 "counterpart": []
 }

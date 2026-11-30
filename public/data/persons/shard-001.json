@@ -1,11 +1,172 @@
 {
 "_meta": {
 "schema": "names/v3",
-"updated": "2026-11-27",
+"updated": "2026-11-30",
 "count": 500,
 "kind": "persons"
 },
 "items": [
+{
+"uid": "j-jack-mitchell",
+"role": "jockey",
+"role_cn": "骑手",
+"nationality": "",
+"nationality_cn": "—",
+"names": {
+"original": "Jack Mitchell",
+"en": "Jack Mitchell",
+"hk": "馬卓堯",
+"sc": "马卓尧",
+"own": null,
+"alias": [],
+"variants": []
+},
+"horses": [
+"fr-exoplanet",
+"fr-rashford",
+"fr-sisfahan",
+"gb-al-barez",
+"gb-bakeel",
+"gb-biniorella-bay",
+"gb-bowland-park",
+"gb-carntop",
+"gb-chipstead",
+"gb-choisya",
+"gb-clarendon-house",
+"gb-dark-dreamer",
+"gb-documenting",
+"gb-don-t-tell-claire",
+"gb-equality",
+"gb-establish",
+"gb-festive-star",
+"gb-jack-s-point",
+"gb-movin-time",
+"gb-new-kingdom",
+"gb-purosangue",
+"gb-rumba-numba",
+"gb-sandbeck",
+"gb-sea-emily-run",
+"gb-shadow-dance",
+"gb-timeforshowcasing",
+"gb-wait-to-excel",
+"gb-white-lake",
+"ger-elmo",
+"ger-hochkonig",
+"ger-horwart",
+"ger-spezialist",
+"ger-straight",
+"ger-stugardia",
+"ire-al-karrar",
+"ire-angelic-divas",
+"ire-arqoob",
+"ire-barley",
+"ire-bass-player",
+"ire-celsius",
+"ire-daysofourlives",
+"ire-democracy-dilemma",
+"ire-double-or-bubble",
+"ire-enola-grey",
+"ire-faisal-road",
+"ire-indalo",
+"ire-it-s-chico-time",
+"ire-juan-de-montalban",
+"ire-kylian",
+"ire-lightning-jock",
+"ire-mahboobah",
+"ire-miss-carol-ann",
+"ire-raadobarg",
+"ire-rogue-millennium",
+"ire-royal-champion",
+"ire-saddadd",
+"ire-shamlaan",
+"ire-silenciosa",
+"ire-sirius-a",
+"ire-tyrrhenian-sea",
+"ire-war-hawk",
+"ire-west-wind-blows",
+"ire-ziggy-s-missile",
+"us-kenzai-warrior"
+],
+"counterpart": []
+},
+{
+"uid": "j-jack-nicholls",
+"role": "jockey",
+"role_cn": "骑手",
+"nationality": "",
+"nationality_cn": "—",
+"names": {
+"original": "Jack Nicholls",
+"en": "Jack Nicholls",
+"hk": "歷港新",
+"sc": "历港新",
+"own": null,
+"alias": [],
+"variants": []
+},
+"horses": [
+"gb-brazen-bolt",
+"gb-fast-track-harry",
+"gb-holloway-boy",
+"gb-jumbeau",
+"gb-sky-secret",
+"gb-stargazed",
+"gb-tees-spirit",
+"ire-craven-force",
+"ire-diamont-katie",
+"ire-kentucky-river",
+"ire-korker",
+"ire-liberty-lane",
+"ire-maw-lam",
+"ire-miss-yechance",
+"ire-pendella",
+"ire-thankfully"
+],
+"counterpart": []
+},
+{
+"uid": "j-jackie-beriman",
+"role": "jockey",
+"role_cn": "骑手",
+"nationality": "",
+"nationality_cn": "—",
+"names": {
+"original": "Jackie Beriman",
+"en": "Jackie Beriman",
+"hk": "白穎敏",
+"sc": "白颖敏",
+"own": null,
+"alias": [],
+"variants": []
+},
+"horses": [
+"au-rick-s-cafe",
+"au-tiger-fox"
+],
+"counterpart": [
+"t-jackie-beriman"
+]
+},
+{
+"uid": "j-jackson-murphy",
+"role": "jockey",
+"role_cn": "骑手",
+"nationality": "",
+"nationality_cn": "—",
+"names": {
+"original": "Jackson Murphy",
+"en": "Jackson Murphy",
+"hk": "莫業寬",
+"sc": "莫业宽",
+"own": null,
+"alias": [],
+"variants": []
+},
+"horses": [
+"au-oxford-blue"
+],
+"counterpart": []
+},
 {
 "uid": "j-jackson-radley",
 "role": "jockey",
@@ -2063,6 +2224,8 @@
 "variants": []
 },
 "horses": [
+"saf-douglas-dragon",
+"saf-fiery-rose",
 "saf-solar-sail"
 ],
 "counterpart": []
@@ -2255,9 +2418,11 @@
 },
 "horses": [
 "saf-canadian-summer",
+"saf-first-whisper",
 "saf-money-heist",
 "saf-question-master",
-"saf-tommy-shelby"
+"saf-tommy-shelby",
+"saf-umzingeli-wenyathi"
 ],
 "counterpart": []
 },
@@ -2877,6 +3042,26 @@
 },
 "horses": [
 "saf-yippee-kiyay"
+],
+"counterpart": []
+},
+{
+"uid": "j-jeffrey-syster",
+"role": "jockey",
+"role_cn": "骑手",
+"nationality": "",
+"nationality_cn": "—",
+"names": {
+"original": "Jeffrey Syster",
+"en": "Jeffrey Syster",
+"hk": "賽斯德",
+"sc": "赛斯德",
+"own": null,
+"alias": [],
+"variants": []
+},
+"horses": [
+"saf-destiny-of-fire"
 ],
 "counterpart": []
 },
@@ -3721,6 +3906,7 @@
 "jp-danon-ayers-rock",
 "jp-danon-beluga",
 "jp-deirdre",
+"jp-feiern-kranz",
 "jp-flaminia",
 "jp-gabby-s-sister",
 "jp-hearts-concerto",
@@ -5513,14 +5699,17 @@
 "saf-harajuku",
 "saf-highlyconfidential",
 "saf-kaiboy",
+"saf-king-harald",
 "saf-magic-verse",
 "saf-mai-sensation",
 "saf-native-ruler",
 "saf-olivia-s-way",
 "saf-oriental-charm",
+"saf-otto-luyken",
 "saf-pacaya",
 "saf-pashtunwali",
 "saf-platina-princess",
+"saf-please-be-true",
 "saf-questioning",
 "saf-rainbow-lorikeet",
 "saf-raiseahallelujah",
@@ -5542,6 +5731,7 @@
 "saf-underworld",
 "saf-unicorn-alert",
 "saf-universal",
+"saf-viking-leader",
 "saf-virginia-bluebell",
 "saf-we-re-jamming",
 "saf-winds-of-change",
@@ -6146,9 +6336,11 @@
 "saf-charming-cheetah",
 "saf-chimichuri-run",
 "saf-chocolate-soldier",
+"saf-chronicle-king",
 "saf-count-huhtikuu",
 "saf-daisy-jones",
 "saf-dame-of-trix",
+"saf-doesyourmotherknow",
 "saf-dolcezza",
 "saf-gallic-chief",
 "saf-gilded-butterfly",
@@ -6166,11 +6358,13 @@
 "saf-miss-greenlight",
 "saf-mufasa",
 "saf-native-ruler",
+"saf-noble-saint",
 "saf-only-the-brave",
 "saf-parisian-walkway",
 "saf-pistol-pete",
 "saf-pomodoro-s-jet",
 "saf-pomp-and-power",
+"saf-porridge-boy",
 "saf-purple-pitcher",
 "saf-radio-star",
 "saf-raiseahallelujah",
@@ -6182,6 +6376,7 @@
 "saf-rulership",
 "saf-siesta-sunset",
 "saf-smoking-hot",
+"saf-sohot-sowhat",
 "saf-status-symbol",
 "saf-streetshavenoname",
 "saf-taxi-to-the-moon",
@@ -6959,8 +7154,8 @@
 "names": {
 "original": "Keagan de Melo",
 "en": "Keagan de Melo",
-"hk": "基根",
-"sc": "基根",
+"hk": "董明朗",
+"sc": "董明朗",
 "own": null,
 "alias": [],
 "variants": [
@@ -7009,6 +7204,7 @@
 "saf-gimme-one-night",
 "saf-gobsmacked",
 "saf-gold-medal",
+"saf-grand-empire",
 "saf-great-plains",
 "saf-head-honcho",
 "saf-hello-winter-hello",
@@ -7057,6 +7253,7 @@
 "saf-sir-michael",
 "saf-snow-report",
 "saf-sovereign-spirit",
+"saf-speedman",
 "saf-spirit",
 "saf-spydas-corner",
 "saf-sword-speed",
@@ -7068,9 +7265,12 @@
 "saf-ultra-magnus",
 "saf-underworld",
 "saf-usa-s-hope",
+"saf-utsaah",
 "saf-val-d-orcia",
+"saf-walkinginthewoods",
 "saf-waterberry-lane",
 "saf-william-rufus",
+"saf-within-reach",
 "saf-world-series",
 "saf-zalatoris",
 "saf-zeitz"
@@ -8604,7 +8804,9 @@
 },
 "horses": [
 "saf-address-the-nation",
+"saf-espinoza",
 "saf-navajo-nation",
+"saf-parisian-walkway",
 "saf-soldier-s-eye",
 "saf-sundance-kid",
 "saf-the-mightiest",
@@ -9011,8 +9213,8 @@
 "uid": "j-kyle-strydom",
 "role": "jockey",
 "role_cn": "骑手",
-"nationality": "JPN",
-"nationality_cn": "日本",
+"nationality": "",
+"nationality_cn": "—",
 "names": {
 "original": "Kyle Strydom",
 "en": "Kyle Strydom",
@@ -9023,6 +9225,8 @@
 "variants": []
 },
 "horses": [
+"saf-jimmy-don",
+"saf-rule-by-force",
 "saf-tomyris"
 ],
 "counterpart": []
@@ -10715,6 +10919,26 @@
 "counterpart": []
 },
 {
+"uid": "j-luis-torres",
+"role": "jockey",
+"role_cn": "骑手",
+"nationality": "JPN",
+"nationality_cn": "日本",
+"names": {
+"original": "Luis Torres",
+"en": "Luis Torres",
+"hk": "托永晨",
+"sc": "托永晨",
+"own": null,
+"alias": [],
+"variants": []
+},
+"horses": [
+"chi-teao"
+],
+"counterpart": []
+},
+{
 "uid": "j-lukas-delozier",
 "role": "jockey",
 "role_cn": "骑手",
@@ -11574,8 +11798,12 @@
 "variants": []
 },
 "horses": [
+"saf-busstopinhounslow",
+"saf-golden-warrior",
+"saf-griselda",
 "saf-mia-moo",
 "saf-taxhaven",
+"saf-texas-red",
 "saf-tina-lovelace"
 ],
 "counterpart": []
@@ -14864,11 +15092,16 @@
 "gb-verdansk",
 "ger-walderbe",
 "ire-egiategia",
+"saf-african-pride",
+"saf-alice-b-toklas",
 "saf-curious-girl",
 "saf-fish-tales",
 "saf-future-pearl",
 "saf-life-in-colour",
+"saf-magic-verse",
 "saf-mia-moo",
+"saf-secretary-bird",
+"saf-sunset-riot",
 "saf-that-s-my-baby"
 ],
 "counterpart": []
@@ -15450,8 +15683,8 @@
 "nationality": "",
 "nationality_cn": "—",
 "names": {
-"original": "M Fitzgerald",
-"en": "M Fitzgerald",
+"original": "Mollie Fitzgerald",
+"en": "Mollie Fitzgerald",
 "hk": "費芝蕾",
 "sc": "费芝蕾",
 "own": null,
@@ -15459,7 +15692,7 @@
 "variants": [
 {
 "field": "en",
-"value": "Mollie Fitzgerald"
+"value": "M Fitzgerald"
 }
 ]
 },
@@ -15746,6 +15979,7 @@
 "saf-holding-thumbs",
 "saf-hurricane-cat",
 "saf-in-a-timely-manner",
+"saf-in-hot-water",
 "saf-innamorare",
 "saf-jazz-cafe",
 "saf-kailene",
@@ -15755,6 +15989,7 @@
 "saf-kyomai",
 "saf-lady-of-power",
 "saf-landoftherisingsun",
+"saf-legend-of-arthur",
 "saf-lily-of-the-nile",
 "saf-litigation",
 "saf-look-yourself",
@@ -15762,6 +15997,7 @@
 "saf-madison-valley",
 "saf-marchland",
 "saf-master-of-paris",
+"saf-mastership",
 "saf-melech",
 "saf-mente-et-manu",
 "saf-merlin-from-berlin",
@@ -15772,8 +16008,10 @@
 "saf-ocean-time",
 "saf-olivia-s-way",
 "saf-orarari-gold",
+"saf-perfect-sky",
 "saf-pinch-me",
 "saf-pistol-pete",
+"saf-position-of-power",
 "saf-powerandtheglory",
 "saf-primal-instinct",
 "saf-purple-moon-s-up",
@@ -15824,6 +16062,7 @@
 "variants": []
 },
 "horses": [
+"saf-ideal-summer",
 "saf-mover-and-shaker"
 ],
 "counterpart": []
@@ -16858,6 +17097,7 @@
 "jp-suave-seals",
 "jp-top-knife",
 "jp-ukiyono-kaze",
+"jp-wurttemberg",
 "jp-yamanin-bouclier",
 "jp-yo-quiero-mambo",
 "us-lotus-land"
@@ -18948,206 +19188,6 @@
 },
 "horses": [
 "au-brutal-force"
-],
-"counterpart": []
-},
-{
-"uid": "j-paul-hanagan",
-"role": "jockey",
-"role_cn": "骑手",
-"nationality": "",
-"nationality_cn": "—",
-"names": {
-"original": "Paul Hanagan",
-"en": "Paul Hanagan",
-"hk": "韓立勤",
-"sc": "韩立勤",
-"own": null,
-"alias": [],
-"variants": []
-},
-"horses": [
-"fr-sands-of-mali",
-"fr-wootton-sun",
-"gb-charming-kid",
-"gb-crotchet",
-"gb-crownthorpe",
-"gb-growl",
-"gb-haliphon",
-"gb-la-feile",
-"gb-makanah",
-"gb-sabre",
-"gb-separate",
-"gb-the-ridler",
-"gb-ventura-rebel",
-"gb-vintage-clarets",
-"ire-blenheim-boy",
-"ire-coolagh-forest",
-"ire-fev-rover",
-"ire-full-authority",
-"ire-gabrial",
-"ire-havana-by-the-sea",
-"ire-international-boy",
-"ire-internationaldream",
-"ire-kodyanna",
-"ire-majestic-dawn",
-"ire-mr-lupton",
-"ire-ninetythreetwenty",
-"ire-perfect-power",
-"ire-pythagoras",
-"ire-shepherds-way",
-"ire-stamp-hill",
-"ire-withernsea",
-"us-toro-strike"
-],
-"counterpart": []
-},
-{
-"uid": "j-paul-mulrennan",
-"role": "jockey",
-"role_cn": "骑手",
-"nationality": "",
-"nationality_cn": "—",
-"names": {
-"original": "Paul Mulrennan",
-"en": "Paul Mulrennan",
-"hk": "莫禮年",
-"sc": "莫礼年",
-"own": null,
-"alias": [],
-"variants": []
-},
-"horses": [
-"fr-mixboy",
-"fr-mountain-road",
-"gb-american-affair",
-"gb-apollo-one",
-"gb-bond-chairman",
-"gb-euchen-glen",
-"gb-francisco-s-piece",
-"gb-jordan-electrics",
-"gb-kihavah",
-"gb-le-beau-garcon",
-"gb-lever-up",
-"gb-mabs-cross",
-"gb-makanah",
-"gb-makarova",
-"gb-military-leader",
-"gb-nicholas-t",
-"gb-second-generation",
-"gb-what-s-the-story",
-"ire-azure-blue",
-"ire-blue-for-you",
-"ire-burnt-sugar",
-"ire-glasvegas",
-"ire-judicial",
-"ire-muker",
-"ire-northern-express",
-"ire-perfect-glory",
-"ire-que-amoro",
-"ire-queens-gift",
-"ire-rock-melody",
-"ire-roland-rocks",
-"ire-sir-dancealot",
-"ire-solo-saxophone",
-"ire-ventura-flame"
-],
-"counterpart": []
-},
-{
-"uid": "j-pavon-ortega",
-"role": "jockey",
-"role_cn": "骑手",
-"nationality": "",
-"nationality_cn": "—",
-"names": {
-"original": "Pavon Ortega",
-"en": "Pavon Ortega",
-"hk": "柏寬寧",
-"sc": "柏宽宁",
-"own": null,
-"alias": [],
-"variants": [
-{
-"field": "en",
-"value": "Eduardo Ortega Pavon"
-}
-]
-},
-"horses": [
-"arg-grand-canyon",
-"arg-grezzo",
-"arg-the-gladiator-s-hat"
-],
-"counterpart": []
-},
-{
-"uid": "j-per-anders-graberg",
-"role": "jockey",
-"role_cn": "骑手",
-"nationality": "",
-"nationality_cn": "—",
-"names": {
-"original": "Per-Anders Graberg",
-"en": "Per-Anders Graberg",
-"hk": "郭能博",
-"sc": "郭能博",
-"own": null,
-"alias": [],
-"variants": []
-},
-"horses": [
-"fr-nordic-defense",
-"fr-trouble-of-course"
-],
-"counterpart": []
-},
-{
-"uid": "j-perrine-cheyer",
-"role": "jockey",
-"role_cn": "骑手",
-"nationality": "",
-"nationality_cn": "—",
-"names": {
-"original": "Perrine Cheyer",
-"en": "Perrine Cheyer",
-"hk": "崔燕蓉",
-"sc": "崔燕蓉",
-"own": null,
-"alias": [],
-"variants": []
-},
-"horses": [
-"fr-addiction-dream",
-"fr-gardol-moon",
-"fr-go-love",
-"fr-king-motif",
-"fr-never-without-you",
-"fr-rue-du-sahel",
-"fr-rum-tum-tugger",
-"fr-speed-ball",
-"gb-adwan",
-"gb-kanifushi"
-],
-"counterpart": []
-},
-{
-"uid": "j-phil-dennis",
-"role": "jockey",
-"role_cn": "骑手",
-"nationality": "",
-"nationality_cn": "—",
-"names": {
-"original": "Phil Dennis",
-"en": "Phil Dennis",
-"hk": "鄧履善",
-"sc": "邓履善",
-"own": null,
-"alias": [],
-"variants": []
-},
-"horses": [
-"gb-ornate"
 ],
 "counterpart": []
 }

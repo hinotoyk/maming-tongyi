@@ -451,9 +451,13 @@ def main(argv: list[str] | None = None) -> int:
           f"（已校订 {curated_n}）")
     print(f"名称检索键 {len(search)} 个"
           + (f"，首字分片 {len(list((out / 'search').glob('name-*.json')))} 片" if char_shards else ""))
-    print(f"产物 {total / 1e6:.2f} MB（上限 60 MB）→ {out}")
+    print(f"产物 {total / 1e6:.2f} MB → {out}")
     if total > 60e6:
-        print("⚠ 产物超过 60 MB：先看 search/all.json 是否该改成按需加载")
+        # 60 MB 是 P0 期自设的告警线（当时 2,883 场约 55 MB）。数据只会长，
+        # 超线说明 search/all.json 该拆了，但不该让整条增量管线卡死在这里——所以降级为告警。
+        print("⚠ 产物超过 60 MB 告警线：search/all.json 该按首字懒加载了（见 --char-shards）")
+    if total > 100e6:
+        print("✖ 产物超过 100 MB 硬上限：先拆检索索引，不要硬推")
         return 1
     return 0
 

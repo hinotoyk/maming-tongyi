@@ -1,11 +1,566 @@
 {
 "_meta": {
 "schema": "names/v3",
-"updated": "2026-11-27",
+"updated": "2026-11-30",
 "count": 500,
 "kind": "persons"
 },
 "items": [
+{
+"uid": "t-anthony-edward-cummings",
+"role": "trainer",
+"role_cn": "练马师",
+"nationality": "",
+"nationality_cn": "—",
+"names": {
+"original": "Anthony & Edward Cummings",
+"en": "Anthony & Edward Cummings",
+"hk": "甘寧斯及甘孟斯",
+"sc": "甘宁斯及甘孟斯",
+"own": null,
+"alias": [],
+"variants": []
+},
+"horses": [
+"au-college-romance",
+"au-man-from-uncle",
+"au-terwilliker"
+],
+"counterpart": []
+},
+{
+"uid": "t-anthony-freedman",
+"role": "trainer",
+"role_cn": "练马师",
+"nationality": "",
+"nationality_cn": "—",
+"names": {
+"original": "Anthony Freedman",
+"en": "Anthony Freedman",
+"hk": "菲德文",
+"sc": "菲德文",
+"own": null,
+"alias": [],
+"variants": []
+},
+"horses": [
+"au-artorius",
+"au-exocet",
+"au-groundswell",
+"au-hediard",
+"au-mr-sneaky",
+"au-nozomi",
+"au-petition",
+"au-santa-ana-lane",
+"au-shoals",
+"au-super-seth",
+"au-warning",
+"ger-plein-ciel",
+"ire-steel-prince",
+"jp-a-shin-rook",
+"us-homesman"
+],
+"counterpart": []
+},
+{
+"uid": "t-anthony-honeyball",
+"role": "trainer",
+"role_cn": "练马师",
+"nationality": "",
+"nationality_cn": "—",
+"names": {
+"original": "Anthony Honeyball",
+"en": "Anthony Honeyball",
+"hk": "何力邦",
+"sc": "何力邦",
+"own": null,
+"alias": [],
+"variants": []
+},
+"horses": [
+"fr-jukebox-jive"
+],
+"counterpart": []
+},
+{
+"uid": "t-anthony-mullins",
+"role": "trainer",
+"role_cn": "练马师",
+"nationality": "",
+"nationality_cn": "—",
+"names": {
+"original": "Anthony Mullins",
+"en": "Anthony Mullins",
+"hk": "莫律齊",
+"sc": "莫律齐",
+"own": null,
+"alias": [],
+"variants": []
+},
+"horses": [
+"ger-princess-zoe",
+"ire-absoluteassignment",
+"ire-enchanted-garden",
+"ire-penny-mountain"
+],
+"counterpart": []
+},
+{
+"uid": "t-anthony-sam-freedman",
+"role": "trainer",
+"role_cn": "练马师",
+"nationality": "",
+"nationality_cn": "—",
+"names": {
+"original": "Anthony & Sam Freedman",
+"en": "Anthony & Sam Freedman",
+"hk": "菲德文及菲敦盟",
+"sc": "菲德文及菲敦盟",
+"own": null,
+"alias": [],
+"variants": []
+},
+"horses": [
+"au-ain-tnodeeldun",
+"au-al-duca",
+"au-ameena",
+"au-american-eagle",
+"au-argentia",
+"au-artorius",
+"au-austmarr",
+"au-bel-air",
+"au-beskar",
+"au-call-me-coach",
+"au-cerberus",
+"au-charcoals",
+"au-chinqui",
+"au-crosswinds",
+"au-cushioned",
+"au-daumier",
+"au-elliptical",
+"au-everain",
+"au-extreme-flight",
+"au-fast-freddie",
+"au-funded",
+"au-groundswell",
+"au-hierarchy",
+"au-hypothetical",
+"au-inkaruna",
+"au-isthmus",
+"au-katsumi-orochi",
+"au-ladhar",
+"au-lyre",
+"au-manolo-bling",
+"au-matisse",
+"au-midwest",
+"au-parcae",
+"au-point-barrow",
+"au-punch-lane",
+"au-realm-of-flowers",
+"au-right-to-party",
+"au-semantics",
+"au-sketch",
+"au-so-royal",
+"au-strike-package",
+"au-supreme-idea",
+"au-tentyris",
+"au-the-shaper",
+"au-tom-kitten",
+"au-tonkin",
+"au-torsheen",
+"au-trembles",
+"au-tropicus",
+"au-veyepee",
+"au-warning",
+"au-wolf-gap",
+"au-zambales",
+"gb-dubai-poet",
+"gb-green-fly",
+"gb-le-don-de-vie",
+"gb-starcaster",
+"gb-third-realm",
+"ire-cadmus",
+"ire-delphi",
+"ire-deny-knowledge",
+"ire-glentaneous",
+"ire-naval-warfare",
+"ire-place-du-carrousel",
+"ire-point-king",
+"ire-post-impressionist",
+"ire-star-vega",
+"ire-steel-prince",
+"ire-thebelmontgangster",
+"ire-without-a-fight",
+"nz-elusive-express",
+"nz-miss-tarzy",
+"nz-rhapsody-chic",
+"nz-street-artist",
+"us-homesman"
+],
+"counterpart": []
+},
+{
+"uid": "t-antoine-watrigant",
+"role": "trainer",
+"role_cn": "练马师",
+"nationality": "",
+"nationality_cn": "—",
+"names": {
+"original": "Antoine Watrigant",
+"en": "Antoine Watrigant",
+"hk": "韋卓勤",
+"sc": "韦卓勤",
+"own": null,
+"alias": [],
+"variants": [
+{
+"field": "en",
+"value": "Antoine De Watrigant"
+}
+]
+},
+"horses": [
+"fr-etatique",
+"fr-red-line",
+"ire-mr-fleurant"
+],
+"counterpart": []
+},
+{
+"uid": "t-antonio-cintra",
+"role": "trainer",
+"role_cn": "练马师",
+"nationality": "",
+"nationality_cn": "—",
+"names": {
+"original": "Antonio Cintra",
+"en": "Antonio Cintra",
+"hk": "冼卓艾",
+"sc": "冼卓艾",
+"own": null,
+"alias": [],
+"variants": [
+{
+"field": "en",
+"value": "Antonio Cintra Pereira"
+}
+]
+},
+"horses": [
+"arg-eye-on-the-prize",
+"arg-irwin",
+"arg-quality-boone",
+"brz-aero-trem",
+"brz-almoradi",
+"brz-es-unico",
+"brz-upper-class",
+"uru-ajuste-fiscal",
+"uru-atletico-el-culano",
+"uru-el-patriota",
+"uru-trancaferro"
+],
+"counterpart": []
+},
+{
+"uid": "t-antonio-m-oldoni",
+"role": "trainer",
+"role_cn": "练马师",
+"nationality": "",
+"nationality_cn": "—",
+"names": {
+"original": "Antonio M Oldoni",
+"en": "Antonio M Oldoni",
+"hk": "奧多烈",
+"sc": "奥多烈",
+"own": null,
+"alias": [],
+"variants": []
+},
+"horses": [
+"brz-obataye",
+"brz-star-do-iguassu"
+],
+"counterpart": []
+},
+{
+"uid": "t-antonio-sano",
+"role": "trainer",
+"role_cn": "练马师",
+"nationality": "",
+"nationality_cn": "—",
+"names": {
+"original": "Antonio Sano",
+"en": "Antonio Sano",
+"hk": "冼亮",
+"sc": "冼亮",
+"own": null,
+"alias": [],
+"variants": [
+{
+"field": "en",
+"value": "A Sano"
+}
+]
+},
+"horses": [
+"us-gunnevera",
+"us-il-miracolo",
+"us-lugamo"
+],
+"counterpart": []
+},
+{
+"uid": "t-antony-brittain",
+"role": "trainer",
+"role_cn": "练马师",
+"nationality": "",
+"nationality_cn": "—",
+"names": {
+"original": "Antony Brittain",
+"en": "Antony Brittain",
+"hk": "白天寧",
+"sc": "白天宁",
+"own": null,
+"alias": [],
+"variants": []
+},
+"horses": [
+"gb-mondammej",
+"gb-montezin",
+"ire-bellagio-man",
+"ire-blinky",
+"ire-orne"
+],
+"counterpart": []
+},
+{
+"uid": "t-antony-fuller",
+"role": "trainer",
+"role_cn": "练马师",
+"nationality": "",
+"nationality_cn": "—",
+"names": {
+"original": "Antony Fuller",
+"en": "Antony Fuller",
+"hk": "符立耀",
+"sc": "符立耀",
+"own": null,
+"alias": [],
+"variants": []
+},
+"horses": [
+"nz-khan-hunter"
+],
+"counterpart": []
+},
+{
+"uid": "t-archie-alexander",
+"role": "trainer",
+"role_cn": "练马师",
+"nationality": "",
+"nationality_cn": "—",
+"names": {
+"original": "Archie Alexander",
+"en": "Archie Alexander",
+"hk": "艾力誠",
+"sc": "艾力诚",
+"own": null,
+"alias": [],
+"variants": []
+},
+"horses": [
+"au-bizot",
+"au-chaillot",
+"au-didn-t-miss-many",
+"au-high-approach",
+"au-kiwia",
+"au-mirette",
+"au-notified",
+"au-quiseen",
+"au-somewhere",
+"au-spanner-head",
+"au-teewaters",
+"au-wheal-leisure",
+"fr-gallic-chieftain",
+"ger-lord-fandango",
+"ire-prince-eric",
+"nz-so-far-sokool",
+"nz-watersports"
+],
+"counterpart": []
+},
+{
+"uid": "t-archie-watson",
+"role": "trainer",
+"role_cn": "练马师",
+"nationality": "",
+"nationality_cn": "—",
+"names": {
+"original": "Archie Watson",
+"en": "Archie Watson",
+"hk": "屈亞騏",
+"sc": "屈亚骐",
+"own": null,
+"alias": [],
+"variants": [
+{
+"field": "en",
+"value": "A M B Watson"
+}
+]
+},
+"horses": [
+"fr-above",
+"fr-beamish",
+"fr-dyrholaey",
+"fr-edgar-linton",
+"fr-evade",
+"fr-gallaside",
+"fr-guildsman",
+"fr-harrison-point",
+"fr-laos",
+"fr-medal-winner",
+"fr-mrs-upjohn",
+"fr-paris-babe",
+"fr-southern-voyage",
+"fr-tylos",
+"fr-underwriter",
+"gb-army-ethos",
+"gb-barging-thru",
+"gb-bradsell",
+"gb-burmese-waltz",
+"gb-dragon-symbol",
+"gb-duty-first",
+"gb-eddie-s-boy",
+"gb-exclusively",
+"gb-flight-signal",
+"gb-glen-shiel",
+"gb-havana-ball",
+"gb-highland-dress",
+"gb-jojo-rabbit",
+"gb-kheros",
+"gb-lambeth-walk",
+"gb-lightning-leo",
+"gb-luchador",
+"gb-nate-the-great",
+"gb-oleksander",
+"gb-out-of-the-stars",
+"gb-pink-carnation",
+"gb-rhythm-n-hooves",
+"gb-rogue-enforcer",
+"gb-shaatir",
+"gb-shine-on-me",
+"gb-siouxperb",
+"gb-soldier-s-call",
+"gb-stag-horn",
+"gb-sweeping",
+"gb-tabdeed",
+"gb-tadej",
+"gb-talabaat",
+"gb-tempus",
+"gb-throne-hall",
+"ger-illusionist",
+"ire-aaddeey",
+"ire-action-point",
+"ire-aesterius",
+"ire-albasheer",
+"ire-alpe-d-huez",
+"ire-ambushed",
+"ire-aunt-bethany",
+"ire-aurora-majesty",
+"ire-band-practice",
+"ire-basalt",
+"ire-bicep",
+"ire-brave-emperor",
+"ire-carrados",
+"ire-chaturanga",
+"ire-concello",
+"ire-corinthia-knight",
+"ire-de-medici",
+"ire-dramatic-sands",
+"ire-dusky-prince",
+"ire-electric-ladyland",
+"ire-electrolyte",
+"ire-excel-power",
+"ire-exclusive-code",
+"ire-french-sand",
+"ire-gladly-ever-after",
+"ire-igotatext",
+"ire-kylian",
+"ire-maystar",
+"ire-mehmento",
+"ire-mighty-gurkha",
+"ire-niewiadoma",
+"ire-parent-s-prayer",
+"ire-quantico",
+"ire-regheeb",
+"ire-reveiller",
+"ire-rockin-roy",
+"ire-roman-mist",
+"ire-saint-lawrence",
+"ire-sattwaa",
+"ire-science",
+"ire-shared-belief",
+"ire-shartash",
+"ire-shumookhi",
+"ire-spartan-arrow",
+"ire-taxiwala",
+"ire-twafeeg",
+"ire-ulster",
+"ire-viennoise",
+"ire-vingegaard",
+"ire-vivianite",
+"ire-vollering",
+"ire-wareeth",
+"ire-weissmuller",
+"ire-world-title",
+"ire-yabass",
+"ire-zayer",
+"us-better-the-devil",
+"us-nazanin"
+],
+"counterpart": []
+},
+{
+"uid": "t-arda-tascioglu",
+"role": "trainer",
+"role_cn": "练马师",
+"nationality": "",
+"nationality_cn": "—",
+"names": {
+"original": "Arda Tascioglu",
+"en": "Arda Tascioglu",
+"hk": "耿志鋼",
+"sc": "耿志钢",
+"own": null,
+"alias": [],
+"variants": []
+},
+"horses": [
+"us-light-of-darkness"
+],
+"counterpart": []
+},
+{
+"uid": "t-arthur-pace",
+"role": "trainer",
+"role_cn": "练马师",
+"nationality": "",
+"nationality_cn": "—",
+"names": {
+"original": "Arthur Pace",
+"en": "Arthur Pace",
+"hk": "貝曉善",
+"sc": "贝晓善",
+"own": null,
+"alias": [],
+"variants": []
+},
+"horses": [
+"au-raging-bull"
+],
+"counterpart": []
+},
 {
 "uid": "t-ashley-calvin-perks",
 "role": "trainer",
@@ -1139,12 +1694,7 @@
 "sc": "司马邦",
 "own": null,
 "alias": [],
-"variants": [
-{
-"field": "en",
-"value": "B Seemar"
-}
-]
+"variants": []
 },
 "horses": [
 "arg-roman-rosso",
@@ -1309,8 +1859,8 @@
 "uid": "t-billy-ruiters",
 "role": "trainer",
 "role_cn": "练马师",
-"nationality": "JPN",
-"nationality_cn": "日本",
+"nationality": "",
+"nationality_cn": "—",
 "names": {
 "original": "Billy Ruiters",
 "en": "Billy Ruiters",
@@ -1321,6 +1871,8 @@
 "variants": []
 },
 "horses": [
+"saf-douglas-dragon",
+"saf-fiery-rose",
 "saf-mighty-goddess",
 "saf-miss-daisy"
 ],
@@ -1525,6 +2077,26 @@
 },
 "horses": [
 "au-playhouse-patron"
+],
+"counterpart": []
+},
+{
+"uid": "t-bob-turrell",
+"role": "trainer",
+"role_cn": "练马师",
+"nationality": "",
+"nationality_cn": "—",
+"names": {
+"original": "Bob Turrell",
+"en": "Bob Turrell",
+"hk": "陶偉良",
+"sc": "陶伟良",
+"own": null,
+"alias": [],
+"variants": []
+},
+"horses": [
+"au-katona"
 ],
 "counterpart": []
 },
@@ -1921,6 +2493,26 @@
 "counterpart": []
 },
 {
+"uid": "t-brett-webber",
+"role": "trainer",
+"role_cn": "练马师",
+"nationality": "",
+"nationality_cn": "—",
+"names": {
+"original": "Brett Webber",
+"en": "Brett Webber",
+"hk": "韋兵威",
+"sc": "韦兵威",
+"own": null,
+"alias": [],
+"variants": []
+},
+"horses": [
+"saf-sunset-warrior"
+],
+"counterpart": []
+},
+{
 "uid": "t-brian-barr",
 "role": "trainer",
 "role_cn": "练马师",
@@ -2200,18 +2792,13 @@
 "nationality": "",
 "nationality_cn": "—",
 "names": {
-"original": "B Russell",
-"en": "B Russell",
+"original": "Brittany Russell",
+"en": "Brittany Russell",
 "hk": "羅羡碧",
 "sc": "罗羡碧",
 "own": null,
 "alias": [],
-"variants": [
-{
-"field": "en",
-"value": "Brittany Russell"
-}
-]
+"variants": []
 },
 "horses": [
 "us-wondrwherecraigis"
@@ -2267,6 +2854,26 @@
 },
 "horses": [
 "nz-midnight-edition"
+],
+"counterpart": []
+},
+{
+"uid": "t-bruce-watkins",
+"role": "trainer",
+"role_cn": "练马师",
+"nationality": "",
+"nationality_cn": "—",
+"names": {
+"original": "Bruce Watkins",
+"en": "Bruce Watkins",
+"hk": "屈景尚",
+"sc": "屈景尚",
+"own": null,
+"alias": [],
+"variants": []
+},
+"horses": [
+"au-galway-shawl"
 ],
 "counterpart": []
 },
@@ -2850,11 +3457,16 @@
 "variants": []
 },
 "horses": [
+"saf-anchorage",
+"saf-chronicle-king",
 "saf-doesyourmotherknow",
 "saf-lady-harlequin",
 "saf-minogue",
+"saf-pumpkin-pie",
 "saf-trust",
 "saf-truth",
+"saf-tu-giusto",
+"saf-warm-reception",
 "saf-whistle-the-tune"
 ],
 "counterpart": []
@@ -3356,12 +3968,7 @@
 "sc": "罗修彦",
 "own": null,
 "alias": [],
-"variants": [
-{
-"field": "en",
-"value": "Ce Rossi"
-}
-]
+"variants": []
 },
 "horses": [
 "fr-rougir",
@@ -4660,7 +5267,9 @@
 "variants": []
 },
 "horses": [
-"au-samizdat"
+"au-king-s-drama",
+"au-samizdat",
+"nz-levati-dimezzo"
 ],
 "counterpart": []
 },
@@ -5168,8 +5777,8 @@
 "nationality": "",
 "nationality_cn": "—",
 "names": {
-"original": "C Le Veel",
-"en": "C Le Veel",
+"original": "Christian Le Veel",
+"en": "Christian Le Veel",
 "hk": "韋堯",
 "sc": "韦尧",
 "own": null,
@@ -5177,7 +5786,7 @@
 "variants": [
 {
 "field": "en",
-"value": "Christian Le Veel"
+"value": "C Le Veel"
 }
 ]
 },
@@ -5221,8 +5830,8 @@
 "nationality": "",
 "nationality_cn": "—",
 "names": {
-"original": "C von der Recke",
-"en": "C von der Recke",
+"original": "Christian von der Recke",
+"en": "Christian von der Recke",
 "hk": "李學祺",
 "sc": "李学祺",
 "own": null,
@@ -5230,11 +5839,7 @@
 "variants": [
 {
 "field": "en",
-"value": "C Von Der Recke"
-},
-{
-"field": "en",
-"value": "Christian von der Recke"
+"value": "C von der Recke"
 }
 ]
 },
@@ -5579,10 +6184,6 @@
 {
 "field": "en",
 "value": "Chr Head"
-},
-{
-"field": "en",
-"value": "C Head"
 }
 ]
 },
@@ -6081,12 +6682,7 @@
 "sc": "郭立勤及麦娇梨",
 "own": null,
 "alias": [],
-"variants": [
-{
-"field": "en",
-"value": "Dan Clarken & Oopy MacGillivray"
-}
-]
+"variants": []
 },
 "horses": [
 "au-bootlegger",
@@ -6318,6 +6914,8 @@
 "saf-black-egret",
 "saf-chapbook",
 "saf-kaalvoet",
+"saf-umzingeli-wenyathi",
+"saf-whatsdamatterwithu",
 "saf-ziyasha"
 ],
 "counterpart": []
@@ -7303,12 +7901,7 @@
 "sc": "高柳大辅",
 "own": null,
 "alias": [],
-"variants": [
-{
-"field": "en",
-"value": "D Takayanagi"
-}
-]
+"variants": []
 },
 "horses": [
 "jp-basileus-lion",
@@ -7438,8 +8031,8 @@
 "nationality": "",
 "nationality_cn": "—",
 "names": {
-"original": "D Watrigant",
-"en": "D Watrigant",
+"original": "Damien de Watrigant",
+"en": "Damien de Watrigant",
 "hk": "韋知敬",
 "sc": "韦知敬",
 "own": null,
@@ -7447,7 +8040,7 @@
 "variants": [
 {
 "field": "en",
-"value": "Damien de Watrigant"
+"value": "D Watrigant"
 }
 ]
 },
@@ -7562,12 +8155,7 @@
 "sc": "苏礼华",
 "own": null,
 "alias": [],
-"variants": [
-{
-"field": "en",
-"value": "Dan O’Sullivan"
-}
-]
+"variants": []
 },
 "horses": [
 "au-affair-to-remember",
@@ -7616,7 +8204,9 @@
 },
 "horses": [
 "au-angelic-ruler",
-"au-lord-vampi"
+"au-lord-vampi",
+"au-platinum-shot",
+"au-talkanco"
 ],
 "counterpart": []
 },
@@ -7781,9 +8371,12 @@
 "variants": []
 },
 "horses": [
+"au-afireofgidgeecoals",
 "au-alaskan-god",
 "au-another-chino",
 "au-grand-reserve",
+"au-immortal-bliss",
+"au-in-confidence",
 "au-in-good-order",
 "au-kissonallforcheeks",
 "au-she-s-fit",
@@ -8819,11 +9412,11 @@
 "variants": [
 {
 "field": "en",
-"value": "D Griffiths"
+"value": "David C Griffiths"
 },
 {
 "field": "en",
-"value": "David C Griffiths"
+"value": "D Griffiths"
 }
 ]
 },
@@ -10390,6 +10983,26 @@
 "counterpart": []
 },
 {
+"uid": "t-dianne-stenger",
+"role": "trainer",
+"role_cn": "练马师",
+"nationality": "",
+"nationality_cn": "—",
+"names": {
+"original": "Dianne Stenger",
+"en": "Dianne Stenger",
+"hk": "施田傑",
+"sc": "施田杰",
+"own": null,
+"alias": [],
+"variants": []
+},
+"horses": [
+"saf-mastership"
+],
+"counterpart": []
+},
+{
 "uid": "t-didier-guillemin",
 "role": "trainer",
 "role_cn": "练马师",
@@ -10494,6 +11107,26 @@
 "horses": [
 "gb-khatun",
 "ire-buddy-bob"
+],
+"counterpart": []
+},
+{
+"uid": "t-dion-luciani",
+"role": "trainer",
+"role_cn": "练马师",
+"nationality": "",
+"nationality_cn": "—",
+"names": {
+"original": "Dion Luciani",
+"en": "Dion Luciani",
+"hk": "勞宣立",
+"sc": "劳宣立",
+"own": null,
+"alias": [],
+"variants": []
+},
+"horses": [
+"au-oscar-s-fortune"
 ],
 "counterpart": []
 },
@@ -10952,11 +11585,11 @@
 "variants": [
 {
 "field": "en",
-"value": "D O’Neill"
+"value": "D F O’Neill"
 },
 {
 "field": "en",
-"value": "D F O’Neill"
+"value": "D O'Neill"
 }
 ]
 },
@@ -11007,12 +11640,7 @@
 "sc": "屈达信",
 "own": null,
 "alias": [],
-"variants": [
-{
-"field": "en",
-"value": "D Watson"
-}
-]
+"variants": []
 },
 "horses": [
 "arg-oasis-boy",
@@ -11268,12 +11896,7 @@
 "sc": "邓乐普",
 "own": null,
 "alias": [],
-"variants": [
-{
-"field": "en",
-"value": "E A L Dunlop"
-}
-]
+"variants": []
 },
 "horses": [
 "fr-pressure-s-on",
@@ -12712,6 +13335,7 @@
 "saf-bellerophon",
 "saf-catfish",
 "saf-confederate",
+"saf-dylan-s-champ",
 "saf-gimme-some-luck",
 "saf-mover-and-shaker",
 "saf-out-of-your-league",
@@ -13147,12 +13771,7 @@
 "sc": "纳斯",
 "own": null,
 "alias": [],
-"variants": [
-{
-"field": "en",
-"value": "F Nass"
-}
-]
+"variants": []
 },
 "horses": [
 "gb-el-chapo",
@@ -13258,8 +13877,8 @@
 "nationality": "",
 "nationality_cn": "—",
 "names": {
-"original": "F Caenepeel",
-"en": "F Caenepeel",
+"original": "Filip Caenepeel",
+"en": "Filip Caenepeel",
 "hk": "祈令彪",
 "sc": "祈令彪",
 "own": null,
@@ -13267,7 +13886,7 @@
 "variants": [
 {
 "field": "en",
-"value": "Filip Caenepeel"
+"value": "F Caenepeel"
 }
 ]
 },
@@ -13650,8 +14269,8 @@
 "nationality": "",
 "nationality_cn": "—",
 "names": {
-"original": "F Garcia",
-"en": "F Garcia",
+"original": "Francisco Garcia",
+"en": "Francisco Garcia",
 "hk": "賈實仁",
 "sc": "贾实仁",
 "own": null,
@@ -13659,7 +14278,7 @@
 "variants": [
 {
 "field": "en",
-"value": "Francisco Garcia"
+"value": "F Garcia"
 }
 ]
 },
@@ -13701,8 +14320,8 @@
 "nationality": "",
 "nationality_cn": "—",
 "names": {
-"original": "F Belmont",
-"en": "F Belmont",
+"original": "Francois Belmont",
+"en": "Francois Belmont",
 "hk": "貝勉泰",
 "sc": "贝勉泰",
 "own": null,
@@ -13710,7 +14329,7 @@
 "variants": [
 {
 "field": "en",
-"value": "Francois Belmont"
+"value": "F Belmont"
 }
 ]
 },
@@ -14191,6 +14810,26 @@
 "counterpart": []
 },
 {
+"uid": "t-g-d-rogerson",
+"role": "trainer",
+"role_cn": "练马师",
+"nationality": "",
+"nationality_cn": "—",
+"names": {
+"original": "G & D Rogerson",
+"en": "G & D Rogerson",
+"hk": "羅渣遜及羅黛碧",
+"sc": "罗渣逊及罗黛碧",
+"own": null,
+"alias": [],
+"variants": []
+},
+"horses": [
+"nz-sharp-n-smart"
+],
+"counterpart": []
+},
+{
 "uid": "t-g-lowry-l-zydenbos",
 "role": "trainer",
 "role_cn": "练马师",
@@ -14484,8 +15123,8 @@
 "nationality": "",
 "nationality_cn": "—",
 "names": {
-"original": "G Barbedette",
-"en": "G Barbedette",
+"original": "Gael Barbedette",
+"en": "Gael Barbedette",
 "hk": "鮑培迪",
 "sc": "鲍培迪",
 "own": null,
@@ -14493,7 +15132,7 @@
 "variants": [
 {
 "field": "en",
-"value": "Gael Barbedette"
+"value": "G Barbedette"
 }
 ]
 },
@@ -14525,12 +15164,15 @@
 "saf-avenir",
 "saf-chantyman",
 "saf-commander-green",
+"saf-day-two",
 "saf-emerald-palace",
 "saf-fight-song",
 "saf-flag-man",
 "saf-gallic-chief",
 "saf-hasta-manana",
+"saf-i-am-invictus",
 "saf-imilenzeyokududuma",
+"saf-imposing",
 "saf-in-auro",
 "saf-king-pelles",
 "saf-kola-tonic",
@@ -14776,689 +15418,6 @@
 "ire-cloudy-breeze",
 "ire-make-my-day",
 "ire-novus"
-],
-"counterpart": []
-},
-{
-"uid": "t-gary-nickson",
-"role": "trainer",
-"role_cn": "练马师",
-"nationality": "",
-"nationality_cn": "—",
-"names": {
-"original": "Gary Nickson",
-"en": "Gary Nickson",
-"hk": "黎覺新",
-"sc": "黎觉新",
-"own": null,
-"alias": [],
-"variants": []
-},
-"horses": [
-"au-felix-majestic"
-],
-"counterpart": []
-},
-{
-"uid": "t-gary-portelli",
-"role": "trainer",
-"role_cn": "练马师",
-"nationality": "",
-"nationality_cn": "—",
-"names": {
-"original": "Gary Portelli",
-"en": "Gary Portelli",
-"hk": "鮑泰利",
-"sc": "鲍泰利",
-"own": null,
-"alias": [],
-"variants": []
-},
-"horses": [
-"au-akihiro",
-"au-charity-spirit",
-"au-clyde",
-"au-dismissal",
-"au-encap",
-"au-farcolo",
-"au-fireburn",
-"au-flying-argento",
-"au-flying-trapeze",
-"au-jaegers",
-"au-kimochi",
-"au-kintyre",
-"au-long-legs",
-"au-miss-hades",
-"au-nicci-s-fling",
-"au-nicci-s-gold",
-"au-queen-of-clubs",
-"au-ruby-tuesday",
-"au-secret-lady",
-"au-she-will-reign",
-"au-tenderize",
-"au-testashadow",
-"au-tiger-turf",
-"au-verona-rose",
-"nz-improvement"
-],
-"counterpart": []
-},
-{
-"uid": "t-gary-rich",
-"role": "trainer",
-"role_cn": "练马师",
-"nationality": "",
-"nationality_cn": "—",
-"names": {
-"original": "Gary Rich",
-"en": "Gary Rich",
-"hk": "黎奇",
-"sc": "黎奇",
-"own": null,
-"alias": [],
-"variants": []
-},
-"horses": [
-"saf-princess-phee"
-],
-"counterpart": []
-},
-{
-"uid": "t-gaspar-vaz",
-"role": "trainer",
-"role_cn": "练马师",
-"nationality": "",
-"nationality_cn": "—",
-"names": {
-"original": "Gaspar Vaz",
-"en": "Gaspar Vaz",
-"hk": "華毅志",
-"sc": "华毅志",
-"own": null,
-"alias": [],
-"variants": [
-{
-"field": "en",
-"value": "G Vaz"
-}
-]
-},
-"horses": [
-"gb-media-storm",
-"ire-hot-spot"
-],
-"counterpart": []
-},
-{
-"uid": "t-gassim-ghazali",
-"role": "trainer",
-"role_cn": "练马师",
-"nationality": "",
-"nationality_cn": "—",
-"names": {
-"original": "Gassim Ghazali",
-"en": "Gassim Ghazali",
-"hk": "加沙利",
-"sc": "加沙利",
-"own": null,
-"alias": [],
-"variants": []
-},
-"horses": [
-"ger-aemilianus"
-],
-"counterpart": []
-},
-{
-"uid": "t-gavin-bedggood",
-"role": "trainer",
-"role_cn": "练马师",
-"nationality": "",
-"nationality_cn": "—",
-"names": {
-"original": "Gavin Bedggood",
-"en": "Gavin Bedggood",
-"hk": "白高德",
-"sc": "白高德",
-"own": null,
-"alias": [],
-"variants": []
-},
-"horses": [
-"au-behaviour",
-"au-burning-heartz",
-"au-casino-seventeen",
-"au-diwali",
-"au-field-of-roses",
-"au-hedged",
-"au-hughes",
-"au-jennilala",
-"au-just-folk",
-"au-mornington-glory",
-"au-oscar-s-fortune",
-"au-paperboy",
-"au-piastri",
-"au-presser",
-"au-windstorm",
-"gb-kingswood",
-"gb-pesto",
-"ity-tempesti",
-"nz-ocean-bay",
-"nz-rheinberg",
-"nz-shiny-new-deel",
-"nz-st-lawrence",
-"nz-surprise-baby",
-"nz-wymark"
-],
-"counterpart": []
-},
-{
-"uid": "t-gavin-cromwell",
-"role": "trainer",
-"role_cn": "练马师",
-"nationality": "",
-"nationality_cn": "—",
-"names": {
-"original": "Gavin Cromwell",
-"en": "Gavin Cromwell",
-"hk": "金永耀",
-"sc": "金永耀",
-"own": null,
-"alias": [],
-"variants": [
-{
-"field": "en",
-"value": "G Cromwell"
-}
-]
-},
-"horses": [
-"fr-transcendental",
-"gb-brownstown",
-"gb-dutch-schultz",
-"gb-fiery-lucy",
-"ire-dha-leath",
-"ire-earls",
-"ire-fiver-friday",
-"ire-glen-echo",
-"ire-gunzburg",
-"ire-in-my-teens",
-"ire-invincible-will",
-"ire-kayhana",
-"ire-matada",
-"ire-mighty-danu",
-"ire-mighty-eriu",
-"ire-my-mate-mozzie",
-"ire-pinot-gris",
-"ire-quick-suzy",
-"ire-quiet-mutiny",
-"ire-snellen",
-"ire-vera-verto",
-"ire-winnie-s-wish"
-],
-"counterpart": []
-},
-{
-"uid": "t-gavin-hernon",
-"role": "trainer",
-"role_cn": "练马师",
-"nationality": "",
-"nationality_cn": "—",
-"names": {
-"original": "Gavin Hernon",
-"en": "Gavin Hernon",
-"hk": "韓納",
-"sc": "韩纳",
-"own": null,
-"alias": [],
-"variants": [
-{
-"field": "en",
-"value": "G Hernon"
-}
-]
-},
-"horses": [
-"fr-dare-to-dream",
-"fr-day-dreaming",
-"fr-dennis-the-menace",
-"fr-dream-op-fal",
-"fr-fleur-de-baileys",
-"fr-goldino-bello",
-"fr-lakota-beau",
-"fr-marharry",
-"fr-pyramide",
-"fr-see-the-light",
-"fr-seven-blues",
-"fr-sky-power",
-"fr-sosume",
-"fr-sous-la-neige",
-"fr-windburn",
-"gb-repercussion",
-"ire-hello-major-tom",
-"ire-icefinger",
-"ire-isole-canarie",
-"ire-london-royal",
-"ire-persian-jewel",
-"ire-placeholder",
-"ire-reventador",
-"ire-spirit-d-or"
-],
-"counterpart": []
-},
-{
-"uid": "t-gavin-sharrock",
-"role": "trainer",
-"role_cn": "练马师",
-"nationality": "",
-"nationality_cn": "—",
-"names": {
-"original": "Gavin Sharrock",
-"en": "Gavin Sharrock",
-"hk": "施良權",
-"sc": "施良权",
-"own": null,
-"alias": [],
-"variants": []
-},
-"horses": [
-"nz-daylight-robbery",
-"nz-soldier-boy"
-],
-"counterpart": []
-},
-{
-"uid": "t-gavin-smith",
-"role": "trainer",
-"role_cn": "练马师",
-"nationality": "",
-"nationality_cn": "—",
-"names": {
-"original": "Gavin Smith",
-"en": "Gavin Smith",
-"hk": "G史密",
-"sc": "G史密",
-"own": null,
-"alias": [],
-"variants": []
-},
-"horses": [
-"saf-bhaltair",
-"saf-big-bay",
-"saf-cruise-control",
-"saf-family-law",
-"saf-first-origin",
-"saf-happy-holly",
-"saf-idita",
-"saf-silvonian",
-"saf-stranger-danger"
-],
-"counterpart": []
-},
-{
-"uid": "t-gavin-van-zyl",
-"role": "trainer",
-"role_cn": "练马师",
-"nationality": "",
-"nationality_cn": "—",
-"names": {
-"original": "Gavin van Zyl",
-"en": "Gavin van Zyl",
-"hk": "邵家榮",
-"sc": "邵家荣",
-"own": null,
-"alias": [],
-"variants": []
-},
-"horses": [
-"saf-blackball",
-"saf-copper-view",
-"saf-crimson-causeway",
-"saf-dancing-feather",
-"saf-flying-free",
-"saf-greenlighttoheaven",
-"saf-justaguything",
-"saf-marchingontogether",
-"saf-pollygoneshopping",
-"saf-quandary",
-"saf-state-of-mind"
-],
-"counterpart": []
-},
-{
-"uid": "t-gay-kelleway",
-"role": "trainer",
-"role_cn": "练马师",
-"nationality": "",
-"nationality_cn": "—",
-"names": {
-"original": "Gay Kelleway",
-"en": "Gay Kelleway",
-"hk": "姬露慧",
-"sc": "姬露慧",
-"own": null,
-"alias": [],
-"variants": []
-},
-"horses": [
-"gb-bu-sidra",
-"gb-global-spectrum",
-"gb-gypsy-lady",
-"gb-mukha-magic",
-"ire-alexander-james",
-"ire-global-goddess",
-"ire-inbetweenus",
-"ire-kylie-of-lochalsh",
-"ire-lady-quickstep",
-"ire-mehmo",
-"ity-cosmelli"
-],
-"counterpart": []
-},
-{
-"uid": "t-gayna-williams",
-"role": "trainer",
-"role_cn": "练马师",
-"nationality": "",
-"nationality_cn": "—",
-"names": {
-"original": "Gayna Williams",
-"en": "Gayna Williams",
-"hk": "韋蘭心",
-"sc": "韦兰心",
-"own": null,
-"alias": [],
-"variants": []
-},
-"horses": [
-"au-light-infantry",
-"au-zarizatycoon"
-],
-"counterpart": []
-},
-{
-"uid": "t-geert-verheye",
-"role": "trainer",
-"role_cn": "练马师",
-"nationality": "",
-"nationality_cn": "—",
-"names": {
-"original": "Geert Verheye",
-"en": "Geert Verheye",
-"hk": "韋軒仁",
-"sc": "韦轩仁",
-"own": null,
-"alias": [],
-"variants": []
-},
-"horses": [
-"fr-maguro"
-],
-"counterpart": []
-},
-{
-"uid": "t-gemma-tutty",
-"role": "trainer",
-"role_cn": "练马师",
-"nationality": "",
-"nationality_cn": "—",
-"names": {
-"original": "Gemma Tutty",
-"en": "Gemma Tutty",
-"hk": "童荻欣",
-"sc": "童荻欣",
-"own": null,
-"alias": [],
-"variants": []
-},
-"horses": [
-"gb-blue-storm",
-"ire-awraad",
-"ire-call-margot",
-"ire-enola-grey",
-"ire-ephron",
-"ire-mostly-cloudy",
-"ire-ormolulu",
-"ire-thelma-s-angel"
-],
-"counterpart": []
-},
-{
-"uid": "t-geoff-allendorf",
-"role": "trainer",
-"role_cn": "练马师",
-"nationality": "",
-"nationality_cn": "—",
-"names": {
-"original": "Geoff Allendorf",
-"en": "Geoff Allendorf",
-"hk": "賀蘭杜夫",
-"sc": "贺兰杜夫",
-"own": null,
-"alias": [],
-"variants": []
-},
-"horses": [
-"au-heartgoodallwell",
-"au-luen-on-eagle",
-"au-luen-on-star",
-"au-luen-on-treasure",
-"au-turquoise-cry",
-"nz-huka-eagle",
-"nz-luen-on-dance-kid"
-],
-"counterpart": []
-},
-{
-"uid": "t-geoff-oldroyd",
-"role": "trainer",
-"role_cn": "练马师",
-"nationality": "",
-"nationality_cn": "—",
-"names": {
-"original": "Geoff Oldroyd",
-"en": "Geoff Oldroyd",
-"hk": "歐頌德",
-"sc": "欧颂德",
-"own": null,
-"alias": [],
-"variants": []
-},
-"horses": [
-"gb-in-the-black",
-"gb-pocklington",
-"ire-air-force-one",
-"ire-big-leader"
-],
-"counterpart": []
-},
-{
-"uid": "t-geoff-woodruff",
-"role": "trainer",
-"role_cn": "练马师",
-"nationality": "",
-"nationality_cn": "—",
-"names": {
-"original": "Geoff Woodruff",
-"en": "Geoff Woodruff",
-"hk": "胡達富",
-"sc": "胡达富",
-"own": null,
-"alias": [],
-"variants": []
-},
-"horses": [
-"saf-deo-juvente",
-"saf-dharma"
-],
-"counterpart": []
-},
-{
-"uid": "t-geoffrey-harker",
-"role": "trainer",
-"role_cn": "练马师",
-"nationality": "",
-"nationality_cn": "—",
-"names": {
-"original": "Geoffrey Harker",
-"en": "Geoffrey Harker",
-"hk": "夏卓菲",
-"sc": "夏卓菲",
-"own": null,
-"alias": [],
-"variants": []
-},
-"horses": [
-"ire-sir-yoshi"
-],
-"counterpart": []
-},
-{
-"uid": "t-george-arnold-ii",
-"role": "trainer",
-"role_cn": "练马师",
-"nationality": "",
-"nationality_cn": "—",
-"names": {
-"original": "George Arnold II",
-"en": "George Arnold II",
-"hk": "晏洛德",
-"sc": "晏洛德",
-"own": null,
-"alias": [],
-"variants": []
-},
-"horses": [
-"ire-artos",
-"ire-grand-oak",
-"us-kilwin",
-"us-late-september"
-],
-"counterpart": []
-},
-{
-"uid": "t-george-boughey",
-"role": "trainer",
-"role_cn": "练马师",
-"nationality": "",
-"nationality_cn": "—",
-"names": {
-"original": "George Boughey",
-"en": "George Boughey",
-"hk": "包紀耀",
-"sc": "包纪耀",
-"own": null,
-"alias": [],
-"variants": [
-{
-"field": "en",
-"value": "G Boughey"
-}
-]
-},
-"horses": [
-"fr-brasil-power",
-"fr-chic-colombine",
-"fr-foxy-rascal",
-"fr-unassuming",
-"gb-air-to-air",
-"gb-amorim",
-"gb-apricot-moon",
-"gb-beautiful-sunshine",
-"gb-bountiful",
-"gb-celeborn",
-"gb-conquistador",
-"gb-danger-alert",
-"gb-della-pace",
-"gb-divine-whisper",
-"gb-graceful-thunder",
-"gb-havana-lightning",
-"gb-hey-tru-blue",
-"gb-hilitany",
-"gb-hoo-ya-mal",
-"gb-inver-park",
-"gb-koy-koy",
-"gb-lydford",
-"gb-mirage-mac",
-"gb-moonspirit",
-"gb-mr-alan",
-"gb-navello",
-"gb-naxos",
-"gb-perdika",
-"gb-pholas",
-"gb-pocket-the-profit",
-"gb-rosy-affair",
-"gb-stowell",
-"gb-superior-force",
-"gb-tempered-soul",
-"gb-totally-charming",
-"gb-viamarie",
-"ire-al-dasim",
-"ire-anythingtoday",
-"ire-asadna",
-"ire-astimegoesby",
-"ire-awaken",
-"ire-baradar",
-"ire-believing",
-"ire-beronia",
-"ire-bow-echo",
-"ire-cachet",
-"ire-cadillac",
-"ire-carron",
-"ire-classic-encounter",
-"ire-colombe",
-"ire-corazon",
-"ire-dante-s-lad",
-"ire-el-burhan",
-"ire-englemere",
-"ire-fouroneohfever",
-"ire-freak-out",
-"ire-havana-flash",
-"ire-hellomydarlin",
-"ire-hopewell-rock",
-"ire-kinta",
-"ire-lady-dora-mae",
-"ire-lake-como",
-"ire-libertango",
-"ire-lostwithiel",
-"ire-lovely-mana",
-"ire-mirzimaan",
-"ire-moonfall",
-"ire-mrs-u-s-a",
-"ire-muqtahem",
-"ire-my-little-tip",
-"ire-mystery-angel",
-"ire-oliver-show",
-"ire-oscula",
-"ire-peace-of-mine",
-"ire-pentle-bay",
-"ire-perfect-nation",
-"ire-phantasy-mac",
-"ire-pretty-sweet",
-"ire-queen-olly",
-"ire-raadobarg",
-"ire-rocking-tree",
-"ire-romantic-rival",
-"ire-sassy-rascal",
-"ire-shah",
-"ire-sharpen",
-"ire-snafiya",
-"ire-soprano",
-"ire-spangled-mac",
-"ire-survie",
-"ire-this-moment",
-"ire-thunder-moor",
-"ire-tollard-royal",
-"ire-tryst",
-"ire-via-sistina",
-"ire-walbank",
-"ire-waterford-castle",
-"ire-westport",
-"ire-white-jasmine",
-"ire-x-j-rascal",
-"ire-zighy",
-"us-missed-the-cut",
-"us-mystic-wells"
 ],
 "counterpart": []
 }

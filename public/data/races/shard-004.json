@@ -1,11 +1,2419 @@
 {
 "_meta": {
 "schema": "names/v3",
-"updated": "2026-11-27",
+"updated": "2026-11-30",
 "count": 500,
 "kind": "races"
 },
 "items": [
+{
+"uid": "gb-2021-0820-兩歲從未勝出馬賽",
+"names": {
+"original": null,
+"en": null,
+"hk": "兩歲從未勝出馬賽",
+"sc": "两岁从未胜出马赛",
+"own": null,
+"alias": [],
+"variants": []
+},
+"announce_date": "2021-08-19",
+"race_date": "2021-08-20",
+"race_time": null,
+"session": "海外賽事第一組 第五場",
+"grade": null,
+"grade_cn": null,
+"venue": "英國約克馬場",
+"venue_country": "英国",
+"course": "英國約克馬場",
+"distance": "1400 米",
+"surface": "草地",
+"entries": [
+{
+"no": 1,
+"draw": 1,
+"gear": null,
+"horse_uid": "fr-ample-power",
+"jockey_uid": "j-richard-kingscote",
+"trainer_uid": "t-tom-dascombe",
+"lb": 131.0,
+"claim": null,
+"rating": null,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0820-兩歲從未勝出馬賽"
+},
+{
+"no": 2,
+"draw": 4,
+"gear": null,
+"horse_uid": "ire-blenheim-boy",
+"jockey_uid": "j-paul-hanagan",
+"trainer_uid": "t-richard-fahey",
+"lb": 131.0,
+"claim": null,
+"rating": null,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0820-兩歲從未勝出馬賽"
+},
+{
+"no": 3,
+"draw": 8,
+"gear": null,
+"horse_uid": "gb-broadspear",
+"jockey_uid": "j-david-egan",
+"trainer_uid": "t-roger-varian",
+"lb": 131.0,
+"claim": null,
+"rating": null,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0820-兩歲從未勝出馬賽"
+},
+{
+"no": 4,
+"draw": 17,
+"gear": null,
+"horse_uid": "gb-capital-theory",
+"jockey_uid": "j-joe-fanning",
+"trainer_uid": "t-mark-johnston",
+"lb": 131.0,
+"claim": null,
+"rating": null,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0820-兩歲從未勝出馬賽"
+},
+{
+"no": 5,
+"draw": 9,
+"gear": null,
+"horse_uid": "ire-dawn-of-liberation",
+"jockey_uid": "j-pat-dobbs",
+"trainer_uid": "t-richard-hannon",
+"lb": 131.0,
+"claim": null,
+"rating": null,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0820-兩歲從未勝出馬賽"
+},
+{
+"no": 6,
+"draw": 14,
+"gear": null,
+"horse_uid": "gb-dream-show",
+"jockey_uid": "j-rossa-ryan",
+"trainer_uid": "t-charles-hills",
+"lb": 131.0,
+"claim": null,
+"rating": null,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0820-兩歲從未勝出馬賽"
+},
+{
+"no": 7,
+"draw": 12,
+"gear": null,
+"horse_uid": "ire-echosmith",
+"jockey_uid": "j-hollie-doyle",
+"trainer_uid": "t-adrian-keatley",
+"lb": 131.0,
+"claim": null,
+"rating": null,
+"sex": "G",
+"age": 2,
+"race_uid": "gb-2021-0820-兩歲從未勝出馬賽"
+},
+{
+"no": 8,
+"draw": 2,
+"gear": null,
+"horse_uid": "fr-emperor-caradoc",
+"jockey_uid": "j-graham-lee",
+"trainer_uid": "t-bryan-smart",
+"lb": 131.0,
+"claim": null,
+"rating": null,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0820-兩歲從未勝出馬賽"
+},
+{
+"no": 9,
+"draw": 5,
+"gear": null,
+"horse_uid": "gb-herbertandflorence",
+"jockey_uid": "j-william-buick",
+"trainer_uid": "t-mark-johnston",
+"lb": 131.0,
+"claim": null,
+"rating": null,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0820-兩歲從未勝出馬賽"
+},
+{
+"no": 10,
+"draw": 16,
+"gear": "H",
+"horse_uid": "gb-hoo-ya-mal",
+"jockey_uid": "j-oisin-murphy",
+"trainer_uid": "t-andrew-balding",
+"lb": 131.0,
+"claim": null,
+"rating": null,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0820-兩歲從未勝出馬賽"
+},
+{
+"no": 11,
+"draw": 6,
+"gear": null,
+"horse_uid": "ire-killearn",
+"jockey_uid": "j-daniel-tudhope",
+"trainer_uid": "t-charles-hills",
+"lb": 131.0,
+"claim": null,
+"rating": null,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0820-兩歲從未勝出馬賽"
+},
+{
+"no": 12,
+"draw": 7,
+"gear": null,
+"horse_uid": "gb-muveran",
+"jockey_uid": "j-clifford-lee",
+"trainer_uid": "t-karl-burke",
+"lb": 131.0,
+"claim": null,
+"rating": null,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0820-兩歲從未勝出馬賽"
+},
+{
+"no": 13,
+"draw": 11,
+"gear": null,
+"horse_uid": "gb-sharvara",
+"jockey_uid": "j-ryan-moore",
+"trainer_uid": "t-richard-hannon",
+"lb": 131.0,
+"claim": null,
+"rating": null,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0820-兩歲從未勝出馬賽"
+},
+{
+"no": 14,
+"draw": 13,
+"gear": null,
+"horse_uid": "ire-skye-breeze",
+"jockey_uid": "j-patrick-mcdonald",
+"trainer_uid": "t-edward-bethell",
+"lb": 131.0,
+"claim": null,
+"rating": null,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0820-兩歲從未勝出馬賽"
+},
+{
+"no": 15,
+"draw": 10,
+"gear": null,
+"horse_uid": "ire-velazquez",
+"jockey_uid": "j-frankie-dettori",
+"trainer_uid": "t-john-thady-gosden",
+"lb": 131.0,
+"claim": null,
+"rating": null,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0820-兩歲從未勝出馬賽"
+},
+{
+"no": 16,
+"draw": 15,
+"gear": null,
+"horse_uid": "ire-vintage-choice",
+"jockey_uid": "j-tom-marquand",
+"trainer_uid": "t-william-haggas",
+"lb": 131.0,
+"claim": null,
+"rating": null,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0820-兩歲從未勝出馬賽"
+},
+{
+"no": 17,
+"draw": 3,
+"gear": null,
+"horse_uid": "ire-brazilian-beach",
+"jockey_uid": "j-ben-curtis",
+"trainer_uid": "t-mark-johnston",
+"lb": 126.0,
+"claim": null,
+"rating": null,
+"sex": "F",
+"age": 2,
+"race_uid": "gb-2021-0820-兩歲從未勝出馬賽"
+}
+],
+"source": {
+"article": {
+"url": "",
+"archive_url": ""
+},
+"attachment": {
+"url": "",
+"archive_url": ""
+}
+}
+},
+{
+"uid": "gb-2021-0820-小玩意錦標",
+"names": {
+"original": null,
+"en": null,
+"hk": "小玩意錦標",
+"sc": "小玩意锦标",
+"own": null,
+"alias": [],
+"variants": []
+},
+"announce_date": "2021-08-19",
+"race_date": "2021-08-20",
+"race_time": null,
+"session": "海外賽事第一組 第三場",
+"grade": "G2",
+"grade_cn": "二級賽",
+"venue": "英國約克馬場",
+"venue_country": "英国",
+"course": "英國約克馬場",
+"distance": "1200 米",
+"surface": "草地",
+"entries": [
+{
+"no": 1,
+"draw": 11,
+"gear": null,
+"horse_uid": "gb-berkshire-shadow",
+"jockey_uid": "j-oisin-murphy",
+"trainer_uid": "t-andrew-balding",
+"lb": 129.0,
+"claim": null,
+"rating": 109,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0820-小玩意錦標"
+},
+{
+"no": 2,
+"draw": 7,
+"gear": null,
+"horse_uid": "ire-lusail",
+"jockey_uid": "j-pat-dobbs",
+"trainer_uid": "t-richard-hannon",
+"lb": 129.0,
+"claim": null,
+"rating": 108,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0820-小玩意錦標"
+},
+{
+"no": 3,
+"draw": 3,
+"gear": null,
+"horse_uid": "ire-american-star",
+"jockey_uid": "j-tom-marquand",
+"trainer_uid": "t-ed-walker",
+"lb": 126.0,
+"claim": null,
+"rating": 85,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0820-小玩意錦標"
+},
+{
+"no": 4,
+"draw": 6,
+"gear": null,
+"horse_uid": "ire-eldrickjones",
+"jockey_uid": "j-ben-curtis",
+"trainer_uid": "t-roger-fell",
+"lb": 126.0,
+"claim": null,
+"rating": 103,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0820-小玩意錦標"
+},
+{
+"no": 5,
+"draw": 8,
+"gear": null,
+"horse_uid": "ire-fearby",
+"jockey_uid": "j-patrick-mcdonald",
+"trainer_uid": "t-edward-bethell",
+"lb": 126.0,
+"claim": null,
+"rating": 105,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0820-小玩意錦標"
+},
+{
+"no": 6,
+"draw": 4,
+"gear": null,
+"horse_uid": "ire-gis-a-sub",
+"jockey_uid": "j-kevin-stott",
+"trainer_uid": "t-kevin-ryan",
+"lb": 126.0,
+"claim": null,
+"rating": 99,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0820-小玩意錦標"
+},
+{
+"no": 7,
+"draw": 10,
+"gear": "CP",
+"horse_uid": "ire-last-crusader",
+"jockey_uid": "j-daniel-tudhope",
+"trainer_uid": "t-karl-burke",
+"lb": 126.0,
+"claim": null,
+"rating": 79,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0820-小玩意錦標"
+},
+{
+"no": 8,
+"draw": 5,
+"gear": null,
+"horse_uid": "ire-orazio",
+"jockey_uid": "j-william-buick",
+"trainer_uid": "t-charles-hills",
+"lb": 126.0,
+"claim": null,
+"rating": 94,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0820-小玩意錦標"
+},
+{
+"no": 9,
+"draw": 9,
+"gear": null,
+"horse_uid": "ire-spitting-feathers",
+"jockey_uid": "j-tom-eaves",
+"trainer_uid": "t-kevin-ryan",
+"lb": 126.0,
+"claim": null,
+"rating": null,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0820-小玩意錦標"
+},
+{
+"no": 10,
+"draw": 1,
+"gear": null,
+"horse_uid": "ire-twilight-jet",
+"jockey_uid": "j-leigh-roche",
+"trainer_uid": "t-michael-o-callaghan",
+"lb": 126.0,
+"claim": null,
+"rating": null,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0820-小玩意錦標"
+},
+{
+"no": 11,
+"draw": 2,
+"gear": null,
+"horse_uid": "gb-vintage-clarets",
+"jockey_uid": "j-paul-hanagan",
+"trainer_uid": "t-richard-fahey",
+"lb": 126.0,
+"claim": null,
+"rating": 103,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0820-小玩意錦標"
+}
+],
+"source": {
+"article": {
+"url": "",
+"archive_url": ""
+},
+"attachment": {
+"url": "",
+"archive_url": ""
+}
+}
+},
+{
+"uid": "gb-2021-0820-楠索普錦標",
+"names": {
+"original": null,
+"en": null,
+"hk": "楠索普錦標",
+"sc": "楠索普锦标",
+"own": null,
+"alias": [],
+"variants": []
+},
+"announce_date": "2021-08-19",
+"race_date": "2021-08-20",
+"race_time": null,
+"session": "海外賽事第一組 第四場",
+"grade": "G1",
+"grade_cn": "一級賽",
+"venue": "英國約克馬場",
+"venue_country": "英国",
+"course": "英國約克馬場",
+"distance": "1000 米",
+"surface": "草地",
+"entries": [
+{
+"no": 1,
+"draw": 15,
+"gear": null,
+"horse_uid": "fr-arecibo",
+"jockey_uid": "j-jamie-spencer",
+"trainer_uid": "t-robert-cowell",
+"lb": 137.0,
+"claim": null,
+"rating": 111,
+"sex": "G",
+"age": 6,
+"race_uid": "gb-2021-0820-楠索普錦標"
+},
+{
+"no": 2,
+"draw": 13,
+"gear": null,
+"horse_uid": "gb-dakota-gold",
+"jockey_uid": "j-connor-beasley",
+"trainer_uid": "t-michael-dods",
+"lb": 137.0,
+"claim": null,
+"rating": 107,
+"sex": "G",
+"age": 7,
+"race_uid": "gb-2021-0820-楠索普錦標"
+},
+{
+"no": 3,
+"draw": 9,
+"gear": null,
+"horse_uid": "gb-emaraaty-ana",
+"jockey_uid": "j-andrea-atzeni",
+"trainer_uid": "t-kevin-ryan",
+"lb": 137.0,
+"claim": null,
+"rating": 107,
+"sex": "G",
+"age": 5,
+"race_uid": "gb-2021-0820-楠索普錦標"
+},
+{
+"no": 4,
+"draw": 12,
+"gear": "CP",
+"horse_uid": "ire-moss-gill",
+"jockey_uid": "j-patrick-mcdonald",
+"trainer_uid": "t-edward-bethell",
+"lb": 137.0,
+"claim": null,
+"rating": 108,
+"sex": "G",
+"age": 5,
+"race_uid": "gb-2021-0820-楠索普錦標"
+},
+{
+"no": 5,
+"draw": 4,
+"gear": "CP",
+"horse_uid": "ire-bedford-flyer",
+"jockey_uid": "j-lewis-edmunds",
+"trainer_uid": "t-les-eyre",
+"lb": 135.0,
+"claim": null,
+"rating": 100,
+"sex": "M",
+"age": 3,
+"race_uid": "gb-2021-0820-楠索普錦標"
+},
+{
+"no": 6,
+"draw": 2,
+"gear": null,
+"horse_uid": "gb-dragon-symbol",
+"jockey_uid": "j-oisin-murphy",
+"trainer_uid": "t-archie-watson",
+"lb": 135.0,
+"claim": null,
+"rating": 116,
+"sex": "M",
+"age": 3,
+"race_uid": "gb-2021-0820-楠索普錦標"
+},
+{
+"no": 7,
+"draw": 1,
+"gear": "TT",
+"horse_uid": "us-golden-pal",
+"jockey_uid": "j-frankie-dettori",
+"trainer_uid": "t-wesley-ward",
+"lb": 135.0,
+"claim": null,
+"rating": 116,
+"sex": "M",
+"age": 3,
+"race_uid": "gb-2021-0820-楠索普錦標"
+},
+{
+"no": 8,
+"draw": 7,
+"gear": null,
+"horse_uid": "ire-rohaan",
+"jockey_uid": "j-shane-kelly",
+"trainer_uid": "t-david-evans",
+"lb": 135.0,
+"claim": null,
+"rating": 114,
+"sex": "G",
+"age": 3,
+"race_uid": "gb-2021-0820-楠索普錦標"
+},
+{
+"no": 9,
+"draw": 8,
+"gear": null,
+"horse_uid": "ire-ubettabelieveit",
+"jockey_uid": "j-rowan-scott",
+"trainer_uid": "t-nigel-tinkler",
+"lb": 135.0,
+"claim": null,
+"rating": 105,
+"sex": "M",
+"age": 3,
+"race_uid": "gb-2021-0820-楠索普錦標"
+},
+{
+"no": 10,
+"draw": 3,
+"gear": null,
+"horse_uid": "gb-chil-chil",
+"jockey_uid": "j-ryan-moore",
+"trainer_uid": "t-andrew-balding",
+"lb": 134.0,
+"claim": null,
+"rating": 110,
+"sex": "F",
+"age": 5,
+"race_uid": "gb-2021-0820-楠索普錦標"
+},
+{
+"no": 11,
+"draw": 5,
+"gear": null,
+"horse_uid": "gb-liberty-beach",
+"jockey_uid": "j-jason-hart",
+"trainer_uid": "t-john-quinn",
+"lb": 134.0,
+"claim": null,
+"rating": 107,
+"sex": "F",
+"age": 4,
+"race_uid": "gb-2021-0820-楠索普錦標"
+},
+{
+"no": 12,
+"draw": 11,
+"gear": "CP",
+"horse_uid": "ire-que-amoro",
+"jockey_uid": "j-paul-mulrennan",
+"trainer_uid": "t-michael-dods",
+"lb": 134.0,
+"claim": null,
+"rating": 106,
+"sex": "F",
+"age": 5,
+"race_uid": "gb-2021-0820-楠索普錦標"
+},
+{
+"no": 13,
+"draw": 14,
+"gear": null,
+"horse_uid": "ire-suesa",
+"jockey_uid": "j-william-buick",
+"trainer_uid": "t-francoise-rohaut",
+"lb": 132.0,
+"claim": null,
+"rating": 120,
+"sex": "F",
+"age": 3,
+"race_uid": "gb-2021-0820-楠索普錦標"
+},
+{
+"no": 14,
+"draw": 6,
+"gear": "TT",
+"horse_uid": "ire-winter-power",
+"jockey_uid": "j-silvestre-de-sousa",
+"trainer_uid": "t-tim-easterby",
+"lb": 132.0,
+"claim": null,
+"rating": 114,
+"sex": "F",
+"age": 3,
+"race_uid": "gb-2021-0820-楠索普錦標"
+},
+{
+"no": 15,
+"draw": 10,
+"gear": "CP",
+"horse_uid": "gb-chipotle",
+"jockey_uid": "j-hollie-doyle",
+"trainer_uid": "t-eve-johnson-houghton",
+"lb": 113.0,
+"claim": null,
+"rating": 104,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0820-楠索普錦標"
+}
+],
+"source": {
+"article": {
+"url": "",
+"archive_url": ""
+},
+"attachment": {
+"url": "",
+"archive_url": ""
+}
+}
+},
+{
+"uid": "gb-2021-0819-三歲以上馬讓賽",
+"names": {
+"original": null,
+"en": null,
+"hk": "三歲以上馬讓賽",
+"sc": "三岁以上马让赛",
+"own": null,
+"alias": [],
+"variants": []
+},
+"announce_date": "2021-08-18",
+"race_date": "2021-08-19",
+"race_time": null,
+"session": "海外賽事第二組 第三場",
+"grade": null,
+"grade_cn": null,
+"venue": "英國約克馬場",
+"venue_country": "英国",
+"course": "英國約克馬場",
+"distance": "1575 米",
+"surface": "草地",
+"entries": [
+{
+"no": 1,
+"draw": 3,
+"gear": null,
+"horse_uid": "ire-maydanny",
+"jockey_uid": "j-jim-crowley",
+"trainer_uid": "t-mark-johnston",
+"lb": 140.0,
+"claim": null,
+"rating": 106,
+"sex": "G",
+"age": 5,
+"race_uid": "gb-2021-0819-三歲以上馬讓賽"
+},
+{
+"no": 2,
+"draw": 18,
+"gear": null,
+"horse_uid": "gb-magical-morning",
+"jockey_uid": "j-frankie-dettori",
+"trainer_uid": "t-john-thady-gosden",
+"lb": 136.0,
+"claim": null,
+"rating": 104,
+"sex": "G",
+"age": 4,
+"race_uid": "gb-2021-0819-三歲以上馬讓賽"
+},
+{
+"no": 3,
+"draw": 16,
+"gear": "TT",
+"horse_uid": "ire-escobar",
+"jockey_uid": "j-daniel-tudhope",
+"trainer_uid": "t-david-o-meara",
+"lb": 135.0,
+"claim": null,
+"rating": 105,
+"sex": "G",
+"age": 7,
+"race_uid": "gb-2021-0819-三歲以上馬讓賽"
+},
+{
+"no": 4,
+"draw": 2,
+"gear": null,
+"horse_uid": "gb-indeed",
+"jockey_uid": "j-ben-curtis",
+"trainer_uid": "t-sylvester-kirk",
+"lb": 135.0,
+"claim": null,
+"rating": 103,
+"sex": "G",
+"age": 6,
+"race_uid": "gb-2021-0819-三歲以上馬讓賽"
+},
+{
+"no": 5,
+"draw": 17,
+"gear": null,
+"horse_uid": "ire-astro-king",
+"jockey_uid": "j-ryan-moore",
+"trainer_uid": "t-sir-michael-stoute",
+"lb": 134.0,
+"claim": null,
+"rating": 102,
+"sex": "M",
+"age": 4,
+"race_uid": "gb-2021-0819-三歲以上馬讓賽"
+},
+{
+"no": 6,
+"draw": 10,
+"gear": "TT",
+"horse_uid": "gb-orbaan",
+"jockey_uid": "j-jamie-spencer",
+"trainer_uid": "t-david-o-meara",
+"lb": 132.0,
+"claim": null,
+"rating": 100,
+"sex": "G",
+"age": 6,
+"race_uid": "gb-2021-0819-三歲以上馬讓賽"
+},
+{
+"no": 7,
+"draw": 4,
+"gear": "V",
+"horse_uid": "fr-young-fire",
+"jockey_uid": "j-jason-watson",
+"trainer_uid": "t-david-o-meara",
+"lb": 132.0,
+"claim": null,
+"rating": 97,
+"sex": "G",
+"age": 6,
+"race_uid": "gb-2021-0819-三歲以上馬讓賽"
+},
+{
+"no": 8,
+"draw": 12,
+"gear": null,
+"horse_uid": "ire-fame-and-acclaim",
+"jockey_uid": "j-hollie-doyle",
+"trainer_uid": "t-les-eyre",
+"lb": 131.0,
+"claim": null,
+"rating": 99,
+"sex": "G",
+"age": 4,
+"race_uid": "gb-2021-0819-三歲以上馬讓賽"
+},
+{
+"no": 9,
+"draw": 5,
+"gear": null,
+"horse_uid": "gb-ascension",
+"jockey_uid": "j-andrea-atzeni",
+"trainer_uid": "t-roger-varian",
+"lb": 131.0,
+"claim": null,
+"rating": 99,
+"sex": "G",
+"age": 4,
+"race_uid": "gb-2021-0819-三歲以上馬讓賽"
+},
+{
+"no": 10,
+"draw": 14,
+"gear": null,
+"horse_uid": "gb-tammani",
+"jockey_uid": "j-adam-kirby",
+"trainer_uid": "t-david-o-meara",
+"lb": 129.0,
+"claim": null,
+"rating": 97,
+"sex": "G",
+"age": 4,
+"race_uid": "gb-2021-0819-三歲以上馬讓賽"
+},
+{
+"no": 11,
+"draw": 1,
+"gear": null,
+"horse_uid": "ire-baashir",
+"jockey_uid": "j-dane-o-neill",
+"trainer_uid": "t-charles-hills",
+"lb": 129.0,
+"claim": null,
+"rating": 97,
+"sex": "G",
+"age": 4,
+"race_uid": "gb-2021-0819-三歲以上馬讓賽"
+},
+{
+"no": 12,
+"draw": 7,
+"gear": null,
+"horse_uid": "gb-trais-fluors",
+"jockey_uid": "j-david-probert",
+"trainer_uid": "t-mick-channon",
+"lb": 128.0,
+"claim": null,
+"rating": 95,
+"sex": "G",
+"age": 7,
+"race_uid": "gb-2021-0819-三歲以上馬讓賽"
+},
+{
+"no": 13,
+"draw": 9,
+"gear": "B",
+"horse_uid": "gb-cliffs-of-capri",
+"jockey_uid": "j-dougie-costello",
+"trainer_uid": "t-jamie-osborne",
+"lb": 127.0,
+"claim": null,
+"rating": 96,
+"sex": "G",
+"age": 7,
+"race_uid": "gb-2021-0819-三歲以上馬讓賽"
+},
+{
+"no": 14,
+"draw": 20,
+"gear": null,
+"horse_uid": "gb-la-trinidad",
+"jockey_uid": "j-oisin-murphy",
+"trainer_uid": "t-roger-fell",
+"lb": 127.0,
+"claim": null,
+"rating": 95,
+"sex": "G",
+"age": 4,
+"race_uid": "gb-2021-0819-三歲以上馬讓賽"
+},
+{
+"no": 15,
+"draw": 8,
+"gear": null,
+"horse_uid": "gb-cruyff-turn",
+"jockey_uid": "j-david-allan",
+"trainer_uid": "t-tim-easterby",
+"lb": 127.0,
+"claim": null,
+"rating": 95,
+"sex": "G",
+"age": 4,
+"race_uid": "gb-2021-0819-三歲以上馬讓賽"
+},
+{
+"no": 16,
+"draw": 15,
+"gear": null,
+"horse_uid": "ire-fox-champion",
+"jockey_uid": "j-silvestre-de-sousa",
+"trainer_uid": "t-ralph-beckett",
+"lb": 127.0,
+"claim": null,
+"rating": 94,
+"sex": "G",
+"age": 5,
+"race_uid": "gb-2021-0819-三歲以上馬讓賽"
+},
+{
+"no": 17,
+"draw": 11,
+"gear": null,
+"horse_uid": "ire-irish-admiral",
+"jockey_uid": "j-william-buick",
+"trainer_uid": "t-william-haggas",
+"lb": 126.0,
+"claim": null,
+"rating": 94,
+"sex": "G",
+"age": 4,
+"race_uid": "gb-2021-0819-三歲以上馬讓賽"
+},
+{
+"no": 18,
+"draw": 19,
+"gear": null,
+"horse_uid": "gb-ametist",
+"jockey_uid": "j-tom-marquand",
+"trainer_uid": "t-william-haggas",
+"lb": 125.0,
+"claim": null,
+"rating": 92,
+"sex": "G",
+"age": 4,
+"race_uid": "gb-2021-0819-三歲以上馬讓賽"
+},
+{
+"no": 19,
+"draw": 13,
+"gear": null,
+"horse_uid": "ire-pythagoras",
+"jockey_uid": "j-paul-hanagan",
+"trainer_uid": "t-richard-fahey",
+"lb": 124.0,
+"claim": null,
+"rating": 98,
+"sex": "M",
+"age": 3,
+"race_uid": "gb-2021-0819-三歲以上馬讓賽"
+},
+{
+"no": 20,
+"draw": 6,
+"gear": null,
+"horse_uid": "gb-gifted-ruler",
+"jockey_uid": "j-richard-kingscote",
+"trainer_uid": "t-tom-dascombe",
+"lb": 124.0,
+"claim": null,
+"rating": 92,
+"sex": "G",
+"age": 4,
+"race_uid": "gb-2021-0819-三歲以上馬讓賽"
+}
+],
+"source": {
+"article": {
+"url": "",
+"archive_url": ""
+},
+"attachment": {
+"url": "",
+"archive_url": ""
+}
+}
+},
+{
+"uid": "gb-2021-0819-兩歲馬條件讓磅賽",
+"names": {
+"original": null,
+"en": null,
+"hk": "兩歲馬條件讓磅賽",
+"sc": "两岁马条件让磅赛",
+"own": null,
+"alias": [],
+"variants": []
+},
+"announce_date": "2021-08-18",
+"race_date": "2021-08-19",
+"race_time": null,
+"session": "海外賽事第二組 第二場",
+"grade": null,
+"grade_cn": null,
+"venue": "英國約克馬場",
+"venue_country": "英国",
+"course": "英國約克馬場",
+"distance": "1200 米",
+"surface": "草地",
+"entries": [
+{
+"no": 1,
+"draw": 17,
+"gear": null,
+"horse_uid": "ire-adeb",
+"jockey_uid": "j-hollie-doyle",
+"trainer_uid": "t-richard-fahey",
+"lb": 126.0,
+"claim": null,
+"rating": 83,
+"sex": "G",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬條件讓磅賽"
+},
+{
+"no": 2,
+"draw": 13,
+"gear": null,
+"horse_uid": "ire-contactless",
+"jockey_uid": "j-callum-rodriguez",
+"trainer_uid": "t-lawrence-mullaney",
+"lb": 126.0,
+"claim": null,
+"rating": null,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬條件讓磅賽"
+},
+{
+"no": 3,
+"draw": 1,
+"gear": null,
+"horse_uid": "ire-costa-adeje",
+"jockey_uid": "j-liam-jones",
+"trainer_uid": "t-tom-dascombe",
+"lb": 126.0,
+"claim": null,
+"rating": 79,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬條件讓磅賽"
+},
+{
+"no": 4,
+"draw": 19,
+"gear": null,
+"horse_uid": "ire-cotai-class",
+"jockey_uid": "j-rowan-scott",
+"trainer_uid": "t-phillip-makin",
+"lb": 126.0,
+"claim": null,
+"rating": 73,
+"sex": "G",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬條件讓磅賽"
+},
+{
+"no": 5,
+"draw": 18,
+"gear": null,
+"horse_uid": "ire-dandy-dinmont",
+"jockey_uid": "j-franny-norton",
+"trainer_uid": "t-nigel-tinkler",
+"lb": 126.0,
+"claim": null,
+"rating": 70,
+"sex": "G",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬條件讓磅賽"
+},
+{
+"no": 6,
+"draw": 6,
+"gear": null,
+"horse_uid": "ire-ever-given",
+"jockey_uid": "j-daniel-tudhope",
+"trainer_uid": "t-tom-dascombe",
+"lb": 126.0,
+"claim": null,
+"rating": 93,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬條件讓磅賽"
+},
+{
+"no": 7,
+"draw": 20,
+"gear": null,
+"horse_uid": "fr-green-team",
+"jockey_uid": "j-tom-marquand",
+"trainer_uid": "t-kevin-ryan",
+"lb": 126.0,
+"claim": null,
+"rating": null,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬條件讓磅賽"
+},
+{
+"no": 8,
+"draw": 14,
+"gear": null,
+"horse_uid": "ire-international-boy",
+"jockey_uid": "j-paul-hanagan",
+"trainer_uid": "t-richard-fahey",
+"lb": 126.0,
+"claim": null,
+"rating": 72,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬條件讓磅賽"
+},
+{
+"no": 9,
+"draw": 4,
+"gear": null,
+"horse_uid": "ire-korker",
+"jockey_uid": "j-clifford-lee",
+"trainer_uid": "t-karl-burke",
+"lb": 126.0,
+"claim": null,
+"rating": 88,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬條件讓磅賽"
+},
+{
+"no": 10,
+"draw": 10,
+"gear": null,
+"horse_uid": "ire-mojomaker",
+"jockey_uid": "j-patrick-cosgrave",
+"trainer_uid": "t-david-loughnane",
+"lb": 126.0,
+"claim": null,
+"rating": 89,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬條件讓磅賽"
+},
+{
+"no": 11,
+"draw": 15,
+"gear": "B",
+"horse_uid": "fr-monsieur-jumbo",
+"jockey_uid": "j-kevin-stott",
+"trainer_uid": "t-kevin-ryan",
+"lb": 126.0,
+"claim": null,
+"rating": 78,
+"sex": "G",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬條件讓磅賽"
+},
+{
+"no": 12,
+"draw": 7,
+"gear": null,
+"horse_uid": "ire-oh-herberts-reign",
+"jockey_uid": "j-ryan-moore",
+"trainer_uid": "t-richard-hannon",
+"lb": 126.0,
+"claim": null,
+"rating": 81,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬條件讓磅賽"
+},
+{
+"no": 13,
+"draw": 2,
+"gear": "CP",
+"horse_uid": "ire-perfect-glory",
+"jockey_uid": "j-paul-mulrennan",
+"trainer_uid": "t-phillip-makin",
+"lb": 126.0,
+"claim": null,
+"rating": 74,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬條件讓磅賽"
+},
+{
+"no": 14,
+"draw": 21,
+"gear": null,
+"horse_uid": "ire-red-power",
+"jockey_uid": "j-richard-kingscote",
+"trainer_uid": "t-tom-dascombe",
+"lb": 126.0,
+"claim": null,
+"rating": 81,
+"sex": "G",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬條件讓磅賽"
+},
+{
+"no": 15,
+"draw": 5,
+"gear": "CP",
+"horse_uid": "fr-shaladar",
+"jockey_uid": "j-shane-gray",
+"trainer_uid": "t-kevin-ryan",
+"lb": 126.0,
+"claim": null,
+"rating": 74,
+"sex": "G",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬條件讓磅賽"
+},
+{
+"no": 16,
+"draw": 11,
+"gear": null,
+"horse_uid": "ire-smullen",
+"jockey_uid": "j-tom-eaves",
+"trainer_uid": "t-kevin-ryan",
+"lb": 126.0,
+"claim": null,
+"rating": 85,
+"sex": "G",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬條件讓磅賽"
+},
+{
+"no": 17,
+"draw": 8,
+"gear": null,
+"horse_uid": "ire-system",
+"jockey_uid": "j-pat-dobbs",
+"trainer_uid": "t-richard-hannon",
+"lb": 126.0,
+"claim": null,
+"rating": 95,
+"sex": "F",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬條件讓磅賽"
+},
+{
+"no": 18,
+"draw": 22,
+"gear": null,
+"horse_uid": "ire-texas-man",
+"jockey_uid": "j-graham-lee",
+"trainer_uid": "t-paul-midgley",
+"lb": 126.0,
+"claim": null,
+"rating": 65,
+"sex": "G",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬條件讓磅賽"
+},
+{
+"no": 19,
+"draw": 3,
+"gear": null,
+"horse_uid": "ire-three-dons",
+"jockey_uid": "j-david-egan",
+"trainer_uid": "t-richard-hannon",
+"lb": 126.0,
+"claim": null,
+"rating": 70,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬條件讓磅賽"
+},
+{
+"no": 20,
+"draw": 16,
+"gear": null,
+"horse_uid": "ire-wings-of-war",
+"jockey_uid": "j-adam-kirby",
+"trainer_uid": "t-clive-cox",
+"lb": 126.0,
+"claim": null,
+"rating": null,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬條件讓磅賽"
+},
+{
+"no": 21,
+"draw": 12,
+"gear": null,
+"horse_uid": "fr-atomic-lady",
+"jockey_uid": "j-david-allan",
+"trainer_uid": "t-tim-easterby",
+"lb": 121.0,
+"claim": null,
+"rating": 82,
+"sex": "F",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬條件讓磅賽"
+},
+{
+"no": 22,
+"draw": 9,
+"gear": null,
+"horse_uid": "ire-symphony-perfect",
+"jockey_uid": "j-rossa-ryan",
+"trainer_uid": "t-richard-hannon",
+"lb": 121.0,
+"claim": null,
+"rating": 86,
+"sex": "F",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬條件讓磅賽"
+}
+],
+"source": {
+"article": {
+"url": "",
+"archive_url": ""
+},
+"attachment": {
+"url": "",
+"archive_url": ""
+}
+}
+},
+{
+"uid": "gb-2021-0819-兩歲馬讓賽",
+"names": {
+"original": null,
+"en": null,
+"hk": "兩歲馬讓賽",
+"sc": "两岁马让赛",
+"own": null,
+"alias": [],
+"variants": []
+},
+"announce_date": "2021-08-18",
+"race_date": "2021-08-19",
+"race_time": null,
+"session": "海外賽事第二組 第五場",
+"grade": null,
+"grade_cn": null,
+"venue": "英國約克馬場",
+"venue_country": "英国",
+"course": "英國約克馬場",
+"distance": "1400 米",
+"surface": "草地",
+"entries": [
+{
+"no": 1,
+"draw": 8,
+"gear": null,
+"horse_uid": "ire-mr-mccann",
+"jockey_uid": "j-pierre-louis-jamin",
+"trainer_uid": "t-tom-dascombe",
+"lb": 133.0,
+"claim": -5.0,
+"rating": 101,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬讓賽"
+},
+{
+"no": 2,
+"draw": 4,
+"gear": null,
+"horse_uid": "ire-maglev",
+"jockey_uid": "j-tom-marquand",
+"trainer_uid": "t-william-haggas",
+"lb": 123.0,
+"claim": null,
+"rating": 91,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬讓賽"
+},
+{
+"no": 3,
+"draw": 16,
+"gear": null,
+"horse_uid": "gb-alflaila",
+"jockey_uid": "j-jim-crowley",
+"trainer_uid": "t-owen-burrows",
+"lb": 120.0,
+"claim": null,
+"rating": 88,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬讓賽"
+},
+{
+"no": 4,
+"draw": 9,
+"gear": null,
+"horse_uid": "ire-aswan",
+"jockey_uid": "j-william-buick",
+"trainer_uid": "t-simon-ed-crisford",
+"lb": 120.0,
+"claim": null,
+"rating": 88,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬讓賽"
+},
+{
+"no": 5,
+"draw": 14,
+"gear": null,
+"horse_uid": "ire-tropez-power",
+"jockey_uid": "j-silvestre-de-sousa",
+"trainer_uid": "t-richard-hannon",
+"lb": 117.0,
+"claim": null,
+"rating": 85,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬讓賽"
+},
+{
+"no": 6,
+"draw": 1,
+"gear": null,
+"horse_uid": "ire-harrow",
+"jockey_uid": "j-oisin-murphy",
+"trainer_uid": "t-andrew-balding",
+"lb": 116.0,
+"claim": null,
+"rating": 84,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬讓賽"
+},
+{
+"no": 7,
+"draw": 2,
+"gear": "TT",
+"horse_uid": "ire-neptune-legend",
+"jockey_uid": "j-david-egan",
+"trainer_uid": "t-hugo-palmer",
+"lb": 116.0,
+"claim": null,
+"rating": 84,
+"sex": "G",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬讓賽"
+},
+{
+"no": 8,
+"draw": 12,
+"gear": null,
+"horse_uid": "fr-global-wisdom",
+"jockey_uid": "j-ray-dawson",
+"trainer_uid": "t-chris-dwyer",
+"lb": 116.0,
+"claim": null,
+"rating": 84,
+"sex": "G",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬讓賽"
+},
+{
+"no": 9,
+"draw": 13,
+"gear": null,
+"horse_uid": "ire-whitefeathersfall",
+"jockey_uid": "j-franny-norton",
+"trainer_uid": "t-mark-johnston",
+"lb": 116.0,
+"claim": null,
+"rating": 84,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬讓賽"
+},
+{
+"no": 10,
+"draw": 15,
+"gear": null,
+"horse_uid": "ire-bastogne",
+"jockey_uid": "j-kieran-schofield",
+"trainer_uid": "t-david-evans",
+"lb": 115.0,
+"claim": -5.0,
+"rating": 83,
+"sex": "G",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬讓賽"
+},
+{
+"no": 11,
+"draw": 5,
+"gear": null,
+"horse_uid": "gb-highland-premiere",
+"jockey_uid": "j-jane-elliott",
+"trainer_uid": "t-mark-johnston",
+"lb": 114.0,
+"claim": null,
+"rating": 82,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬讓賽"
+},
+{
+"no": 12,
+"draw": 6,
+"gear": null,
+"horse_uid": "ire-caio-shark",
+"jockey_uid": "j-hollie-doyle",
+"trainer_uid": "t-michael-bell",
+"lb": 113.0,
+"claim": null,
+"rating": 81,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬讓賽"
+},
+{
+"no": 13,
+"draw": 11,
+"gear": null,
+"horse_uid": "ire-desert-angel",
+"jockey_uid": "j-sam-hitchcott",
+"trainer_uid": "t-richard-hannon",
+"lb": 112.0,
+"claim": null,
+"rating": 80,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬讓賽"
+},
+{
+"no": 14,
+"draw": 10,
+"gear": null,
+"horse_uid": "gb-outgate",
+"jockey_uid": "j-liam-jones",
+"trainer_uid": "t-daniel-claire-kubler",
+"lb": 112.0,
+"claim": null,
+"rating": 78,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬讓賽"
+},
+{
+"no": 15,
+"draw": 3,
+"gear": null,
+"horse_uid": "ire-point-lynas",
+"jockey_uid": "j-kieran-o-neill",
+"trainer_uid": "t-charles-hills",
+"lb": 112.0,
+"claim": null,
+"rating": 76,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬讓賽"
+},
+{
+"no": 16,
+"draw": 7,
+"gear": null,
+"horse_uid": "gb-the-dunkirk-lads",
+"jockey_uid": "j-duran-fentiman",
+"trainer_uid": "t-tim-easterby",
+"lb": 112.0,
+"claim": null,
+"rating": 75,
+"sex": "M",
+"age": 2,
+"race_uid": "gb-2021-0819-兩歲馬讓賽"
+}
+],
+"source": {
+"article": {
+"url": "",
+"archive_url": ""
+},
+"attachment": {
+"url": "",
+"archive_url": ""
+}
+}
+},
+{
+"uid": "gb-2021-0819-紀塞斯錦標-表列賽",
+"names": {
+"original": null,
+"en": null,
+"hk": "紀塞斯錦標 (表列賽)",
+"sc": "纪塞斯锦标 (表列赛)",
+"own": null,
+"alias": [],
+"variants": []
+},
+"announce_date": "2021-08-18",
+"race_date": "2021-08-19",
+"race_time": null,
+"session": "海外賽事第二組 第六場",
+"grade": "Listed",
+"grade_cn": "表列賽",
+"venue": "英國約克馬場",
+"venue_country": "英国",
+"course": "英國約克馬場",
+"distance": "2371 米",
+"surface": "草地",
+"entries": [
+{
+"no": 1,
+"draw": 5,
+"gear": "V",
+"horse_uid": "ire-amma-grace",
+"jockey_uid": "j-oisin-murphy",
+"trainer_uid": "t-dermot-weld",
+"lb": 133.0,
+"claim": null,
+"rating": 104,
+"sex": "F",
+"age": 4,
+"race_uid": "gb-2021-0819-紀塞斯錦標-表列賽"
+},
+{
+"no": 2,
+"draw": 11,
+"gear": null,
+"horse_uid": "gb-cabaletta",
+"jockey_uid": "j-david-egan",
+"trainer_uid": "t-roger-varian",
+"lb": 133.0,
+"claim": null,
+"rating": 102,
+"sex": "F",
+"age": 4,
+"race_uid": "gb-2021-0819-紀塞斯錦標-表列賽"
+},
+{
+"no": 3,
+"draw": 3,
+"gear": null,
+"horse_uid": "gb-domino-darling",
+"jockey_uid": "j-tom-marquand",
+"trainer_uid": "t-william-haggas",
+"lb": 133.0,
+"claim": null,
+"rating": 97,
+"sex": "F",
+"age": 4,
+"race_uid": "gb-2021-0819-紀塞斯錦標-表列賽"
+},
+{
+"no": 4,
+"draw": 1,
+"gear": null,
+"horse_uid": "ire-forbearance",
+"jockey_uid": "j-hollie-doyle",
+"trainer_uid": "t-mrs-john-harrington",
+"lb": 133.0,
+"claim": null,
+"rating": 99,
+"sex": "F",
+"age": 4,
+"race_uid": "gb-2021-0819-紀塞斯錦標-表列賽"
+},
+{
+"no": 5,
+"draw": 8,
+"gear": null,
+"horse_uid": "gb-goldie-hawk",
+"jockey_uid": "j-andrea-atzeni",
+"trainer_uid": "t-chris-wall",
+"lb": 133.0,
+"claim": null,
+"rating": 89,
+"sex": "F",
+"age": 4,
+"race_uid": "gb-2021-0819-紀塞斯錦標-表列賽"
+},
+{
+"no": 6,
+"draw": 7,
+"gear": null,
+"horse_uid": "ire-dubai-fountain",
+"jockey_uid": "j-william-buick",
+"trainer_uid": "t-mark-johnston",
+"lb": 128.0,
+"claim": null,
+"rating": 104,
+"sex": "F",
+"age": 3,
+"race_uid": "gb-2021-0819-紀塞斯錦標-表列賽"
+},
+{
+"no": 7,
+"draw": 9,
+"gear": null,
+"horse_uid": "gb-abstinence",
+"jockey_uid": "j-rob-hornby",
+"trainer_uid": "t-ralph-beckett",
+"lb": 124.0,
+"claim": null,
+"rating": 98,
+"sex": "F",
+"age": 3,
+"race_uid": "gb-2021-0819-紀塞斯錦標-表列賽"
+},
+{
+"no": 8,
+"draw": 6,
+"gear": "H",
+"horse_uid": "gb-brunnera",
+"jockey_uid": "j-ben-curtis",
+"trainer_uid": "t-hugo-palmer",
+"lb": 124.0,
+"claim": null,
+"rating": 90,
+"sex": "F",
+"age": 3,
+"race_uid": "gb-2021-0819-紀塞斯錦標-表列賽"
+},
+{
+"no": 9,
+"draw": 12,
+"gear": null,
+"horse_uid": "gb-glenartney",
+"jockey_uid": "j-kevin-stott",
+"trainer_uid": "t-ed-walker",
+"lb": 124.0,
+"claim": null,
+"rating": 96,
+"sex": "F",
+"age": 3,
+"race_uid": "gb-2021-0819-紀塞斯錦標-表列賽"
+},
+{
+"no": 10,
+"draw": 4,
+"gear": null,
+"horse_uid": "gb-pennymoor",
+"jockey_uid": "j-frankie-dettori",
+"trainer_uid": "t-john-thady-gosden",
+"lb": 124.0,
+"claim": null,
+"rating": 92,
+"sex": "F",
+"age": 3,
+"race_uid": "gb-2021-0819-紀塞斯錦標-表列賽"
+},
+{
+"no": 11,
+"draw": 2,
+"gear": null,
+"horse_uid": "jp-portfolio",
+"jockey_uid": "j-ryan-moore",
+"trainer_uid": "t-sir-michael-stoute",
+"lb": 124.0,
+"claim": null,
+"rating": 97,
+"sex": "F",
+"age": 3,
+"race_uid": "gb-2021-0819-紀塞斯錦標-表列賽"
+},
+{
+"no": 12,
+"draw": 10,
+"gear": "CP",
+"horse_uid": "gb-vesela",
+"jockey_uid": "j-rossa-ryan",
+"trainer_uid": "t-ralph-beckett",
+"lb": 124.0,
+"claim": null,
+"rating": 99,
+"sex": "F",
+"age": 3,
+"race_uid": "gb-2021-0819-紀塞斯錦標-表列賽"
+}
+],
+"source": {
+"article": {
+"url": "",
+"archive_url": ""
+},
+"attachment": {
+"url": "",
+"archive_url": ""
+}
+}
+},
+{
+"uid": "gb-2021-0819-約克郡橡樹大賽",
+"names": {
+"original": null,
+"en": null,
+"hk": "約克郡橡樹大賽",
+"sc": "约克郡橡树大赛",
+"own": null,
+"alias": [],
+"variants": []
+},
+"announce_date": "2021-08-18",
+"race_date": "2021-08-19",
+"race_time": null,
+"session": "海外賽事第二組 第四場",
+"grade": "G1",
+"grade_cn": "一級賽",
+"venue": "英國約克馬場",
+"venue_country": "英国",
+"course": "英國約克馬場",
+"distance": "2371 米",
+"surface": "草地",
+"entries": [
+{
+"no": 1,
+"draw": 7,
+"gear": null,
+"horse_uid": "gb-albaflora",
+"jockey_uid": "j-rossa-ryan",
+"trainer_uid": "t-ralph-beckett",
+"lb": 133.0,
+"claim": null,
+"rating": 106,
+"sex": "F",
+"age": 4,
+"race_uid": "gb-2021-0819-約克郡橡樹大賽"
+},
+{
+"no": 2,
+"draw": 2,
+"gear": null,
+"horse_uid": "fr-wonderful-tonight",
+"jockey_uid": "j-william-buick",
+"trainer_uid": "t-david-menuisier",
+"lb": 133.0,
+"claim": null,
+"rating": 117,
+"sex": "F",
+"age": 4,
+"race_uid": "gb-2021-0819-約克郡橡樹大賽"
+},
+{
+"no": 3,
+"draw": 5,
+"gear": null,
+"horse_uid": "ire-divinely",
+"jockey_uid": "j-wayne-lordan",
+"trainer_uid": "t-aidan-o-brien",
+"lb": 124.0,
+"claim": null,
+"rating": 106,
+"sex": "F",
+"age": 3,
+"race_uid": "gb-2021-0819-約克郡橡樹大賽"
+},
+{
+"no": 4,
+"draw": 1,
+"gear": null,
+"horse_uid": "gb-eshaada",
+"jockey_uid": "j-jim-crowley",
+"trainer_uid": "t-roger-varian",
+"lb": 124.0,
+"claim": null,
+"rating": 108,
+"sex": "F",
+"age": 3,
+"race_uid": "gb-2021-0819-約克郡橡樹大賽"
+},
+{
+"no": 5,
+"draw": 6,
+"gear": null,
+"horse_uid": "ire-la-joconde",
+"jockey_uid": "j-hollie-doyle",
+"trainer_uid": "t-aidan-o-brien",
+"lb": 124.0,
+"claim": null,
+"rating": 90,
+"sex": "F",
+"age": 3,
+"race_uid": "gb-2021-0819-約克郡橡樹大賽"
+},
+{
+"no": 6,
+"draw": 4,
+"gear": null,
+"horse_uid": "gb-loving-dream",
+"jockey_uid": "j-frankie-dettori",
+"trainer_uid": "t-john-thady-gosden",
+"lb": 124.0,
+"claim": null,
+"rating": 110,
+"sex": "F",
+"age": 3,
+"race_uid": "gb-2021-0819-約克郡橡樹大賽"
+},
+{
+"no": 7,
+"draw": 3,
+"gear": null,
+"horse_uid": "jp-snowfall",
+"jockey_uid": "j-ryan-moore",
+"trainer_uid": "t-aidan-o-brien",
+"lb": 124.0,
+"claim": null,
+"rating": 120,
+"sex": "F",
+"age": 3,
+"race_uid": "gb-2021-0819-約克郡橡樹大賽"
+}
+],
+"source": {
+"article": {
+"url": "",
+"archive_url": ""
+},
+"attachment": {
+"url": "",
+"archive_url": ""
+}
+}
+},
+{
+"uid": "gb-2021-0819-雷凡錦標",
+"names": {
+"original": null,
+"en": null,
+"hk": "雷凡錦標",
+"sc": "雷凡锦标",
+"own": null,
+"alias": [],
+"variants": []
+},
+"announce_date": "2021-08-18",
+"race_date": "2021-08-19",
+"race_time": null,
+"session": "海外賽事第二組 第一場",
+"grade": "G2",
+"grade_cn": "二級賽",
+"venue": "英國約克馬場",
+"venue_country": "英国",
+"course": "英國約克馬場",
+"distance": "1200 米",
+"surface": "草地",
+"entries": [
+{
+"no": 1,
+"draw": 8,
+"gear": null,
+"horse_uid": "gb-sandrine",
+"jockey_uid": "j-david-probert",
+"trainer_uid": "t-andrew-balding",
+"lb": 129.0,
+"claim": null,
+"rating": 109,
+"sex": "F",
+"age": 2,
+"race_uid": "gb-2021-0819-雷凡錦標"
+},
+{
+"no": 2,
+"draw": 4,
+"gear": null,
+"horse_uid": "gb-desert-dreamer",
+"jockey_uid": "j-oisin-murphy",
+"trainer_uid": "t-stuart-williams",
+"lb": 126.0,
+"claim": null,
+"rating": 103,
+"sex": "F",
+"age": 2,
+"race_uid": "gb-2021-0819-雷凡錦標"
+},
+{
+"no": 3,
+"draw": 3,
+"gear": null,
+"horse_uid": "ire-dreams-of-thunder",
+"jockey_uid": "j-barry-mchugh",
+"trainer_uid": "t-robert-cowell",
+"lb": 126.0,
+"claim": null,
+"rating": 74,
+"sex": "F",
+"age": 2,
+"race_uid": "gb-2021-0819-雷凡錦標"
+},
+{
+"no": 4,
+"draw": 10,
+"gear": "H",
+"horse_uid": "ire-hello-you",
+"jockey_uid": "j-rossa-ryan",
+"trainer_uid": "t-david-loughnane",
+"lb": 126.0,
+"claim": null,
+"rating": 102,
+"sex": "F",
+"age": 2,
+"race_uid": "gb-2021-0819-雷凡錦標"
+},
+{
+"no": 5,
+"draw": 6,
+"gear": null,
+"horse_uid": "gb-illustrating",
+"jockey_uid": "j-daniel-tudhope",
+"trainer_uid": "t-karl-burke",
+"lb": 126.0,
+"claim": null,
+"rating": 95,
+"sex": "F",
+"age": 2,
+"race_uid": "gb-2021-0819-雷凡錦標"
+},
+{
+"no": 6,
+"draw": 5,
+"gear": null,
+"horse_uid": "ire-misty-ayr",
+"jockey_uid": "j-callum-rodriguez",
+"trainer_uid": "t-keith-dalgleish",
+"lb": 126.0,
+"claim": null,
+"rating": 94,
+"sex": "F",
+"age": 2,
+"race_uid": "gb-2021-0819-雷凡錦標"
+},
+{
+"no": 7,
+"draw": 11,
+"gear": null,
+"horse_uid": "us-nazanin",
+"jockey_uid": "j-hollie-doyle",
+"trainer_uid": "t-archie-watson",
+"lb": 126.0,
+"claim": null,
+"rating": 91,
+"sex": "F",
+"age": 2,
+"race_uid": "gb-2021-0819-雷凡錦標"
+},
+{
+"no": 8,
+"draw": 2,
+"gear": null,
+"horse_uid": "gb-nymphadora",
+"jockey_uid": "j-jason-watson",
+"trainer_uid": "t-andrew-balding",
+"lb": 126.0,
+"claim": null,
+"rating": 90,
+"sex": "F",
+"age": 2,
+"race_uid": "gb-2021-0819-雷凡錦標"
+},
+{
+"no": 9,
+"draw": 9,
+"gear": null,
+"horse_uid": "gb-outside-world",
+"jockey_uid": "j-frankie-dettori",
+"trainer_uid": "t-mark-johnston",
+"lb": 126.0,
+"claim": null,
+"rating": null,
+"sex": "F",
+"age": 2,
+"race_uid": "gb-2021-0819-雷凡錦標"
+},
+{
+"no": 10,
+"draw": 1,
+"gear": null,
+"horse_uid": "ire-vertiginous",
+"jockey_uid": "j-william-buick",
+"trainer_uid": "t-brian-meehan",
+"lb": 126.0,
+"claim": null,
+"rating": 89,
+"sex": "F",
+"age": 2,
+"race_uid": "gb-2021-0819-雷凡錦標"
+},
+{
+"no": 11,
+"draw": 7,
+"gear": null,
+"horse_uid": "ire-zain-claudette",
+"jockey_uid": "j-ray-dawson",
+"trainer_uid": "t-ismail-mohammed",
+"lb": 126.0,
+"claim": null,
+"rating": 98,
+"sex": "F",
+"age": 2,
+"race_uid": "gb-2021-0819-雷凡錦標"
+}
+],
+"source": {
+"article": {
+"url": "",
+"archive_url": ""
+},
+"attachment": {
+"url": "",
+"archive_url": ""
+}
+}
+},
+{
+"uid": "fr-2021-0816-第三班讓賽",
+"names": {
+"original": null,
+"en": null,
+"hk": "第三班讓賽",
+"sc": "第三班让赛",
+"own": null,
+"alias": [],
+"variants": []
+},
+"announce_date": "2021-08-14",
+"race_date": "2021-08-16",
+"race_time": null,
+"session": "海外賽事第一組 第八場",
+"grade": null,
+"grade_cn": null,
+"venue": "法國多維爾馬場",
+"venue_country": "法国",
+"course": "法國多維爾馬場",
+"distance": "1500 米",
+"surface": "膠沙地",
+"entries": [
+{
+"no": 1,
+"draw": 5,
+"gear": "H",
+"horse_uid": "fr-hur-cat",
+"jockey_uid": "j-hugo-boutin",
+"trainer_uid": "t-mathieu-boutin",
+"lb": 132.0,
+"claim": -3.0,
+"rating": 64,
+"sex": "G",
+"age": 4,
+"race_uid": "fr-2021-0816-第三班讓賽"
+},
+{
+"no": 2,
+"draw": 9,
+"gear": "B",
+"horse_uid": "ger-andersson",
+"jockey_uid": "j-delphine-santiago",
+"trainer_uid": "t-gordan-batistic",
+"lb": 132.0,
+"claim": -3.0,
+"rating": 64,
+"sex": "G",
+"age": 5,
+"race_uid": "fr-2021-0816-第三班讓賽"
+},
+{
+"no": 3,
+"draw": 8,
+"gear": null,
+"horse_uid": "ire-footstepsanpie",
+"jockey_uid": "j-axelle-nicco",
+"trainer_uid": "t-a-g-botti",
+"lb": 132.0,
+"claim": -3.0,
+"rating": 64,
+"sex": "G",
+"age": 5,
+"race_uid": "fr-2021-0816-第三班讓賽"
+},
+{
+"no": 4,
+"draw": 2,
+"gear": "CP",
+"horse_uid": "fr-moana",
+"jockey_uid": "j-maxime-guyon",
+"trainer_uid": "t-mario-baratti",
+"lb": 132.0,
+"claim": null,
+"rating": 64,
+"sex": "F",
+"age": 5,
+"race_uid": "fr-2021-0816-第三班讓賽"
+},
+{
+"no": 5,
+"draw": 7,
+"gear": null,
+"horse_uid": "gb-good-to-talk",
+"jockey_uid": "j-mathieu-androuin",
+"trainer_uid": "t-adrien-fouassier",
+"lb": 131.0,
+"claim": null,
+"rating": 63,
+"sex": "M",
+"age": 6,
+"race_uid": "fr-2021-0816-第三班讓賽"
+},
+{
+"no": 6,
+"draw": 12,
+"gear": null,
+"horse_uid": "fr-red-kitten",
+"jockey_uid": "j-theo-bachelot",
+"trainer_uid": "t-danny-de-waele",
+"lb": 130.0,
+"claim": null,
+"rating": 62,
+"sex": "G",
+"age": 8,
+"race_uid": "fr-2021-0816-第三班讓賽"
+},
+{
+"no": 7,
+"draw": 4,
+"gear": "B",
+"horse_uid": "fr-pikes-peak",
+"jockey_uid": "j-megane-peslier",
+"trainer_uid": "t-david-smaga",
+"lb": 130.0,
+"claim": -5.0,
+"rating": 62,
+"sex": "F",
+"age": 6,
+"race_uid": "fr-2021-0816-第三班讓賽"
+},
+{
+"no": 8,
+"draw": 13,
+"gear": null,
+"horse_uid": "fr-glorious-emaraty",
+"jockey_uid": "j-cristian-demuro",
+"trainer_uid": "t-gordan-batistic",
+"lb": 130.0,
+"claim": null,
+"rating": 62,
+"sex": "G",
+"age": 5,
+"race_uid": "fr-2021-0816-第三班讓賽"
+},
+{
+"no": 9,
+"draw": 1,
+"gear": null,
+"horse_uid": "fr-gold-lake",
+"jockey_uid": "j-mickael-barzalona",
+"trainer_uid": "t-hella-sauer",
+"lb": 130.0,
+"claim": null,
+"rating": 62,
+"sex": "G",
+"age": 6,
+"race_uid": "fr-2021-0816-第三班讓賽"
+},
+{
+"no": 10,
+"draw": 10,
+"gear": "B",
+"horse_uid": "fr-king-siyouni",
+"jockey_uid": "j-stefanie-koyuncu",
+"trainer_uid": "t-gina-rarick",
+"lb": 130.0,
+"claim": -3.0,
+"rating": 62,
+"sex": "G",
+"age": 4,
+"race_uid": "fr-2021-0816-第三班讓賽"
+},
+{
+"no": 11,
+"draw": 16,
+"gear": "CP",
+"horse_uid": "fr-arguin",
+"jockey_uid": "j-eddy-hardouin",
+"trainer_uid": "t-hella-sauer",
+"lb": 129.0,
+"claim": null,
+"rating": 61,
+"sex": "G",
+"age": 6,
+"race_uid": "fr-2021-0816-第三班讓賽"
+},
+{
+"no": 12,
+"draw": 11,
+"gear": "TT",
+"horse_uid": "fr-chef-d-orchestre",
+"jockey_uid": "j-gerald-mosse",
+"trainer_uid": "t-sebastien-jesus",
+"lb": 129.0,
+"claim": null,
+"rating": 61,
+"sex": "G",
+"age": 4,
+"race_uid": "fr-2021-0816-第三班讓賽"
+},
+{
+"no": 13,
+"draw": 6,
+"gear": "CP",
+"horse_uid": "gb-tepeka",
+"jockey_uid": "j-rosario-mangione",
+"trainer_uid": "t-h-mennessier-martinez",
+"lb": 128.0,
+"claim": null,
+"rating": 60,
+"sex": "G",
+"age": 4,
+"race_uid": "fr-2021-0816-第三班讓賽"
+},
+{
+"no": 14,
+"draw": 14,
+"gear": "TT",
+"horse_uid": "fr-samagace-du-vivien",
+"jockey_uid": "j-sebastien-maillot",
+"trainer_uid": "t-anne-daniel-allard",
+"lb": 127.0,
+"claim": null,
+"rating": 58,
+"sex": "G",
+"age": 7,
+"race_uid": "fr-2021-0816-第三班讓賽"
+},
+{
+"no": 15,
+"draw": 3,
+"gear": null,
+"horse_uid": "fr-red-the-west",
+"jockey_uid": "j-ludovic-boisseau",
+"trainer_uid": "t-stephane-gouvaze",
+"lb": 127.0,
+"claim": null,
+"rating": 58,
+"sex": "M",
+"age": 4,
+"race_uid": "fr-2021-0816-第三班讓賽"
+},
+{
+"no": 16,
+"draw": 15,
+"gear": "CP",
+"horse_uid": "fr-inseo",
+"jockey_uid": "j-yoann-rousset",
+"trainer_uid": "t-christophe-plisson",
+"lb": 126.0,
+"claim": null,
+"rating": 57,
+"sex": "G",
+"age": 10,
+"race_uid": "fr-2021-0816-第三班讓賽"
+}
+],
+"source": {
+"article": {
+"url": "",
+"archive_url": ""
+},
+"attachment": {
+"url": "",
+"archive_url": ""
+}
+}
+},
 {
 "uid": "fr-2021-0816-第三班讓賽-6332",
 "names": {
@@ -2065,28 +4473,56 @@
 }
 },
 {
-"uid": "fr-2021-0808-月影雲霞錦標-表列賽",
+"uid": "fr-2021-0806-月影雲霞錦標",
 "names": {
 "original": null,
 "en": null,
-"hk": "月影雲霞錦標 (表列賽)",
-"sc": "月影云霞锦标 (表列赛)",
+"hk": "月影雲霞錦標",
+"sc": "月影云霞锦标",
 "own": null,
 "alias": [],
 "variants": []
 },
-"announce_date": "2021-08-07",
+"announce_date": "2021-08-06",
 "race_date": "2021-08-08",
 "race_time": null,
 "session": "海外賽事第一組 第三場",
-"grade": "Listed",
-"grade_cn": "表列賽",
+"grade": null,
+"grade_cn": null,
 "venue": "法國多維爾馬場",
 "venue_country": "法国",
 "course": "法國多維爾馬場",
 "distance": "1200 米",
 "surface": "草地",
 "entries": [
+{
+"no": null,
+"draw": null,
+"gear": null,
+"horse_uid": "gb-coefficiente",
+"jockey_uid": null,
+"trainer_uid": "t-andre-fabre",
+"lb": null,
+"claim": null,
+"rating": null,
+"sex": null,
+"age": null,
+"race_uid": "fr-2021-0806-月影雲霞錦標"
+},
+{
+"no": null,
+"draw": null,
+"gear": null,
+"horse_uid": "ire-san-isidro",
+"jockey_uid": null,
+"trainer_uid": "t-stephanie-nigge",
+"lb": null,
+"claim": null,
+"rating": null,
+"sex": null,
+"age": null,
+"race_uid": "fr-2021-0806-月影雲霞錦標"
+},
 {
 "no": 1,
 "draw": 9,
@@ -2099,7 +4535,7 @@
 "rating": 99,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2021-0808-月影雲霞錦標-表列賽"
+"race_uid": "fr-2021-0806-月影雲霞錦標"
 },
 {
 "no": 2,
@@ -2113,7 +4549,7 @@
 "rating": 102,
 "sex": "G",
 "age": 3,
-"race_uid": "fr-2021-0808-月影雲霞錦標-表列賽"
+"race_uid": "fr-2021-0806-月影雲霞錦標"
 },
 {
 "no": 3,
@@ -2127,7 +4563,7 @@
 "rating": 107,
 "sex": "F",
 "age": 3,
-"race_uid": "fr-2021-0808-月影雲霞錦標-表列賽"
+"race_uid": "fr-2021-0806-月影雲霞錦標"
 },
 {
 "no": 4,
@@ -2141,7 +4577,7 @@
 "rating": 95,
 "sex": "G",
 "age": 3,
-"race_uid": "fr-2021-0808-月影雲霞錦標-表列賽"
+"race_uid": "fr-2021-0806-月影雲霞錦標"
 },
 {
 "no": 5,
@@ -2155,7 +4591,7 @@
 "rating": 102,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2021-0808-月影雲霞錦標-表列賽"
+"race_uid": "fr-2021-0806-月影雲霞錦標"
 },
 {
 "no": 6,
@@ -2163,13 +4599,13 @@
 "gear": null,
 "horse_uid": "ire-london-royal",
 "jockey_uid": null,
-"trainer_uid": null,
+"trainer_uid": "t-t-m-walsh",
 "lb": null,
 "claim": null,
 "rating": null,
 "sex": null,
 "age": null,
-"race_uid": "fr-2021-0808-月影雲霞錦標-表列賽"
+"race_uid": "fr-2021-0806-月影雲霞錦標"
 },
 {
 "no": 7,
@@ -2183,7 +4619,7 @@
 "rating": 87,
 "sex": "F",
 "age": 3,
-"race_uid": "fr-2021-0808-月影雲霞錦標-表列賽"
+"race_uid": "fr-2021-0806-月影雲霞錦標"
 },
 {
 "no": 8,
@@ -2197,7 +4633,7 @@
 "rating": 94,
 "sex": "F",
 "age": 3,
-"race_uid": "fr-2021-0808-月影雲霞錦標-表列賽"
+"race_uid": "fr-2021-0806-月影雲霞錦標"
 },
 {
 "no": 9,
@@ -2211,7 +4647,7 @@
 "rating": 91,
 "sex": "F",
 "age": 3,
-"race_uid": "fr-2021-0808-月影雲霞錦標-表列賽"
+"race_uid": "fr-2021-0806-月影雲霞錦標"
 },
 {
 "no": 10,
@@ -2225,7 +4661,7 @@
 "rating": 99,
 "sex": "F",
 "age": 3,
-"race_uid": "fr-2021-0808-月影雲霞錦標-表列賽"
+"race_uid": "fr-2021-0806-月影雲霞錦標"
 },
 {
 "no": 11,
@@ -2239,7 +4675,7 @@
 "rating": 81,
 "sex": "F",
 "age": 3,
-"race_uid": "fr-2021-0808-月影雲霞錦標-表列賽"
+"race_uid": "fr-2021-0806-月影雲霞錦標"
 },
 {
 "no": 12,
@@ -2253,7 +4689,7 @@
 "rating": 102,
 "sex": "F",
 "age": 3,
-"race_uid": "fr-2021-0808-月影雲霞錦標-表列賽"
+"race_uid": "fr-2021-0806-月影雲霞錦標"
 },
 {
 "no": 13,
@@ -2267,7 +4703,7 @@
 "rating": 95,
 "sex": "F",
 "age": 3,
-"race_uid": "fr-2021-0808-月影雲霞錦標-表列賽"
+"race_uid": "fr-2021-0806-月影雲霞錦標"
 },
 {
 "no": 14,
@@ -2281,7 +4717,210 @@
 "rating": 93,
 "sex": "F",
 "age": 3,
-"race_uid": "fr-2021-0808-月影雲霞錦標-表列賽"
+"race_uid": "fr-2021-0806-月影雲霞錦標"
+}
+],
+"source": {
+"article": {
+"url": "",
+"archive_url": ""
+},
+"attachment": {
+"url": "",
+"archive_url": ""
+}
+}
+},
+{
+"uid": "fr-2021-0806-第二班條件讓磅賽",
+"names": {
+"original": null,
+"en": null,
+"hk": "第二班條件讓磅賽",
+"sc": "第二班条件让磅赛",
+"own": null,
+"alias": [],
+"variants": []
+},
+"announce_date": "2021-08-06",
+"race_date": "2021-08-08",
+"race_time": null,
+"session": "海外賽事第一組 第五場",
+"grade": null,
+"grade_cn": null,
+"venue": "法國多維爾馬場",
+"venue_country": "法国",
+"course": "法國多維爾馬場",
+"distance": "1200 米",
+"surface": "草地",
+"entries": [
+{
+"no": null,
+"draw": null,
+"gear": null,
+"horse_uid": "fr-till-we-die",
+"jockey_uid": null,
+"trainer_uid": "t-mathieu-boutin",
+"lb": null,
+"claim": null,
+"rating": null,
+"sex": null,
+"age": null,
+"race_uid": "fr-2021-0806-第二班條件讓磅賽"
+},
+{
+"no": 1,
+"draw": 3,
+"gear": null,
+"horse_uid": "fr-black-lives-matter",
+"jockey_uid": "j-gregory-benoist",
+"trainer_uid": "t-satoshi-kobayashi",
+"lb": 128.0,
+"claim": null,
+"rating": null,
+"sex": "M",
+"age": 2,
+"race_uid": "fr-2021-0806-第二班條件讓磅賽"
+},
+{
+"no": 2,
+"draw": 6,
+"gear": null,
+"horse_uid": "ire-solotov",
+"jockey_uid": "j-aurelien-lemaitre",
+"trainer_uid": "t-eoghan-o-neill",
+"lb": 126.0,
+"claim": null,
+"rating": null,
+"sex": "M",
+"age": 2,
+"race_uid": "fr-2021-0806-第二班條件讓磅賽"
+},
+{
+"no": 3,
+"draw": 11,
+"gear": null,
+"horse_uid": "fr-pedrochec",
+"jockey_uid": "j-eddy-hardouin",
+"trainer_uid": "t-mathieu-brasme",
+"lb": 126.0,
+"claim": null,
+"rating": null,
+"sex": "M",
+"age": 2,
+"race_uid": "fr-2021-0806-第二班條件讓磅賽"
+},
+{
+"no": 4,
+"draw": 10,
+"gear": null,
+"horse_uid": "fr-baba-sim",
+"jockey_uid": "j-theo-bachelot",
+"trainer_uid": "t-marian-weissmeier",
+"lb": 126.0,
+"claim": null,
+"rating": null,
+"sex": "M",
+"age": 2,
+"race_uid": "fr-2021-0806-第二班條件讓磅賽"
+},
+{
+"no": 5,
+"draw": 8,
+"gear": null,
+"horse_uid": "fr-khan",
+"jockey_uid": "j-augustin-madamet",
+"trainer_uid": "t-jean-philippe-dubois",
+"lb": 126.0,
+"claim": null,
+"rating": null,
+"sex": "G",
+"age": 2,
+"race_uid": "fr-2021-0806-第二班條件讓磅賽"
+},
+{
+"no": 6,
+"draw": 5,
+"gear": null,
+"horse_uid": "fr-keshana",
+"jockey_uid": "j-christophe-soumillon",
+"trainer_uid": "t-jean-claude-rouget",
+"lb": 122.0,
+"claim": null,
+"rating": null,
+"sex": "F",
+"age": 2,
+"race_uid": "fr-2021-0806-第二班條件讓磅賽"
+},
+{
+"no": 7,
+"draw": 1,
+"gear": null,
+"horse_uid": "fr-were",
+"jockey_uid": "j-gerald-mosse",
+"trainer_uid": "t-j-baudron",
+"lb": 122.0,
+"claim": null,
+"rating": null,
+"sex": "F",
+"age": 2,
+"race_uid": "fr-2021-0806-第二班條件讓磅賽"
+},
+{
+"no": 8,
+"draw": 4,
+"gear": "TT",
+"horse_uid": "fr-smart-and-fast",
+"jockey_uid": "j-ioritz-mendizabal",
+"trainer_uid": "t-pascal-adda",
+"lb": 122.0,
+"claim": null,
+"rating": null,
+"sex": "F",
+"age": 2,
+"race_uid": "fr-2021-0806-第二班條件讓磅賽"
+},
+{
+"no": 9,
+"draw": 7,
+"gear": null,
+"horse_uid": "fr-fleur-de-baileys",
+"jockey_uid": "j-hugo-journiac",
+"trainer_uid": "t-gavin-hernon",
+"lb": 122.0,
+"claim": null,
+"rating": null,
+"sex": "F",
+"age": 2,
+"race_uid": "fr-2021-0806-第二班條件讓磅賽"
+},
+{
+"no": 10,
+"draw": 9,
+"gear": null,
+"horse_uid": "ire-rose-premium",
+"jockey_uid": "j-cristian-demuro",
+"trainer_uid": "t-frederic-rossi",
+"lb": 122.0,
+"claim": null,
+"rating": null,
+"sex": "F",
+"age": 2,
+"race_uid": "fr-2021-0806-第二班條件讓磅賽"
+},
+{
+"no": 11,
+"draw": 2,
+"gear": null,
+"horse_uid": "fr-best-flying",
+"jockey_uid": "j-mickael-barzalona",
+"trainer_uid": "t-andreas-suborics",
+"lb": 119.0,
+"claim": null,
+"rating": null,
+"sex": "F",
+"age": 2,
+"race_uid": "fr-2021-0806-第二班條件讓磅賽"
 }
 ],
 "source": {
@@ -2541,195 +5180,6 @@
 "sex": "F",
 "age": 5,
 "race_uid": "fr-2021-0808-第一班讓賽"
-}
-],
-"source": {
-"article": {
-"url": "",
-"archive_url": ""
-},
-"attachment": {
-"url": "",
-"archive_url": ""
-}
-}
-},
-{
-"uid": "fr-2021-0808-第二班條件讓磅賽",
-"names": {
-"original": null,
-"en": null,
-"hk": "第二班條件讓磅賽",
-"sc": "第二班条件让磅赛",
-"own": null,
-"alias": [],
-"variants": []
-},
-"announce_date": "2021-08-07",
-"race_date": "2021-08-08",
-"race_time": null,
-"session": "海外賽事第一組 第五場",
-"grade": null,
-"grade_cn": null,
-"venue": "法國多維爾馬場",
-"venue_country": "法国",
-"course": "法國多維爾馬場",
-"distance": "1200 米",
-"surface": "草地",
-"entries": [
-{
-"no": 1,
-"draw": 3,
-"gear": null,
-"horse_uid": "fr-black-lives-matter",
-"jockey_uid": "j-gregory-benoist",
-"trainer_uid": "t-satoshi-kobayashi",
-"lb": 128.0,
-"claim": null,
-"rating": null,
-"sex": "M",
-"age": 2,
-"race_uid": "fr-2021-0808-第二班條件讓磅賽"
-},
-{
-"no": 2,
-"draw": 6,
-"gear": null,
-"horse_uid": "ire-solotov",
-"jockey_uid": "j-aurelien-lemaitre",
-"trainer_uid": "t-eoghan-o-neill",
-"lb": 126.0,
-"claim": null,
-"rating": null,
-"sex": "M",
-"age": 2,
-"race_uid": "fr-2021-0808-第二班條件讓磅賽"
-},
-{
-"no": 3,
-"draw": 11,
-"gear": null,
-"horse_uid": "fr-pedrochec",
-"jockey_uid": "j-eddy-hardouin",
-"trainer_uid": "t-mathieu-brasme",
-"lb": 126.0,
-"claim": null,
-"rating": null,
-"sex": "M",
-"age": 2,
-"race_uid": "fr-2021-0808-第二班條件讓磅賽"
-},
-{
-"no": 4,
-"draw": 10,
-"gear": null,
-"horse_uid": "fr-baba-sim",
-"jockey_uid": "j-theo-bachelot",
-"trainer_uid": "t-marian-weissmeier",
-"lb": 126.0,
-"claim": null,
-"rating": null,
-"sex": "M",
-"age": 2,
-"race_uid": "fr-2021-0808-第二班條件讓磅賽"
-},
-{
-"no": 5,
-"draw": 8,
-"gear": null,
-"horse_uid": "fr-khan",
-"jockey_uid": "j-augustin-madamet",
-"trainer_uid": "t-jean-philippe-dubois",
-"lb": 126.0,
-"claim": null,
-"rating": null,
-"sex": "G",
-"age": 2,
-"race_uid": "fr-2021-0808-第二班條件讓磅賽"
-},
-{
-"no": 6,
-"draw": 5,
-"gear": null,
-"horse_uid": "fr-keshana",
-"jockey_uid": "j-christophe-soumillon",
-"trainer_uid": "t-jean-claude-rouget",
-"lb": 122.0,
-"claim": null,
-"rating": null,
-"sex": "F",
-"age": 2,
-"race_uid": "fr-2021-0808-第二班條件讓磅賽"
-},
-{
-"no": 7,
-"draw": 1,
-"gear": null,
-"horse_uid": "fr-were",
-"jockey_uid": "j-gerald-mosse",
-"trainer_uid": "t-jean-baudron",
-"lb": 122.0,
-"claim": null,
-"rating": null,
-"sex": "F",
-"age": 2,
-"race_uid": "fr-2021-0808-第二班條件讓磅賽"
-},
-{
-"no": 8,
-"draw": 4,
-"gear": "TT",
-"horse_uid": "fr-smart-and-fast",
-"jockey_uid": "j-ioritz-mendizabal",
-"trainer_uid": "t-pascal-adda",
-"lb": 122.0,
-"claim": null,
-"rating": null,
-"sex": "F",
-"age": 2,
-"race_uid": "fr-2021-0808-第二班條件讓磅賽"
-},
-{
-"no": 9,
-"draw": 7,
-"gear": null,
-"horse_uid": "fr-fleur-de-baileys",
-"jockey_uid": "j-hugo-journiac",
-"trainer_uid": "t-gavin-hernon",
-"lb": 122.0,
-"claim": null,
-"rating": null,
-"sex": "F",
-"age": 2,
-"race_uid": "fr-2021-0808-第二班條件讓磅賽"
-},
-{
-"no": 10,
-"draw": 9,
-"gear": null,
-"horse_uid": "ire-rose-premium",
-"jockey_uid": "j-cristian-demuro",
-"trainer_uid": "t-frederic-rossi",
-"lb": 122.0,
-"claim": null,
-"rating": null,
-"sex": "F",
-"age": 2,
-"race_uid": "fr-2021-0808-第二班條件讓磅賽"
-},
-{
-"no": 11,
-"draw": 2,
-"gear": null,
-"horse_uid": "fr-best-flying",
-"jockey_uid": "j-mickael-barzalona",
-"trainer_uid": "t-andreas-suborics",
-"lb": 119.0,
-"claim": null,
-"rating": null,
-"sex": "F",
-"age": 2,
-"race_uid": "fr-2021-0808-第二班條件讓磅賽"
 }
 ],
 "source": {
@@ -15288,7 +17738,7 @@
 "gear": null,
 "horse_uid": "fr-khalidiya",
 "jockey_uid": "j-christophe-soumillon",
-"trainer_uid": "t-alain-de-royer-dupre",
+"trainer_uid": "t-a-de-royer-dupre",
 "lb": 126.0,
 "claim": null,
 "rating": 95,
@@ -25858,28 +28308,42 @@
 }
 },
 {
-"uid": "fr-2021-法國打吡大賽",
+"uid": "fr-2021-法國打吡大賽-暫定",
 "names": {
 "original": null,
 "en": null,
-"hk": "法國打吡大賽",
-"sc": "法国打吡大赛",
+"hk": "法國打吡大賽–暫定",
+"sc": "法国打吡大赛–暂定",
 "own": null,
 "alias": [],
 "variants": []
 },
-"announce_date": "2021-06-04",
+"announce_date": "2021-06-03",
 "race_date": "2021-06-06",
 "race_time": null,
 "session": "海外賽事第二組 第一場",
-"grade": "G1",
-"grade_cn": "一級賽",
+"grade": null,
+"grade_cn": null,
 "venue": "法國尚蒂伊馬場",
 "venue_country": "法国",
 "course": "法國尚蒂伊馬場",
 "distance": "2100 米",
 "surface": "草地",
 "entries": [
+{
+"no": null,
+"draw": null,
+"gear": null,
+"horse_uid": "fr-inside-glory",
+"jockey_uid": null,
+"trainer_uid": "t-adrien-fouassier",
+"lb": null,
+"claim": null,
+"rating": null,
+"sex": null,
+"age": null,
+"race_uid": "fr-2021-法國打吡大賽-暫定"
+},
 {
 "no": 1,
 "draw": 10,
@@ -25892,7 +28356,7 @@
 "rating": 107,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2021-法國打吡大賽"
+"race_uid": "fr-2021-法國打吡大賽-暫定"
 },
 {
 "no": 2,
@@ -25906,7 +28370,7 @@
 "rating": 105,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2021-法國打吡大賽"
+"race_uid": "fr-2021-法國打吡大賽-暫定"
 },
 {
 "no": 3,
@@ -25920,7 +28384,7 @@
 "rating": 111,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2021-法國打吡大賽"
+"race_uid": "fr-2021-法國打吡大賽-暫定"
 },
 {
 "no": 4,
@@ -25934,7 +28398,7 @@
 "rating": 102,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2021-法國打吡大賽"
+"race_uid": "fr-2021-法國打吡大賽-暫定"
 },
 {
 "no": 5,
@@ -25948,7 +28412,7 @@
 "rating": 109,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2021-法國打吡大賽"
+"race_uid": "fr-2021-法國打吡大賽-暫定"
 },
 {
 "no": 6,
@@ -25962,7 +28426,7 @@
 "rating": 107,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2021-法國打吡大賽"
+"race_uid": "fr-2021-法國打吡大賽-暫定"
 },
 {
 "no": 7,
@@ -25970,13 +28434,13 @@
 "gear": null,
 "horse_uid": "fr-royal-word",
 "jockey_uid": "j-fabrice-veron",
-"trainer_uid": "t-arslangirey-shavuyev",
+"trainer_uid": "t-a-shavuyev",
 "lb": 128.0,
 "claim": null,
 "rating": 88,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2021-法國打吡大賽"
+"race_uid": "fr-2021-法國打吡大賽-暫定"
 },
 {
 "no": 8,
@@ -25990,7 +28454,7 @@
 "rating": 119,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2021-法國打吡大賽"
+"race_uid": "fr-2021-法國打吡大賽-暫定"
 },
 {
 "no": 9,
@@ -26004,7 +28468,7 @@
 "rating": 108,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2021-法國打吡大賽"
+"race_uid": "fr-2021-法國打吡大賽-暫定"
 },
 {
 "no": 10,
@@ -26018,7 +28482,7 @@
 "rating": 104,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2021-法國打吡大賽"
+"race_uid": "fr-2021-法國打吡大賽-暫定"
 },
 {
 "no": 11,
@@ -26032,7 +28496,7 @@
 "rating": 108,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2021-法國打吡大賽"
+"race_uid": "fr-2021-法國打吡大賽-暫定"
 },
 {
 "no": 12,
@@ -26046,7 +28510,7 @@
 "rating": 107,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2021-法國打吡大賽"
+"race_uid": "fr-2021-法國打吡大賽-暫定"
 },
 {
 "no": 13,
@@ -26060,7 +28524,7 @@
 "rating": 107,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2021-法國打吡大賽"
+"race_uid": "fr-2021-法國打吡大賽-暫定"
 },
 {
 "no": 14,
@@ -26074,7 +28538,7 @@
 "rating": 95,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2021-法國打吡大賽"
+"race_uid": "fr-2021-法國打吡大賽-暫定"
 },
 {
 "no": 15,
@@ -26088,7 +28552,7 @@
 "rating": 110,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2021-法國打吡大賽"
+"race_uid": "fr-2021-法國打吡大賽-暫定"
 },
 {
 "no": 16,
@@ -26102,7 +28566,7 @@
 "rating": 108,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2021-法國打吡大賽"
+"race_uid": "fr-2021-法國打吡大賽-暫定"
 },
 {
 "no": 17,
@@ -26116,7 +28580,7 @@
 "rating": 112,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2021-法國打吡大賽"
+"race_uid": "fr-2021-法國打吡大賽-暫定"
 },
 {
 "no": 18,
@@ -26130,7 +28594,7 @@
 "rating": 108,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2021-法國打吡大賽"
+"race_uid": "fr-2021-法國打吡大賽-暫定"
 },
 {
 "no": 19,
@@ -26144,16 +28608,16 @@
 "rating": 104,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2021-法國打吡大賽"
+"race_uid": "fr-2021-法國打吡大賽-暫定"
 }
 ],
 "source": {
 "article": {
-"url": "https://racingnews.hkjc.com/chinese/2021/06/04/%e6%b3%95%e5%9c%8b%e6%89%93%e5%90%a1%e5%a4%a7%e8%b3%bd%e6%9c%80%e5%be%8c%e5%ae%a3%e4%bd%88%e5%87%ba%e8%b3%bd%e9%a6%ac%e5%8c%b9%e5%90%8d%e5%96%ae%e5%8f%8a%e6%8e%92%e4%bd%8d/",
+"url": "https://racingnews.hkjc.com/chinese/2021/06/03/%e6%b3%95%e5%9c%8b%e6%89%93%e5%90%a1%e5%a4%a7%e8%b3%bd%e6%9a%ab%e5%ae%9a%e5%ae%a3%e4%bd%88%e5%87%ba%e8%b3%bd%e9%a6%ac%e5%8c%b9%e5%90%8d%e5%96%ae/",
 "archive_url": ""
 },
 "attachment": {
-"url": "https://racing.hkjc.com/image/202106/20210604_LM_PrixDuJockeyClubFinalDeclC1.doc",
+"url": "",
 "archive_url": ""
 }
 }
@@ -48188,377 +50652,6 @@
 }
 },
 {
-"uid": "aus-2020-1103-墨爾本盃",
-"names": {
-"original": null,
-"en": null,
-"hk": "墨爾本盃",
-"sc": "墨尔本杯",
-"own": null,
-"alias": [],
-"variants": []
-},
-"announce_date": "2020-11-02",
-"race_date": "2020-11-03",
-"race_time": null,
-"session": "海外賽事第二組 第四場",
-"grade": "G1",
-"grade_cn": "一級賽",
-"venue": "澳洲費明頓馬場",
-"venue_country": "澳洲",
-"course": "澳洲費明頓馬場",
-"distance": "3200 米",
-"surface": "草地",
-"entries": [
-{
-"no": 1,
-"draw": 3,
-"gear": "XB",
-"horse_uid": "ire-anthony-van-dyck",
-"jockey_uid": "j-hugh-bowman",
-"trainer_uid": "t-aidan-o-brien",
-"lb": 129.0,
-"claim": null,
-"rating": 122,
-"sex": "M",
-"age": 5,
-"race_uid": "aus-2020-1103-墨爾本盃"
-},
-{
-"no": 2,
-"draw": 10,
-"gear": "B",
-"horse_uid": "gb-avilius",
-"jockey_uid": "j-john-allen",
-"trainer_uid": "t-james-cummings",
-"lb": 126.0,
-"claim": null,
-"rating": 116,
-"sex": "G",
-"age": 7,
-"race_uid": "aus-2020-1103-墨爾本盃"
-},
-{
-"no": 3,
-"draw": 4,
-"gear": "B1",
-"horse_uid": "au-vow-and-declare",
-"jockey_uid": "j-jamie-mott",
-"trainer_uid": "t-danny-o-brien",
-"lb": 126.0,
-"claim": null,
-"rating": 115,
-"sex": "G",
-"age": 5,
-"race_uid": "aus-2020-1103-墨爾本盃"
-},
-{
-"no": 4,
-"draw": 11,
-"gear": null,
-"horse_uid": "ire-master-of-reality",
-"jockey_uid": "j-ben-melham",
-"trainer_uid": "t-joseph-o-brien",
-"lb": 123.0,
-"claim": null,
-"rating": 113,
-"sex": "G",
-"age": 6,
-"race_uid": "aus-2020-1103-墨爾本盃"
-},
-{
-"no": 5,
-"draw": 14,
-"gear": null,
-"horse_uid": "ire-sir-dragonet",
-"jockey_uid": "j-glen-boss",
-"trainer_uid": "t-ciaron-maher-david-eustace",
-"lb": 122.0,
-"claim": null,
-"rating": 121,
-"sex": "M",
-"age": 5,
-"race_uid": "aus-2020-1103-墨爾本盃"
-},
-{
-"no": 6,
-"draw": 12,
-"gear": "CP/XB/TT",
-"horse_uid": "ire-twilight-payment",
-"jockey_uid": "j-jye-mcneil",
-"trainer_uid": "t-joseph-o-brien",
-"lb": 122.0,
-"claim": null,
-"rating": 115,
-"sex": "G",
-"age": 8,
-"race_uid": "aus-2020-1103-墨爾本盃"
-},
-{
-"no": 7,
-"draw": 15,
-"gear": null,
-"horse_uid": "nz-verry-elleegant",
-"jockey_uid": "j-mark-zahra",
-"trainer_uid": "t-chris-waller",
-"lb": 122.0,
-"claim": null,
-"rating": 116,
-"sex": "F",
-"age": 5,
-"race_uid": "aus-2020-1103-墨爾本盃"
-},
-{
-"no": 8,
-"draw": 2,
-"gear": "TT",
-"horse_uid": "gb-mustajeer",
-"jockey_uid": "j-michael-rodd",
-"trainer_uid": "t-kris-lees",
-"lb": 121.0,
-"claim": null,
-"rating": 114,
-"sex": "G",
-"age": 8,
-"race_uid": "aus-2020-1103-墨爾本盃"
-},
-{
-"no": 9,
-"draw": 9,
-"gear": "XB",
-"horse_uid": "gb-stratum-albion",
-"jockey_uid": "j-jordan-childs",
-"trainer_uid": "t-willie-mullins",
-"lb": 121.0,
-"claim": null,
-"rating": 114,
-"sex": "G",
-"age": 8,
-"race_uid": "aus-2020-1103-墨爾本盃"
-},
-{
-"no": 10,
-"draw": 19,
-"gear": "XB",
-"horse_uid": "gb-dashing-willoughby",
-"jockey_uid": "j-michael-walker",
-"trainer_uid": "t-andrew-balding",
-"lb": 120.0,
-"claim": null,
-"rating": 112,
-"sex": "G",
-"age": 5,
-"race_uid": "aus-2020-1103-墨爾本盃"
-},
-{
-"no": 11,
-"draw": 6,
-"gear": "TT",
-"horse_uid": "gb-finche",
-"jockey_uid": "j-james-mcdonald",
-"trainer_uid": "t-chris-waller",
-"lb": 120.0,
-"claim": null,
-"rating": 112,
-"sex": "G",
-"age": 7,
-"race_uid": "aus-2020-1103-墨爾本盃"
-},
-{
-"no": 12,
-"draw": 1,
-"gear": "XB",
-"horse_uid": "gb-prince-of-arran",
-"jockey_uid": "j-jamie-kah",
-"trainer_uid": "t-charlie-fellowes",
-"lb": 120.0,
-"claim": null,
-"rating": 113,
-"sex": "G",
-"age": 8,
-"race_uid": "aus-2020-1103-墨爾本盃"
-},
-{
-"no": 13,
-"draw": 7,
-"gear": null,
-"horse_uid": "nz-surprise-baby",
-"jockey_uid": "j-craig-williams",
-"trainer_uid": "t-paul-preusker",
-"lb": 120.0,
-"claim": null,
-"rating": 112,
-"sex": "G",
-"age": 6,
-"race_uid": "aus-2020-1103-墨爾本盃"
-},
-{
-"no": 14,
-"draw": 18,
-"gear": "XB",
-"horse_uid": "fr-king-of-leogrance",
-"jockey_uid": "j-damian-lane",
-"trainer_uid": "t-danny-o-brien",
-"lb": 118.0,
-"claim": null,
-"rating": 109,
-"sex": "G",
-"age": 6,
-"race_uid": "aus-2020-1103-墨爾本盃"
-},
-{
-"no": 15,
-"draw": 16,
-"gear": null,
-"horse_uid": "ire-russian-camelot",
-"jockey_uid": "j-damien-oliver",
-"trainer_uid": "t-danny-o-brien",
-"lb": 118.0,
-"claim": null,
-"rating": 118,
-"sex": "M",
-"age": 4,
-"race_uid": "aus-2020-1103-墨爾本盃"
-},
-{
-"no": 16,
-"draw": 21,
-"gear": null,
-"horse_uid": "ire-steel-prince",
-"jockey_uid": "j-william-pike",
-"trainer_uid": "t-anthony-sam-freedman",
-"lb": 118.0,
-"claim": null,
-"rating": 111,
-"sex": "G",
-"age": 7,
-"race_uid": "aus-2020-1103-墨爾本盃"
-},
-{
-"no": 17,
-"draw": 5,
-"gear": "B",
-"horse_uid": "nz-the-chosen-one",
-"jockey_uid": "j-daniel-stackhouse",
-"trainer_uid": "t-murray-baker-andrew-forsman",
-"lb": 118.0,
-"claim": null,
-"rating": 111,
-"sex": "M",
-"age": 5,
-"race_uid": "aus-2020-1103-墨爾本盃"
-},
-{
-"no": 18,
-"draw": 24,
-"gear": "SR",
-"horse_uid": "fr-ashrun",
-"jockey_uid": "j-declan-bates",
-"trainer_uid": "t-andreas-wohler",
-"lb": 117.0,
-"claim": null,
-"rating": 110,
-"sex": "M",
-"age": 5,
-"race_uid": "aus-2020-1103-墨爾本盃"
-},
-{
-"no": 19,
-"draw": 8,
-"gear": "B",
-"horse_uid": "au-warning",
-"jockey_uid": "j-luke-currie",
-"trainer_uid": "t-anthony-sam-freedman",
-"lb": 117.0,
-"claim": null,
-"rating": 115,
-"sex": "G",
-"age": 4,
-"race_uid": "aus-2020-1103-墨爾本盃"
-},
-{
-"no": 20,
-"draw": 22,
-"gear": "B/TT",
-"horse_uid": "nz-etah-james",
-"jockey_uid": "j-billy-egan",
-"trainer_uid": "t-ciaron-maher-david-eustace",
-"lb": 116.0,
-"claim": null,
-"rating": 106,
-"sex": "F",
-"age": 8,
-"race_uid": "aus-2020-1103-墨爾本盃"
-},
-{
-"no": 21,
-"draw": 23,
-"gear": null,
-"horse_uid": "ire-tiger-moth",
-"jockey_uid": "j-kerrin-mcevoy",
-"trainer_uid": "t-aidan-o-brien",
-"lb": 116.0,
-"claim": null,
-"rating": 114,
-"sex": "M",
-"age": 4,
-"race_uid": "aus-2020-1103-墨爾本盃"
-},
-{
-"no": 22,
-"draw": 17,
-"gear": null,
-"horse_uid": "nz-oceanex",
-"jockey_uid": "j-dean-yendall",
-"trainer_uid": "t-m-price-m-kent-jnr",
-"lb": 113.0,
-"claim": null,
-"rating": 108,
-"sex": "F",
-"age": 5,
-"race_uid": "aus-2020-1103-墨爾本盃"
-},
-{
-"no": 23,
-"draw": 13,
-"gear": null,
-"horse_uid": "nz-miami-bound",
-"jockey_uid": "j-daniel-moor",
-"trainer_uid": "t-danny-o-brien",
-"lb": 112.0,
-"claim": null,
-"rating": 111,
-"sex": "F",
-"age": 4,
-"race_uid": "aus-2020-1103-墨爾本盃"
-},
-{
-"no": 24,
-"draw": 20,
-"gear": null,
-"horse_uid": "au-persan",
-"jockey_uid": "j-michael-dee",
-"trainer_uid": "t-ciaron-maher-david-eustace",
-"lb": 112.0,
-"claim": null,
-"rating": 107,
-"sex": "M",
-"age": 4,
-"race_uid": "aus-2020-1103-墨爾本盃"
-}
-],
-"source": {
-"article": {
-"url": "",
-"archive_url": ""
-},
-"attachment": {
-"url": "",
-"archive_url": ""
-}
-}
-},
-{
 "uid": "aus-2020-1103-指標評分90讓賽",
 "names": {
 "original": null,
@@ -49789,6 +51882,377 @@
 "source": {
 "article": {
 "url": "",
+"archive_url": ""
+},
+"attachment": {
+"url": "",
+"archive_url": ""
+}
+}
+},
+{
+"uid": "aus-2020-墨爾本盃",
+"names": {
+"original": null,
+"en": null,
+"hk": "墨爾本盃",
+"sc": "墨尔本杯",
+"own": null,
+"alias": [],
+"variants": []
+},
+"announce_date": "2020-10-31",
+"race_date": "2020-11-03",
+"race_time": null,
+"session": "海外賽事第二組 第四場",
+"grade": null,
+"grade_cn": null,
+"venue": "澳洲費明頓馬場",
+"venue_country": "澳洲",
+"course": "澳洲費明頓馬場",
+"distance": "3200 米",
+"surface": "草地",
+"entries": [
+{
+"no": 1,
+"draw": 3,
+"gear": "XB",
+"horse_uid": "ire-anthony-van-dyck",
+"jockey_uid": "j-hugh-bowman",
+"trainer_uid": "t-aidan-o-brien",
+"lb": 129.0,
+"claim": null,
+"rating": 122,
+"sex": "M",
+"age": 5,
+"race_uid": "aus-2020-墨爾本盃"
+},
+{
+"no": 2,
+"draw": 10,
+"gear": "B",
+"horse_uid": "gb-avilius",
+"jockey_uid": "j-john-allen",
+"trainer_uid": "t-james-cummings",
+"lb": 126.0,
+"claim": null,
+"rating": 116,
+"sex": "G",
+"age": 7,
+"race_uid": "aus-2020-墨爾本盃"
+},
+{
+"no": 3,
+"draw": 4,
+"gear": "B1",
+"horse_uid": "au-vow-and-declare",
+"jockey_uid": "j-jamie-mott",
+"trainer_uid": "t-danny-o-brien",
+"lb": 126.0,
+"claim": null,
+"rating": 115,
+"sex": "G",
+"age": 5,
+"race_uid": "aus-2020-墨爾本盃"
+},
+{
+"no": 4,
+"draw": 11,
+"gear": null,
+"horse_uid": "ire-master-of-reality",
+"jockey_uid": "j-ben-melham",
+"trainer_uid": "t-joseph-o-brien",
+"lb": 123.0,
+"claim": null,
+"rating": 113,
+"sex": "G",
+"age": 6,
+"race_uid": "aus-2020-墨爾本盃"
+},
+{
+"no": 5,
+"draw": 14,
+"gear": null,
+"horse_uid": "ire-sir-dragonet",
+"jockey_uid": "j-glen-boss",
+"trainer_uid": "t-ciaron-maher-david-eustace",
+"lb": 122.0,
+"claim": null,
+"rating": 121,
+"sex": "M",
+"age": 5,
+"race_uid": "aus-2020-墨爾本盃"
+},
+{
+"no": 6,
+"draw": 12,
+"gear": "CP/XB/TT",
+"horse_uid": "ire-twilight-payment",
+"jockey_uid": "j-jye-mcneil",
+"trainer_uid": "t-joseph-o-brien",
+"lb": 122.0,
+"claim": null,
+"rating": 115,
+"sex": "G",
+"age": 8,
+"race_uid": "aus-2020-墨爾本盃"
+},
+{
+"no": 7,
+"draw": 15,
+"gear": null,
+"horse_uid": "nz-verry-elleegant",
+"jockey_uid": "j-mark-zahra",
+"trainer_uid": "t-chris-waller",
+"lb": 122.0,
+"claim": null,
+"rating": 116,
+"sex": "F",
+"age": 5,
+"race_uid": "aus-2020-墨爾本盃"
+},
+{
+"no": 8,
+"draw": 2,
+"gear": "TT",
+"horse_uid": "gb-mustajeer",
+"jockey_uid": "j-michael-rodd",
+"trainer_uid": "t-kris-lees",
+"lb": 121.0,
+"claim": null,
+"rating": 114,
+"sex": "G",
+"age": 8,
+"race_uid": "aus-2020-墨爾本盃"
+},
+{
+"no": 9,
+"draw": 9,
+"gear": "XB",
+"horse_uid": "gb-stratum-albion",
+"jockey_uid": "j-jordan-childs",
+"trainer_uid": "t-willie-mullins",
+"lb": 121.0,
+"claim": null,
+"rating": 114,
+"sex": "G",
+"age": 8,
+"race_uid": "aus-2020-墨爾本盃"
+},
+{
+"no": 10,
+"draw": 19,
+"gear": "XB",
+"horse_uid": "gb-dashing-willoughby",
+"jockey_uid": "j-michael-walker",
+"trainer_uid": "t-andrew-balding",
+"lb": 120.0,
+"claim": null,
+"rating": 112,
+"sex": "G",
+"age": 5,
+"race_uid": "aus-2020-墨爾本盃"
+},
+{
+"no": 11,
+"draw": 6,
+"gear": "TT",
+"horse_uid": "gb-finche",
+"jockey_uid": "j-james-mcdonald",
+"trainer_uid": "t-chris-waller",
+"lb": 120.0,
+"claim": null,
+"rating": 112,
+"sex": "G",
+"age": 7,
+"race_uid": "aus-2020-墨爾本盃"
+},
+{
+"no": 12,
+"draw": 1,
+"gear": "XB",
+"horse_uid": "gb-prince-of-arran",
+"jockey_uid": "j-jamie-kah",
+"trainer_uid": "t-charlie-fellowes",
+"lb": 120.0,
+"claim": null,
+"rating": 113,
+"sex": "G",
+"age": 8,
+"race_uid": "aus-2020-墨爾本盃"
+},
+{
+"no": 13,
+"draw": 7,
+"gear": null,
+"horse_uid": "nz-surprise-baby",
+"jockey_uid": "j-craig-williams",
+"trainer_uid": "t-paul-preusker",
+"lb": 120.0,
+"claim": null,
+"rating": 112,
+"sex": "G",
+"age": 6,
+"race_uid": "aus-2020-墨爾本盃"
+},
+{
+"no": 14,
+"draw": 18,
+"gear": "XB",
+"horse_uid": "fr-king-of-leogrance",
+"jockey_uid": "j-damian-lane",
+"trainer_uid": "t-danny-o-brien",
+"lb": 118.0,
+"claim": null,
+"rating": 109,
+"sex": "G",
+"age": 6,
+"race_uid": "aus-2020-墨爾本盃"
+},
+{
+"no": 15,
+"draw": 16,
+"gear": null,
+"horse_uid": "ire-russian-camelot",
+"jockey_uid": "j-damien-oliver",
+"trainer_uid": "t-danny-o-brien",
+"lb": 118.0,
+"claim": null,
+"rating": 118,
+"sex": "M",
+"age": 4,
+"race_uid": "aus-2020-墨爾本盃"
+},
+{
+"no": 16,
+"draw": 21,
+"gear": null,
+"horse_uid": "ire-steel-prince",
+"jockey_uid": "j-william-pike",
+"trainer_uid": "t-anthony-sam-freedman",
+"lb": 118.0,
+"claim": null,
+"rating": 111,
+"sex": "G",
+"age": 7,
+"race_uid": "aus-2020-墨爾本盃"
+},
+{
+"no": 17,
+"draw": 5,
+"gear": "B",
+"horse_uid": "nz-the-chosen-one",
+"jockey_uid": "j-daniel-stackhouse",
+"trainer_uid": "t-murray-baker-andrew-forsman",
+"lb": 118.0,
+"claim": null,
+"rating": 111,
+"sex": "M",
+"age": 5,
+"race_uid": "aus-2020-墨爾本盃"
+},
+{
+"no": 18,
+"draw": 24,
+"gear": "SR",
+"horse_uid": "fr-ashrun",
+"jockey_uid": "j-declan-bates",
+"trainer_uid": "t-andreas-wohler",
+"lb": 117.0,
+"claim": null,
+"rating": 110,
+"sex": "M",
+"age": 5,
+"race_uid": "aus-2020-墨爾本盃"
+},
+{
+"no": 19,
+"draw": 8,
+"gear": "B",
+"horse_uid": "au-warning",
+"jockey_uid": "j-luke-currie",
+"trainer_uid": "t-anthony-sam-freedman",
+"lb": 117.0,
+"claim": null,
+"rating": 115,
+"sex": "G",
+"age": 4,
+"race_uid": "aus-2020-墨爾本盃"
+},
+{
+"no": 20,
+"draw": 22,
+"gear": "B/TT",
+"horse_uid": "nz-etah-james",
+"jockey_uid": "j-billy-egan",
+"trainer_uid": "t-ciaron-maher-david-eustace",
+"lb": 116.0,
+"claim": null,
+"rating": 106,
+"sex": "F",
+"age": 8,
+"race_uid": "aus-2020-墨爾本盃"
+},
+{
+"no": 21,
+"draw": 23,
+"gear": null,
+"horse_uid": "ire-tiger-moth",
+"jockey_uid": "j-kerrin-mcevoy",
+"trainer_uid": "t-aidan-o-brien",
+"lb": 116.0,
+"claim": null,
+"rating": 114,
+"sex": "M",
+"age": 4,
+"race_uid": "aus-2020-墨爾本盃"
+},
+{
+"no": 22,
+"draw": 17,
+"gear": null,
+"horse_uid": "nz-oceanex",
+"jockey_uid": "j-dean-yendall",
+"trainer_uid": "t-m-price-m-kent-jnr",
+"lb": 113.0,
+"claim": null,
+"rating": 108,
+"sex": "F",
+"age": 5,
+"race_uid": "aus-2020-墨爾本盃"
+},
+{
+"no": 23,
+"draw": 13,
+"gear": null,
+"horse_uid": "nz-miami-bound",
+"jockey_uid": "j-daniel-moor",
+"trainer_uid": "t-danny-o-brien",
+"lb": 112.0,
+"claim": null,
+"rating": 111,
+"sex": "F",
+"age": 4,
+"race_uid": "aus-2020-墨爾本盃"
+},
+{
+"no": 24,
+"draw": 20,
+"gear": null,
+"horse_uid": "au-persan",
+"jockey_uid": "j-michael-dee",
+"trainer_uid": "t-ciaron-maher-david-eustace",
+"lb": 112.0,
+"claim": null,
+"rating": 107,
+"sex": "M",
+"age": 4,
+"race_uid": "aus-2020-墨爾本盃"
+}
+],
+"source": {
+"article": {
+"url": "https://racingnews.hkjc.com/chinese/2020/10/31/%e5%a2%a8%e7%88%be%e6%9c%ac%e7%9b%83-%e5%ae%a3%e4%bd%88%e5%87%ba%e8%b3%bd%e9%a6%ac%e5%8c%b9%e5%90%8d%e5%96%ae/",
 "archive_url": ""
 },
 "attachment": {
@@ -56658,28 +59122,56 @@
 }
 },
 {
-"uid": "fr-2020-0705-法國打吡大賽",
+"uid": "fr-2020-0702-法國打吡大賽及法國橡樹大賽-暫定",
 "names": {
 "original": null,
 "en": null,
-"hk": "法國打吡大賽",
-"sc": "法国打吡大赛",
+"hk": "法國打吡大賽及法國橡樹大賽–暫定",
+"sc": "法国打吡大赛及法国橡树大赛–暂定",
 "own": null,
 "alias": [],
 "variants": []
 },
-"announce_date": "2020-07-03",
+"announce_date": "2020-07-02",
 "race_date": "2020-07-05",
 "race_time": null,
 "session": "海外賽事第二組 第一場",
-"grade": "G1",
-"grade_cn": "一級賽",
+"grade": null,
+"grade_cn": null,
 "venue": "法國尚蒂伊馬場",
 "venue_country": "法国",
 "course": "法國尚蒂伊馬場",
 "distance": "2100 米",
 "surface": "草地",
 "entries": [
+{
+"no": null,
+"draw": null,
+"gear": null,
+"horse_uid": "ire-armory",
+"jockey_uid": null,
+"trainer_uid": "t-aidan-o-brien",
+"lb": null,
+"claim": null,
+"rating": null,
+"sex": null,
+"age": null,
+"race_uid": "fr-2020-0702-法國打吡大賽及法國橡樹大賽-暫定"
+},
+{
+"no": null,
+"draw": null,
+"gear": null,
+"horse_uid": "ire-superhon",
+"jockey_uid": null,
+"trainer_uid": "t-igor-endaltsev",
+"lb": null,
+"claim": null,
+"rating": null,
+"sex": null,
+"age": null,
+"race_uid": "fr-2020-0702-法國打吡大賽及法國橡樹大賽-暫定"
+},
 {
 "no": 1,
 "draw": 8,
@@ -56692,7 +59184,7 @@
 "rating": 95,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2020-0705-法國打吡大賽"
+"race_uid": "fr-2020-0702-法國打吡大賽及法國橡樹大賽-暫定"
 },
 {
 "no": 2,
@@ -56706,7 +59198,7 @@
 "rating": 95,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2020-0705-法國打吡大賽"
+"race_uid": "fr-2020-0702-法國打吡大賽及法國橡樹大賽-暫定"
 },
 {
 "no": 3,
@@ -56720,7 +59212,7 @@
 "rating": 102,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2020-0705-法國打吡大賽"
+"race_uid": "fr-2020-0702-法國打吡大賽及法國橡樹大賽-暫定"
 },
 {
 "no": 4,
@@ -56734,7 +59226,7 @@
 "rating": 103,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2020-0705-法國打吡大賽"
+"race_uid": "fr-2020-0702-法國打吡大賽及法國橡樹大賽-暫定"
 },
 {
 "no": 5,
@@ -56748,7 +59240,7 @@
 "rating": 109,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2020-0705-法國打吡大賽"
+"race_uid": "fr-2020-0702-法國打吡大賽及法國橡樹大賽-暫定"
 },
 {
 "no": 6,
@@ -56762,7 +59254,7 @@
 "rating": 116,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2020-0705-法國打吡大賽"
+"race_uid": "fr-2020-0702-法國打吡大賽及法國橡樹大賽-暫定"
 },
 {
 "no": 7,
@@ -56776,7 +59268,7 @@
 "rating": 98,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2020-0705-法國打吡大賽"
+"race_uid": "fr-2020-0702-法國打吡大賽及法國橡樹大賽-暫定"
 },
 {
 "no": 8,
@@ -56790,7 +59282,7 @@
 "rating": 101,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2020-0705-法國打吡大賽"
+"race_uid": "fr-2020-0702-法國打吡大賽及法國橡樹大賽-暫定"
 },
 {
 "no": 9,
@@ -56804,7 +59296,7 @@
 "rating": 101,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2020-0705-法國打吡大賽"
+"race_uid": "fr-2020-0702-法國打吡大賽及法國橡樹大賽-暫定"
 },
 {
 "no": 10,
@@ -56818,7 +59310,7 @@
 "rating": 112,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2020-0705-法國打吡大賽"
+"race_uid": "fr-2020-0702-法國打吡大賽及法國橡樹大賽-暫定"
 },
 {
 "no": 11,
@@ -56832,7 +59324,7 @@
 "rating": 106,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2020-0705-法國打吡大賽"
+"race_uid": "fr-2020-0702-法國打吡大賽及法國橡樹大賽-暫定"
 },
 {
 "no": 12,
@@ -56846,7 +59338,7 @@
 "rating": 102,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2020-0705-法國打吡大賽"
+"race_uid": "fr-2020-0702-法國打吡大賽及法國橡樹大賽-暫定"
 },
 {
 "no": 13,
@@ -56860,7 +59352,7 @@
 "rating": 106,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2020-0705-法國打吡大賽"
+"race_uid": "fr-2020-0702-法國打吡大賽及法國橡樹大賽-暫定"
 },
 {
 "no": 14,
@@ -56874,7 +59366,7 @@
 "rating": 104,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2020-0705-法國打吡大賽"
+"race_uid": "fr-2020-0702-法國打吡大賽及法國橡樹大賽-暫定"
 },
 {
 "no": 15,
@@ -56882,13 +59374,13 @@
 "gear": null,
 "horse_uid": "fr-hurricane-dream",
 "jockey_uid": "j-jean-bernard-eyquem",
-"trainer_uid": "t-mikael-mescam",
+"trainer_uid": "t-m-mescam",
 "lb": 128.0,
 "claim": null,
 "rating": 104,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2020-0705-法國打吡大賽"
+"race_uid": "fr-2020-0702-法國打吡大賽及法國橡樹大賽-暫定"
 },
 {
 "no": 16,
@@ -56902,7 +59394,7 @@
 "rating": 109,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2020-0705-法國打吡大賽"
+"race_uid": "fr-2020-0702-法國打吡大賽及法國橡樹大賽-暫定"
 },
 {
 "no": 17,
@@ -56916,7 +59408,7 @@
 "rating": 110,
 "sex": "M",
 "age": 3,
-"race_uid": "fr-2020-0705-法國打吡大賽"
+"race_uid": "fr-2020-0702-法國打吡大賽及法國橡樹大賽-暫定"
 }
 ],
 "source": {
@@ -56931,7 +59423,7 @@
 }
 },
 {
-"uid": "fr-2020-0705-法國橡樹大賽",
+"uid": "fr-2020-0702-法國橡樹大賽",
 "names": {
 "original": null,
 "en": null,
@@ -56941,18 +59433,32 @@
 "alias": [],
 "variants": []
 },
-"announce_date": "2020-07-03",
+"announce_date": "2020-07-02",
 "race_date": "2020-07-05",
 "race_time": null,
 "session": "海外賽事第二組 第二場",
-"grade": "G1",
-"grade_cn": "一級賽",
+"grade": null,
+"grade_cn": null,
 "venue": "法國尚蒂伊馬場",
 "venue_country": "法国",
 "course": "法國尚蒂伊馬場",
 "distance": "2100 米",
 "surface": "草地",
 "entries": [
+{
+"no": null,
+"draw": null,
+"gear": null,
+"horse_uid": "gb-tawkeel",
+"jockey_uid": null,
+"trainer_uid": "t-jean-claude-rouget",
+"lb": null,
+"claim": null,
+"rating": null,
+"sex": null,
+"age": null,
+"race_uid": "fr-2020-0702-法國橡樹大賽"
+},
 {
 "no": 1,
 "draw": 6,
@@ -56965,7 +59471,7 @@
 "rating": 105,
 "sex": "F",
 "age": 3,
-"race_uid": "fr-2020-0705-法國橡樹大賽"
+"race_uid": "fr-2020-0702-法國橡樹大賽"
 },
 {
 "no": 2,
@@ -56979,7 +59485,7 @@
 "rating": 103,
 "sex": "F",
 "age": 3,
-"race_uid": "fr-2020-0705-法國橡樹大賽"
+"race_uid": "fr-2020-0702-法國橡樹大賽"
 },
 {
 "no": 3,
@@ -56987,13 +59493,13 @@
 "gear": null,
 "horse_uid": "us-ebaiyra",
 "jockey_uid": "j-olivier-peslier",
-"trainer_uid": "t-alain-de-royer-dupre",
+"trainer_uid": "t-a-de-royer-dupre",
 "lb": 126.0,
 "claim": null,
 "rating": 105,
 "sex": "F",
 "age": 3,
-"race_uid": "fr-2020-0705-法國橡樹大賽"
+"race_uid": "fr-2020-0702-法國橡樹大賽"
 },
 {
 "no": 4,
@@ -57007,7 +59513,7 @@
 "rating": 106,
 "sex": "F",
 "age": 3,
-"race_uid": "fr-2020-0705-法國橡樹大賽"
+"race_uid": "fr-2020-0702-法國橡樹大賽"
 },
 {
 "no": 5,
@@ -57021,7 +59527,7 @@
 "rating": 104,
 "sex": "F",
 "age": 3,
-"race_uid": "fr-2020-0705-法國橡樹大賽"
+"race_uid": "fr-2020-0702-法國橡樹大賽"
 },
 {
 "no": 6,
@@ -57035,7 +59541,7 @@
 "rating": 105,
 "sex": "F",
 "age": 3,
-"race_uid": "fr-2020-0705-法國橡樹大賽"
+"race_uid": "fr-2020-0702-法國橡樹大賽"
 },
 {
 "no": 7,
@@ -57049,7 +59555,7 @@
 "rating": 106,
 "sex": "F",
 "age": 3,
-"race_uid": "fr-2020-0705-法國橡樹大賽"
+"race_uid": "fr-2020-0702-法國橡樹大賽"
 },
 {
 "no": 8,
@@ -57063,7 +59569,7 @@
 "rating": 111,
 "sex": "F",
 "age": 3,
-"race_uid": "fr-2020-0705-法國橡樹大賽"
+"race_uid": "fr-2020-0702-法國橡樹大賽"
 },
 {
 "no": 9,
@@ -57077,7 +59583,7 @@
 "rating": 117,
 "sex": "F",
 "age": 3,
-"race_uid": "fr-2020-0705-法國橡樹大賽"
+"race_uid": "fr-2020-0702-法國橡樹大賽"
 },
 {
 "no": 10,
@@ -57091,7 +59597,7 @@
 "rating": 108,
 "sex": "F",
 "age": 3,
-"race_uid": "fr-2020-0705-法國橡樹大賽"
+"race_uid": "fr-2020-0702-法國橡樹大賽"
 },
 {
 "no": 11,
@@ -57105,7 +59611,7 @@
 "rating": 105,
 "sex": "F",
 "age": 3,
-"race_uid": "fr-2020-0705-法國橡樹大賽"
+"race_uid": "fr-2020-0702-法國橡樹大賽"
 }
 ],
 "source": {
@@ -84959,377 +87465,6 @@
 }
 },
 {
-"uid": "aus-2019-1105-墨爾本盃",
-"names": {
-"original": null,
-"en": null,
-"hk": "墨爾本盃",
-"sc": "墨尔本杯",
-"own": null,
-"alias": [],
-"variants": []
-},
-"announce_date": "2019-11-04",
-"race_date": "2019-11-05",
-"race_time": null,
-"session": "海外賽事第一組 第三場",
-"grade": "G1",
-"grade_cn": "一級賽",
-"venue": "澳洲費明頓馬場",
-"venue_country": "澳洲",
-"course": "澳洲費明頓馬場",
-"distance": "3200 米",
-"surface": "草地",
-"entries": [
-{
-"no": 1,
-"draw": 5,
-"gear": "XB",
-"horse_uid": "gb-cross-counter",
-"jockey_uid": "j-william-buick",
-"trainer_uid": "t-charlie-appleby",
-"lb": 127.0,
-"claim": null,
-"rating": 118,
-"sex": "G",
-"age": 5,
-"race_uid": "aus-2019-1105-墨爾本盃"
-},
-{
-"no": 2,
-"draw": 2,
-"gear": "B",
-"horse_uid": "jp-mer-de-glace",
-"jockey_uid": "j-damian-lane",
-"trainer_uid": "t-hisashi-shimizu",
-"lb": 123.0,
-"claim": null,
-"rating": 117,
-"sex": "M",
-"age": 5,
-"race_uid": "aus-2019-1105-墨爾本盃"
-},
-{
-"no": 3,
-"draw": 1,
-"gear": null,
-"horse_uid": "ire-master-of-reality",
-"jockey_uid": "j-frankie-dettori",
-"trainer_uid": "t-joseph-o-brien",
-"lb": 122.0,
-"claim": null,
-"rating": 118,
-"sex": "G",
-"age": 5,
-"race_uid": "aus-2019-1105-墨爾本盃"
-},
-{
-"no": 4,
-"draw": 13,
-"gear": "XB/TT1",
-"horse_uid": "gb-mirage-dancer",
-"jockey_uid": "j-ben-melham",
-"trainer_uid": "t-t-busuttin-n-young",
-"lb": 122.0,
-"claim": null,
-"rating": 115,
-"sex": "M",
-"age": 6,
-"race_uid": "aus-2019-1105-墨爾本盃"
-},
-{
-"no": 5,
-"draw": 14,
-"gear": "XB1/TT",
-"horse_uid": "ire-southern-france",
-"jockey_uid": "j-mark-zahra",
-"trainer_uid": "t-ciaron-maher-david-eustace",
-"lb": 122.0,
-"claim": null,
-"rating": 113,
-"sex": "M",
-"age": 5,
-"race_uid": "aus-2019-1105-墨爾本盃"
-},
-{
-"no": 6,
-"draw": 11,
-"gear": "CP/XB",
-"horse_uid": "ire-hunting-horn",
-"jockey_uid": "j-seamie-heffernan",
-"trainer_uid": "t-aidan-o-brien",
-"lb": 121.0,
-"claim": null,
-"rating": 115,
-"sex": "M",
-"age": 5,
-"race_uid": "aus-2019-1105-墨爾本盃"
-},
-{
-"no": 7,
-"draw": 22,
-"gear": "XB1/TT1",
-"horse_uid": "ire-latrobe",
-"jockey_uid": "j-james-mcdonald",
-"trainer_uid": "t-joseph-o-brien",
-"lb": 121.0,
-"claim": null,
-"rating": 112,
-"sex": "M",
-"age": 5,
-"race_uid": "aus-2019-1105-墨爾本盃"
-},
-{
-"no": 8,
-"draw": 6,
-"gear": "XB/H",
-"horse_uid": "gb-mustajeer",
-"jockey_uid": "j-damien-oliver",
-"trainer_uid": "t-kris-lees",
-"lb": 121.0,
-"claim": null,
-"rating": 114,
-"sex": "G",
-"age": 7,
-"race_uid": "aus-2019-1105-墨爾本盃"
-},
-{
-"no": 9,
-"draw": 12,
-"gear": "XB2/TT2",
-"horse_uid": "ire-rostropovich",
-"jockey_uid": "j-dwayne-dunn",
-"trainer_uid": "t-david-b-hayes-t-dabernig",
-"lb": 121.0,
-"claim": null,
-"rating": 111,
-"sex": "G",
-"age": 5,
-"race_uid": "aus-2019-1105-墨爾本盃"
-},
-{
-"no": 10,
-"draw": 19,
-"gear": "CP/XB/TT1",
-"horse_uid": "ire-twilight-payment",
-"jockey_uid": "j-hugh-bowman",
-"trainer_uid": "t-joseph-o-brien",
-"lb": 121.0,
-"claim": null,
-"rating": 113,
-"sex": "G",
-"age": 7,
-"race_uid": "aus-2019-1105-墨爾本盃"
-},
-{
-"no": 11,
-"draw": 4,
-"gear": null,
-"horse_uid": "gb-finche",
-"jockey_uid": "j-kerrin-mcevoy",
-"trainer_uid": "t-chris-waller",
-"lb": 119.0,
-"claim": null,
-"rating": 113,
-"sex": "G",
-"age": 6,
-"race_uid": "aus-2019-1105-墨爾本盃"
-},
-{
-"no": 12,
-"draw": 8,
-"gear": "XB",
-"horse_uid": "gb-prince-of-arran",
-"jockey_uid": "j-michael-walker",
-"trainer_uid": "t-charlie-fellowes",
-"lb": 119.0,
-"claim": null,
-"rating": 113,
-"sex": "G",
-"age": 7,
-"race_uid": "aus-2019-1105-墨爾本盃"
-},
-{
-"no": 13,
-"draw": 3,
-"gear": null,
-"horse_uid": "ire-raymond-tusk",
-"jockey_uid": "j-jamie-spencer",
-"trainer_uid": "t-richard-hannon",
-"lb": 119.0,
-"claim": null,
-"rating": 113,
-"sex": "M",
-"age": 5,
-"race_uid": "aus-2019-1105-墨爾本盃"
-},
-{
-"no": 14,
-"draw": 15,
-"gear": "XB/TT",
-"horse_uid": "ire-downdraft",
-"jockey_uid": "j-john-allen",
-"trainer_uid": "t-joseph-o-brien",
-"lb": 118.0,
-"claim": null,
-"rating": 111,
-"sex": "M",
-"age": 5,
-"race_uid": "aus-2019-1105-墨爾本盃"
-},
-{
-"no": 15,
-"draw": 24,
-"gear": "XB",
-"horse_uid": "ire-magic-wand",
-"jockey_uid": "j-ryan-moore",
-"trainer_uid": "t-aidan-o-brien",
-"lb": 118.0,
-"claim": null,
-"rating": 114,
-"sex": "F",
-"age": 5,
-"race_uid": "aus-2019-1105-墨爾本盃"
-},
-{
-"no": 16,
-"draw": 23,
-"gear": "B",
-"horse_uid": "fr-neufbosc",
-"jockey_uid": "j-luke-nolen",
-"trainer_uid": "t-david-b-hayes-t-dabernig",
-"lb": 118.0,
-"claim": null,
-"rating": 106,
-"sex": "G",
-"age": 5,
-"race_uid": "aus-2019-1105-墨爾本盃"
-},
-{
-"no": 17,
-"draw": 10,
-"gear": null,
-"horse_uid": "ger-sound",
-"jockey_uid": "j-james-winks",
-"trainer_uid": "t-michael-moroney",
-"lb": 118.0,
-"claim": null,
-"rating": 107,
-"sex": "M",
-"age": 7,
-"race_uid": "aus-2019-1105-墨爾本盃"
-},
-{
-"no": 18,
-"draw": 20,
-"gear": null,
-"horse_uid": "nz-surprise-baby",
-"jockey_uid": "j-jordan-childs",
-"trainer_uid": "t-paul-preusker",
-"lb": 118.0,
-"claim": null,
-"rating": 111,
-"sex": "G",
-"age": 5,
-"race_uid": "aus-2019-1105-墨爾本盃"
-},
-{
-"no": 19,
-"draw": 7,
-"gear": "CP/XB",
-"horse_uid": "ire-constantinople",
-"jockey_uid": "j-joao-moreira",
-"trainer_uid": "t-david-b-hayes-t-dabernig",
-"lb": 116.0,
-"claim": null,
-"rating": 114,
-"sex": "M",
-"age": 4,
-"race_uid": "aus-2019-1105-墨爾本盃"
-},
-{
-"no": 20,
-"draw": 17,
-"gear": "B1",
-"horse_uid": "us-il-paradiso",
-"jockey_uid": "j-wayne-lordan",
-"trainer_uid": "t-aidan-o-brien",
-"lb": 116.0,
-"claim": null,
-"rating": 111,
-"sex": "M",
-"age": 4,
-"race_uid": "aus-2019-1105-墨爾本盃"
-},
-{
-"no": 21,
-"draw": 16,
-"gear": null,
-"horse_uid": "ire-steel-prince",
-"jockey_uid": "j-brett-prebble",
-"trainer_uid": "t-anthony-freedman",
-"lb": 116.0,
-"claim": null,
-"rating": 108,
-"sex": "G",
-"age": 6,
-"race_uid": "aus-2019-1105-墨爾本盃"
-},
-{
-"no": 22,
-"draw": 18,
-"gear": null,
-"horse_uid": "nz-the-chosen-one",
-"jockey_uid": "j-tim-clark",
-"trainer_uid": "t-murray-baker-andrew-forsman",
-"lb": 115.0,
-"claim": null,
-"rating": 111,
-"sex": "M",
-"age": 4,
-"race_uid": "aus-2019-1105-墨爾本盃"
-},
-{
-"no": 23,
-"draw": 21,
-"gear": null,
-"horse_uid": "au-vow-and-declare",
-"jockey_uid": "j-craig-williams",
-"trainer_uid": "t-danny-o-brien",
-"lb": 115.0,
-"claim": null,
-"rating": 113,
-"sex": "G",
-"age": 4,
-"race_uid": "aus-2019-1105-墨爾本盃"
-},
-{
-"no": 24,
-"draw": 9,
-"gear": "TT",
-"horse_uid": "au-youngstar",
-"jockey_uid": "j-tommy-berry",
-"trainer_uid": "t-chris-waller",
-"lb": 115.0,
-"claim": null,
-"rating": 107,
-"sex": "F",
-"age": 5,
-"race_uid": "aus-2019-1105-墨爾本盃"
-}
-],
-"source": {
-"article": {
-"url": "",
-"archive_url": ""
-},
-"attachment": {
-"url": "",
-"archive_url": ""
-}
-}
-},
-{
 "uid": "aus-2019-1105-御殿錦標",
 "names": {
 "original": null,
@@ -86417,6 +88552,377 @@
 },
 "attachment": {
 "url": "",
+"archive_url": ""
+}
+}
+},
+{
+"uid": "aus-2019-墨爾本盃",
+"names": {
+"original": null,
+"en": null,
+"hk": "2/11/2019 墨爾本盃",
+"sc": "2/11/2019 墨尔本杯",
+"own": null,
+"alias": [],
+"variants": []
+},
+"announce_date": "2019-11-02",
+"race_date": "2019-11-05",
+"race_time": null,
+"session": "海外賽事第一組 第三場",
+"grade": null,
+"grade_cn": null,
+"venue": "澳洲費明頓馬場",
+"venue_country": "澳洲",
+"course": "澳洲費明頓馬場",
+"distance": "3200 米",
+"surface": "草地",
+"entries": [
+{
+"no": 1,
+"draw": 5,
+"gear": "XB",
+"horse_uid": "gb-cross-counter",
+"jockey_uid": "j-william-buick",
+"trainer_uid": "t-charlie-appleby",
+"lb": 127.0,
+"claim": null,
+"rating": 118,
+"sex": "G",
+"age": 5,
+"race_uid": "aus-2019-墨爾本盃"
+},
+{
+"no": 2,
+"draw": 2,
+"gear": "B",
+"horse_uid": "jp-mer-de-glace",
+"jockey_uid": "j-damian-lane",
+"trainer_uid": "t-hisashi-shimizu",
+"lb": 123.0,
+"claim": null,
+"rating": 117,
+"sex": "M",
+"age": 5,
+"race_uid": "aus-2019-墨爾本盃"
+},
+{
+"no": 3,
+"draw": 1,
+"gear": null,
+"horse_uid": "ire-master-of-reality",
+"jockey_uid": "j-frankie-dettori",
+"trainer_uid": "t-joseph-o-brien",
+"lb": 122.0,
+"claim": null,
+"rating": 118,
+"sex": "G",
+"age": 5,
+"race_uid": "aus-2019-墨爾本盃"
+},
+{
+"no": 4,
+"draw": 13,
+"gear": "XB/TT1",
+"horse_uid": "gb-mirage-dancer",
+"jockey_uid": "j-ben-melham",
+"trainer_uid": "t-t-busuttin-n-young",
+"lb": 122.0,
+"claim": null,
+"rating": 115,
+"sex": "M",
+"age": 6,
+"race_uid": "aus-2019-墨爾本盃"
+},
+{
+"no": 5,
+"draw": 14,
+"gear": "XB1/TT",
+"horse_uid": "ire-southern-france",
+"jockey_uid": "j-mark-zahra",
+"trainer_uid": "t-ciaron-maher-david-eustace",
+"lb": 122.0,
+"claim": null,
+"rating": 113,
+"sex": "M",
+"age": 5,
+"race_uid": "aus-2019-墨爾本盃"
+},
+{
+"no": 6,
+"draw": 11,
+"gear": "CP/XB",
+"horse_uid": "ire-hunting-horn",
+"jockey_uid": "j-seamie-heffernan",
+"trainer_uid": "t-aidan-o-brien",
+"lb": 121.0,
+"claim": null,
+"rating": 115,
+"sex": "M",
+"age": 5,
+"race_uid": "aus-2019-墨爾本盃"
+},
+{
+"no": 7,
+"draw": 22,
+"gear": "XB1/TT1",
+"horse_uid": "ire-latrobe",
+"jockey_uid": "j-james-mcdonald",
+"trainer_uid": "t-joseph-o-brien",
+"lb": 121.0,
+"claim": null,
+"rating": 112,
+"sex": "M",
+"age": 5,
+"race_uid": "aus-2019-墨爾本盃"
+},
+{
+"no": 8,
+"draw": 6,
+"gear": "XB/H",
+"horse_uid": "gb-mustajeer",
+"jockey_uid": "j-damien-oliver",
+"trainer_uid": "t-kris-lees",
+"lb": 121.0,
+"claim": null,
+"rating": 114,
+"sex": "G",
+"age": 7,
+"race_uid": "aus-2019-墨爾本盃"
+},
+{
+"no": 9,
+"draw": 12,
+"gear": "XB2/TT2",
+"horse_uid": "ire-rostropovich",
+"jockey_uid": "j-dwayne-dunn",
+"trainer_uid": "t-david-b-hayes-t-dabernig",
+"lb": 121.0,
+"claim": null,
+"rating": 111,
+"sex": "G",
+"age": 5,
+"race_uid": "aus-2019-墨爾本盃"
+},
+{
+"no": 10,
+"draw": 19,
+"gear": "CP/XB/TT1",
+"horse_uid": "ire-twilight-payment",
+"jockey_uid": "j-hugh-bowman",
+"trainer_uid": "t-joseph-o-brien",
+"lb": 121.0,
+"claim": null,
+"rating": 113,
+"sex": "G",
+"age": 7,
+"race_uid": "aus-2019-墨爾本盃"
+},
+{
+"no": 11,
+"draw": 4,
+"gear": null,
+"horse_uid": "gb-finche",
+"jockey_uid": "j-kerrin-mcevoy",
+"trainer_uid": "t-chris-waller",
+"lb": 119.0,
+"claim": null,
+"rating": 113,
+"sex": "G",
+"age": 6,
+"race_uid": "aus-2019-墨爾本盃"
+},
+{
+"no": 12,
+"draw": 8,
+"gear": "XB",
+"horse_uid": "gb-prince-of-arran",
+"jockey_uid": "j-michael-walker",
+"trainer_uid": "t-charlie-fellowes",
+"lb": 119.0,
+"claim": null,
+"rating": 113,
+"sex": "G",
+"age": 7,
+"race_uid": "aus-2019-墨爾本盃"
+},
+{
+"no": 13,
+"draw": 3,
+"gear": null,
+"horse_uid": "ire-raymond-tusk",
+"jockey_uid": "j-jamie-spencer",
+"trainer_uid": "t-richard-hannon",
+"lb": 119.0,
+"claim": null,
+"rating": 113,
+"sex": "M",
+"age": 5,
+"race_uid": "aus-2019-墨爾本盃"
+},
+{
+"no": 14,
+"draw": 15,
+"gear": "XB/TT",
+"horse_uid": "ire-downdraft",
+"jockey_uid": "j-john-allen",
+"trainer_uid": "t-joseph-o-brien",
+"lb": 118.0,
+"claim": null,
+"rating": 111,
+"sex": "M",
+"age": 5,
+"race_uid": "aus-2019-墨爾本盃"
+},
+{
+"no": 15,
+"draw": 24,
+"gear": "XB",
+"horse_uid": "ire-magic-wand",
+"jockey_uid": "j-ryan-moore",
+"trainer_uid": "t-aidan-o-brien",
+"lb": 118.0,
+"claim": null,
+"rating": 114,
+"sex": "F",
+"age": 5,
+"race_uid": "aus-2019-墨爾本盃"
+},
+{
+"no": 16,
+"draw": 23,
+"gear": "B",
+"horse_uid": "fr-neufbosc",
+"jockey_uid": "j-luke-nolen",
+"trainer_uid": "t-david-b-hayes-t-dabernig",
+"lb": 118.0,
+"claim": null,
+"rating": 106,
+"sex": "G",
+"age": 5,
+"race_uid": "aus-2019-墨爾本盃"
+},
+{
+"no": 17,
+"draw": 10,
+"gear": null,
+"horse_uid": "ger-sound",
+"jockey_uid": "j-james-winks",
+"trainer_uid": "t-michael-moroney",
+"lb": 118.0,
+"claim": null,
+"rating": 107,
+"sex": "M",
+"age": 7,
+"race_uid": "aus-2019-墨爾本盃"
+},
+{
+"no": 18,
+"draw": 20,
+"gear": null,
+"horse_uid": "nz-surprise-baby",
+"jockey_uid": "j-jordan-childs",
+"trainer_uid": "t-paul-preusker",
+"lb": 118.0,
+"claim": null,
+"rating": 111,
+"sex": "G",
+"age": 5,
+"race_uid": "aus-2019-墨爾本盃"
+},
+{
+"no": 19,
+"draw": 7,
+"gear": "CP/XB",
+"horse_uid": "ire-constantinople",
+"jockey_uid": "j-joao-moreira",
+"trainer_uid": "t-david-b-hayes-t-dabernig",
+"lb": 116.0,
+"claim": null,
+"rating": 114,
+"sex": "M",
+"age": 4,
+"race_uid": "aus-2019-墨爾本盃"
+},
+{
+"no": 20,
+"draw": 17,
+"gear": "B1",
+"horse_uid": "us-il-paradiso",
+"jockey_uid": "j-wayne-lordan",
+"trainer_uid": "t-aidan-o-brien",
+"lb": 116.0,
+"claim": null,
+"rating": 111,
+"sex": "M",
+"age": 4,
+"race_uid": "aus-2019-墨爾本盃"
+},
+{
+"no": 21,
+"draw": 16,
+"gear": null,
+"horse_uid": "ire-steel-prince",
+"jockey_uid": "j-brett-prebble",
+"trainer_uid": "t-anthony-freedman",
+"lb": 116.0,
+"claim": null,
+"rating": 108,
+"sex": "G",
+"age": 6,
+"race_uid": "aus-2019-墨爾本盃"
+},
+{
+"no": 22,
+"draw": 18,
+"gear": null,
+"horse_uid": "nz-the-chosen-one",
+"jockey_uid": "j-tim-clark",
+"trainer_uid": "t-murray-baker-andrew-forsman",
+"lb": 115.0,
+"claim": null,
+"rating": 111,
+"sex": "M",
+"age": 4,
+"race_uid": "aus-2019-墨爾本盃"
+},
+{
+"no": 23,
+"draw": 21,
+"gear": null,
+"horse_uid": "au-vow-and-declare",
+"jockey_uid": "j-craig-williams",
+"trainer_uid": "t-danny-o-brien",
+"lb": 115.0,
+"claim": null,
+"rating": 113,
+"sex": "G",
+"age": 4,
+"race_uid": "aus-2019-墨爾本盃"
+},
+{
+"no": 24,
+"draw": 9,
+"gear": "TT",
+"horse_uid": "au-youngstar",
+"jockey_uid": "j-tommy-berry",
+"trainer_uid": "t-chris-waller",
+"lb": 115.0,
+"claim": null,
+"rating": 107,
+"sex": "F",
+"age": 5,
+"race_uid": "aus-2019-墨爾本盃"
+}
+],
+"source": {
+"article": {
+"url": "https://racingnews.hkjc.com/chinese/2019/11/02/%e5%a2%a8%e7%88%be%e6%9c%ac%e7%9b%83-%e5%ae%a3%e4%bd%88%e5%87%ba%e8%b3%bd%e9%a6%ac%e5%8c%b9%e5%90%8d%e5%96%ae/",
+"archive_url": ""
+},
+"attachment": {
+"url": "https://corporate.hkjc.com/image/201911/20191102_LM_MelDayDeclaredRunnersC.doc",
 "archive_url": ""
 }
 }
@@ -91182,12 +93688,12 @@
 }
 },
 {
-"uid": "gb-2019-0623-亞歷珊卓皇后錦標",
+"uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesqueen-alexandra-stakes",
 "names": {
 "original": null,
 "en": null,
-"hk": "亞歷珊卓皇后錦標",
-"sc": "亚历珊卓皇后锦标",
+"hk": "Diamond Jubilee Stakes Day simulcast racesQueen Alexandra Stakes",
+"sc": "Diamond Jubilee Stakes Day simulcast racesQueen Alexandra Stakes",
 "own": null,
 "alias": [],
 "variants": []
@@ -91199,7 +93705,7 @@
 "grade": null,
 "grade_cn": null,
 "venue": "英國雅士谷馬場",
-"venue_country": "英国",
+"venue_country": "日本",
 "course": "英國雅士谷馬場",
 "distance": "4330 米",
 "surface": "草地",
@@ -91216,7 +93722,7 @@
 "rating": 104,
 "sex": "G",
 "age": 10,
-"race_uid": "gb-2019-0623-亞歷珊卓皇后錦標"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesqueen-alexandra-stakes"
 },
 {
 "no": 2,
@@ -91230,7 +93736,7 @@
 "rating": 97,
 "sex": "G",
 "age": 4,
-"race_uid": "gb-2019-0623-亞歷珊卓皇后錦標"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesqueen-alexandra-stakes"
 },
 {
 "no": 3,
@@ -91244,7 +93750,7 @@
 "rating": null,
 "sex": "G",
 "age": 8,
-"race_uid": "gb-2019-0623-亞歷珊卓皇后錦標"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesqueen-alexandra-stakes"
 },
 {
 "no": 4,
@@ -91258,7 +93764,7 @@
 "rating": 91,
 "sex": "G",
 "age": 7,
-"race_uid": "gb-2019-0623-亞歷珊卓皇后錦標"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesqueen-alexandra-stakes"
 },
 {
 "no": 5,
@@ -91272,7 +93778,7 @@
 "rating": 105,
 "sex": "G",
 "age": 6,
-"race_uid": "gb-2019-0623-亞歷珊卓皇后錦標"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesqueen-alexandra-stakes"
 },
 {
 "no": 6,
@@ -91286,7 +93792,7 @@
 "rating": 89,
 "sex": "G",
 "age": 8,
-"race_uid": "gb-2019-0623-亞歷珊卓皇后錦標"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesqueen-alexandra-stakes"
 },
 {
 "no": 7,
@@ -91300,7 +93806,7 @@
 "rating": 93,
 "sex": "G",
 "age": 5,
-"race_uid": "gb-2019-0623-亞歷珊卓皇后錦標"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesqueen-alexandra-stakes"
 },
 {
 "no": 8,
@@ -91314,7 +93820,7 @@
 "rating": 82,
 "sex": "G",
 "age": 8,
-"race_uid": "gb-2019-0623-亞歷珊卓皇后錦標"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesqueen-alexandra-stakes"
 },
 {
 "no": 9,
@@ -91328,7 +93834,7 @@
 "rating": 110,
 "sex": "G",
 "age": 9,
-"race_uid": "gb-2019-0623-亞歷珊卓皇后錦標"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesqueen-alexandra-stakes"
 },
 {
 "no": 10,
@@ -91342,7 +93848,7 @@
 "rating": 89,
 "sex": "G",
 "age": 7,
-"race_uid": "gb-2019-0623-亞歷珊卓皇后錦標"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesqueen-alexandra-stakes"
 },
 {
 "no": 11,
@@ -91356,7 +93862,7 @@
 "rating": 100,
 "sex": "G",
 "age": 7,
-"race_uid": "gb-2019-0623-亞歷珊卓皇后錦標"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesqueen-alexandra-stakes"
 },
 {
 "no": 12,
@@ -91370,7 +93876,7 @@
 "rating": null,
 "sex": "G",
 "age": 8,
-"race_uid": "gb-2019-0623-亞歷珊卓皇后錦標"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesqueen-alexandra-stakes"
 },
 {
 "no": 13,
@@ -91384,7 +93890,7 @@
 "rating": 104,
 "sex": "M",
 "age": 4,
-"race_uid": "gb-2019-0623-亞歷珊卓皇后錦標"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesqueen-alexandra-stakes"
 }
 ],
 "source": {
@@ -91399,12 +93905,12 @@
 }
 },
 {
-"uid": "gb-2019-0623-屈敬咸錦標-讓賽",
+"uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceswokingham-stakes-handicap",
 "names": {
 "original": null,
 "en": null,
-"hk": "屈敬咸錦標 (讓賽)",
-"sc": "屈敬咸锦标 (让赛)",
+"hk": "Diamond Jubilee Stakes Day simulcast racesWokingham Stakes (Handicap)",
+"sc": "Diamond Jubilee Stakes Day simulcast racesWokingham Stakes (Handicap)",
 "own": null,
 "alias": [],
 "variants": []
@@ -91413,10 +93919,10 @@
 "race_date": "2019-06-23",
 "race_time": null,
 "session": "海外賽事第二組 第五場",
-"grade": "Handicap",
-"grade_cn": "讓賽",
+"grade": null,
+"grade_cn": null,
 "venue": "英國雅士谷馬場",
-"venue_country": "英国",
+"venue_country": "日本",
 "course": "英國雅士谷馬場",
 "distance": "1200 米",
 "surface": "草地",
@@ -91433,7 +93939,7 @@
 "rating": 108,
 "sex": "G",
 "age": 5,
-"race_uid": "gb-2019-0623-屈敬咸錦標-讓賽"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceswokingham-stakes-handicap"
 },
 {
 "no": 2,
@@ -91447,7 +93953,7 @@
 "rating": 108,
 "sex": "M",
 "age": 4,
-"race_uid": "gb-2019-0623-屈敬咸錦標-讓賽"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceswokingham-stakes-handicap"
 },
 {
 "no": 3,
@@ -91461,7 +93967,7 @@
 "rating": 107,
 "sex": "G",
 "age": 5,
-"race_uid": "gb-2019-0623-屈敬咸錦標-讓賽"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceswokingham-stakes-handicap"
 },
 {
 "no": 4,
@@ -91475,7 +93981,7 @@
 "rating": 107,
 "sex": "G",
 "age": 6,
-"race_uid": "gb-2019-0623-屈敬咸錦標-讓賽"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceswokingham-stakes-handicap"
 },
 {
 "no": 5,
@@ -91489,7 +93995,7 @@
 "rating": 106,
 "sex": "G",
 "age": 4,
-"race_uid": "gb-2019-0623-屈敬咸錦標-讓賽"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceswokingham-stakes-handicap"
 },
 {
 "no": 6,
@@ -91503,7 +94009,7 @@
 "rating": 105,
 "sex": "G",
 "age": 6,
-"race_uid": "gb-2019-0623-屈敬咸錦標-讓賽"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceswokingham-stakes-handicap"
 },
 {
 "no": 7,
@@ -91517,7 +94023,7 @@
 "rating": 104,
 "sex": "G",
 "age": 7,
-"race_uid": "gb-2019-0623-屈敬咸錦標-讓賽"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceswokingham-stakes-handicap"
 },
 {
 "no": 8,
@@ -91531,7 +94037,7 @@
 "rating": 104,
 "sex": "M",
 "age": 4,
-"race_uid": "gb-2019-0623-屈敬咸錦標-讓賽"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceswokingham-stakes-handicap"
 },
 {
 "no": 9,
@@ -91545,7 +94051,7 @@
 "rating": 104,
 "sex": "G",
 "age": 4,
-"race_uid": "gb-2019-0623-屈敬咸錦標-讓賽"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceswokingham-stakes-handicap"
 },
 {
 "no": 10,
@@ -91559,7 +94065,7 @@
 "rating": 103,
 "sex": "G",
 "age": 4,
-"race_uid": "gb-2019-0623-屈敬咸錦標-讓賽"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceswokingham-stakes-handicap"
 },
 {
 "no": 11,
@@ -91573,7 +94079,7 @@
 "rating": 103,
 "sex": "G",
 "age": 6,
-"race_uid": "gb-2019-0623-屈敬咸錦標-讓賽"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceswokingham-stakes-handicap"
 },
 {
 "no": 12,
@@ -91587,7 +94093,7 @@
 "rating": 103,
 "sex": "G",
 "age": 5,
-"race_uid": "gb-2019-0623-屈敬咸錦標-讓賽"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceswokingham-stakes-handicap"
 },
 {
 "no": 13,
@@ -91601,7 +94107,7 @@
 "rating": 103,
 "sex": "G",
 "age": 8,
-"race_uid": "gb-2019-0623-屈敬咸錦標-讓賽"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceswokingham-stakes-handicap"
 },
 {
 "no": 14,
@@ -91615,7 +94121,7 @@
 "rating": 102,
 "sex": "G",
 "age": 7,
-"race_uid": "gb-2019-0623-屈敬咸錦標-讓賽"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceswokingham-stakes-handicap"
 },
 {
 "no": 15,
@@ -91629,7 +94135,7 @@
 "rating": 100,
 "sex": "G",
 "age": 4,
-"race_uid": "gb-2019-0623-屈敬咸錦標-讓賽"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceswokingham-stakes-handicap"
 },
 {
 "no": 16,
@@ -91643,7 +94149,7 @@
 "rating": 105,
 "sex": "G",
 "age": 8,
-"race_uid": "gb-2019-0623-屈敬咸錦標-讓賽"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceswokingham-stakes-handicap"
 },
 {
 "no": 17,
@@ -91657,7 +94163,7 @@
 "rating": 101,
 "sex": "G",
 "age": 5,
-"race_uid": "gb-2019-0623-屈敬咸錦標-讓賽"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceswokingham-stakes-handicap"
 },
 {
 "no": 18,
@@ -91671,7 +94177,7 @@
 "rating": 101,
 "sex": "F",
 "age": 4,
-"race_uid": "gb-2019-0623-屈敬咸錦標-讓賽"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceswokingham-stakes-handicap"
 },
 {
 "no": 19,
@@ -91685,7 +94191,7 @@
 "rating": 100,
 "sex": "F",
 "age": 4,
-"race_uid": "gb-2019-0623-屈敬咸錦標-讓賽"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceswokingham-stakes-handicap"
 },
 {
 "no": 20,
@@ -91699,7 +94205,7 @@
 "rating": 100,
 "sex": "G",
 "age": 4,
-"race_uid": "gb-2019-0623-屈敬咸錦標-讓賽"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceswokingham-stakes-handicap"
 },
 {
 "no": 21,
@@ -91713,7 +94219,7 @@
 "rating": 100,
 "sex": "G",
 "age": 4,
-"race_uid": "gb-2019-0623-屈敬咸錦標-讓賽"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceswokingham-stakes-handicap"
 },
 {
 "no": 22,
@@ -91727,7 +94233,7 @@
 "rating": 100,
 "sex": "G",
 "age": 7,
-"race_uid": "gb-2019-0623-屈敬咸錦標-讓賽"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceswokingham-stakes-handicap"
 },
 {
 "no": 23,
@@ -91741,7 +94247,7 @@
 "rating": 100,
 "sex": "G",
 "age": 5,
-"race_uid": "gb-2019-0623-屈敬咸錦標-讓賽"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceswokingham-stakes-handicap"
 },
 {
 "no": 24,
@@ -91755,7 +94261,7 @@
 "rating": 99,
 "sex": "G",
 "age": 6,
-"race_uid": "gb-2019-0623-屈敬咸錦標-讓賽"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceswokingham-stakes-handicap"
 },
 {
 "no": 25,
@@ -91769,7 +94275,7 @@
 "rating": 98,
 "sex": "G",
 "age": 4,
-"race_uid": "gb-2019-0623-屈敬咸錦標-讓賽"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceswokingham-stakes-handicap"
 },
 {
 "no": 26,
@@ -91783,7 +94289,7 @@
 "rating": 100,
 "sex": "G",
 "age": 9,
-"race_uid": "gb-2019-0623-屈敬咸錦標-讓賽"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceswokingham-stakes-handicap"
 },
 {
 "no": 27,
@@ -91797,7 +94303,7 @@
 "rating": 95,
 "sex": "M",
 "age": 4,
-"race_uid": "gb-2019-0623-屈敬咸錦標-讓賽"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceswokingham-stakes-handicap"
 },
 {
 "no": 28,
@@ -91811,7 +94317,7 @@
 "rating": 104,
 "sex": "M",
 "age": 3,
-"race_uid": "gb-2019-0623-屈敬咸錦標-讓賽"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceswokingham-stakes-handicap"
 },
 {
 "no": 29,
@@ -91825,7 +94331,7 @@
 "rating": 95,
 "sex": "G",
 "age": 10,
-"race_uid": "gb-2019-0623-屈敬咸錦標-讓賽"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceswokingham-stakes-handicap"
 },
 {
 "no": 30,
@@ -91839,7 +94345,7 @@
 "rating": 101,
 "sex": "F",
 "age": 3,
-"race_uid": "gb-2019-0623-屈敬咸錦標-讓賽"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceswokingham-stakes-handicap"
 },
 {
 "no": 31,
@@ -91853,441 +94359,7 @@
 "rating": 95,
 "sex": "G",
 "age": 5,
-"race_uid": "gb-2019-0623-屈敬咸錦標-讓賽"
-}
-],
-"source": {
-"article": {
-"url": "",
-"archive_url": ""
-},
-"attachment": {
-"url": "",
-"archive_url": ""
-}
-}
-},
-{
-"uid": "gb-2019-0622-卓斯咸錦標-表列賽",
-"names": {
-"original": null,
-"en": null,
-"hk": "卓斯咸錦標 (表列賽)",
-"sc": "卓斯咸锦标 (表列赛)",
-"own": null,
-"alias": [],
-"variants": []
-},
-"announce_date": "2019-06-21",
-"race_date": "2019-06-22",
-"race_time": null,
-"session": "海外賽事第二組 第一場",
-"grade": "Listed",
-"grade_cn": "表列賽",
-"venue": "英國雅士谷馬場",
-"venue_country": "英国",
-"course": "英國雅士谷馬場",
-"distance": "1400 米",
-"surface": "草地",
-"entries": [
-{
-"no": 1,
-"draw": 12,
-"gear": null,
-"horse_uid": "us-ardenlee-star",
-"jockey_uid": "j-tony-hamilton",
-"trainer_uid": "t-richard-fahey",
-"lb": 129.0,
-"claim": null,
-"rating": null,
-"sex": "M",
-"age": 2,
-"race_uid": "gb-2019-0622-卓斯咸錦標-表列賽"
-},
-{
-"no": 2,
-"draw": 17,
-"gear": null,
-"horse_uid": "gb-clay-regazzoni",
-"jockey_uid": "j-daniel-tudhope",
-"trainer_uid": "t-keith-dalgleish",
-"lb": 129.0,
-"claim": null,
-"rating": null,
-"sex": "M",
-"age": 2,
-"race_uid": "gb-2019-0622-卓斯咸錦標-表列賽"
-},
-{
-"no": 3,
-"draw": 4,
-"gear": null,
-"horse_uid": "ire-dark-kris",
-"jockey_uid": "j-shane-kelly",
-"trainer_uid": "t-richard-hughes",
-"lb": 129.0,
-"claim": null,
-"rating": null,
-"sex": "M",
-"age": 2,
-"race_uid": "gb-2019-0622-卓斯咸錦標-表列賽"
-},
-{
-"no": 4,
-"draw": 11,
-"gear": null,
-"horse_uid": "ire-dramatic-sands",
-"jockey_uid": "j-edward-greatrex",
-"trainer_uid": "t-archie-watson",
-"lb": 129.0,
-"claim": null,
-"rating": null,
-"sex": "M",
-"age": 2,
-"race_uid": "gb-2019-0622-卓斯咸錦標-表列賽"
-},
-{
-"no": 5,
-"draw": 14,
-"gear": null,
-"horse_uid": "ire-harpocrates",
-"jockey_uid": "j-donnacha-o-brien",
-"trainer_uid": "t-aidan-o-brien",
-"lb": 129.0,
-"claim": null,
-"rating": null,
-"sex": "M",
-"age": 2,
-"race_uid": "gb-2019-0622-卓斯咸錦標-表列賽"
-},
-{
-"no": 6,
-"draw": 1,
-"gear": null,
-"horse_uid": "gb-heaven-forfend",
-"jockey_uid": "j-oisin-murphy",
-"trainer_uid": "t-sir-michael-stoute",
-"lb": 129.0,
-"claim": null,
-"rating": null,
-"sex": "M",
-"age": 2,
-"race_uid": "gb-2019-0622-卓斯咸錦標-表列賽"
-},
-{
-"no": 7,
-"draw": 10,
-"gear": null,
-"horse_uid": "ire-highland-chief",
-"jockey_uid": "j-raul-da-silva",
-"trainer_uid": "t-paul-cole",
-"lb": 129.0,
-"claim": null,
-"rating": null,
-"sex": "M",
-"age": 2,
-"race_uid": "gb-2019-0622-卓斯咸錦標-表列賽"
-},
-{
-"no": 8,
-"draw": 15,
-"gear": "B",
-"horse_uid": "us-joker-on-jack",
-"jockey_uid": "j-tyler-gaffalione",
-"trainer_uid": "t-wesley-ward",
-"lb": 129.0,
-"claim": null,
-"rating": null,
-"sex": "M",
-"age": 2,
-"race_uid": "gb-2019-0622-卓斯咸錦標-表列賽"
-},
-{
-"no": 9,
-"draw": 13,
-"gear": null,
-"horse_uid": "ire-lope-y-fernandez",
-"jockey_uid": "j-ryan-moore",
-"trainer_uid": "t-aidan-o-brien",
-"lb": 129.0,
-"claim": null,
-"rating": null,
-"sex": "M",
-"age": 2,
-"race_uid": "gb-2019-0622-卓斯咸錦標-表列賽"
-},
-{
-"no": 10,
-"draw": 3,
-"gear": null,
-"horse_uid": "ire-mohican-heights",
-"jockey_uid": "j-jamie-spencer",
-"trainer_uid": "t-david-simcock",
-"lb": 129.0,
-"claim": null,
-"rating": null,
-"sex": "M",
-"age": 2,
-"race_uid": "gb-2019-0622-卓斯咸錦標-表列賽"
-},
-{
-"no": 11,
-"draw": 9,
-"gear": null,
-"horse_uid": "gb-montanari",
-"jockey_uid": "j-david-probert",
-"trainer_uid": "t-andrew-balding",
-"lb": 129.0,
-"claim": null,
-"rating": null,
-"sex": "M",
-"age": 2,
-"race_uid": "gb-2019-0622-卓斯咸錦標-表列賽"
-},
-{
-"no": 12,
-"draw": 7,
-"gear": null,
-"horse_uid": "ire-pinatubo",
-"jockey_uid": "j-james-doyle",
-"trainer_uid": "t-charlie-appleby",
-"lb": 129.0,
-"claim": null,
-"rating": null,
-"sex": "M",
-"age": 2,
-"race_uid": "gb-2019-0622-卓斯咸錦標-表列賽"
-},
-{
-"no": 13,
-"draw": 5,
-"gear": null,
-"horse_uid": "fr-sun-power",
-"jockey_uid": "j-silvestre-de-sousa",
-"trainer_uid": "t-richard-hannon",
-"lb": 129.0,
-"claim": null,
-"rating": null,
-"sex": "M",
-"age": 2,
-"race_uid": "gb-2019-0622-卓斯咸錦標-表列賽"
-},
-{
-"no": 14,
-"draw": 6,
-"gear": null,
-"horse_uid": "us-united-front",
-"jockey_uid": "j-wayne-lordan",
-"trainer_uid": "t-aidan-o-brien",
-"lb": 129.0,
-"claim": null,
-"rating": null,
-"sex": "M",
-"age": 2,
-"race_uid": "gb-2019-0622-卓斯咸錦標-表列賽"
-},
-{
-"no": 15,
-"draw": 16,
-"gear": null,
-"horse_uid": "ire-year-of-the-tiger",
-"jockey_uid": "j-seamie-heffernan",
-"trainer_uid": "t-aidan-o-brien",
-"lb": 129.0,
-"claim": null,
-"rating": null,
-"sex": "M",
-"age": 2,
-"race_uid": "gb-2019-0622-卓斯咸錦標-表列賽"
-},
-{
-"no": 16,
-"draw": 2,
-"gear": null,
-"horse_uid": "ire-rose-of-kildare",
-"jockey_uid": "j-frankie-dettori",
-"trainer_uid": "t-mark-johnston",
-"lb": 124.0,
-"claim": null,
-"rating": null,
-"sex": "F",
-"age": 2,
-"race_uid": "gb-2019-0622-卓斯咸錦標-表列賽"
-},
-{
-"no": 17,
-"draw": 8,
-"gear": null,
-"horse_uid": "gb-zmile",
-"jockey_uid": "j-james-mcdonald",
-"trainer_uid": "t-michael-bell",
-"lb": 124.0,
-"claim": null,
-"rating": null,
-"sex": "F",
-"age": 2,
-"race_uid": "gb-2019-0622-卓斯咸錦標-表列賽"
-}
-],
-"source": {
-"article": {
-"url": "",
-"archive_url": ""
-},
-"attachment": {
-"url": "",
-"archive_url": ""
-}
-}
-},
-{
-"uid": "gb-2019-0622-夏域錦標",
-"names": {
-"original": null,
-"en": null,
-"hk": "夏域錦標",
-"sc": "夏域锦标",
-"own": null,
-"alias": [],
-"variants": []
-},
-"announce_date": "2019-06-21",
-"race_date": "2019-06-22",
-"race_time": null,
-"session": "海外賽事第二組 第三場",
-"grade": "G2",
-"grade_cn": "二級賽",
-"venue": "英國雅士谷馬場",
-"venue_country": "英国",
-"course": "英國雅士谷馬場",
-"distance": "2392 米",
-"surface": "草地",
-"entries": [
-{
-"no": 1,
-"draw": 2,
-"gear": null,
-"horse_uid": "ire-communique",
-"jockey_uid": "j-franny-norton",
-"trainer_uid": "t-mark-johnston",
-"lb": 127.0,
-"claim": null,
-"rating": 112,
-"sex": "M",
-"age": 4,
-"race_uid": "gb-2019-0622-夏域錦標"
-},
-{
-"no": 2,
-"draw": 7,
-"gear": null,
-"horse_uid": "ire-defoe",
-"jockey_uid": "j-andrea-atzeni",
-"trainer_uid": "t-roger-varian",
-"lb": 127.0,
-"claim": null,
-"rating": 117,
-"sex": "G",
-"age": 5,
-"race_uid": "gb-2019-0622-夏域錦標"
-},
-{
-"no": 3,
-"draw": 5,
-"gear": null,
-"horse_uid": "ire-masar",
-"jockey_uid": "j-james-doyle",
-"trainer_uid": "t-charlie-appleby",
-"lb": 127.0,
-"claim": null,
-"rating": 121,
-"sex": "M",
-"age": 4,
-"race_uid": "gb-2019-0622-夏域錦標"
-},
-{
-"no": 4,
-"draw": 9,
-"gear": null,
-"horse_uid": "gb-mirage-dancer",
-"jockey_uid": "j-pat-dobbs",
-"trainer_uid": "t-sir-michael-stoute",
-"lb": 127.0,
-"claim": null,
-"rating": 116,
-"sex": "M",
-"age": 5,
-"race_uid": "gb-2019-0622-夏域錦標"
-},
-{
-"no": 5,
-"draw": 8,
-"gear": null,
-"horse_uid": "fr-morando",
-"jockey_uid": "j-silvestre-de-sousa",
-"trainer_uid": "t-andrew-balding",
-"lb": 127.0,
-"claim": null,
-"rating": 117,
-"sex": "G",
-"age": 6,
-"race_uid": "gb-2019-0622-夏域錦標"
-},
-{
-"no": 6,
-"draw": 3,
-"gear": "TT",
-"horse_uid": "gb-nagano-gold",
-"jockey_uid": "j-christophe-soumillon",
-"trainer_uid": "t-vaclav-luka",
-"lb": 127.0,
-"claim": null,
-"rating": 105,
-"sex": "M",
-"age": 5,
-"race_uid": "gb-2019-0622-夏域錦標"
-},
-{
-"no": 7,
-"draw": 6,
-"gear": null,
-"horse_uid": "ire-salouen",
-"jockey_uid": "j-oisin-murphy",
-"trainer_uid": "t-sylvester-kirk",
-"lb": 127.0,
-"claim": null,
-"rating": 116,
-"sex": "M",
-"age": 5,
-"race_uid": "gb-2019-0622-夏域錦標"
-},
-{
-"no": 8,
-"draw": 1,
-"gear": null,
-"horse_uid": "ire-southern-france",
-"jockey_uid": "j-ryan-moore",
-"trainer_uid": "t-aidan-o-brien",
-"lb": 127.0,
-"claim": null,
-"rating": 114,
-"sex": "M",
-"age": 4,
-"race_uid": "gb-2019-0622-夏域錦標"
-},
-{
-"no": 9,
-"draw": 4,
-"gear": null,
-"horse_uid": "gb-lah-ti-dar",
-"jockey_uid": "j-frankie-dettori",
-"trainer_uid": "t-john-gosden",
-"lb": 124.0,
-"claim": null,
-"rating": 113,
-"sex": "F",
-"age": 4,
-"race_uid": "gb-2019-0622-夏域錦標"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceswokingham-stakes-handicap"
 }
 ],
 "source": {
@@ -93072,12 +95144,12 @@
 }
 },
 {
-"uid": "gb-2019-0622-澤西錦標",
+"uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceschesham-stakes-listed",
 "names": {
 "original": null,
 "en": null,
-"hk": "澤西錦標",
-"sc": "泽西锦标",
+"hk": "Diamond Jubilee Stakes Day simulcast racesChesham Stakes (Listed)",
+"sc": "Diamond Jubilee Stakes Day simulcast racesChesham Stakes (Listed)",
 "own": null,
 "alias": [],
 "variants": []
@@ -93085,266 +95157,252 @@
 "announce_date": "2019-06-21",
 "race_date": "2019-06-22",
 "race_time": null,
-"session": "海外賽事第二組 第二場",
-"grade": "G3",
-"grade_cn": "三級賽",
+"session": "海外賽事第二組 第一場",
+"grade": null,
+"grade_cn": null,
 "venue": "英國雅士谷馬場",
-"venue_country": "英国",
+"venue_country": "日本",
 "course": "英國雅士谷馬場",
 "distance": "1400 米",
 "surface": "草地",
 "entries": [
 {
 "no": 1,
-"draw": 6,
+"draw": 12,
 "gear": null,
-"horse_uid": "ire-air-hair-lair",
-"jockey_uid": "j-kieren-fox",
-"trainer_uid": "t-sheena-west",
-"lb": 127.0,
+"horse_uid": "us-ardenlee-star",
+"jockey_uid": "j-tony-hamilton",
+"trainer_uid": "t-richard-fahey",
+"lb": 129.0,
 "claim": null,
-"rating": 62,
-"sex": "G",
-"age": 3,
-"race_uid": "gb-2019-0622-澤西錦標"
+"rating": null,
+"sex": "M",
+"age": 2,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceschesham-stakes-listed"
 },
 {
 "no": 2,
-"draw": 15,
+"draw": 17,
 "gear": null,
-"horse_uid": "us-bye-bye-hong-kong",
-"jockey_uid": "j-oisin-murphy",
-"trainer_uid": "t-andrew-balding",
-"lb": 127.0,
+"horse_uid": "gb-clay-regazzoni",
+"jockey_uid": "j-daniel-tudhope",
+"trainer_uid": "t-keith-dalgleish",
+"lb": 129.0,
 "claim": null,
-"rating": 110,
+"rating": null,
 "sex": "M",
-"age": 3,
-"race_uid": "gb-2019-0622-澤西錦標"
+"age": 2,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceschesham-stakes-listed"
 },
 {
 "no": 3,
-"draw": 2,
-"gear": "B",
-"horse_uid": "gb-dubai-dominion",
-"jockey_uid": "j-jamie-spencer",
-"trainer_uid": "t-ed-vaughan",
-"lb": 127.0,
+"draw": 4,
+"gear": null,
+"horse_uid": "ire-dark-kris",
+"jockey_uid": "j-shane-kelly",
+"trainer_uid": "t-richard-hughes",
+"lb": 129.0,
 "claim": null,
-"rating": 98,
+"rating": null,
 "sex": "M",
-"age": 3,
-"race_uid": "gb-2019-0622-澤西錦標"
+"age": 2,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceschesham-stakes-listed"
 },
 {
 "no": 4,
-"draw": 9,
-"gear": "TT",
-"horse_uid": "fr-duke-of-hazzard",
-"jockey_uid": "j-christophe-soumillon",
-"trainer_uid": "t-paul-cole",
-"lb": 127.0,
+"draw": 11,
+"gear": null,
+"horse_uid": "ire-dramatic-sands",
+"jockey_uid": "j-edward-greatrex",
+"trainer_uid": "t-archie-watson",
+"lb": 129.0,
 "claim": null,
-"rating": 105,
+"rating": null,
 "sex": "M",
-"age": 3,
-"race_uid": "gb-2019-0622-澤西錦標"
+"age": 2,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceschesham-stakes-listed"
 },
 {
 "no": 5,
-"draw": 1,
+"draw": 14,
 "gear": null,
-"horse_uid": "ire-happy-power",
-"jockey_uid": "j-silvestre-de-sousa",
-"trainer_uid": "t-andrew-balding",
-"lb": 127.0,
+"horse_uid": "ire-harpocrates",
+"jockey_uid": "j-donnacha-o-brien",
+"trainer_uid": "t-aidan-o-brien",
+"lb": 129.0,
 "claim": null,
-"rating": 110,
+"rating": null,
 "sex": "M",
-"age": 3,
-"race_uid": "gb-2019-0622-澤西錦標"
+"age": 2,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceschesham-stakes-listed"
 },
 {
 "no": 6,
-"draw": 5,
+"draw": 1,
 "gear": null,
-"horse_uid": "ire-i-am-superman",
-"jockey_uid": "j-leigh-roche",
-"trainer_uid": "t-michael-o-callaghan",
-"lb": 127.0,
+"horse_uid": "gb-heaven-forfend",
+"jockey_uid": "j-oisin-murphy",
+"trainer_uid": "t-sir-michael-stoute",
+"lb": 129.0,
 "claim": null,
-"rating": 106,
+"rating": null,
 "sex": "M",
-"age": 3,
-"race_uid": "gb-2019-0622-澤西錦標"
+"age": 2,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceschesham-stakes-listed"
 },
 {
 "no": 7,
-"draw": 3,
+"draw": 10,
 "gear": null,
-"horse_uid": "ire-marie-s-diamond",
-"jockey_uid": "j-frankie-dettori",
-"trainer_uid": "t-mark-johnston",
-"lb": 127.0,
+"horse_uid": "ire-highland-chief",
+"jockey_uid": "j-raul-da-silva",
+"trainer_uid": "t-paul-cole",
+"lb": 129.0,
 "claim": null,
-"rating": 104,
+"rating": null,
 "sex": "M",
-"age": 3,
-"race_uid": "gb-2019-0622-澤西錦標"
+"age": 2,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceschesham-stakes-listed"
 },
 {
 "no": 8,
-"draw": 12,
-"gear": null,
-"horse_uid": "gb-masaru",
-"jockey_uid": "j-pat-dobbs",
-"trainer_uid": "t-richard-hannon",
-"lb": 127.0,
+"draw": 15,
+"gear": "B",
+"horse_uid": "us-joker-on-jack",
+"jockey_uid": "j-tyler-gaffalione",
+"trainer_uid": "t-wesley-ward",
+"lb": 129.0,
 "claim": null,
-"rating": 97,
+"rating": null,
 "sex": "M",
-"age": 3,
-"race_uid": "gb-2019-0622-澤西錦標"
+"age": 2,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceschesham-stakes-listed"
 },
 {
 "no": 9,
 "draw": 13,
-"gear": "B",
-"horse_uid": "ire-momkin",
-"jockey_uid": "j-andrea-atzeni",
-"trainer_uid": "t-roger-charlton",
-"lb": 127.0,
+"gear": null,
+"horse_uid": "ire-lope-y-fernandez",
+"jockey_uid": "j-ryan-moore",
+"trainer_uid": "t-aidan-o-brien",
+"lb": 129.0,
 "claim": null,
-"rating": 108,
+"rating": null,
 "sex": "M",
-"age": 3,
-"race_uid": "gb-2019-0622-澤西錦標"
+"age": 2,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceschesham-stakes-listed"
 },
 {
 "no": 10,
-"draw": 18,
+"draw": 3,
 "gear": null,
-"horse_uid": "gb-no-nonsense",
-"jockey_uid": "j-gerald-mosse",
-"trainer_uid": "t-david-elsworth",
-"lb": 127.0,
+"horse_uid": "ire-mohican-heights",
+"jockey_uid": "j-jamie-spencer",
+"trainer_uid": "t-david-simcock",
+"lb": 129.0,
 "claim": null,
-"rating": 102,
+"rating": null,
 "sex": "M",
-"age": 3,
-"race_uid": "gb-2019-0622-澤西錦標"
+"age": 2,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceschesham-stakes-listed"
 },
 {
 "no": 11,
-"draw": 14,
-"gear": "CP",
-"horse_uid": "us-on-a-session",
-"jockey_uid": "j-wayne-lordan",
-"trainer_uid": "t-aidan-fogarty",
-"lb": 127.0,
+"draw": 9,
+"gear": null,
+"horse_uid": "gb-montanari",
+"jockey_uid": "j-david-probert",
+"trainer_uid": "t-andrew-balding",
+"lb": 129.0,
 "claim": null,
-"rating": 94,
+"rating": null,
 "sex": "M",
-"age": 3,
-"race_uid": "gb-2019-0622-澤西錦標"
+"age": 2,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceschesham-stakes-listed"
 },
 {
 "no": 12,
-"draw": 10,
+"draw": 7,
 "gear": null,
-"horse_uid": "us-so-perfect",
-"jockey_uid": "j-ryan-moore",
-"trainer_uid": "t-aidan-o-brien",
-"lb": 127.0,
+"horse_uid": "ire-pinatubo",
+"jockey_uid": "j-james-doyle",
+"trainer_uid": "t-charlie-appleby",
+"lb": 129.0,
 "claim": null,
-"rating": 108,
-"sex": "F",
-"age": 3,
-"race_uid": "gb-2019-0622-澤西錦標"
+"rating": null,
+"sex": "M",
+"age": 2,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceschesham-stakes-listed"
 },
 {
 "no": 13,
-"draw": 7,
+"draw": 5,
 "gear": null,
-"horse_uid": "ire-space-blues",
-"jockey_uid": "j-james-doyle",
-"trainer_uid": "t-charlie-appleby",
-"lb": 127.0,
+"horse_uid": "fr-sun-power",
+"jockey_uid": "j-silvestre-de-sousa",
+"trainer_uid": "t-richard-hannon",
+"lb": 129.0,
 "claim": null,
-"rating": 109,
+"rating": null,
 "sex": "M",
-"age": 3,
-"race_uid": "gb-2019-0622-澤西錦標"
+"age": 2,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceschesham-stakes-listed"
 },
 {
 "no": 14,
-"draw": 8,
+"draw": 6,
 "gear": null,
-"horse_uid": "gb-space-traveller",
-"jockey_uid": "j-daniel-tudhope",
-"trainer_uid": "t-richard-fahey",
-"lb": 127.0,
+"horse_uid": "us-united-front",
+"jockey_uid": "j-wayne-lordan",
+"trainer_uid": "t-aidan-o-brien",
+"lb": 129.0,
 "claim": null,
-"rating": 101,
+"rating": null,
 "sex": "M",
-"age": 3,
-"race_uid": "gb-2019-0622-澤西錦標"
+"age": 2,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceschesham-stakes-listed"
 },
 {
 "no": 15,
-"draw": 11,
+"draw": 16,
 "gear": null,
-"horse_uid": "gb-urban-icon",
-"jockey_uid": "j-tom-marquand",
-"trainer_uid": "t-richard-hannon",
-"lb": 127.0,
+"horse_uid": "ire-year-of-the-tiger",
+"jockey_uid": "j-seamie-heffernan",
+"trainer_uid": "t-aidan-o-brien",
+"lb": 129.0,
 "claim": null,
-"rating": 107,
+"rating": null,
 "sex": "M",
-"age": 3,
-"race_uid": "gb-2019-0622-澤西錦標"
+"age": 2,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceschesham-stakes-listed"
 },
 {
 "no": 16,
-"draw": 16,
+"draw": 2,
 "gear": null,
-"horse_uid": "us-western-frontier",
-"jockey_uid": "j-donnacha-o-brien",
-"trainer_uid": "t-aidan-o-brien",
-"lb": 127.0,
+"horse_uid": "ire-rose-of-kildare",
+"jockey_uid": "j-frankie-dettori",
+"trainer_uid": "t-mark-johnston",
+"lb": 124.0,
 "claim": null,
-"rating": 96,
-"sex": "M",
-"age": 3,
-"race_uid": "gb-2019-0622-澤西錦標"
+"rating": null,
+"sex": "F",
+"age": 2,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceschesham-stakes-listed"
 },
 {
 "no": 17,
-"draw": 4,
+"draw": 8,
 "gear": null,
-"horse_uid": "ire-angel-s-hideaway",
-"jockey_uid": "j-robert-havlin",
-"trainer_uid": "t-john-gosden",
+"horse_uid": "gb-zmile",
+"jockey_uid": "j-james-mcdonald",
+"trainer_uid": "t-michael-bell",
 "lb": 124.0,
 "claim": null,
-"rating": 109,
+"rating": null,
 "sex": "F",
-"age": 3,
-"race_uid": "gb-2019-0622-澤西錦標"
-},
-{
-"no": 18,
-"draw": 17,
-"gear": null,
-"horse_uid": "ire-fire-fly",
-"jockey_uid": "j-seamie-heffernan",
-"trainer_uid": "t-aidan-o-brien",
-"lb": 124.0,
-"claim": null,
-"rating": 101,
-"sex": "F",
-"age": 3,
-"race_uid": "gb-2019-0622-澤西錦標"
+"age": 2,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceschesham-stakes-listed"
 }
 ],
 "source": {
@@ -93359,12 +95417,12 @@
 }
 },
 {
-"uid": "gb-2019-0622-鑽禧錦標",
+"uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesdiamond-jubilee-stakes-group-1",
 "names": {
 "original": null,
 "en": null,
-"hk": "鑽禧錦標",
-"sc": "钻禧锦标",
+"hk": "Diamond Jubilee Stakes Day simulcast racesDiamond Jubilee Stakes (Group 1)",
+"sc": "Diamond Jubilee Stakes Day simulcast racesDiamond Jubilee Stakes (Group 1)",
 "own": null,
 "alias": [],
 "variants": []
@@ -93373,10 +95431,10 @@
 "race_date": "2019-06-22",
 "race_time": null,
 "session": "海外賽事第二組 第四場",
-"grade": "G1",
-"grade_cn": "一級賽",
+"grade": null,
+"grade_cn": null,
 "venue": "英國雅士谷馬場",
-"venue_country": "英国",
+"venue_country": "日本",
 "course": "英國雅士谷馬場",
 "distance": "1200 米",
 "surface": "草地",
@@ -93393,7 +95451,7 @@
 "rating": 124,
 "sex": "M",
 "age": 5,
-"race_uid": "gb-2019-0622-鑽禧錦標"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesdiamond-jubilee-stakes-group-1"
 },
 {
 "no": 2,
@@ -93407,7 +95465,7 @@
 "rating": 115,
 "sex": "M",
 "age": 5,
-"race_uid": "gb-2019-0622-鑽禧錦標"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesdiamond-jubilee-stakes-group-1"
 },
 {
 "no": 3,
@@ -93421,7 +95479,7 @@
 "rating": 114,
 "sex": "M",
 "age": 5,
-"race_uid": "gb-2019-0622-鑽禧錦標"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesdiamond-jubilee-stakes-group-1"
 },
 {
 "no": 4,
@@ -93435,7 +95493,7 @@
 "rating": 110,
 "sex": "M",
 "age": 6,
-"race_uid": "gb-2019-0622-鑽禧錦標"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesdiamond-jubilee-stakes-group-1"
 },
 {
 "no": 5,
@@ -93449,7 +95507,7 @@
 "rating": 111,
 "sex": "M",
 "age": 5,
-"race_uid": "gb-2019-0622-鑽禧錦標"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesdiamond-jubilee-stakes-group-1"
 },
 {
 "no": 6,
@@ -93463,7 +95521,7 @@
 "rating": 109,
 "sex": "M",
 "age": 4,
-"race_uid": "gb-2019-0622-鑽禧錦標"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesdiamond-jubilee-stakes-group-1"
 },
 {
 "no": 7,
@@ -93477,7 +95535,7 @@
 "rating": 113,
 "sex": "G",
 "age": 7,
-"race_uid": "gb-2019-0622-鑽禧錦標"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesdiamond-jubilee-stakes-group-1"
 },
 {
 "no": 8,
@@ -93491,7 +95549,7 @@
 "rating": 115,
 "sex": "M",
 "age": 4,
-"race_uid": "gb-2019-0622-鑽禧錦標"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesdiamond-jubilee-stakes-group-1"
 },
 {
 "no": 9,
@@ -93505,7 +95563,7 @@
 "rating": 111,
 "sex": "M",
 "age": 6,
-"race_uid": "gb-2019-0622-鑽禧錦標"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesdiamond-jubilee-stakes-group-1"
 },
 {
 "no": 10,
@@ -93519,7 +95577,7 @@
 "rating": 110,
 "sex": "M",
 "age": 7,
-"race_uid": "gb-2019-0622-鑽禧錦標"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesdiamond-jubilee-stakes-group-1"
 },
 {
 "no": 11,
@@ -93533,7 +95591,7 @@
 "rating": 114,
 "sex": "M",
 "age": 5,
-"race_uid": "gb-2019-0622-鑽禧錦標"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesdiamond-jubilee-stakes-group-1"
 },
 {
 "no": 12,
@@ -93547,7 +95605,7 @@
 "rating": 111,
 "sex": "G",
 "age": 7,
-"race_uid": "gb-2019-0622-鑽禧錦標"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesdiamond-jubilee-stakes-group-1"
 },
 {
 "no": 13,
@@ -93561,7 +95619,7 @@
 "rating": 109,
 "sex": "G",
 "age": 6,
-"race_uid": "gb-2019-0622-鑽禧錦標"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesdiamond-jubilee-stakes-group-1"
 },
 {
 "no": 14,
@@ -93575,7 +95633,7 @@
 "rating": 117,
 "sex": "M",
 "age": 4,
-"race_uid": "gb-2019-0622-鑽禧錦標"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesdiamond-jubilee-stakes-group-1"
 },
 {
 "no": 15,
@@ -93589,7 +95647,7 @@
 "rating": 111,
 "sex": "M",
 "age": 4,
-"race_uid": "gb-2019-0622-鑽禧錦標"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesdiamond-jubilee-stakes-group-1"
 },
 {
 "no": 16,
@@ -93603,7 +95661,7 @@
 "rating": 117,
 "sex": "G",
 "age": 7,
-"race_uid": "gb-2019-0622-鑽禧錦標"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesdiamond-jubilee-stakes-group-1"
 },
 {
 "no": 17,
@@ -93617,7 +95675,7 @@
 "rating": 114,
 "sex": "M",
 "age": 4,
-"race_uid": "gb-2019-0622-鑽禧錦標"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesdiamond-jubilee-stakes-group-1"
 },
 {
 "no": 18,
@@ -93631,7 +95689,455 @@
 "rating": 109,
 "sex": "M",
 "age": 4,
-"race_uid": "gb-2019-0622-鑽禧錦標"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesdiamond-jubilee-stakes-group-1"
+}
+],
+"source": {
+"article": {
+"url": "",
+"archive_url": ""
+},
+"attachment": {
+"url": "",
+"archive_url": ""
+}
+}
+},
+{
+"uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceshardwicke-stakes-group-2",
+"names": {
+"original": null,
+"en": null,
+"hk": "Diamond Jubilee Stakes Day simulcast racesHardwicke Stakes (Group 2)",
+"sc": "Diamond Jubilee Stakes Day simulcast racesHardwicke Stakes (Group 2)",
+"own": null,
+"alias": [],
+"variants": []
+},
+"announce_date": "2019-06-21",
+"race_date": "2019-06-22",
+"race_time": null,
+"session": "海外賽事第二組 第三場",
+"grade": null,
+"grade_cn": null,
+"venue": "英國雅士谷馬場",
+"venue_country": "日本",
+"course": "英國雅士谷馬場",
+"distance": "2392 米",
+"surface": "草地",
+"entries": [
+{
+"no": 1,
+"draw": 2,
+"gear": null,
+"horse_uid": "ire-communique",
+"jockey_uid": "j-franny-norton",
+"trainer_uid": "t-mark-johnston",
+"lb": 127.0,
+"claim": null,
+"rating": 112,
+"sex": "M",
+"age": 4,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceshardwicke-stakes-group-2"
+},
+{
+"no": 2,
+"draw": 7,
+"gear": null,
+"horse_uid": "ire-defoe",
+"jockey_uid": "j-andrea-atzeni",
+"trainer_uid": "t-roger-varian",
+"lb": 127.0,
+"claim": null,
+"rating": 117,
+"sex": "G",
+"age": 5,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceshardwicke-stakes-group-2"
+},
+{
+"no": 3,
+"draw": 5,
+"gear": null,
+"horse_uid": "ire-masar",
+"jockey_uid": "j-james-doyle",
+"trainer_uid": "t-charlie-appleby",
+"lb": 127.0,
+"claim": null,
+"rating": 121,
+"sex": "M",
+"age": 4,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceshardwicke-stakes-group-2"
+},
+{
+"no": 4,
+"draw": 9,
+"gear": null,
+"horse_uid": "gb-mirage-dancer",
+"jockey_uid": "j-pat-dobbs",
+"trainer_uid": "t-sir-michael-stoute",
+"lb": 127.0,
+"claim": null,
+"rating": 116,
+"sex": "M",
+"age": 5,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceshardwicke-stakes-group-2"
+},
+{
+"no": 5,
+"draw": 8,
+"gear": null,
+"horse_uid": "fr-morando",
+"jockey_uid": "j-silvestre-de-sousa",
+"trainer_uid": "t-andrew-balding",
+"lb": 127.0,
+"claim": null,
+"rating": 117,
+"sex": "G",
+"age": 6,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceshardwicke-stakes-group-2"
+},
+{
+"no": 6,
+"draw": 3,
+"gear": "TT",
+"horse_uid": "gb-nagano-gold",
+"jockey_uid": "j-christophe-soumillon",
+"trainer_uid": "t-vaclav-luka",
+"lb": 127.0,
+"claim": null,
+"rating": 105,
+"sex": "M",
+"age": 5,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceshardwicke-stakes-group-2"
+},
+{
+"no": 7,
+"draw": 6,
+"gear": null,
+"horse_uid": "ire-salouen",
+"jockey_uid": "j-oisin-murphy",
+"trainer_uid": "t-sylvester-kirk",
+"lb": 127.0,
+"claim": null,
+"rating": 116,
+"sex": "M",
+"age": 5,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceshardwicke-stakes-group-2"
+},
+{
+"no": 8,
+"draw": 1,
+"gear": null,
+"horse_uid": "ire-southern-france",
+"jockey_uid": "j-ryan-moore",
+"trainer_uid": "t-aidan-o-brien",
+"lb": 127.0,
+"claim": null,
+"rating": 114,
+"sex": "M",
+"age": 4,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceshardwicke-stakes-group-2"
+},
+{
+"no": 9,
+"draw": 4,
+"gear": null,
+"horse_uid": "gb-lah-ti-dar",
+"jockey_uid": "j-frankie-dettori",
+"trainer_uid": "t-john-gosden",
+"lb": 124.0,
+"claim": null,
+"rating": 113,
+"sex": "F",
+"age": 4,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceshardwicke-stakes-group-2"
+}
+],
+"source": {
+"article": {
+"url": "",
+"archive_url": ""
+},
+"attachment": {
+"url": "",
+"archive_url": ""
+}
+}
+},
+{
+"uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesjersey-stakes-group-3",
+"names": {
+"original": null,
+"en": null,
+"hk": "Diamond Jubilee Stakes Day simulcast racesJersey Stakes (Group 3)",
+"sc": "Diamond Jubilee Stakes Day simulcast racesJersey Stakes (Group 3)",
+"own": null,
+"alias": [],
+"variants": []
+},
+"announce_date": "2019-06-21",
+"race_date": "2019-06-22",
+"race_time": null,
+"session": "海外賽事第二組 第二場",
+"grade": null,
+"grade_cn": null,
+"venue": "英國雅士谷馬場",
+"venue_country": "日本",
+"course": "英國雅士谷馬場",
+"distance": "1400 米",
+"surface": "草地",
+"entries": [
+{
+"no": 1,
+"draw": 6,
+"gear": null,
+"horse_uid": "ire-air-hair-lair",
+"jockey_uid": "j-kieren-fox",
+"trainer_uid": "t-sheena-west",
+"lb": 127.0,
+"claim": null,
+"rating": 62,
+"sex": "G",
+"age": 3,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesjersey-stakes-group-3"
+},
+{
+"no": 2,
+"draw": 15,
+"gear": null,
+"horse_uid": "us-bye-bye-hong-kong",
+"jockey_uid": "j-oisin-murphy",
+"trainer_uid": "t-andrew-balding",
+"lb": 127.0,
+"claim": null,
+"rating": 110,
+"sex": "M",
+"age": 3,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesjersey-stakes-group-3"
+},
+{
+"no": 3,
+"draw": 2,
+"gear": "B",
+"horse_uid": "gb-dubai-dominion",
+"jockey_uid": "j-jamie-spencer",
+"trainer_uid": "t-ed-vaughan",
+"lb": 127.0,
+"claim": null,
+"rating": 98,
+"sex": "M",
+"age": 3,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesjersey-stakes-group-3"
+},
+{
+"no": 4,
+"draw": 9,
+"gear": "TT",
+"horse_uid": "fr-duke-of-hazzard",
+"jockey_uid": "j-christophe-soumillon",
+"trainer_uid": "t-paul-cole",
+"lb": 127.0,
+"claim": null,
+"rating": 105,
+"sex": "M",
+"age": 3,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesjersey-stakes-group-3"
+},
+{
+"no": 5,
+"draw": 1,
+"gear": null,
+"horse_uid": "ire-happy-power",
+"jockey_uid": "j-silvestre-de-sousa",
+"trainer_uid": "t-andrew-balding",
+"lb": 127.0,
+"claim": null,
+"rating": 110,
+"sex": "M",
+"age": 3,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesjersey-stakes-group-3"
+},
+{
+"no": 6,
+"draw": 5,
+"gear": null,
+"horse_uid": "ire-i-am-superman",
+"jockey_uid": "j-leigh-roche",
+"trainer_uid": "t-michael-o-callaghan",
+"lb": 127.0,
+"claim": null,
+"rating": 106,
+"sex": "M",
+"age": 3,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesjersey-stakes-group-3"
+},
+{
+"no": 7,
+"draw": 3,
+"gear": null,
+"horse_uid": "ire-marie-s-diamond",
+"jockey_uid": "j-frankie-dettori",
+"trainer_uid": "t-mark-johnston",
+"lb": 127.0,
+"claim": null,
+"rating": 104,
+"sex": "M",
+"age": 3,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesjersey-stakes-group-3"
+},
+{
+"no": 8,
+"draw": 12,
+"gear": null,
+"horse_uid": "gb-masaru",
+"jockey_uid": "j-pat-dobbs",
+"trainer_uid": "t-richard-hannon",
+"lb": 127.0,
+"claim": null,
+"rating": 97,
+"sex": "M",
+"age": 3,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesjersey-stakes-group-3"
+},
+{
+"no": 9,
+"draw": 13,
+"gear": "B",
+"horse_uid": "ire-momkin",
+"jockey_uid": "j-andrea-atzeni",
+"trainer_uid": "t-roger-charlton",
+"lb": 127.0,
+"claim": null,
+"rating": 108,
+"sex": "M",
+"age": 3,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesjersey-stakes-group-3"
+},
+{
+"no": 10,
+"draw": 18,
+"gear": null,
+"horse_uid": "gb-no-nonsense",
+"jockey_uid": "j-gerald-mosse",
+"trainer_uid": "t-david-elsworth",
+"lb": 127.0,
+"claim": null,
+"rating": 102,
+"sex": "M",
+"age": 3,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesjersey-stakes-group-3"
+},
+{
+"no": 11,
+"draw": 14,
+"gear": "CP",
+"horse_uid": "us-on-a-session",
+"jockey_uid": "j-wayne-lordan",
+"trainer_uid": "t-aidan-fogarty",
+"lb": 127.0,
+"claim": null,
+"rating": 94,
+"sex": "M",
+"age": 3,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesjersey-stakes-group-3"
+},
+{
+"no": 12,
+"draw": 10,
+"gear": null,
+"horse_uid": "us-so-perfect",
+"jockey_uid": "j-ryan-moore",
+"trainer_uid": "t-aidan-o-brien",
+"lb": 127.0,
+"claim": null,
+"rating": 108,
+"sex": "F",
+"age": 3,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesjersey-stakes-group-3"
+},
+{
+"no": 13,
+"draw": 7,
+"gear": null,
+"horse_uid": "ire-space-blues",
+"jockey_uid": "j-james-doyle",
+"trainer_uid": "t-charlie-appleby",
+"lb": 127.0,
+"claim": null,
+"rating": 109,
+"sex": "M",
+"age": 3,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesjersey-stakes-group-3"
+},
+{
+"no": 14,
+"draw": 8,
+"gear": null,
+"horse_uid": "gb-space-traveller",
+"jockey_uid": "j-daniel-tudhope",
+"trainer_uid": "t-richard-fahey",
+"lb": 127.0,
+"claim": null,
+"rating": 101,
+"sex": "M",
+"age": 3,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesjersey-stakes-group-3"
+},
+{
+"no": 15,
+"draw": 11,
+"gear": null,
+"horse_uid": "gb-urban-icon",
+"jockey_uid": "j-tom-marquand",
+"trainer_uid": "t-richard-hannon",
+"lb": 127.0,
+"claim": null,
+"rating": 107,
+"sex": "M",
+"age": 3,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesjersey-stakes-group-3"
+},
+{
+"no": 16,
+"draw": 16,
+"gear": null,
+"horse_uid": "us-western-frontier",
+"jockey_uid": "j-donnacha-o-brien",
+"trainer_uid": "t-aidan-o-brien",
+"lb": 127.0,
+"claim": null,
+"rating": 96,
+"sex": "M",
+"age": 3,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesjersey-stakes-group-3"
+},
+{
+"no": 17,
+"draw": 4,
+"gear": null,
+"horse_uid": "ire-angel-s-hideaway",
+"jockey_uid": "j-robert-havlin",
+"trainer_uid": "t-john-gosden",
+"lb": 124.0,
+"claim": null,
+"rating": 109,
+"sex": "F",
+"age": 3,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesjersey-stakes-group-3"
+},
+{
+"no": 18,
+"draw": 17,
+"gear": null,
+"horse_uid": "ire-fire-fly",
+"jockey_uid": "j-seamie-heffernan",
+"trainer_uid": "t-aidan-o-brien",
+"lb": 124.0,
+"claim": null,
+"rating": 101,
+"sex": "F",
+"age": 3,
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-racesjersey-stakes-group-3"
 }
 ],
 "source": {
@@ -99722,7 +102228,7 @@
 "gear": null,
 "horse_uid": "fr-siyarafina",
 "jockey_uid": "j-christophe-soumillon",
-"trainer_uid": "t-alain-de-royer-dupre",
+"trainer_uid": "t-a-de-royer-dupre",
 "lb": 126.0,
 "claim": null,
 "rating": 109,
@@ -104524,7 +107030,7 @@
 "gear": null,
 "horse_uid": "fr-jizellita",
 "jockey_uid": "j-mickael-berto",
-"trainer_uid": "t-alain-de-royer-dupre",
+"trainer_uid": "t-a-de-royer-dupre",
 "lb": 130.0,
 "claim": null,
 "rating": 85,
@@ -104622,7 +107128,7 @@
 "gear": null,
 "horse_uid": "fr-shendeliya",
 "jockey_uid": "j-stephane-pasquier",
-"trainer_uid": "t-alain-de-royer-dupre",
+"trainer_uid": "t-a-de-royer-dupre",
 "lb": 122.0,
 "claim": null,
 "rating": 77,
@@ -106344,167 +108850,6 @@
 }
 },
 {
-"uid": "jra-2019-0413-女皇伊利沙伯錦標",
-"names": {
-"original": null,
-"en": null,
-"hk": "女皇伊利沙伯錦標",
-"sc": "女皇伊利沙伯锦标",
-"own": null,
-"alias": [],
-"variants": []
-},
-"announce_date": "2019-04-12",
-"race_date": "2019-04-13",
-"race_time": "13:05",
-"session": "海外賽事第一組 第四場",
-"grade": "G1",
-"grade_cn": "一級賽",
-"venue": "澳洲蘭域馬場",
-"venue_country": "日本",
-"course": "澳洲蘭域馬場",
-"distance": "2000 米",
-"surface": "草地",
-"entries": [
-{
-"no": 1,
-"draw": 6,
-"gear": "CP2",
-"horse_uid": "au-happy-clapper",
-"jockey_uid": "j-blake-shinn",
-"trainer_uid": "t-patrick-webster",
-"lb": 130.0,
-"claim": null,
-"rating": 123,
-"sex": "G",
-"age": 8,
-"race_uid": "jra-2019-0413-女皇伊利沙伯錦標"
-},
-{
-"no": 2,
-"draw": 4,
-"gear": "XB",
-"horse_uid": "gb-hartnell",
-"jockey_uid": "j-kerrin-mcevoy",
-"trainer_uid": "t-james-cummings",
-"lb": 130.0,
-"claim": null,
-"rating": 121,
-"sex": "G",
-"age": 8,
-"race_uid": "jra-2019-0413-女皇伊利沙伯錦標"
-},
-{
-"no": 3,
-"draw": 8,
-"gear": "B",
-"horse_uid": "gb-harlem",
-"jockey_uid": "j-jamie-kah",
-"trainer_uid": "t-david-b-hayes-t-dabernig",
-"lb": 130.0,
-"claim": null,
-"rating": 116,
-"sex": "G",
-"age": 7,
-"race_uid": "jra-2019-0413-女皇伊利沙伯錦標"
-},
-{
-"no": 4,
-"draw": 3,
-"gear": "XB/H1",
-"horse_uid": "ire-he-s-eminent",
-"jockey_uid": "j-james-mcdonald",
-"trainer_uid": "t-sir-mark-todd",
-"lb": 130.0,
-"claim": null,
-"rating": 114,
-"sex": "M",
-"age": 5,
-"race_uid": "jra-2019-0413-女皇伊利沙伯錦標"
-},
-{
-"no": 5,
-"draw": 1,
-"gear": null,
-"horse_uid": "jp-kluger",
-"jockey_uid": "j-tommy-berry",
-"trainer_uid": "t-tomokazu-takano",
-"lb": 130.0,
-"claim": null,
-"rating": 110,
-"sex": "M",
-"age": 7,
-"race_uid": "jra-2019-0413-女皇伊利沙伯錦標"
-},
-{
-"no": 6,
-"draw": 7,
-"gear": null,
-"horse_uid": "ire-mask-of-time",
-"jockey_uid": "j-sam-clipperton",
-"trainer_uid": "t-ciaron-maher-david-eustace",
-"lb": 130.0,
-"claim": null,
-"rating": 106,
-"sex": "M",
-"age": 5,
-"race_uid": "jra-2019-0413-女皇伊利沙伯錦標"
-},
-{
-"no": 7,
-"draw": 9,
-"gear": null,
-"horse_uid": "au-winx",
-"jockey_uid": "j-hugh-bowman",
-"trainer_uid": "t-chris-waller",
-"lb": 126.0,
-"claim": null,
-"rating": 125,
-"sex": "F",
-"age": 7,
-"race_uid": "jra-2019-0413-女皇伊利沙伯錦標"
-},
-{
-"no": 8,
-"draw": 5,
-"gear": null,
-"horse_uid": "au-danzdanzdance",
-"jockey_uid": "j-opie-bosson",
-"trainer_uid": "t-chris-gibbs-michelle-bradley",
-"lb": 126.0,
-"claim": null,
-"rating": 115,
-"sex": "F",
-"age": 4,
-"race_uid": "jra-2019-0413-女皇伊利沙伯錦標"
-},
-{
-"no": 9,
-"draw": 2,
-"gear": null,
-"horse_uid": "nz-shillelagh",
-"jockey_uid": "j-brenton-avdulla",
-"trainer_uid": "t-chris-waller",
-"lb": 126.0,
-"claim": null,
-"rating": 112,
-"sex": "F",
-"age": 7,
-"race_uid": "jra-2019-0413-女皇伊利沙伯錦標"
-}
-],
-"source": {
-"article": {
-"url": "",
-"archive_url": ""
-},
-"attachment": {
-"url": "",
-"archive_url": ""
-}
-}
-},
-{
 "uid": "jra-2019-0413-悉尼盃",
 "names": {
 "original": null,
@@ -108092,6 +110437,167 @@
 "source": {
 "article": {
 "url": "",
+"archive_url": ""
+},
+"attachment": {
+"url": "",
+"archive_url": ""
+}
+}
+},
+{
+"uid": "jra-2019-女皇伊利沙伯錦標",
+"names": {
+"original": null,
+"en": null,
+"hk": "女皇伊利沙伯錦標",
+"sc": "女皇伊利沙伯锦标",
+"own": null,
+"alias": [],
+"variants": []
+},
+"announce_date": "2019-04-09",
+"race_date": "2019-04-13",
+"race_time": "13:05",
+"session": "海外賽事第一組 第四場",
+"grade": null,
+"grade_cn": null,
+"venue": "澳洲蘭域馬場",
+"venue_country": "日本",
+"course": "澳洲蘭域馬場",
+"distance": "2000 米",
+"surface": "草地",
+"entries": [
+{
+"no": 1,
+"draw": 6,
+"gear": "CP2",
+"horse_uid": "au-happy-clapper",
+"jockey_uid": "j-blake-shinn",
+"trainer_uid": "t-patrick-webster",
+"lb": 130.0,
+"claim": null,
+"rating": 123,
+"sex": "G",
+"age": 8,
+"race_uid": "jra-2019-女皇伊利沙伯錦標"
+},
+{
+"no": 2,
+"draw": 4,
+"gear": "XB",
+"horse_uid": "gb-hartnell",
+"jockey_uid": "j-kerrin-mcevoy",
+"trainer_uid": "t-james-cummings",
+"lb": 130.0,
+"claim": null,
+"rating": 121,
+"sex": "G",
+"age": 8,
+"race_uid": "jra-2019-女皇伊利沙伯錦標"
+},
+{
+"no": 3,
+"draw": 8,
+"gear": "B",
+"horse_uid": "gb-harlem",
+"jockey_uid": "j-jamie-kah",
+"trainer_uid": "t-david-b-hayes-t-dabernig",
+"lb": 130.0,
+"claim": null,
+"rating": 116,
+"sex": "G",
+"age": 7,
+"race_uid": "jra-2019-女皇伊利沙伯錦標"
+},
+{
+"no": 4,
+"draw": 3,
+"gear": "XB/H1",
+"horse_uid": "ire-he-s-eminent",
+"jockey_uid": "j-james-mcdonald",
+"trainer_uid": "t-sir-mark-todd",
+"lb": 130.0,
+"claim": null,
+"rating": 114,
+"sex": "M",
+"age": 5,
+"race_uid": "jra-2019-女皇伊利沙伯錦標"
+},
+{
+"no": 5,
+"draw": 1,
+"gear": null,
+"horse_uid": "jp-kluger",
+"jockey_uid": "j-tommy-berry",
+"trainer_uid": "t-tomokazu-takano",
+"lb": 130.0,
+"claim": null,
+"rating": 110,
+"sex": "M",
+"age": 7,
+"race_uid": "jra-2019-女皇伊利沙伯錦標"
+},
+{
+"no": 6,
+"draw": 7,
+"gear": null,
+"horse_uid": "ire-mask-of-time",
+"jockey_uid": "j-sam-clipperton",
+"trainer_uid": "t-ciaron-maher-david-eustace",
+"lb": 130.0,
+"claim": null,
+"rating": 106,
+"sex": "M",
+"age": 5,
+"race_uid": "jra-2019-女皇伊利沙伯錦標"
+},
+{
+"no": 7,
+"draw": 9,
+"gear": null,
+"horse_uid": "au-winx",
+"jockey_uid": "j-hugh-bowman",
+"trainer_uid": "t-chris-waller",
+"lb": 126.0,
+"claim": null,
+"rating": 125,
+"sex": "F",
+"age": 7,
+"race_uid": "jra-2019-女皇伊利沙伯錦標"
+},
+{
+"no": 8,
+"draw": 5,
+"gear": null,
+"horse_uid": "au-danzdanzdance",
+"jockey_uid": "j-opie-bosson",
+"trainer_uid": "t-chris-gibbs-michelle-bradley",
+"lb": 126.0,
+"claim": null,
+"rating": 115,
+"sex": "F",
+"age": 4,
+"race_uid": "jra-2019-女皇伊利沙伯錦標"
+},
+{
+"no": 9,
+"draw": 2,
+"gear": null,
+"horse_uid": "nz-shillelagh",
+"jockey_uid": "j-brenton-avdulla",
+"trainer_uid": "t-chris-waller",
+"lb": 126.0,
+"claim": null,
+"rating": 112,
+"sex": "F",
+"age": 7,
+"race_uid": "jra-2019-女皇伊利沙伯錦標"
+}
+],
+"source": {
+"article": {
+"url": "https://racingnews.hkjc.com/chinese/2019/04/09/%e5%a5%b3%e7%9a%87%e4%bc%8a%e5%88%a9%e6%b2%99%e4%bc%af%e9%8c%a6%e6%a8%99-%e5%ae%a3%e4%bd%88%e5%87%ba%e8%b3%bd%e9%a6%ac%e5%8c%b9%e5%90%8d%e5%96%ae/",
 "archive_url": ""
 },
 "attachment": {
@@ -113738,2442 +116244,6 @@
 },
 "attachment": {
 "url": "",
-"archive_url": ""
-}
-}
-},
-{
-"uid": "me-2019-0221-杜拜千禧錦標",
-"names": {
-"original": null,
-"en": null,
-"hk": "杜拜千禧錦標",
-"sc": "杜拜千禧锦标",
-"own": null,
-"alias": [],
-"variants": []
-},
-"announce_date": "2019-02-20",
-"race_date": "2019-02-21",
-"race_time": null,
-"session": "海外賽事第一組 第三場",
-"grade": "G3",
-"grade_cn": "三級賽",
-"venue": "阿聯酋美丹馬場",
-"venue_country": "阿联酋",
-"course": "阿聯酋美丹馬場",
-"distance": "2000 米",
-"surface": "草地",
-"entries": [
-{
-"no": 1,
-"draw": 1,
-"gear": null,
-"horse_uid": "gb-muzdawaj",
-"jockey_uid": "j-jim-crowley",
-"trainer_uid": "t-musabbeh-al-mheiri",
-"lb": 126.0,
-"claim": null,
-"rating": 96,
-"sex": "G",
-"age": 6,
-"race_uid": "me-2019-0221-杜拜千禧錦標"
-},
-{
-"no": 2,
-"draw": 2,
-"gear": "V",
-"horse_uid": "ire-racing-history",
-"jockey_uid": "j-christophe-soumillon",
-"trainer_uid": "t-saeed-bin-suroor",
-"lb": 126.0,
-"claim": null,
-"rating": 109,
-"sex": "M",
-"age": 7,
-"race_uid": "me-2019-0221-杜拜千禧錦標"
-},
-{
-"no": 3,
-"draw": 3,
-"gear": "CP",
-"horse_uid": "fr-spotify",
-"jockey_uid": "j-james-doyle",
-"trainer_uid": "t-charlie-appleby",
-"lb": 126.0,
-"claim": null,
-"rating": 108,
-"sex": "M",
-"age": 5,
-"race_uid": "me-2019-0221-杜拜千禧錦標"
-},
-{
-"no": 4,
-"draw": 4,
-"gear": "H",
-"horse_uid": "gb-connect",
-"jockey_uid": "j-connor-beasley",
-"trainer_uid": "t-ahmad-bin-harmash",
-"lb": 125.0,
-"claim": null,
-"rating": 100,
-"sex": "M",
-"age": 4,
-"race_uid": "me-2019-0221-杜拜千禧錦標"
-},
-{
-"no": 5,
-"draw": 5,
-"gear": null,
-"horse_uid": "gb-first-nation",
-"jockey_uid": "j-william-buick",
-"trainer_uid": "t-charlie-appleby",
-"lb": 126.0,
-"claim": null,
-"rating": 109,
-"sex": "G",
-"age": 5,
-"race_uid": "me-2019-0221-杜拜千禧錦標"
-},
-{
-"no": 6,
-"draw": 6,
-"gear": "CP",
-"horse_uid": "gb-oasis-charm",
-"jockey_uid": "j-brett-doyle",
-"trainer_uid": "t-charlie-appleby",
-"lb": 126.0,
-"claim": null,
-"rating": 107,
-"sex": "G",
-"age": 5,
-"race_uid": "me-2019-0221-杜拜千禧錦標"
-},
-{
-"no": 7,
-"draw": 7,
-"gear": "H",
-"horse_uid": "gb-team-talk",
-"jockey_uid": "j-patrick-cosgrave",
-"trainer_uid": "t-saeed-bin-suroor",
-"lb": 126.0,
-"claim": null,
-"rating": 108,
-"sex": "G",
-"age": 6,
-"race_uid": "me-2019-0221-杜拜千禧錦標"
-},
-{
-"no": 8,
-"draw": 8,
-"gear": null,
-"horse_uid": "gb-vintager",
-"jockey_uid": "j-colm-o-donoghue",
-"trainer_uid": "t-charlie-appleby",
-"lb": 125.0,
-"claim": null,
-"rating": 110,
-"sex": "G",
-"age": 4,
-"race_uid": "me-2019-0221-杜拜千禧錦標"
-}
-],
-"source": {
-"article": {
-"url": "",
-"archive_url": ""
-},
-"attachment": {
-"url": "",
-"archive_url": ""
-}
-}
-},
-{
-"uid": "aus-2019-0126-cts一哩賽",
-"names": {
-"original": null,
-"en": null,
-"hk": "CTS一哩賽",
-"sc": "CTS一哩赛",
-"own": null,
-"alias": [],
-"variants": []
-},
-"announce_date": "2019-01-25",
-"race_date": "2019-01-26",
-"race_time": null,
-"session": "海外賽事第一組 第二場",
-"grade": null,
-"grade_cn": null,
-"venue": "南非凱尼沃斯馬場",
-"venue_country": "澳洲",
-"course": "南非凱尼沃斯馬場",
-"distance": "1600 米",
-"surface": "草地",
-"entries": [
-{
-"no": 1,
-"draw": 11,
-"gear": null,
-"horse_uid": "saf-one-world",
-"jockey_uid": "j-anton-marcus",
-"trainer_uid": "t-vaughan-marshall",
-"lb": 132.0,
-"claim": null,
-"rating": 117,
-"sex": "M",
-"age": 3,
-"race_uid": "aus-2019-0126-cts一哩賽"
-},
-{
-"no": 2,
-"draw": 2,
-"gear": "TT",
-"horse_uid": "saf-chimichuri-run",
-"jockey_uid": "j-lyle-hewitson",
-"trainer_uid": "t-sean-tarry",
-"lb": 132.0,
-"claim": null,
-"rating": 116,
-"sex": "M",
-"age": 3,
-"race_uid": "aus-2019-0126-cts一哩賽"
-},
-{
-"no": 3,
-"draw": 9,
-"gear": null,
-"horse_uid": "saf-twist-of-fate",
-"jockey_uid": "j-s-manga-khumalo",
-"trainer_uid": "t-joey-ramsden",
-"lb": 132.0,
-"claim": null,
-"rating": 115,
-"sex": "M",
-"age": 3,
-"race_uid": "aus-2019-0126-cts一哩賽"
-},
-{
-"no": 4,
-"draw": 8,
-"gear": "B",
-"horse_uid": "saf-provocateur",
-"jockey_uid": "j-marthinus-byleveld",
-"trainer_uid": "t-vaughan-marshall",
-"lb": 132.0,
-"claim": null,
-"rating": 91,
-"sex": "G",
-"age": 3,
-"race_uid": "aus-2019-0126-cts一哩賽"
-},
-{
-"no": 5,
-"draw": 10,
-"gear": "TT",
-"horse_uid": "saf-majestic-mozart",
-"jockey_uid": "j-aldo-domeyer",
-"trainer_uid": "t-candice-bass-robinson",
-"lb": 132.0,
-"claim": null,
-"rating": 90,
-"sex": "M",
-"age": 3,
-"race_uid": "aus-2019-0126-cts一哩賽"
-},
-{
-"no": 6,
-"draw": 13,
-"gear": null,
-"horse_uid": "saf-mr-greenlight",
-"jockey_uid": "j-mark-khan",
-"trainer_uid": "t-duncan-howells",
-"lb": 132.0,
-"claim": null,
-"rating": 88,
-"sex": "M",
-"age": 3,
-"race_uid": "aus-2019-0126-cts一哩賽"
-},
-{
-"no": 7,
-"draw": 4,
-"gear": null,
-"horse_uid": "saf-vardy",
-"jockey_uid": "j-craig-zackey",
-"trainer_uid": "t-adam-marcus",
-"lb": 132.0,
-"claim": null,
-"rating": 88,
-"sex": "G",
-"age": 3,
-"race_uid": "aus-2019-0126-cts一哩賽"
-},
-{
-"no": 8,
-"draw": 1,
-"gear": null,
-"horse_uid": "saf-russian-beat",
-"jockey_uid": "j-corne-orffer",
-"trainer_uid": "t-sean-tarry",
-"lb": 132.0,
-"claim": null,
-"rating": 86,
-"sex": "G",
-"age": 3,
-"race_uid": "aus-2019-0126-cts一哩賽"
-},
-{
-"no": 9,
-"draw": 3,
-"gear": null,
-"horse_uid": "saf-nao-faz-mal",
-"jockey_uid": "j-randall-simons",
-"trainer_uid": "t-candice-bass-robinson",
-"lb": 132.0,
-"claim": null,
-"rating": 82,
-"sex": "G",
-"age": 3,
-"race_uid": "aus-2019-0126-cts一哩賽"
-},
-{
-"no": 10,
-"draw": 7,
-"gear": "B",
-"horse_uid": "saf-vikram",
-"jockey_uid": "j-gavin-lerena",
-"trainer_uid": "t-andre-nel",
-"lb": 132.0,
-"claim": null,
-"rating": 82,
-"sex": "G",
-"age": 3,
-"race_uid": "aus-2019-0126-cts一哩賽"
-},
-{
-"no": 11,
-"draw": 12,
-"gear": null,
-"horse_uid": "saf-sherwood-forest",
-"jockey_uid": "j-donovan-dillon",
-"trainer_uid": "t-vaughan-marshall",
-"lb": 132.0,
-"claim": null,
-"rating": 73,
-"sex": "G",
-"age": 3,
-"race_uid": "aus-2019-0126-cts一哩賽"
-},
-{
-"no": 12,
-"draw": 6,
-"gear": null,
-"horse_uid": "saf-silvano-s-pride",
-"jockey_uid": "j-richard-fourie",
-"trainer_uid": "t-justin-snaith",
-"lb": 127.0,
-"claim": null,
-"rating": 106,
-"sex": "F",
-"age": 3,
-"race_uid": "aus-2019-0126-cts一哩賽"
-},
-{
-"no": 13,
-"draw": 5,
-"gear": null,
-"horse_uid": "saf-skye-lane",
-"jockey_uid": "j-greg-cheyne",
-"trainer_uid": "t-dan-katz",
-"lb": 127.0,
-"claim": null,
-"rating": 81,
-"sex": "F",
-"age": 3,
-"race_uid": "aus-2019-0126-cts一哩賽"
-}
-],
-"source": {
-"article": {
-"url": "",
-"archive_url": ""
-},
-"attachment": {
-"url": "",
-"archive_url": ""
-}
-}
-},
-{
-"uid": "aus-2019-0126-cts短途賽",
-"names": {
-"original": null,
-"en": null,
-"hk": "CTS短途賽",
-"sc": "CTS短途赛",
-"own": null,
-"alias": [],
-"variants": []
-},
-"announce_date": "2019-01-25",
-"race_date": "2019-01-26",
-"race_time": null,
-"session": "海外賽事第一組 第一場",
-"grade": null,
-"grade_cn": null,
-"venue": "南非凱尼沃斯馬場",
-"venue_country": "澳洲",
-"course": "南非凱尼沃斯馬場",
-"distance": "1200 米",
-"surface": "草地",
-"entries": [
-{
-"no": 1,
-"draw": 13,
-"gear": null,
-"horse_uid": "saf-cirillo",
-"jockey_uid": "j-anton-marcus",
-"trainer_uid": "t-sean-tarry",
-"lb": 132.0,
-"claim": null,
-"rating": 111,
-"sex": "M",
-"age": 3,
-"race_uid": "aus-2019-0126-cts短途賽"
-},
-{
-"no": 2,
-"draw": 5,
-"gear": "B",
-"horse_uid": "saf-van-halen",
-"jockey_uid": "j-warren-kennedy",
-"trainer_uid": "t-tobie-spies",
-"lb": 132.0,
-"claim": null,
-"rating": 105,
-"sex": "G",
-"age": 3,
-"race_uid": "aus-2019-0126-cts短途賽"
-},
-{
-"no": 3,
-"draw": 6,
-"gear": "TT",
-"horse_uid": "saf-arabian-air",
-"jockey_uid": "j-donovan-dillon",
-"trainer_uid": "t-joey-ramsden",
-"lb": 132.0,
-"claim": null,
-"rating": 96,
-"sex": "G",
-"age": 3,
-"race_uid": "aus-2019-0126-cts短途賽"
-},
-{
-"no": 4,
-"draw": 18,
-"gear": "B1",
-"horse_uid": "saf-sacred-arrow",
-"jockey_uid": "j-aldo-domeyer",
-"trainer_uid": "t-candice-bass-robinson",
-"lb": 132.0,
-"claim": null,
-"rating": 94,
-"sex": "G",
-"age": 3,
-"race_uid": "aus-2019-0126-cts短途賽"
-},
-{
-"no": 5,
-"draw": 15,
-"gear": null,
-"horse_uid": "saf-palace-chapel",
-"jockey_uid": "j-gavin-lerena",
-"trainer_uid": "t-paul-peter",
-"lb": 132.0,
-"claim": null,
-"rating": 93,
-"sex": "M",
-"age": 3,
-"race_uid": "aus-2019-0126-cts短途賽"
-},
-{
-"no": 6,
-"draw": 2,
-"gear": null,
-"horse_uid": "saf-elusive-trader",
-"jockey_uid": "j-bernard-fayd-herbe",
-"trainer_uid": "t-greg-ennion",
-"lb": 132.0,
-"claim": null,
-"rating": 92,
-"sex": "G",
-"age": 3,
-"race_uid": "aus-2019-0126-cts短途賽"
-},
-{
-"no": 7,
-"draw": 4,
-"gear": null,
-"horse_uid": "saf-seventh-sea",
-"jockey_uid": "j-richard-fourie",
-"trainer_uid": "t-justin-snaith",
-"lb": 132.0,
-"claim": null,
-"rating": 92,
-"sex": "G",
-"age": 3,
-"race_uid": "aus-2019-0126-cts短途賽"
-},
-{
-"no": 8,
-"draw": 12,
-"gear": null,
-"horse_uid": "saf-frank-lloyd-wright",
-"jockey_uid": "j-mark-khan",
-"trainer_uid": "t-justin-snaith",
-"lb": 132.0,
-"claim": null,
-"rating": 90,
-"sex": "G",
-"age": 3,
-"race_uid": "aus-2019-0126-cts短途賽"
-},
-{
-"no": 9,
-"draw": 3,
-"gear": null,
-"horse_uid": "saf-mastagambit",
-"jockey_uid": "j-sean-veale",
-"trainer_uid": "t-dennis-drier",
-"lb": 132.0,
-"claim": null,
-"rating": 89,
-"sex": "G",
-"age": 3,
-"race_uid": "aus-2019-0126-cts短途賽"
-},
-{
-"no": 10,
-"draw": 7,
-"gear": "TT",
-"horse_uid": "saf-priceless-ruler",
-"jockey_uid": "j-keagan-de-melo",
-"trainer_uid": "t-dennis-drier",
-"lb": 132.0,
-"claim": null,
-"rating": 88,
-"sex": "G",
-"age": 3,
-"race_uid": "aus-2019-0126-cts短途賽"
-},
-{
-"no": 11,
-"draw": 17,
-"gear": null,
-"horse_uid": "saf-montego-bay",
-"jockey_uid": "j-tbc",
-"trainer_uid": "t-joey-ramsden",
-"lb": 132.0,
-"claim": null,
-"rating": 87,
-"sex": "G",
-"age": 3,
-"race_uid": "aus-2019-0126-cts短途賽"
-},
-{
-"no": 12,
-"draw": 11,
-"gear": "B",
-"horse_uid": "saf-captainofthesea",
-"jockey_uid": "j-craig-zackey",
-"trainer_uid": "t-justin-snaith",
-"lb": 132.0,
-"claim": null,
-"rating": 85,
-"sex": "G",
-"age": 3,
-"race_uid": "aus-2019-0126-cts短途賽"
-},
-{
-"no": 13,
-"draw": 10,
-"gear": "B1",
-"horse_uid": "saf-clipper-captain",
-"jockey_uid": "j-greg-cheyne",
-"trainer_uid": "t-justin-snaith",
-"lb": 132.0,
-"claim": null,
-"rating": 85,
-"sex": "G",
-"age": 3,
-"race_uid": "aus-2019-0126-cts短途賽"
-},
-{
-"no": 14,
-"draw": 8,
-"gear": null,
-"horse_uid": "saf-temple-grafin",
-"jockey_uid": "j-piere-strydom",
-"trainer_uid": "t-glen-kotzen",
-"lb": 127.0,
-"claim": null,
-"rating": 103,
-"sex": "F",
-"age": 3,
-"race_uid": "aus-2019-0126-cts短途賽"
-},
-{
-"no": 15,
-"draw": 20,
-"gear": null,
-"horse_uid": "saf-shamrock-wind",
-"jockey_uid": "j-corne-orffer",
-"trainer_uid": "t-brett-crawford",
-"lb": 127.0,
-"claim": null,
-"rating": 93,
-"sex": "F",
-"age": 3,
-"race_uid": "aus-2019-0126-cts短途賽"
-},
-{
-"no": 16,
-"draw": 9,
-"gear": "TT",
-"horse_uid": "saf-comaneci",
-"jockey_uid": "j-s-manga-khumalo",
-"trainer_uid": "t-joe-soma",
-"lb": 127.0,
-"claim": null,
-"rating": 92,
-"sex": "F",
-"age": 3,
-"race_uid": "aus-2019-0126-cts短途賽"
-},
-{
-"no": 17,
-"draw": 1,
-"gear": null,
-"horse_uid": "saf-celestial-storm",
-"jockey_uid": "j-ryan-munger",
-"trainer_uid": "t-c-j-burger-r-van-reenen",
-"lb": 127.0,
-"claim": null,
-"rating": 87,
-"sex": "F",
-"age": 3,
-"race_uid": "aus-2019-0126-cts短途賽"
-},
-{
-"no": 18,
-"draw": 16,
-"gear": "TT",
-"horse_uid": "saf-dalai-s-promise",
-"jockey_uid": "j-lyle-hewitson",
-"trainer_uid": "t-ashley-fortune",
-"lb": 127.0,
-"claim": null,
-"rating": 86,
-"sex": "F",
-"age": 3,
-"race_uid": "aus-2019-0126-cts短途賽"
-},
-{
-"no": 19,
-"draw": 19,
-"gear": null,
-"horse_uid": "saf-sugerpova",
-"jockey_uid": "j-tbc",
-"trainer_uid": "t-joey-ramsden",
-"lb": 127.0,
-"claim": null,
-"rating": 86,
-"sex": "F",
-"age": 3,
-"race_uid": "aus-2019-0126-cts短途賽"
-},
-{
-"no": 20,
-"draw": 14,
-"gear": null,
-"horse_uid": "saf-varsity-lover",
-"jockey_uid": "j-randall-simons",
-"trainer_uid": "t-candice-bass-robinson",
-"lb": 127.0,
-"claim": null,
-"rating": 86,
-"sex": "F",
-"age": 3,
-"race_uid": "aus-2019-0126-cts短途賽"
-}
-],
-"source": {
-"article": {
-"url": "",
-"archive_url": ""
-},
-"attachment": {
-"url": "",
-"archive_url": ""
-}
-}
-},
-{
-"uid": "aus-2019-0126-大都會錦標",
-"names": {
-"original": null,
-"en": null,
-"hk": "大都會錦標",
-"sc": "大都会锦标",
-"own": null,
-"alias": [],
-"variants": []
-},
-"announce_date": "2019-01-25",
-"race_date": "2019-01-26",
-"race_time": null,
-"session": "海外賽事第一組 第六場",
-"grade": "G1",
-"grade_cn": "一級賽",
-"venue": "南非凱尼沃斯馬場",
-"venue_country": "澳洲",
-"course": "南非凱尼沃斯馬場",
-"distance": "2000 米",
-"surface": "草地",
-"entries": [
-{
-"no": 1,
-"draw": 11,
-"gear": "TT",
-"horse_uid": "saf-legal-eagle",
-"jockey_uid": "j-lyle-hewitson",
-"trainer_uid": "t-sean-tarry",
-"lb": 132.0,
-"claim": null,
-"rating": 118,
-"sex": "G",
-"age": 7,
-"race_uid": "aus-2019-0126-大都會錦標"
-},
-{
-"no": 2,
-"draw": 10,
-"gear": "TT",
-"horse_uid": "saf-head-honcho",
-"jockey_uid": "j-keagan-de-melo",
-"trainer_uid": "t-andre-nel",
-"lb": 132.0,
-"claim": null,
-"rating": 115,
-"sex": "G",
-"age": 5,
-"race_uid": "aus-2019-0126-大都會錦標"
-},
-{
-"no": 3,
-"draw": 8,
-"gear": "B-",
-"horse_uid": "arg-hat-puntano",
-"jockey_uid": "j-donovan-dillon",
-"trainer_uid": "t-joey-ramsden",
-"lb": 132.0,
-"claim": null,
-"rating": 107,
-"sex": "M",
-"age": 5,
-"race_uid": "aus-2019-0126-大都會錦標"
-},
-{
-"no": 4,
-"draw": 4,
-"gear": "B1",
-"horse_uid": "saf-made-to-conquer",
-"jockey_uid": "j-s-manga-khumalo",
-"trainer_uid": "t-justin-snaith",
-"lb": 132.0,
-"claim": null,
-"rating": 110,
-"sex": "G",
-"age": 5,
-"race_uid": "aus-2019-0126-大都會錦標"
-},
-{
-"no": 5,
-"draw": 6,
-"gear": null,
-"horse_uid": "saf-milton",
-"jockey_uid": "j-randall-simons",
-"trainer_uid": "t-bill-prestage",
-"lb": 132.0,
-"claim": null,
-"rating": 108,
-"sex": "G",
-"age": 7,
-"race_uid": "aus-2019-0126-大都會錦標"
-},
-{
-"no": 6,
-"draw": 1,
-"gear": null,
-"horse_uid": "saf-kampala-campari",
-"jockey_uid": "j-aldo-domeyer",
-"trainer_uid": "t-andre-nel",
-"lb": 132.0,
-"claim": null,
-"rating": 112,
-"sex": "G",
-"age": 5,
-"race_uid": "aus-2019-0126-大都會錦標"
-},
-{
-"no": 7,
-"draw": 7,
-"gear": null,
-"horse_uid": "saf-do-it-again",
-"jockey_uid": "j-richard-fourie",
-"trainer_uid": "t-justin-snaith",
-"lb": 131.0,
-"claim": null,
-"rating": 118,
-"sex": "G",
-"age": 4,
-"race_uid": "aus-2019-0126-大都會錦標"
-},
-{
-"no": 8,
-"draw": 12,
-"gear": null,
-"horse_uid": "saf-undercover-agent",
-"jockey_uid": "j-corne-orffer",
-"trainer_uid": "t-brett-crawford",
-"lb": 131.0,
-"claim": null,
-"rating": 117,
-"sex": "M",
-"age": 4,
-"race_uid": "aus-2019-0126-大都會錦標"
-},
-{
-"no": 9,
-"draw": 2,
-"gear": null,
-"horse_uid": "saf-rainbow-bridge",
-"jockey_uid": "j-anton-marcus",
-"trainer_uid": "t-eric-sands",
-"lb": 131.0,
-"claim": null,
-"rating": 113,
-"sex": "G",
-"age": 4,
-"race_uid": "aus-2019-0126-大都會錦標"
-},
-{
-"no": 10,
-"draw": 13,
-"gear": "B",
-"horse_uid": "saf-tap-o-noth",
-"jockey_uid": "j-marthinus-byleveld",
-"trainer_uid": "t-vaughan-marshall",
-"lb": 131.0,
-"claim": null,
-"rating": 113,
-"sex": "M",
-"age": 4,
-"race_uid": "aus-2019-0126-大都會錦標"
-},
-{
-"no": 11,
-"draw": 9,
-"gear": "B",
-"horse_uid": "saf-eyes-wide-open",
-"jockey_uid": "j-gavin-lerena",
-"trainer_uid": "t-glen-kotzen",
-"lb": 131.0,
-"claim": null,
-"rating": 113,
-"sex": "M",
-"age": 4,
-"race_uid": "aus-2019-0126-大都會錦標"
-},
-{
-"no": 12,
-"draw": 3,
-"gear": null,
-"horse_uid": "saf-doublemint",
-"jockey_uid": "j-piere-strydom",
-"trainer_uid": "t-justin-snaith",
-"lb": 131.0,
-"claim": null,
-"rating": 113,
-"sex": "M",
-"age": 4,
-"race_uid": "aus-2019-0126-大都會錦標"
-},
-{
-"no": 13,
-"draw": 5,
-"gear": null,
-"horse_uid": "au-oh-susanna",
-"jockey_uid": "j-bernard-fayd-herbe",
-"trainer_uid": "t-justin-snaith",
-"lb": 126.0,
-"claim": null,
-"rating": 115,
-"sex": "F",
-"age": 4,
-"race_uid": "aus-2019-0126-大都會錦標"
-}
-],
-"source": {
-"article": {
-"url": "",
-"archive_url": ""
-},
-"attachment": {
-"url": "",
-"archive_url": ""
-}
-}
-},
-{
-"uid": "aus-2019-0126-好望角打吡",
-"names": {
-"original": null,
-"en": null,
-"hk": "好望角打吡",
-"sc": "好望角打吡",
-"own": null,
-"alias": [],
-"variants": []
-},
-"announce_date": "2019-01-25",
-"race_date": "2019-01-26",
-"race_time": null,
-"session": "海外賽事第一組 第四場",
-"grade": "G1",
-"grade_cn": "一級賽",
-"venue": "南非凱尼沃斯馬場",
-"venue_country": "澳洲",
-"course": "南非凱尼沃斯馬場",
-"distance": "2000 米",
-"surface": "草地",
-"entries": [
-{
-"no": 1,
-"draw": 2,
-"gear": null,
-"horse_uid": "saf-thanksgiving",
-"jockey_uid": "j-mark-khan",
-"trainer_uid": "t-duncan-howells",
-"lb": 132.0,
-"claim": null,
-"rating": 105,
-"sex": "M",
-"age": 3,
-"race_uid": "aus-2019-0126-好望角打吡"
-},
-{
-"no": 2,
-"draw": 18,
-"gear": "B-",
-"horse_uid": "saf-charles",
-"jockey_uid": "j-anton-marcus",
-"trainer_uid": "t-brett-crawford",
-"lb": 132.0,
-"claim": null,
-"rating": 103,
-"sex": "M",
-"age": 3,
-"race_uid": "aus-2019-0126-好望角打吡"
-},
-{
-"no": 3,
-"draw": 11,
-"gear": null,
-"horse_uid": "saf-bunker-hunt",
-"jockey_uid": "j-richard-fourie",
-"trainer_uid": "t-justin-snaith",
-"lb": 132.0,
-"claim": null,
-"rating": 102,
-"sex": "G",
-"age": 3,
-"race_uid": "aus-2019-0126-好望角打吡"
-},
-{
-"no": 4,
-"draw": 3,
-"gear": null,
-"horse_uid": "saf-ovation-award",
-"jockey_uid": "j-warren-kennedy",
-"trainer_uid": "t-gareth-van-zyl",
-"lb": 132.0,
-"claim": null,
-"rating": 96,
-"sex": "M",
-"age": 3,
-"race_uid": "aus-2019-0126-好望角打吡"
-},
-{
-"no": 5,
-"draw": null,
-"gear": "B/TT",
-"horse_uid": "saf-roll-of-drums",
-"jockey_uid": null,
-"trainer_uid": null,
-"lb": null,
-"claim": null,
-"rating": null,
-"sex": null,
-"age": null,
-"race_uid": "aus-2019-0126-好望角打吡"
-},
-{
-"no": 6,
-"draw": 15,
-"gear": null,
-"horse_uid": "au-atyaab",
-"jockey_uid": "j-diego-de-gouveia",
-"trainer_uid": "t-mike-de-kock",
-"lb": 132.0,
-"claim": null,
-"rating": 106,
-"sex": "M",
-"age": 3,
-"race_uid": "aus-2019-0126-好望角打吡"
-},
-{
-"no": 7,
-"draw": 6,
-"gear": null,
-"horse_uid": "au-hudoo-magic",
-"jockey_uid": "j-corne-orffer",
-"trainer_uid": "t-brett-crawford",
-"lb": 132.0,
-"claim": null,
-"rating": 100,
-"sex": "M",
-"age": 3,
-"race_uid": "aus-2019-0126-好望角打吡"
-},
-{
-"no": 8,
-"draw": 17,
-"gear": null,
-"horse_uid": "saf-senatla",
-"jockey_uid": "j-greg-cheyne",
-"trainer_uid": "t-brett-crawford",
-"lb": 132.0,
-"claim": null,
-"rating": 97,
-"sex": "M",
-"age": 3,
-"race_uid": "aus-2019-0126-好望角打吡"
-},
-{
-"no": 9,
-"draw": 12,
-"gear": null,
-"horse_uid": "saf-belgarion",
-"jockey_uid": "j-bernard-fayd-herbe",
-"trainer_uid": "t-justin-snaith",
-"lb": 132.0,
-"claim": null,
-"rating": 96,
-"sex": "M",
-"age": 3,
-"race_uid": "aus-2019-0126-好望角打吡"
-},
-{
-"no": 10,
-"draw": 13,
-"gear": null,
-"horse_uid": "saf-herodotus",
-"jockey_uid": "j-keagan-de-melo",
-"trainer_uid": "t-glen-kotzen",
-"lb": 132.0,
-"claim": null,
-"rating": 106,
-"sex": "M",
-"age": 3,
-"race_uid": "aus-2019-0126-好望角打吡"
-},
-{
-"no": 11,
-"draw": 7,
-"gear": null,
-"horse_uid": "saf-perpetual-flame",
-"jockey_uid": "j-gavin-lerena",
-"trainer_uid": "t-nathan-kotzen",
-"lb": 132.0,
-"claim": null,
-"rating": 90,
-"sex": "G",
-"age": 3,
-"race_uid": "aus-2019-0126-好望角打吡"
-},
-{
-"no": 12,
-"draw": 20,
-"gear": null,
-"horse_uid": "saf-sailing-lizard",
-"jockey_uid": "j-randall-simons",
-"trainer_uid": "t-andre-nel",
-"lb": 132.0,
-"claim": null,
-"rating": 96,
-"sex": "G",
-"age": 3,
-"race_uid": "aus-2019-0126-好望角打吡"
-},
-{
-"no": 13,
-"draw": 9,
-"gear": null,
-"horse_uid": "saf-knights-templar",
-"jockey_uid": "j-sean-veale",
-"trainer_uid": "t-justin-snaith",
-"lb": 132.0,
-"claim": null,
-"rating": 94,
-"sex": "M",
-"age": 3,
-"race_uid": "aus-2019-0126-好望角打吡"
-},
-{
-"no": 14,
-"draw": 5,
-"gear": null,
-"horse_uid": "saf-seattle-force",
-"jockey_uid": "j-craig-zackey",
-"trainer_uid": "t-glen-kotzen",
-"lb": 132.0,
-"claim": null,
-"rating": 98,
-"sex": "G",
-"age": 3,
-"race_uid": "aus-2019-0126-好望角打吡"
-},
-{
-"no": 15,
-"draw": 19,
-"gear": null,
-"horse_uid": "saf-line-editor",
-"jockey_uid": "j-marthinus-byleveld",
-"trainer_uid": "t-greg-ennion",
-"lb": 132.0,
-"claim": null,
-"rating": 90,
-"sex": "G",
-"age": 3,
-"race_uid": "aus-2019-0126-好望角打吡"
-},
-{
-"no": 16,
-"draw": 16,
-"gear": null,
-"horse_uid": "saf-lloyd-george",
-"jockey_uid": "j-piere-strydom",
-"trainer_uid": "t-alan-greeff",
-"lb": 132.0,
-"claim": null,
-"rating": 87,
-"sex": "M",
-"age": 3,
-"race_uid": "aus-2019-0126-好望角打吡"
-},
-{
-"no": 17,
-"draw": 8,
-"gear": null,
-"horse_uid": "saf-gun-hill",
-"jockey_uid": "j-ryan-munger",
-"trainer_uid": "t-yvette-bremner",
-"lb": 132.0,
-"claim": null,
-"rating": 82,
-"sex": "G",
-"age": 3,
-"race_uid": "aus-2019-0126-好望角打吡"
-},
-{
-"no": 18,
-"draw": 1,
-"gear": null,
-"horse_uid": "saf-second-request",
-"jockey_uid": "j-lyle-hewitson",
-"trainer_uid": "t-sean-tarry",
-"lb": 127.0,
-"claim": null,
-"rating": 106,
-"sex": "F",
-"age": 3,
-"race_uid": "aus-2019-0126-好望角打吡"
-},
-{
-"no": 19,
-"draw": 14,
-"gear": null,
-"horse_uid": "saf-santa-clara",
-"jockey_uid": "j-aldo-domeyer",
-"trainer_uid": "t-candice-bass-robinson",
-"lb": 127.0,
-"claim": null,
-"rating": 103,
-"sex": "F",
-"age": 3,
-"race_uid": "aus-2019-0126-好望角打吡"
-},
-{
-"no": 20,
-"draw": 4,
-"gear": "B/TT",
-"horse_uid": "saf-helen-s-ideal",
-"jockey_uid": "j-donovan-dillon",
-"trainer_uid": "t-paul-reeves",
-"lb": 127.0,
-"claim": null,
-"rating": 102,
-"sex": "F",
-"age": 3,
-"race_uid": "aus-2019-0126-好望角打吡"
-}
-],
-"source": {
-"article": {
-"url": "",
-"archive_url": ""
-},
-"attachment": {
-"url": "",
-"archive_url": ""
-}
-}
-},
-{
-"uid": "aus-2019-0126-開普長途賽",
-"names": {
-"original": null,
-"en": null,
-"hk": "開普長途賽",
-"sc": "开普长途赛",
-"own": null,
-"alias": [],
-"variants": []
-},
-"announce_date": "2019-01-25",
-"race_date": "2019-01-26",
-"race_time": null,
-"session": "海外賽事第一組 第七場",
-"grade": "G2",
-"grade_cn": "二級賽",
-"venue": "南非凱尼沃斯馬場",
-"venue_country": "澳洲",
-"course": "南非凱尼沃斯馬場",
-"distance": "2800 米",
-"surface": "草地",
-"entries": [
-{
-"no": 1,
-"draw": 1,
-"gear": null,
-"horse_uid": "saf-elusive-silva",
-"jockey_uid": "j-s-manga-khumalo",
-"trainer_uid": "t-justin-snaith",
-"lb": 132.0,
-"claim": null,
-"rating": 111,
-"sex": "G",
-"age": 6,
-"race_uid": "aus-2019-0126-開普長途賽"
-},
-{
-"no": 2,
-"draw": 14,
-"gear": "CP1",
-"horse_uid": "saf-let-it-rain",
-"jockey_uid": "j-greg-cheyne",
-"trainer_uid": "t-dan-katz",
-"lb": 132.0,
-"claim": null,
-"rating": 108,
-"sex": "G",
-"age": 6,
-"race_uid": "aus-2019-0126-開普長途賽"
-},
-{
-"no": 3,
-"draw": 7,
-"gear": null,
-"horse_uid": "au-ovidio",
-"jockey_uid": "j-keagan-de-melo",
-"trainer_uid": "t-justin-snaith",
-"lb": 130.0,
-"claim": null,
-"rating": 106,
-"sex": "G",
-"age": 8,
-"race_uid": "aus-2019-0126-開普長途賽"
-},
-{
-"no": 4,
-"draw": 13,
-"gear": null,
-"horse_uid": "saf-strathdon",
-"jockey_uid": "j-richard-fourie",
-"trainer_uid": "t-justin-snaith",
-"lb": 130.0,
-"claim": null,
-"rating": 108,
-"sex": "G",
-"age": 5,
-"race_uid": "aus-2019-0126-開普長途賽"
-},
-{
-"no": 5,
-"draw": 5,
-"gear": null,
-"horse_uid": "saf-gimme-one-night",
-"jockey_uid": "j-lyle-hewitson",
-"trainer_uid": "t-brett-crawford",
-"lb": 130.0,
-"claim": null,
-"rating": 96,
-"sex": "G",
-"age": 5,
-"race_uid": "aus-2019-0126-開普長途賽"
-},
-{
-"no": 6,
-"draw": 9,
-"gear": "B",
-"horse_uid": "saf-ollivander",
-"jockey_uid": "j-ryan-munger",
-"trainer_uid": "t-candice-bass-robinson",
-"lb": 130.0,
-"claim": null,
-"rating": 95,
-"sex": "G",
-"age": 5,
-"race_uid": "aus-2019-0126-開普長途賽"
-},
-{
-"no": 7,
-"draw": 12,
-"gear": null,
-"horse_uid": "saf-benjan",
-"jockey_uid": "j-aldo-domeyer",
-"trainer_uid": "t-candice-bass-robinson",
-"lb": 130.0,
-"claim": null,
-"rating": 94,
-"sex": "G",
-"age": 6,
-"race_uid": "aus-2019-0126-開普長途賽"
-},
-{
-"no": 8,
-"draw": 4,
-"gear": "B",
-"horse_uid": "saf-woodland-s-forest",
-"jockey_uid": "j-brandon-may",
-"trainer_uid": "t-c-j-burger-r-van-reenen",
-"lb": 130.0,
-"claim": null,
-"rating": 93,
-"sex": "G",
-"age": 5,
-"race_uid": "aus-2019-0126-開普長途賽"
-},
-{
-"no": 9,
-"draw": 11,
-"gear": null,
-"horse_uid": "saf-walter-smoothie",
-"jockey_uid": "j-diego-de-gouveia",
-"trainer_uid": "t-stuart-pettigrew",
-"lb": 127.0,
-"claim": null,
-"rating": 105,
-"sex": "M",
-"age": 4,
-"race_uid": "aus-2019-0126-開普長途賽"
-},
-{
-"no": 10,
-"draw": 2,
-"gear": null,
-"horse_uid": "saf-magnificent-seven",
-"jockey_uid": "j-bernard-fayd-herbe",
-"trainer_uid": "t-justin-snaith",
-"lb": 127.0,
-"claim": null,
-"rating": 102,
-"sex": "G",
-"age": 4,
-"race_uid": "aus-2019-0126-開普長途賽"
-},
-{
-"no": 11,
-"draw": 10,
-"gear": "B",
-"horse_uid": "saf-pacific-chestnut",
-"jockey_uid": "j-craig-zackey",
-"trainer_uid": "t-candice-bass-robinson",
-"lb": 127.0,
-"claim": null,
-"rating": 96,
-"sex": "G",
-"age": 4,
-"race_uid": "aus-2019-0126-開普長途賽"
-},
-{
-"no": 12,
-"draw": 3,
-"gear": "B",
-"horse_uid": "au-ballad-of-the-sea",
-"jockey_uid": "j-randall-simons",
-"trainer_uid": "t-candice-bass-robinson",
-"lb": 127.0,
-"claim": null,
-"rating": 105,
-"sex": "G",
-"age": 4,
-"race_uid": "aus-2019-0126-開普長途賽"
-},
-{
-"no": 13,
-"draw": 6,
-"gear": null,
-"horse_uid": "saf-dynasty-s-blossom",
-"jockey_uid": "j-donovan-dillon",
-"trainer_uid": "t-joey-ramsden",
-"lb": 121.0,
-"claim": null,
-"rating": 102,
-"sex": "F",
-"age": 4,
-"race_uid": "aus-2019-0126-開普長途賽"
-},
-{
-"no": 14,
-"draw": 8,
-"gear": "B",
-"horse_uid": "saf-cedar-man",
-"jockey_uid": "j-warren-kennedy",
-"trainer_uid": "t-greg-ennion",
-"lb": 112.0,
-"claim": null,
-"rating": 89,
-"sex": "G",
-"age": 3,
-"race_uid": "aus-2019-0126-開普長途賽"
-}
-],
-"source": {
-"article": {
-"url": "",
-"archive_url": ""
-},
-"attachment": {
-"url": "",
-"archive_url": ""
-}
-}
-},
-{
-"uid": "aus-2019-0126-飛行冠軍錦標",
-"names": {
-"original": null,
-"en": null,
-"hk": "飛行冠軍錦標",
-"sc": "飞行冠军锦标",
-"own": null,
-"alias": [],
-"variants": []
-},
-"announce_date": "2019-01-25",
-"race_date": "2019-01-26",
-"race_time": null,
-"session": "海外賽事第一組 第三場",
-"grade": "G1",
-"grade_cn": "一級賽",
-"venue": "南非凱尼沃斯馬場",
-"venue_country": "澳洲",
-"course": "南非凱尼沃斯馬場",
-"distance": "1000 米",
-"surface": "草地",
-"entries": [
-{
-"no": 1,
-"draw": 11,
-"gear": null,
-"horse_uid": "saf-bold-respect",
-"jockey_uid": "j-corne-orffer",
-"trainer_uid": "t-brett-crawford",
-"lb": 132.0,
-"claim": null,
-"rating": 115,
-"sex": "G",
-"age": 4,
-"race_uid": "aus-2019-0126-飛行冠軍錦標"
-},
-{
-"no": 2,
-"draw": 14,
-"gear": null,
-"horse_uid": "saf-sergeant-hardy",
-"jockey_uid": "j-mark-khan",
-"trainer_uid": "t-justin-snaith",
-"lb": 132.0,
-"claim": null,
-"rating": 114,
-"sex": "G",
-"age": 5,
-"race_uid": "aus-2019-0126-飛行冠軍錦標"
-},
-{
-"no": 3,
-"draw": 4,
-"gear": "B",
-"horse_uid": "saf-rebel-s-champ",
-"jockey_uid": "j-carlos-gomez",
-"trainer_uid": "t-paul-peter",
-"lb": 132.0,
-"claim": null,
-"rating": 113,
-"sex": "G",
-"age": 4,
-"race_uid": "aus-2019-0126-飛行冠軍錦標"
-},
-{
-"no": 4,
-"draw": 8,
-"gear": "B",
-"horse_uid": "saf-attenborough",
-"jockey_uid": "j-s-manga-khumalo",
-"trainer_uid": "t-joey-ramsden",
-"lb": 132.0,
-"claim": null,
-"rating": 112,
-"sex": "G",
-"age": 5,
-"race_uid": "aus-2019-0126-飛行冠軍錦標"
-},
-{
-"no": 5,
-"draw": 7,
-"gear": null,
-"horse_uid": "saf-kasimir",
-"jockey_uid": "j-richard-fourie",
-"trainer_uid": "t-justin-snaith",
-"lb": 132.0,
-"claim": null,
-"rating": 110,
-"sex": "G",
-"age": 4,
-"race_uid": "aus-2019-0126-飛行冠軍錦標"
-},
-{
-"no": 6,
-"draw": 3,
-"gear": "TT",
-"horse_uid": "saf-trip-to-heaven",
-"jockey_uid": "j-lyle-hewitson",
-"trainer_uid": "t-sean-tarry",
-"lb": 132.0,
-"claim": null,
-"rating": 108,
-"sex": "G",
-"age": 7,
-"race_uid": "aus-2019-0126-飛行冠軍錦標"
-},
-{
-"no": 7,
-"draw": 10,
-"gear": null,
-"horse_uid": "saf-pacific-trader",
-"jockey_uid": "j-greg-cheyne",
-"trainer_uid": "t-brett-crawford",
-"lb": 132.0,
-"claim": null,
-"rating": 110,
-"sex": "G",
-"age": 4,
-"race_uid": "aus-2019-0126-飛行冠軍錦標"
-},
-{
-"no": 8,
-"draw": 1,
-"gear": "B",
-"horse_uid": "saf-speedpoint",
-"jockey_uid": "j-craig-zackey",
-"trainer_uid": "t-joey-ramsden",
-"lb": 132.0,
-"claim": null,
-"rating": 109,
-"sex": "M",
-"age": 4,
-"race_uid": "aus-2019-0126-飛行冠軍錦標"
-},
-{
-"no": 9,
-"draw": 9,
-"gear": "B",
-"horse_uid": "saf-dutch-philip",
-"jockey_uid": "j-bernard-fayd-herbe",
-"trainer_uid": "t-candice-bass-robinson",
-"lb": 132.0,
-"claim": null,
-"rating": 105,
-"sex": "G",
-"age": 4,
-"race_uid": "aus-2019-0126-飛行冠軍錦標"
-},
-{
-"no": 10,
-"draw": 2,
-"gear": null,
-"horse_uid": "saf-search-party",
-"jockey_uid": "j-donovan-dillon",
-"trainer_uid": "t-brett-crawford",
-"lb": 132.0,
-"claim": null,
-"rating": 105,
-"sex": "G",
-"age": 6,
-"race_uid": "aus-2019-0126-飛行冠軍錦標"
-},
-{
-"no": 11,
-"draw": 16,
-"gear": null,
-"horse_uid": "saf-sand-and-sea",
-"jockey_uid": "j-anton-marcus",
-"trainer_uid": "t-dennis-drier",
-"lb": 132.0,
-"claim": null,
-"rating": 105,
-"sex": "G",
-"age": 4,
-"race_uid": "aus-2019-0126-飛行冠軍錦標"
-},
-{
-"no": 12,
-"draw": 15,
-"gear": null,
-"horse_uid": "saf-quinlan",
-"jockey_uid": "j-ryan-munger",
-"trainer_uid": "t-yvette-bremner",
-"lb": 132.0,
-"claim": null,
-"rating": 100,
-"sex": "G",
-"age": 4,
-"race_uid": "aus-2019-0126-飛行冠軍錦標"
-},
-{
-"no": 13,
-"draw": 18,
-"gear": "B/TT",
-"horse_uid": "saf-rocky-valley",
-"jockey_uid": "j-warren-kennedy",
-"trainer_uid": "t-candice-dawson",
-"lb": 132.0,
-"claim": null,
-"rating": 104,
-"sex": "G",
-"age": 5,
-"race_uid": "aus-2019-0126-飛行冠軍錦標"
-},
-{
-"no": 14,
-"draw": 12,
-"gear": "B2",
-"horse_uid": "au-sir-frenchie",
-"jockey_uid": "j-keagan-de-melo",
-"trainer_uid": "t-justin-snaith",
-"lb": 132.0,
-"claim": null,
-"rating": 105,
-"sex": "G",
-"age": 4,
-"race_uid": "aus-2019-0126-飛行冠軍錦標"
-},
-{
-"no": 15,
-"draw": 13,
-"gear": "TT",
-"horse_uid": "saf-princess-rebel",
-"jockey_uid": "j-piere-strydom",
-"trainer_uid": "t-yvette-bremner",
-"lb": 127.0,
-"claim": null,
-"rating": 110,
-"sex": "F",
-"age": 4,
-"race_uid": "aus-2019-0126-飛行冠軍錦標"
-},
-{
-"no": 16,
-"draw": 17,
-"gear": null,
-"horse_uid": "saf-pleasedtomeetyou",
-"jockey_uid": "j-gavin-lerena",
-"trainer_uid": "t-andre-nel",
-"lb": 125.0,
-"claim": null,
-"rating": 103,
-"sex": "G",
-"age": 3,
-"race_uid": "aus-2019-0126-飛行冠軍錦標"
-},
-{
-"no": 17,
-"draw": 6,
-"gear": null,
-"horse_uid": "saf-tevez",
-"jockey_uid": "j-tbc",
-"trainer_uid": "t-candice-bass-robinson",
-"lb": 132.0,
-"claim": null,
-"rating": 100,
-"sex": "G",
-"age": 9,
-"race_uid": "aus-2019-0126-飛行冠軍錦標"
-},
-{
-"no": 18,
-"draw": 5,
-"gear": "TT",
-"horse_uid": "saf-vision-to-kill",
-"jockey_uid": "j-tbc",
-"trainer_uid": "t-paul-gadsby",
-"lb": 127.0,
-"claim": null,
-"rating": 99,
-"sex": "F",
-"age": 5,
-"race_uid": "aus-2019-0126-飛行冠軍錦標"
-}
-],
-"source": {
-"article": {
-"url": "",
-"archive_url": ""
-},
-"attachment": {
-"url": "",
-"archive_url": ""
-}
-}
-},
-{
-"uid": "aus-2019-0126-馬略卡錦標",
-"names": {
-"original": null,
-"en": null,
-"hk": "馬略卡錦標",
-"sc": "马略卡锦标",
-"own": null,
-"alias": [],
-"variants": []
-},
-"announce_date": "2019-01-25",
-"race_date": "2019-01-26",
-"race_time": null,
-"session": "海外賽事第一組 第五場",
-"grade": "G1",
-"grade_cn": "一級賽",
-"venue": "南非凱尼沃斯馬場",
-"venue_country": "澳洲",
-"course": "南非凱尼沃斯馬場",
-"distance": "1600 米",
-"surface": "草地",
-"entries": [
-{
-"no": 1,
-"draw": 1,
-"gear": null,
-"horse_uid": "saf-lady-in-black",
-"jockey_uid": "j-sean-veale",
-"trainer_uid": "t-dennis-drier",
-"lb": 132.0,
-"claim": null,
-"rating": 114,
-"sex": "F",
-"age": 4,
-"race_uid": "aus-2019-0126-馬略卡錦標"
-},
-{
-"no": 2,
-"draw": 12,
-"gear": null,
-"horse_uid": "saf-snowdance",
-"jockey_uid": "j-richard-fourie",
-"trainer_uid": "t-justin-snaith",
-"lb": 132.0,
-"claim": null,
-"rating": 113,
-"sex": "F",
-"age": 4,
-"race_uid": "aus-2019-0126-馬略卡錦標"
-},
-{
-"no": 3,
-"draw": 6,
-"gear": null,
-"horse_uid": "saf-fresnaye",
-"jockey_uid": "j-bernard-fayd-herbe",
-"trainer_uid": "t-joey-ramsden",
-"lb": 132.0,
-"claim": null,
-"rating": 107,
-"sex": "F",
-"age": 4,
-"race_uid": "aus-2019-0126-馬略卡錦標"
-},
-{
-"no": 4,
-"draw": 9,
-"gear": "TT",
-"horse_uid": "saf-brave-move",
-"jockey_uid": "j-craig-zackey",
-"trainer_uid": "t-adam-marcus",
-"lb": 132.0,
-"claim": null,
-"rating": 110,
-"sex": "F",
-"age": 5,
-"race_uid": "aus-2019-0126-馬略卡錦標"
-},
-{
-"no": 5,
-"draw": 3,
-"gear": "B",
-"horse_uid": "saf-rose-in-bloom",
-"jockey_uid": "j-donovan-dillon",
-"trainer_uid": "t-joey-ramsden",
-"lb": 132.0,
-"claim": null,
-"rating": 106,
-"sex": "F",
-"age": 4,
-"race_uid": "aus-2019-0126-馬略卡錦標"
-},
-{
-"no": 6,
-"draw": 11,
-"gear": "B1",
-"horse_uid": "saf-fiorella",
-"jockey_uid": "j-mark-khan",
-"trainer_uid": "t-duncan-howells",
-"lb": 132.0,
-"claim": null,
-"rating": 108,
-"sex": "F",
-"age": 4,
-"race_uid": "aus-2019-0126-馬略卡錦標"
-},
-{
-"no": 7,
-"draw": 8,
-"gear": null,
-"horse_uid": "saf-miyabi-gold",
-"jockey_uid": "j-piere-strydom",
-"trainer_uid": "t-justin-snaith",
-"lb": 132.0,
-"claim": null,
-"rating": 107,
-"sex": "F",
-"age": 4,
-"race_uid": "aus-2019-0126-馬略卡錦標"
-},
-{
-"no": 8,
-"draw": 13,
-"gear": "B",
-"horse_uid": "saf-love-to-boogie",
-"jockey_uid": "j-s-manga-khumalo",
-"trainer_uid": "t-andre-nel",
-"lb": 132.0,
-"claim": null,
-"rating": 103,
-"sex": "F",
-"age": 5,
-"race_uid": "aus-2019-0126-馬略卡錦標"
-},
-{
-"no": 9,
-"draw": 2,
-"gear": "CP-",
-"horse_uid": "saf-freedom-charter",
-"jockey_uid": "j-lyle-hewitson",
-"trainer_uid": "t-candice-bass-robinson",
-"lb": 132.0,
-"claim": null,
-"rating": 105,
-"sex": "F",
-"age": 4,
-"race_uid": "aus-2019-0126-馬略卡錦標"
-},
-{
-"no": 10,
-"draw": 10,
-"gear": null,
-"horse_uid": "saf-goodtime-gal",
-"jockey_uid": "j-sandile-mbhele",
-"trainer_uid": "t-michael-robinson",
-"lb": 132.0,
-"claim": null,
-"rating": 104,
-"sex": "F",
-"age": 6,
-"race_uid": "aus-2019-0126-馬略卡錦標"
-},
-{
-"no": 11,
-"draw": 5,
-"gear": "B2",
-"horse_uid": "saf-sylvan-on-fire",
-"jockey_uid": "j-gavin-lerena",
-"trainer_uid": "t-candice-dawson",
-"lb": 132.0,
-"claim": null,
-"rating": 105,
-"sex": "F",
-"age": 5,
-"race_uid": "aus-2019-0126-馬略卡錦標"
-},
-{
-"no": 12,
-"draw": 4,
-"gear": null,
-"horse_uid": "saf-front-and-centre",
-"jockey_uid": "j-anton-marcus",
-"trainer_uid": "t-brett-crawford",
-"lb": 121.0,
-"claim": null,
-"rating": 113,
-"sex": "F",
-"age": 3,
-"race_uid": "aus-2019-0126-馬略卡錦標"
-},
-{
-"no": 13,
-"draw": 7,
-"gear": null,
-"horse_uid": "saf-clouds-unfold",
-"jockey_uid": "j-aldo-domeyer",
-"trainer_uid": "t-candice-bass-robinson",
-"lb": 121.0,
-"claim": null,
-"rating": 112,
-"sex": "F",
-"age": 3,
-"race_uid": "aus-2019-0126-馬略卡錦標"
-}
-],
-"source": {
-"article": {
-"url": "",
-"archive_url": ""
-},
-"attachment": {
-"url": "",
-"archive_url": ""
-}
-}
-},
-{
-"uid": "jra-2018-有馬紀念賽",
-"names": {
-"original": null,
-"en": null,
-"hk": "有馬紀念賽",
-"sc": "有马纪念赛",
-"own": null,
-"alias": [],
-"variants": []
-},
-"announce_date": "2018-12-21",
-"race_date": "2018-12-23",
-"race_time": "14:25",
-"session": "海外賽事第一組 第一場",
-"grade": "G1",
-"grade_cn": "一級賽",
-"venue": "日本中山競馬場",
-"venue_country": "日本",
-"course": "中山競馬場",
-"distance": "2500 米",
-"surface": "草地",
-"entries": [
-{
-"no": 1,
-"draw": 1,
-"gear": null,
-"horse_uid": "jp-oju-chosan",
-"jockey_uid": "j-yutaka-take",
-"trainer_uid": "t-shoichiro-wada",
-"lb": 126.0,
-"claim": null,
-"rating": 103,
-"sex": "M",
-"age": 7,
-"race_uid": "jra-2018-有馬紀念賽"
-},
-{
-"no": 2,
-"draw": 2,
-"gear": null,
-"horse_uid": "jp-clincher",
-"jockey_uid": "j-yuichi-fukunaga",
-"trainer_uid": "t-hiroshi-miyamoto",
-"lb": 126.0,
-"claim": null,
-"rating": 116,
-"sex": "M",
-"age": 4,
-"race_uid": "jra-2018-有馬紀念賽"
-},
-{
-"no": 3,
-"draw": 3,
-"gear": null,
-"horse_uid": "jp-mozu-katchan",
-"jockey_uid": "j-mirco-demuro",
-"trainer_uid": "t-ippo-sameshima",
-"lb": 121.0,
-"claim": null,
-"rating": 112,
-"sex": "F",
-"age": 4,
-"race_uid": "jra-2018-有馬紀念賽"
-},
-{
-"no": 4,
-"draw": 4,
-"gear": null,
-"horse_uid": "jp-makahiki",
-"jockey_uid": "j-yasunari-iwata",
-"trainer_uid": "t-yasuo-tomomichi",
-"lb": 126.0,
-"claim": null,
-"rating": 115,
-"sex": "M",
-"age": 5,
-"race_uid": "jra-2018-有馬紀念賽"
-},
-{
-"no": 5,
-"draw": 5,
-"gear": null,
-"horse_uid": "jp-perform-a-promise",
-"jockey_uid": "j-cristian-demuro",
-"trainer_uid": "t-hideaki-fujiwara",
-"lb": 126.0,
-"claim": null,
-"rating": 110,
-"sex": "M",
-"age": 6,
-"race_uid": "jra-2018-有馬紀念賽"
-},
-{
-"no": 6,
-"draw": 6,
-"gear": null,
-"horse_uid": "jp-satono-diamond",
-"jockey_uid": "j-brenton-avdulla",
-"trainer_uid": "t-yasutoshi-ikee",
-"lb": 126.0,
-"claim": null,
-"rating": 117,
-"sex": "M",
-"age": 5,
-"race_uid": "jra-2018-有馬紀念賽"
-},
-{
-"no": 7,
-"draw": 7,
-"gear": null,
-"horse_uid": "jp-sounds-of-earth",
-"jockey_uid": "j-yusuke-fujioka",
-"trainer_uid": "t-kenichi-fujioka",
-"lb": 126.0,
-"claim": null,
-"rating": 114,
-"sex": "M",
-"age": 7,
-"race_uid": "jra-2018-有馬紀念賽"
-},
-{
-"no": 8,
-"draw": 8,
-"gear": null,
-"horse_uid": "jp-blast-onepiece",
-"jockey_uid": "j-kenichi-ikezoe",
-"trainer_uid": "t-masahiro-otake",
-"lb": 121.0,
-"claim": null,
-"rating": 116,
-"sex": "M",
-"age": 3,
-"race_uid": "jra-2018-有馬紀念賽"
-},
-{
-"no": 9,
-"draw": 9,
-"gear": null,
-"horse_uid": "jp-ridge-man",
-"jockey_uid": "j-masayoshi-ebina",
-"trainer_uid": "t-yasushi-shono",
-"lb": 126.0,
-"claim": null,
-"rating": 107,
-"sex": "M",
-"age": 5,
-"race_uid": "jra-2018-有馬紀念賽"
-},
-{
-"no": 10,
-"draw": 10,
-"gear": null,
-"horse_uid": "jp-mikki-swallow",
-"jockey_uid": "j-norihiro-yokoyama",
-"trainer_uid": "t-takanori-kikuzawa",
-"lb": 126.0,
-"claim": null,
-"rating": 114,
-"sex": "M",
-"age": 4,
-"race_uid": "jra-2018-有馬紀念賽"
-},
-{
-"no": 11,
-"draw": 11,
-"gear": null,
-"horse_uid": "jp-mikki-rocket",
-"jockey_uid": "j-oisin-murphy",
-"trainer_uid": "t-hidetaka-otonashi",
-"lb": 126.0,
-"claim": null,
-"rating": 119,
-"sex": "M",
-"age": 5,
-"race_uid": "jra-2018-有馬紀念賽"
-},
-{
-"no": 12,
-"draw": 12,
-"gear": null,
-"horse_uid": "jp-rey-de-oro",
-"jockey_uid": "j-christophe-lemaire",
-"trainer_uid": "t-kazuo-fujisawa",
-"lb": 126.0,
-"claim": null,
-"rating": 123,
-"sex": "M",
-"age": 4,
-"race_uid": "jra-2018-有馬紀念賽"
-},
-{
-"no": 13,
-"draw": 13,
-"gear": null,
-"horse_uid": "jp-smart-layer",
-"jockey_uid": "j-keita-tosaki",
-"trainer_uid": "t-ryuji-okubo",
-"lb": 121.0,
-"claim": null,
-"rating": 101,
-"sex": "F",
-"age": 8,
-"race_uid": "jra-2018-有馬紀念賽"
-},
-{
-"no": 14,
-"draw": 14,
-"gear": null,
-"horse_uid": "jp-kiseki",
-"jockey_uid": "j-yuga-kawada",
-"trainer_uid": "t-kazuya-nakatake",
-"lb": 126.0,
-"claim": null,
-"rating": 122,
-"sex": "M",
-"age": 4,
-"race_uid": "jra-2018-有馬紀念賽"
-},
-{
-"no": 15,
-"draw": 15,
-"gear": null,
-"horse_uid": "jp-cheval-grand",
-"jockey_uid": "j-hugh-bowman",
-"trainer_uid": "t-yasuo-tomomichi",
-"lb": 126.0,
-"claim": null,
-"rating": 117,
-"sex": "M",
-"age": 6,
-"race_uid": "jra-2018-有馬紀念賽"
-},
-{
-"no": 16,
-"draw": 16,
-"gear": null,
-"horse_uid": "jp-sakura-empereur",
-"jockey_uid": "j-hironobu-tanabe",
-"trainer_uid": "t-takashi-kanari",
-"lb": 126.0,
-"claim": null,
-"rating": 113,
-"sex": "M",
-"age": 7,
-"race_uid": "jra-2018-有馬紀念賽"
-}
-],
-"source": {
-"article": {
-"url": "https://racingnews.hkjc.com/chinese/2018/12/21/%e6%9c%89%e9%a6%ac%e7%b4%80%e5%bf%b5%e8%b3%bd-%e6%9c%80%e5%be%8c%e5%ae%a3%e4%bd%88%e5%87%ba%e8%b3%bd%e9%a6%ac%e5%8c%b9%e5%90%8d%e5%96%ae%e5%8f%8a%e6%8e%92%e4%bd%8d/",
-"archive_url": ""
-},
-"attachment": {
-"url": "https://res.hkjc.com/racingnews/wp-content/uploads/sites/2/2018/12/20181221_LM_ArimaFinalDeclC.doc",
-"archive_url": ""
-}
-}
-},
-{
-"uid": "jra-2018-日本盃",
-"names": {
-"original": null,
-"en": null,
-"hk": "日本盃",
-"sc": "日本杯",
-"own": null,
-"alias": [],
-"variants": []
-},
-"announce_date": "2018-11-23",
-"race_date": "2018-11-25",
-"race_time": "14:40",
-"session": "海外賽事第一組 第一場",
-"grade": "G1",
-"grade_cn": "一級賽",
-"venue": "日本東京競馬場",
-"venue_country": "日本",
-"course": "東京競馬場",
-"distance": "2400 米",
-"surface": "草地",
-"entries": [
-{
-"no": 1,
-"draw": 1,
-"gear": null,
-"horse_uid": "jp-almond-eye",
-"jockey_uid": "j-christophe-lemaire",
-"trainer_uid": "t-sakae-kunieda",
-"lb": 117.0,
-"claim": null,
-"rating": 115,
-"sex": "F",
-"age": 3,
-"race_uid": "jra-2018-日本盃"
-},
-{
-"no": 2,
-"draw": 2,
-"gear": null,
-"horse_uid": "jp-happy-grin",
-"jockey_uid": "j-takafumi-hattori",
-"trainer_uid": "t-junji-tanaka",
-"lb": 121.0,
-"claim": null,
-"rating": 103,
-"sex": "M",
-"age": 3,
-"race_uid": "jra-2018-日本盃"
-},
-{
-"no": 3,
-"draw": 3,
-"gear": null,
-"horse_uid": "jp-satono-diamond",
-"jockey_uid": "j-joao-moreira",
-"trainer_uid": "t-yasutoshi-ikee",
-"lb": 126.0,
-"claim": null,
-"rating": 116,
-"sex": "M",
-"age": 5,
-"race_uid": "jra-2018-日本盃"
-},
-{
-"no": 4,
-"draw": 4,
-"gear": null,
-"horse_uid": "jp-satono-crown",
-"jockey_uid": "j-william-buick",
-"trainer_uid": "t-noriyuki-hori",
-"lb": 126.0,
-"claim": null,
-"rating": 110,
-"sex": "M",
-"age": 6,
-"race_uid": "jra-2018-日本盃"
-},
-{
-"no": 5,
-"draw": 5,
-"gear": null,
-"horse_uid": "jp-mikki-swallow",
-"jockey_uid": "j-norihiro-yokoyama",
-"trainer_uid": "t-takanori-kikuzawa",
-"lb": 126.0,
-"claim": null,
-"rating": 114,
-"sex": "M",
-"age": 4,
-"race_uid": "jra-2018-日本盃"
-},
-{
-"no": 6,
-"draw": 6,
-"gear": null,
-"horse_uid": "us-thundering-blue",
-"jockey_uid": "j-f-m-berry",
-"trainer_uid": "t-david-menuisier",
-"lb": 126.0,
-"claim": null,
-"rating": 118,
-"sex": "G",
-"age": 5,
-"race_uid": "jra-2018-日本盃"
-},
-{
-"no": 7,
-"draw": 7,
-"gear": null,
-"horse_uid": "jp-sounds-of-earth",
-"jockey_uid": "j-hironobu-tanabe",
-"trainer_uid": "t-kenichi-fujioka",
-"lb": 126.0,
-"claim": null,
-"rating": 114,
-"sex": "M",
-"age": 7,
-"race_uid": "jra-2018-日本盃"
-},
-{
-"no": 8,
-"draw": 8,
-"gear": null,
-"horse_uid": "jp-kiseki",
-"jockey_uid": "j-yuga-kawada",
-"trainer_uid": "t-kazuya-nakatake",
-"lb": 126.0,
-"claim": null,
-"rating": 119,
-"sex": "M",
-"age": 4,
-"race_uid": "jra-2018-日本盃"
-},
-{
-"no": 9,
-"draw": 9,
-"gear": null,
-"horse_uid": "jp-cheval-grand",
-"jockey_uid": "j-cristian-demuro",
-"trainer_uid": "t-yasuo-tomomichi",
-"lb": 126.0,
-"claim": null,
-"rating": 117,
-"sex": "M",
-"age": 6,
-"race_uid": "jra-2018-日本盃"
-},
-{
-"no": 10,
-"draw": 10,
-"gear": null,
-"horse_uid": "jp-ganko",
-"jockey_uid": "j-masayoshi-ebina",
-"trainer_uid": "t-shigeki-matsumoto",
-"lb": 126.0,
-"claim": null,
-"rating": 111,
-"sex": "M",
-"age": 5,
-"race_uid": "jra-2018-日本盃"
-},
-{
-"no": 11,
-"draw": 11,
-"gear": null,
-"horse_uid": "jp-suave-richard",
-"jockey_uid": "j-mirco-demuro",
-"trainer_uid": "t-yasushi-shono",
-"lb": 126.0,
-"claim": null,
-"rating": 121,
-"sex": "M",
-"age": 4,
-"race_uid": "jra-2018-日本盃"
-},
-{
-"no": 12,
-"draw": 12,
-"gear": null,
-"horse_uid": "ire-capri",
-"jockey_uid": "j-ryan-moore",
-"trainer_uid": "t-aidan-o-brien",
-"lb": 126.0,
-"claim": null,
-"rating": 118,
-"sex": "M",
-"age": 4,
-"race_uid": "jra-2018-日本盃"
-},
-{
-"no": 13,
-"draw": 13,
-"gear": null,
-"horse_uid": "jp-noble-mars",
-"jockey_uid": "j-ryo-takakura",
-"trainer_uid": "t-hiroshi-miyamoto",
-"lb": 126.0,
-"claim": null,
-"rating": 113,
-"sex": "M",
-"age": 5,
-"race_uid": "jra-2018-日本盃"
-},
-{
-"no": 14,
-"draw": 14,
-"gear": null,
-"horse_uid": "jp-win-tenderness",
-"jockey_uid": "j-hiroyuki-uchida",
-"trainer_uid": "t-haruki-sugiyama",
-"lb": 126.0,
-"claim": null,
-"rating": 106,
-"sex": "M",
-"age": 5,
-"race_uid": "jra-2018-日本盃"
-}
-],
-"source": {
-"article": {
-"url": "https://racingnews.hkjc.com/chinese/2018/11/23/%e6%97%a5%e6%9c%ac%e7%9b%83-%e6%9c%80%e5%be%8c%e5%ae%a3%e4%bd%88%e5%87%ba%e8%b3%bd%e9%a6%ac%e5%8c%b9%e5%90%8d%e5%96%ae%e5%8f%8a%e6%8e%92%e4%bd%8d-2/",
-"archive_url": ""
-},
-"attachment": {
-"url": "https://res.hkjc.com/racingnews/wp-content/uploads/sites/2/2018/11/20181123_LM_JapanCupFinalDeclC.doc",
 "archive_url": ""
 }
 }
