@@ -45,7 +45,9 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    # 缓存冷启动时 s2 要把 660+ 篇公告重抓一遍（约 1,500 次请求 × 2.5s ≈ 60 分钟），
+    # 热缓存下一次只要几分钟。宁可按冷的算，别让首轮跑一半被砍。
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
         with:
