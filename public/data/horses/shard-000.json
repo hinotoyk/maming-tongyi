@@ -4750,7 +4750,7 @@
 "status": "pending",
 "jockey_uid": "j-kevin-manning",
 "trainer_uid": "t-jim-bolger",
-"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceswokingham-stakes-handicap",
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-races-wokingham-stakes-handicap",
 "entries": [
 {
 "no": 8,
@@ -4764,7 +4764,7 @@
 "rating": 104,
 "sex": "M",
 "age": 4,
-"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-raceswokingham-stakes-handicap"
+"race_uid": "jra-2019-0621-diamond-jubilee-stakes-day-simulcast-races-wokingham-stakes-handicap"
 }
 ]
 },
@@ -8004,6 +8004,53 @@
 ]
 },
 {
+"uid": "au-agreeable",
+"names": {
+"original": "Agreeable",
+"en": "Agreeable",
+"hk": "可親",
+"sc": "可亲",
+"own": null,
+"alias": [],
+"variants": []
+},
+"origin": "AUS",
+"country": "澳洲",
+"sex": "F",
+"sex_cn": "雌",
+"birth_date": null,
+"birth_year": 2017,
+"color": null,
+"age": 4,
+"rating": 96,
+"lb": 121.0,
+"no": 6,
+"draw": 12,
+"gear": null,
+"pedigree": null,
+"curation": "pending",
+"status": "pending",
+"jockey_uid": "j-jye-mcneil",
+"trainer_uid": "t-anthony-sam-freedman",
+"race_uid": "aus-2021-1102-香港賽馬會錦標",
+"entries": [
+{
+"no": 6,
+"draw": 12,
+"gear": null,
+"horse_uid": "au-agreeable",
+"jockey_uid": "j-jye-mcneil",
+"trainer_uid": "t-anthony-sam-freedman",
+"lb": 121.0,
+"claim": null,
+"rating": 96,
+"sex": "F",
+"age": 4,
+"race_uid": "aus-2021-1102-香港賽馬會錦標"
+}
+]
+},
+{
 "uid": "au-ahha-ahha",
 "names": {
 "original": "Ahha Ahha",
@@ -8108,6 +8155,53 @@
 "sex": "F",
 "age": 4,
 "race_uid": "sin-2023-0723-新加坡打吡-新加坡一級賽"
+}
+]
+},
+{
+"uid": "au-aidensfield",
+"names": {
+"original": "Aidensfield",
+"en": "Aidensfield",
+"hk": "寧靜村",
+"sc": "宁静村",
+"own": null,
+"alias": [],
+"variants": []
+},
+"origin": "AUS",
+"country": "澳洲",
+"sex": "F",
+"sex_cn": "雌",
+"birth_date": null,
+"birth_year": 2017,
+"color": null,
+"age": 4,
+"rating": 101,
+"lb": 121.0,
+"no": 5,
+"draw": 8,
+"gear": "B/XB",
+"pedigree": null,
+"curation": "pending",
+"status": "pending",
+"jockey_uid": "j-craig-williams",
+"trainer_uid": "t-ben-jd-hayes",
+"race_uid": "aus-2021-1102-香港賽馬會錦標",
+"entries": [
+{
+"no": 5,
+"draw": 8,
+"gear": "B/XB",
+"horse_uid": "au-aidensfield",
+"jockey_uid": "j-craig-williams",
+"trainer_uid": "t-ben-jd-hayes",
+"lb": 121.0,
+"claim": null,
+"rating": 101,
+"sex": "F",
+"age": 4,
+"race_uid": "aus-2021-1102-香港賽馬會錦標"
 }
 ]
 },
@@ -9999,6 +10093,53 @@
 ]
 },
 {
+"uid": "au-all-so-clear",
+"names": {
+"original": "All So Clear",
+"en": "All So Clear",
+"hk": "一清二楚",
+"sc": "一清二楚",
+"own": null,
+"alias": [],
+"variants": []
+},
+"origin": "AUS",
+"country": "澳洲",
+"sex": "G",
+"sex_cn": "骟",
+"birth_date": null,
+"birth_year": 2018,
+"color": null,
+"age": 3,
+"rating": 79,
+"lb": 126.0,
+"no": 12,
+"draw": 15,
+"gear": "B1",
+"pedigree": null,
+"curation": "pending",
+"status": "pending",
+"jockey_uid": "j-luke-nolen",
+"trainer_uid": "t-ben-jd-hayes",
+"race_uid": "aus-2021-1102-柏文錦標-表列賽",
+"entries": [
+{
+"no": 12,
+"draw": 15,
+"gear": "B1",
+"horse_uid": "au-all-so-clear",
+"jockey_uid": "j-luke-nolen",
+"trainer_uid": "t-ben-jd-hayes",
+"lb": 126.0,
+"claim": null,
+"rating": 79,
+"sex": "G",
+"age": 3,
+"race_uid": "aus-2021-1102-柏文錦標-表列賽"
+}
+]
+},
+{
 "uid": "au-all-too-soon",
 "names": {
 "original": "All Too Soon",
@@ -10446,53 +10587,6 @@
 "sex": "M",
 "age": 2,
 "race_uid": "aus-2023-0218-泰連達錦標-表列賽"
-}
-]
-},
-{
-"uid": "au-altered",
-"names": {
-"original": "Altered",
-"en": "Altered",
-"hk": "亞太雄駒",
-"sc": "亚太雄驹",
-"own": null,
-"alias": [],
-"variants": []
-},
-"origin": "AUS",
-"country": "澳洲",
-"sex": "G",
-"sex_cn": "骟",
-"birth_date": null,
-"birth_year": 2014,
-"color": null,
-"age": 4,
-"rating": 54,
-"lb": 116.0,
-"no": null,
-"draw": null,
-"gear": "PC",
-"pedigree": null,
-"curation": "pending",
-"status": "pending",
-"jockey_uid": "j-tbc",
-"trainer_uid": "t-c-f-chan-k-seo",
-"race_uid": "aus-2018-0304-沙地之星錦標-澳門三級賽",
-"entries": [
-{
-"no": null,
-"draw": null,
-"gear": "PC",
-"horse_uid": "au-altered",
-"jockey_uid": "j-tbc",
-"trainer_uid": "t-c-f-chan-k-seo",
-"lb": 116.0,
-"claim": null,
-"rating": 54,
-"sex": "G",
-"age": 4,
-"race_uid": "aus-2018-0304-沙地之星錦標-澳門三級賽"
 }
 ]
 },
@@ -11703,7 +11797,7 @@
 "status": "pending",
 "jockey_uid": "j-dylan-gibbons",
 "trainer_uid": "t-kris-lees",
-"race_uid": "aus-2023-1014-珠穆朗瑪峰錦標賽馬越洋轉播賽事熱望錦標",
+"race_uid": "aus-2023-1014-珠穆朗瑪峰錦標賽馬越洋轉播賽事-熱望錦標",
 "entries": [
 {
 "no": 1,
@@ -11717,7 +11811,7 @@
 "rating": 110,
 "sex": "F",
 "age": 4,
-"race_uid": "aus-2023-1014-珠穆朗瑪峰錦標賽馬越洋轉播賽事熱望錦標"
+"race_uid": "aus-2023-1014-珠穆朗瑪峰錦標賽馬越洋轉播賽事-熱望錦標"
 },
 {
 "no": 18,
@@ -14181,6 +14275,53 @@
 ]
 },
 {
+"uid": "au-april-rain",
+"names": {
+"original": "April Rain",
+"en": "April Rain",
+"hk": "春雨",
+"sc": "春雨",
+"own": null,
+"alias": [],
+"variants": []
+},
+"origin": "AUS",
+"country": "澳洲",
+"sex": "F",
+"sex_cn": "雌",
+"birth_date": null,
+"birth_year": 2016,
+"color": null,
+"age": 5,
+"rating": 93,
+"lb": 121.0,
+"no": 10,
+"draw": 2,
+"gear": "TT",
+"pedigree": null,
+"curation": "pending",
+"status": "pending",
+"jockey_uid": "j-kerrin-mcevoy",
+"trainer_uid": "t-chris-waller",
+"race_uid": "aus-2021-1102-香港賽馬會錦標",
+"entries": [
+{
+"no": 10,
+"draw": 2,
+"gear": "TT",
+"horse_uid": "au-april-rain",
+"jockey_uid": "j-kerrin-mcevoy",
+"trainer_uid": "t-chris-waller",
+"lb": 121.0,
+"claim": null,
+"rating": 93,
+"sex": "F",
+"age": 5,
+"race_uid": "aus-2021-1102-香港賽馬會錦標"
+}
+]
+},
+{
 "uid": "au-apulia",
 "names": {
 "original": "APULIA",
@@ -16043,7 +16184,7 @@
 "status": "pending",
 "jockey_uid": null,
 "trainer_uid": null,
-"race_uid": "aus-2023-1014-珠穆朗瑪峰錦標賽馬越洋轉播賽事熱望錦標",
+"race_uid": "aus-2023-1014-珠穆朗瑪峰錦標賽馬越洋轉播賽事-熱望錦標",
 "entries": [
 {
 "no": 5,
@@ -16057,7 +16198,7 @@
 "rating": null,
 "sex": null,
 "age": null,
-"race_uid": "aus-2023-1014-珠穆朗瑪峰錦標賽馬越洋轉播賽事熱望錦標"
+"race_uid": "aus-2023-1014-珠穆朗瑪峰錦標賽馬越洋轉播賽事-熱望錦標"
 },
 {
 "no": 5,
@@ -16536,6 +16677,53 @@
 "sex": "F",
 "age": 6,
 "race_uid": "aus-2026-0418-指標評分88讓賽"
+}
+]
+},
+{
+"uid": "au-ashema",
+"names": {
+"original": "Ashema",
+"en": "Ashema",
+"hk": "愛勝馬",
+"sc": "爱胜马",
+"own": null,
+"alias": [],
+"variants": []
+},
+"origin": "AUS",
+"country": "澳洲",
+"sex": "F",
+"sex_cn": "雌",
+"birth_date": null,
+"birth_year": 2018,
+"color": null,
+"age": 3,
+"rating": 76,
+"lb": 121.0,
+"no": 12,
+"draw": 6,
+"gear": "TT",
+"pedigree": null,
+"curation": "pending",
+"status": "pending",
+"jockey_uid": "j-fred-kersley",
+"trainer_uid": "t-annabel-neasham",
+"race_uid": "aus-2021-1102-玉泉碟",
+"entries": [
+{
+"no": 12,
+"draw": 6,
+"gear": "TT",
+"horse_uid": "au-ashema",
+"jockey_uid": "j-fred-kersley",
+"trainer_uid": "t-annabel-neasham",
+"lb": 121.0,
+"claim": null,
+"rating": 76,
+"sex": "F",
+"age": 3,
+"race_uid": "aus-2021-1102-玉泉碟"
 }
 ]
 },
@@ -18070,7 +18258,7 @@
 "status": "pending",
 "jockey_uid": "j-craig-williams",
 "trainer_uid": "t-brad-widdup",
-"race_uid": "aus-2023-1014-珠穆朗瑪峰錦標賽馬越洋轉播賽事熱望錦標",
+"race_uid": "aus-2023-1014-珠穆朗瑪峰錦標賽馬越洋轉播賽事-熱望錦標",
 "entries": [
 {
 "no": 13,
@@ -18084,7 +18272,7 @@
 "rating": 97,
 "sex": "F",
 "age": 5,
-"race_uid": "aus-2023-1014-珠穆朗瑪峰錦標賽馬越洋轉播賽事熱望錦標"
+"race_uid": "aus-2023-1014-珠穆朗瑪峰錦標賽馬越洋轉播賽事-熱望錦標"
 },
 {
 "no": 15,
@@ -20092,18 +20280,32 @@
 "birth_year": 2019,
 "color": null,
 "age": 3,
-"rating": 104,
-"lb": 125.0,
-"no": 9,
+"rating": 64,
+"lb": 126.0,
+"no": 7,
 "draw": 11,
-"gear": null,
+"gear": "CP",
 "pedigree": null,
 "curation": "pending",
 "status": "pending",
-"jockey_uid": "j-nash-rawiller",
+"jockey_uid": "j-damien-oliver",
 "trainer_uid": "t-james-cummings",
-"race_uid": "jra-2022-0409-皇治錦標三歲馬短途賽",
+"race_uid": "aus-2021-1102-玉泉碟",
 "entries": [
+{
+"no": 7,
+"draw": 11,
+"gear": "CP",
+"horse_uid": "au-bacchanalia",
+"jockey_uid": "j-damien-oliver",
+"trainer_uid": "t-james-cummings",
+"lb": 126.0,
+"claim": null,
+"rating": 64,
+"sex": "G",
+"age": 3,
+"race_uid": "aus-2021-1102-玉泉碟"
+},
 {
 "no": 9,
 "draw": 11,
@@ -22839,6 +23041,53 @@
 ]
 },
 {
+"uid": "au-beaufort-park",
+"names": {
+"original": "Beaufort Park",
+"en": "Beaufort Park",
+"hk": "飆虎園",
+"sc": "飙虎园",
+"own": null,
+"alias": [],
+"variants": []
+},
+"origin": "AUS",
+"country": "澳洲",
+"sex": "G",
+"sex_cn": "骟",
+"birth_date": null,
+"birth_year": 2015,
+"color": null,
+"age": 6,
+"rating": 79,
+"lb": 120.0,
+"no": 8,
+"draw": 10,
+"gear": "SR/TT",
+"pedigree": null,
+"curation": "pending",
+"status": "pending",
+"jockey_uid": "j-rachel-king",
+"trainer_uid": "t-saab-hasan",
+"race_uid": "aus-2021-1102-指標評分90讓賽",
+"entries": [
+{
+"no": 8,
+"draw": 10,
+"gear": "SR/TT",
+"horse_uid": "au-beaufort-park",
+"jockey_uid": "j-rachel-king",
+"trainer_uid": "t-saab-hasan",
+"lb": 120.0,
+"claim": null,
+"rating": 79,
+"sex": "G",
+"age": 6,
+"race_uid": "aus-2021-1102-指標評分90讓賽"
+}
+]
+},
+{
 "uid": "au-beauty",
 "names": {
 "original": "Beauty",
@@ -25198,6 +25447,53 @@
 ]
 },
 {
+"uid": "au-best-stone",
+"names": {
+"original": "Best Stone",
+"en": "Best Stone",
+"hk": "極珍寶石",
+"sc": "极珍宝石",
+"own": null,
+"alias": [],
+"variants": []
+},
+"origin": "AUS",
+"country": "澳洲",
+"sex": "F",
+"sex_cn": "雌",
+"birth_date": null,
+"birth_year": 2016,
+"color": null,
+"age": 5,
+"rating": 101,
+"lb": 121.0,
+"no": 8,
+"draw": 10,
+"gear": "CP/TT",
+"pedigree": null,
+"curation": "pending",
+"status": "pending",
+"jockey_uid": "j-jordan-childs",
+"trainer_uid": "t-john-thompson",
+"race_uid": "aus-2021-1102-香港賽馬會錦標",
+"entries": [
+{
+"no": 8,
+"draw": 10,
+"gear": "CP/TT",
+"horse_uid": "au-best-stone",
+"jockey_uid": "j-jordan-childs",
+"trainer_uid": "t-john-thompson",
+"lb": 121.0,
+"claim": null,
+"rating": 101,
+"sex": "F",
+"age": 5,
+"race_uid": "aus-2021-1102-香港賽馬會錦標"
+}
+]
+},
+{
 "uid": "au-betcha-flying",
 "names": {
 "original": "Betcha Flying",
@@ -27207,6 +27503,53 @@
 ]
 },
 {
+"uid": "au-blondeau",
+"names": {
+"original": "Blondeau",
+"en": "Blondeau",
+"hk": "步朗道",
+"sc": "步朗道",
+"own": null,
+"alias": [],
+"variants": []
+},
+"origin": "AUS",
+"country": "澳洲",
+"sex": "G",
+"sex_cn": "骟",
+"birth_date": null,
+"birth_year": 2017,
+"color": null,
+"age": 4,
+"rating": 84,
+"lb": 126.0,
+"no": 4,
+"draw": 7,
+"gear": "TT",
+"pedigree": null,
+"curation": "pending",
+"status": "pending",
+"jockey_uid": "j-james-mcdonald",
+"trainer_uid": "t-chris-waller",
+"race_uid": "aus-2021-1102-指標評分90讓賽",
+"entries": [
+{
+"no": 4,
+"draw": 7,
+"gear": "TT",
+"horse_uid": "au-blondeau",
+"jockey_uid": "j-james-mcdonald",
+"trainer_uid": "t-chris-waller",
+"lb": 126.0,
+"claim": null,
+"rating": 84,
+"sex": "G",
+"age": 4,
+"race_uid": "aus-2021-1102-指標評分90讓賽"
+}
+]
+},
+{
 "uid": "au-blue-allure",
 "names": {
 "original": "Blue Allure",
@@ -27654,6 +27997,53 @@
 "sex": "G",
 "age": 4,
 "race_uid": "aus-2026-0926-第二班讓賽"
+}
+]
+},
+{
+"uid": "au-blushing-tycoon",
+"names": {
+"original": "Blushing Tycoon",
+"en": "Blushing Tycoon",
+"hk": "當紅巨子",
+"sc": "当红巨子",
+"own": null,
+"alias": [],
+"variants": []
+},
+"origin": "AUS",
+"country": "澳洲",
+"sex": "M",
+"sex_cn": "雄",
+"birth_date": null,
+"birth_year": 2018,
+"color": null,
+"age": 3,
+"rating": 95,
+"lb": 127.0,
+"no": 2,
+"draw": 1,
+"gear": "B/TT",
+"pedigree": null,
+"curation": "pending",
+"status": "pending",
+"jockey_uid": "j-nash-rawiller",
+"trainer_uid": "t-t-busuttin-n-young",
+"race_uid": "aus-2021-1102-柏文錦標-表列賽",
+"entries": [
+{
+"no": 2,
+"draw": 1,
+"gear": "B/TT",
+"horse_uid": "au-blushing-tycoon",
+"jockey_uid": "j-nash-rawiller",
+"trainer_uid": "t-t-busuttin-n-young",
+"lb": 127.0,
+"claim": null,
+"rating": 95,
+"sex": "M",
+"age": 3,
+"race_uid": "aus-2021-1102-柏文錦標-表列賽"
 }
 ]
 },
@@ -28307,466 +28697,6 @@
 "sex": "F",
 "age": 3,
 "race_uid": "aus-2026-0307-奇偉錦標-表列賽"
-}
-]
-},
-{
-"uid": "au-bolta",
-"names": {
-"original": "BOLTA",
-"en": "BOLTA",
-"hk": "飆天",
-"sc": "飙天",
-"own": null,
-"alias": [],
-"variants": []
-},
-"origin": "AUS",
-"country": "澳洲",
-"sex": null,
-"sex_cn": "",
-"birth_date": null,
-"birth_year": null,
-"color": null,
-"age": null,
-"rating": null,
-"lb": null,
-"no": null,
-"draw": null,
-"gear": null,
-"pedigree": null,
-"curation": "pending",
-"status": "pending",
-"jockey_uid": null,
-"trainer_uid": "t-tony-scally",
-"race_uid": "misc-2026-1126-香港賽馬會全球匯合彩池讓賽",
-"entries": [
-{
-"no": null,
-"draw": null,
-"gear": null,
-"horse_uid": "au-bolta",
-"jockey_uid": null,
-"trainer_uid": "t-tony-scally",
-"lb": null,
-"claim": null,
-"rating": null,
-"sex": null,
-"age": null,
-"race_uid": "misc-2026-1126-香港賽馬會全球匯合彩池讓賽"
-}
-]
-},
-{
-"uid": "au-boltsaver",
-"names": {
-"original": "Boltsaver",
-"en": "Boltsaver",
-"hk": "雷電救星",
-"sc": "雷电救星",
-"own": null,
-"alias": [],
-"variants": []
-},
-"origin": "AUS",
-"country": "澳洲",
-"sex": "G",
-"sex_cn": "骟",
-"birth_date": null,
-"birth_year": 2020,
-"color": null,
-"age": 5,
-"rating": 67,
-"lb": 119.0,
-"no": 19,
-"draw": 6,
-"gear": "B/TT",
-"pedigree": null,
-"curation": "pending",
-"status": "pending",
-"jockey_uid": "j-jye-mcneil",
-"trainer_uid": "t-rhys-archard",
-"race_uid": "aus-2025-1104-指標評分90讓賽",
-"entries": [
-{
-"no": 19,
-"draw": 6,
-"gear": "B/TT",
-"horse_uid": "au-boltsaver",
-"jockey_uid": "j-jye-mcneil",
-"trainer_uid": "t-rhys-archard",
-"lb": 119.0,
-"claim": null,
-"rating": 67,
-"sex": "G",
-"age": 5,
-"race_uid": "aus-2025-1104-指標評分90讓賽"
-},
-{
-"no": 12,
-"draw": 15,
-"gear": "B/TT",
-"horse_uid": "au-boltsaver",
-"jockey_uid": "j-michael-dee",
-"trainer_uid": "t-rhys-archard",
-"lb": 122.0,
-"claim": null,
-"rating": 75,
-"sex": "G",
-"age": 6,
-"race_uid": "gb-2026-0829-指標評分84讓賽"
-}
-]
-},
-{
-"uid": "au-bon-fete",
-"names": {
-"original": "Bon Fete",
-"en": "Bon Fete",
-"hk": "歡度佳日",
-"sc": "欢度佳日",
-"own": null,
-"alias": [],
-"variants": []
-},
-"origin": "AUS",
-"country": "澳洲",
-"sex": "F",
-"sex_cn": "雌",
-"birth_date": null,
-"birth_year": 2021,
-"color": null,
-"age": 5,
-"rating": 64,
-"lb": 126.0,
-"no": 17,
-"draw": 5,
-"gear": "BO/TT",
-"pedigree": null,
-"curation": "pending",
-"status": "pending",
-"jockey_uid": "j-daniel-stackhouse",
-"trainer_uid": "t-jason-warren",
-"race_uid": "aus-2026-1105-指標評分70讓賽",
-"entries": [
-{
-"no": 17,
-"draw": 5,
-"gear": "BO/TT",
-"horse_uid": "au-bon-fete",
-"jockey_uid": "j-daniel-stackhouse",
-"trainer_uid": "t-jason-warren",
-"lb": 126.0,
-"claim": null,
-"rating": 64,
-"sex": "F",
-"age": 5,
-"race_uid": "aus-2026-1105-指標評分70讓賽"
-}
-]
-},
-{
-"uid": "au-bon-frankie",
-"names": {
-"original": "Bon Frankie",
-"en": "Bon Frankie",
-"hk": "好快駒",
-"sc": "好快驹",
-"own": null,
-"alias": [],
-"variants": []
-},
-"origin": "AUS",
-"country": "澳洲",
-"sex": "G",
-"sex_cn": "骟",
-"birth_date": null,
-"birth_year": 2019,
-"color": null,
-"age": 5,
-"rating": 75,
-"lb": 123.0,
-"no": 18,
-"draw": null,
-"gear": "B",
-"pedigree": null,
-"curation": "pending",
-"status": "pending",
-"jockey_uid": "j-tbc",
-"trainer_uid": "t-aaron-clarke",
-"race_uid": "aus-2024-0406-鄉郊錦標決賽",
-"entries": [
-{
-"no": 18,
-"draw": null,
-"gear": "B",
-"horse_uid": "au-bon-frankie",
-"jockey_uid": "j-tbc",
-"trainer_uid": "t-aaron-clarke",
-"lb": 123.0,
-"claim": null,
-"rating": 75,
-"sex": "G",
-"age": 5,
-"race_uid": "aus-2024-0406-鄉郊錦標決賽"
-}
-]
-},
-{
-"uid": "au-bon-holler",
-"names": {
-"original": "Bon Holler",
-"en": "Bon Holler",
-"hk": "寶嚎",
-"sc": "宝嚎",
-"own": null,
-"alias": [],
-"variants": []
-},
-"origin": "AUS",
-"country": "澳洲",
-"sex": "F",
-"sex_cn": "雌",
-"birth_date": null,
-"birth_year": 2022,
-"color": null,
-"age": 4,
-"rating": 87,
-"lb": 119.0,
-"no": 14,
-"draw": 8,
-"gear": "B",
-"pedigree": null,
-"curation": "pending",
-"status": "pending",
-"jockey_uid": "j-rachel-king",
-"trainer_uid": "t-donna-scott",
-"race_uid": "aus-2026-0404-鄉郊錦標決賽",
-"entries": [
-{
-"no": 14,
-"draw": 8,
-"gear": "B",
-"horse_uid": "au-bon-holler",
-"jockey_uid": "j-rachel-king",
-"trainer_uid": "t-donna-scott",
-"lb": 119.0,
-"claim": null,
-"rating": 87,
-"sex": "F",
-"age": 4,
-"race_uid": "aus-2026-0404-鄉郊錦標決賽"
-}
-]
-},
-{
-"uid": "au-bon-mistress",
-"names": {
-"original": "Bon Mistress",
-"en": "Bon Mistress",
-"hk": "好娘娘",
-"sc": "好娘娘",
-"own": null,
-"alias": [],
-"variants": []
-},
-"origin": "AUS",
-"country": "澳洲",
-"sex": "F",
-"sex_cn": "雌",
-"birth_date": null,
-"birth_year": 2020,
-"color": null,
-"age": 3,
-"rating": 91,
-"lb": 121.0,
-"no": 12,
-"draw": 6,
-"gear": null,
-"pedigree": null,
-"curation": "pending",
-"status": "pending",
-"jockey_uid": "j-blaike-mcdougall",
-"trainer_uid": "t-ken-kasey-keys",
-"race_uid": "aus-2023-1104-威風錦標",
-"entries": [
-{
-"no": 12,
-"draw": 6,
-"gear": null,
-"horse_uid": "au-bon-mistress",
-"jockey_uid": "j-blaike-mcdougall",
-"trainer_uid": "t-ken-kasey-keys",
-"lb": 121.0,
-"claim": null,
-"rating": 91,
-"sex": "F",
-"age": 3,
-"race_uid": "aus-2023-1104-威風錦標"
-},
-{
-"no": 7,
-"draw": 3,
-"gear": null,
-"horse_uid": "au-bon-mistress",
-"jockey_uid": "j-ben-melham",
-"trainer_uid": "t-ken-kasey-keys",
-"lb": 123.0,
-"claim": null,
-"rating": 94,
-"sex": "F",
-"age": 4,
-"race_uid": "aus-2025-0222-禮貌錦標"
-},
-{
-"no": 10,
-"draw": 10,
-"gear": null,
-"horse_uid": "au-bon-mistress",
-"jockey_uid": "j-zac-spain",
-"trainer_uid": "t-ken-kasey-keys",
-"lb": 123.0,
-"claim": null,
-"rating": 91,
-"sex": "F",
-"age": 5,
-"race_uid": "aus-2025-1011-女士日瓶"
-},
-{
-"no": 11,
-"draw": 7,
-"gear": null,
-"horse_uid": "au-bon-mistress",
-"jockey_uid": "j-luke-currie",
-"trainer_uid": "t-ken-kasey-keys",
-"lb": 121.0,
-"claim": null,
-"rating": 91,
-"sex": "F",
-"age": 5,
-"race_uid": "aus-2025-1108-女族長錦標"
-},
-{
-"no": 10,
-"draw": 1,
-"gear": null,
-"horse_uid": "au-bon-mistress",
-"jockey_uid": "j-jett-stanley",
-"trainer_uid": "t-ken-kasey-keys",
-"lb": 121.0,
-"claim": null,
-"rating": 93,
-"sex": "F",
-"age": 6,
-"race_uid": "aus-2026-1103-香港賽馬會錦標"
-}
-]
-},
-{
-"uid": "au-bonnie-murringo",
-"names": {
-"original": "Bonnie Murringo",
-"en": "Bonnie Murringo",
-"hk": "小村寶",
-"sc": "小村宝",
-"own": null,
-"alias": [],
-"variants": []
-},
-"origin": "AUS",
-"country": "澳洲",
-"sex": "F",
-"sex_cn": "雌",
-"birth_date": null,
-"birth_year": 2022,
-"color": null,
-"age": 4,
-"rating": 66,
-"lb": 121.0,
-"no": 14,
-"draw": 10,
-"gear": "B",
-"pedigree": null,
-"curation": "pending",
-"status": "pending",
-"jockey_uid": "j-blaike-mcdougall",
-"trainer_uid": "t-darrell-burnet",
-"race_uid": "aus-2026-0418-第三班讓賽",
-"entries": [
-{
-"no": 14,
-"draw": 10,
-"gear": "B",
-"horse_uid": "au-bonnie-murringo",
-"jockey_uid": "j-blaike-mcdougall",
-"trainer_uid": "t-darrell-burnet",
-"lb": 121.0,
-"claim": null,
-"rating": 66,
-"sex": "F",
-"age": 4,
-"race_uid": "aus-2026-0418-第三班讓賽"
-}
-]
-},
-{
-"uid": "au-bons-away",
-"names": {
-"original": "Bons Away",
-"en": "Bons Away",
-"hk": "沿途順境",
-"sc": "沿途顺境",
-"own": null,
-"alias": [],
-"variants": []
-},
-"origin": "AUS",
-"country": "澳洲",
-"sex": "G",
-"sex_cn": "骟",
-"birth_date": null,
-"birth_year": 2014,
-"color": null,
-"age": 4,
-"rating": 98,
-"lb": 120.0,
-"no": 8,
-"draw": 6,
-"gear": "TT",
-"pedigree": null,
-"curation": "pending",
-"status": "pending",
-"jockey_uid": "j-linda-meech",
-"trainer_uid": "t-aaron-purcell",
-"race_uid": "aus-2017-1104-林里斯高錦標",
-"entries": [
-{
-"no": 8,
-"draw": 6,
-"gear": "TT",
-"horse_uid": "au-bons-away",
-"jockey_uid": "j-linda-meech",
-"trainer_uid": "t-aaron-purcell",
-"lb": 120.0,
-"claim": null,
-"rating": 98,
-"sex": "G",
-"age": 4,
-"race_uid": "aus-2017-1104-林里斯高錦標"
-},
-{
-"no": 11,
-"draw": 15,
-"gear": "TT",
-"horse_uid": "au-bons-away",
-"jockey_uid": "j-linda-meech",
-"trainer_uid": "t-aaron-purcell",
-"lb": 118.0,
-"claim": null,
-"rating": 98,
-"sex": "G",
-"age": 4,
-"race_uid": "aus-2018-0224-渥利盾"
 }
 ]
 }

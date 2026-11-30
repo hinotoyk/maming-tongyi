@@ -1,18 +1,18 @@
 {
  "v": "names/v3",
- "generated_at": "2026-11-30T16:54:03+08:00",
+ "generated_at": "2026-11-30T11:03:29+00:00",
  "updated": "2026-11-30",
  "counts": {
-  "horses": 21620,
-  "races": 2804,
-  "persons": 3674,
-  "names": 28098,
+  "horses": 21660,
+  "races": 2812,
+  "persons": 3675,
+  "names": 28146,
   "aliases": 2,
   "pedigree": 3003
  },
  "curation": {
   "curated": 3009,
-  "pending": 18611,
+  "pending": 18651,
   "policy": "抓取全量、译名只维护日本籍（horse.curation = curated）",
   "regions": [
    {

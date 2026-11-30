@@ -813,6 +813,7 @@
 "au-bubion",
 "au-ferago",
 "au-stokke",
+"au-wanalirri",
 "au-winter-arc"
 ],
 "counterpart": []
@@ -3080,6 +3081,7 @@
 "nz-kazaru",
 "nz-mark-twain",
 "nz-more-than-exceed",
+"nz-sansom",
 "nz-savannah-cloud",
 "nz-wigmore"
 ],
@@ -3935,7 +3937,6 @@
 "ger-salt-bay",
 "ire-antonia-de-vega",
 "ire-artistic-star",
-"ire-babbo-s-boy",
 "ire-balance-play",
 "ire-bolo-neighs",
 "ire-centigrade",
@@ -3953,7 +3954,6 @@
 "ire-gonna-fly",
 "ire-hello-you",
 "ire-helvezia",
-"ire-hereby",
 "ire-indelible",
 "ire-jimi-hendrix",
 "ire-joulany",
@@ -4563,6 +4563,7 @@
 "au-bred-em-all",
 "au-common-interest",
 "au-karavas",
+"au-keep-reading",
 "au-kemalpasa",
 "au-losesomewinmore",
 "au-see-you-in-heaven",
@@ -4915,7 +4916,6 @@
 "gb-king-of-change",
 "gb-lebron-power",
 "gb-leroy-leroy",
-"gb-mafia-power",
 "gb-magnificent",
 "gb-mammas-girl",
 "gb-masaru",
@@ -6618,7 +6618,6 @@
 "gb-elmalka",
 "gb-embesto",
 "gb-eshaada",
-"gb-establish",
 "gb-fantastic-fox",
 "gb-father-of-jazz",
 "gb-fire-flame",
@@ -7622,7 +7621,6 @@
 "au-garlic-and-chili",
 "au-garlic-and-spicy",
 "au-mister-kaopu",
-"au-river-god-choi",
 "au-techfaith-warrior",
 "au-wichita-linesman",
 "nz-my-dream",
@@ -7736,6 +7734,7 @@
 "variants": []
 },
 "horses": [
+"au-beaufort-park",
 "au-highly-intrigued",
 "au-sirius-suspect"
 ],
@@ -12501,6 +12500,7 @@
 "au-arcora",
 "au-asymmetrical",
 "au-audrey-girl",
+"au-blushing-tycoon",
 "au-centu-cavaddi",
 "au-confetti-garden",
 "au-daggers",
@@ -14152,6 +14152,26 @@
 "counterpart": []
 },
 {
+"uid": "t-thomas-nikolic",
+"role": "trainer",
+"role_cn": "练马师",
+"nationality": "",
+"nationality_cn": "—",
+"names": {
+"original": "Thomas Nikolic",
+"en": "Thomas Nikolic",
+"hk": "列告歷",
+"sc": "列告历",
+"own": null,
+"alias": [],
+"variants": []
+},
+"horses": [
+"au-sir-freddie"
+],
+"counterpart": []
+},
+{
 "uid": "t-thomas-patrick-gillespie",
 "role": "trainer",
 "role_cn": "练马师",
@@ -14605,27 +14625,6 @@
 "au-houtzen",
 "au-ready-to-schipp",
 "au-spicy-martini",
-"au-winter-bride"
-],
-"counterpart": []
-},
-{
-"uid": "t-toby-trent-edmonds",
-"role": "trainer",
-"role_cn": "练马师",
-"nationality": "",
-"nationality_cn": "—",
-"names": {
-"original": "Toby & Trent Edmonds",
-"en": "Toby & Trent Edmonds",
-"hk": "魏明仕及魏文山",
-"sc": "魏明仕及魏文山",
-"own": null,
-"alias": [],
-"variants": []
-},
-"horses": [
-"au-me-me-lagarde",
 "au-winter-bride"
 ],
 "counterpart": []

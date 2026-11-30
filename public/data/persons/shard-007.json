@@ -2,10 +2,31 @@
 "_meta": {
 "schema": "names/v3",
 "updated": "2026-11-30",
-"count": 174,
+"count": 175,
 "kind": "persons"
 },
 "items": [
+{
+"uid": "t-toby-trent-edmonds",
+"role": "trainer",
+"role_cn": "练马师",
+"nationality": "",
+"nationality_cn": "—",
+"names": {
+"original": "Toby & Trent Edmonds",
+"en": "Toby & Trent Edmonds",
+"hk": "魏明仕及魏文山",
+"sc": "魏明仕及魏文山",
+"own": null,
+"alias": [],
+"variants": []
+},
+"horses": [
+"au-me-me-lagarde",
+"au-winter-bride"
+],
+"counterpart": []
+},
 {
 "uid": "t-todd-fincher",
 "role": "trainer",
@@ -273,6 +294,7 @@
 "au-alchemistic",
 "au-ashford-street",
 "au-cavalry-girl",
+"au-energy-within",
 "au-fiorenot",
 "au-gwen-s-girl",
 "au-hasseltoff",
@@ -716,11 +738,13 @@
 "au-cavity-bay",
 "au-coco-sun",
 "au-courting",
+"au-despatch",
 "au-dublin-down",
 "au-elphinstone",
 "au-excenia",
 "au-expensive-taste",
 "au-fox-hall",
+"au-frankie-pinot",
 "au-full-confidence",
 "au-game-keeper",
 "au-half-yours",
@@ -742,6 +766,7 @@
 "au-xilong",
 "au-xtravagant-star",
 "fr-yellow-jersey",
+"nz-belle-plaisir",
 "nz-m-lady-rose",
 "nz-no-fuss",
 "nz-raf-attack",
@@ -2200,7 +2225,6 @@
 },
 "horses": [
 "au-mujaan",
-"au-superluck-master",
 "au-the-moon-s-back",
 "au-yang-jiang-hero",
 "au-yang-jiang-star"
