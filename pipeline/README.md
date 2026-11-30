@@ -96,8 +96,15 @@ S2/S3 队列：日本(235) → 香港(25) → 澳洲/新西兰(242) → 英国/�
    绝对化时若拼成 `racingnews.hkjc.com/wp-content/...` 会返回 **500**。
    主机白名单：`res.hkjc.com`、`corporate.hkjc.com`、`racing.hkjc.com`。
 2. **两种格式**：`.docx` 是真 ZIP（`504b0304`），`.doc` 是 OLE2（`d0cf11e0`）。
-   `.doc` 必须转一道：`s3_parse.convert_doc()` 先试 `soffice --headless --convert-to docx`，
-   没有 LibreOffice 就走 Word COM（Windows，`SaveAs2(...,16)`），两条都失败才记 `need-soffice`。
+   扩展名不可信（实测有 1 份 `.doc` 其实是 ZIP），S3 先按魔数 `sniff_attach_kind()` 路由。
+   `.doc` 默认用 `pipeline/doc_text.py` 纯 Python 读（自写 CFB + FIB CLX 分片表，零依赖）；
+   只有读不出表时才转 docx：`s3_parse.convert_doc()` 先试 `soffice --headless --convert-to docx`，
+   再试 Word COM（Windows，`SaveAs2(...,16)`），都不行才记 `doc-convert-failed`。
+   `--doc-parse auto|python|soffice` 可以强制某一路（A/B 对照用）。
+   CI 的 runner 没有 LibreOffice，正是靠纯 Python 这条路，390 份 `.doc` 公告才不会白跑。
+   对账脚本：`python pipeline/_explore/doc_parity.py`（以 soffice 产物为参照）——
+   390 份里 383 份马名集合完全一致（98.2%），行数 25,570 vs 25,594（−0.09%）；
+   剩下 7 份是澳/英的大场让赛，各少 1–6 行（部分合并单元格行没切出来），没有多出来的行。
 3. **正文形态三种**：`.docx` 附件 / `.doc` 附件 / 内联 HTML 表格，约占 1:1:1。
    只抓 HTML 会把「最後宣佈」类误判成空数据。
 

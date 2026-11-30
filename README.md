@@ -34,7 +34,7 @@ docs/            字段契约（SCHEMA.md v3）、执行手册（IMPL.md）、�
 data-src/        人工核对过的种子数据（CSV）与样本附件
 pipeline/        Python 采集 / 解析 / 对齐管线
 db/              SQLite 表结构（schema.sql 是唯一出处）
-public/data/     构建产物：派生 JSON 分片（入库，前端直接读）
+public/data/     构建期数据（入库）：实体分片只给 SSG 用，search/ 才随站点发布
 src/             Astro 站点
 ```
 
@@ -73,6 +73,19 @@ npm run build                          # 站点（构建期读 public/data/ 分�
 推 `main` 触发 GitHub Actions 构建并发布到 GitHub Pages。
 
 > 项目页挂在子路径 `/maming-tongyi/` 下，`astro.config.mjs` 的 `base` 必须与之一致；站内链接一律用 `import.meta.env.BASE_URL` 拼，不要写死 `/`。绑自定义域名后把 `base` 改成 `/` 并加 `public/CNAME`。
+
+### 分片不进部署产物
+
+`public/data/horses|races|persons` 是 SSG 的原料：`src/lib/data.ts` 用 `import.meta.glob(eager)`
+在构建期读完就丢，客户端只 fetch `data/search/*.json`。但 `public/` 是原样拷贝目录，
+于是 41 MB 分片会跟着发布。`astro.config.mjs` 关掉 Vite 的整目录拷贝，改在
+`astro:build:done` 里按黑名单手工拷（并在拷完断言分片没回来）：
+
+| | 之前 | 之后 |
+| --- | ---: | ---: |
+| `dist/data/` | 64 MB | 14 MB |
+
+新加 `public/` 下的运行期资源不用改配置，只有再加「只给构建期用」的目录才要动 `BUILD_ONLY`。
 
 ## 许可
 

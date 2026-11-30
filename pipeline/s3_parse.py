@@ -6,7 +6,7 @@
 
 三种正文形态（各约 1/3，只处理一种会漏 2/3）：
   · attach.docx            —— ZIP，直接读第一张表的列头
-  · attach.doc             —— OLE2，先 soffice --convert-to docx 再解析
+  · attach.doc             —— OLE2，doc_text 纯 Python 读（读不出表才转 docx）
   · article.html 内联表格  —— 页面 <table> 里就是名单
 三者最后都归到同一个结构：`(表前文字, 表)`，列按表头语义定位（不按固定下标）。
 
@@ -37,6 +37,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common as C
+import doc_text as DT
 
 RACE_FIELDS = [
     "race_uid", "announce_date", "region", "title", "article_url", "source_kind",
@@ -123,10 +124,10 @@ def find_soffice(explicit: str | None) -> str | None:
 
 
 def convert_doc(doc: Path, soffice: str | None) -> Path | None:
-    """OLE2 的 .doc → docx（python 读不了老二进制格式）。
+    """OLE2 的 .doc → docx。
 
-    两条路：先 soffice --headless，没装 LibreOffice 就用 Windows 自带的 Word COM。
-    两条都失败就返回 None（记 need-soffice，不猜内容）。
+    只在 doc_text 的纯 Python 解析拿不到表时才走这条路：先 soffice --headless，
+    没装 LibreOffice 就用 Windows 自带的 Word COM，两条都失败返回 None（记 need-soffice）。
     """
     out = doc.with_suffix(".converted")
     out.mkdir(parents=True, exist_ok=True)
@@ -274,12 +275,17 @@ def table_score(info: str, recs: list[dict], want: str, index: int) -> tuple:
 
 
 def parse_doc(uid: str, meta: dict, soffice: str | None, verbose: bool = False,
-              used: set[str] | None = None) -> tuple[list[dict], list[dict], list[str]]:
+              used: set[str] | None = None, doc_mode: str = "auto") -> tuple[list[dict], list[dict], list[str]]:
     """一份公告 → (race 行列表, entry 行, 问题列表)。
 
     一份公告里可能有好几张名单表：单场公告是 1 张，「XX賽馬日」这类越洋转播公告
     是整个赛马日（实测 4–10 张，各表途程/班次不同，是不同场次）。所以「一张表 = 一场」：
     正赛那张（与公告标题同名）沿用公告 uid，其余各表用表内赛事名另起 uid。
+
+    .doc 的解析顺序由 doc_mode 决定：
+      auto（默认）—— 装了 LibreOffice 就转 docx，没装就用 doc_text 纯 Python 读；
+      python      —— 只走纯 Python，读不出表即记 doc-text-empty；
+      soffice     —— 只走转换，A/B 对照用。
     """
     d = C.DOCS / uid
     problems: list[str] = []
@@ -287,19 +293,42 @@ def parse_doc(uid: str, meta: dict, soffice: str | None, verbose: bool = False,
     article = d / "article.html"
     html = article.read_text(encoding="utf-8", errors="ignore") if article.exists() else ""
 
+    fallback_text = ""
     if kind in ("docx", "doc"):
-        src = d / f"attach.{'docx' if kind == 'docx' else 'doc'}"
-        if not src.exists():
+        # 扩展名不可信：实测有 1 份「.doc」其实是 ZIP（docx），按魔数路由
+        src = next((d / f"attach.{e}" for e in ("docx", "doc") if (d / f"attach.{e}").exists()), None)
+        if src is None:
             problems.append("attach-missing")
             return [], [], problems
-        if kind == "doc":
+        real = C.sniff_attach_kind(src.open("rb").read(8))
+        if real == "pdf":
+            problems.append("attach-pdf")
+            return [], [], problems
+        if real and real != src.suffix.lstrip("."):
+            problems.append(f"attach-kind:{src.suffix.lstrip('.')}->{real}")
+
+        blocks: list[tuple[str, list[list[str]]]] = []
+        # 有 LibreOffice 就仍走它（转出来的表更规整），没有才用纯 Python ——
+        # CI 的 runner 没装 LibreOffice，这条降级路让 390 份 .doc 公告不至于白跑。
+        use_soffice = doc_mode == "soffice" or (doc_mode == "auto" and soffice is not None)
+        if real == "doc" and not use_soffice:
+            blocks = DT.blocks(src)
+            if blocks:
+                fallback_text = DT.plain_text(src)
+            elif doc_mode == "python":
+                problems.append("doc-text-empty")
+                return [], [], problems
+        if not blocks and real == "doc":     # 纯 Python 读不出表：转 docx 再读
             conv = convert_doc(src, soffice)
             if not conv:
                 problems.append("doc-convert-failed")
                 return [], [], problems
-            src = conv
-        blocks = C.docx_tables_with_ctx(src)
-        scraped = "hkjc_docx" if kind == "docx" else "hkjc_doc"
+            blocks = C.docx_tables_with_ctx(conv)
+            fallback_text = C.docx_text(conv)
+        elif not blocks:                     # real == "docx"：本来就是 ZIP
+            blocks = C.docx_tables_with_ctx(src)
+            fallback_text = C.docx_text(src)
+        scraped = "hkjc_docx" if real == "docx" else "hkjc_doc"
     else:
         blocks = C.html_tables_with_ctx(html)
         scraped = "hkjc_table"
@@ -320,10 +349,7 @@ def parse_doc(uid: str, meta: dict, soffice: str | None, verbose: bool = False,
     # 全文兜底：表头信息行缺字段时（个别公告的信息行被拆成两格），从整篇文字里再抓一遍
     # 全文兜底只对附件（docx/doc）做：那是整份文件，正文可信。
     # 内联型若拿整页文字兜底，会和上面一样把导航/页脚当数据。
-    if kind in ("docx", "doc"):
-        fallback = C.parse_header(C.docx_text(Path(src)))
-    else:
-        fallback = {}
+    fallback = C.parse_header(fallback_text) if fallback_text else {}
 
     region = meta.get("region", "")
     announce_date = meta.get("announce_date", "")
@@ -562,7 +588,9 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="S3 · 解析公告出赛事与名单")
     ap.add_argument("--uid", default=None, help="只解析这一场")
     ap.add_argument("--limit", type=int, default=None, help="只解析前 N 场（调试用）")
-    ap.add_argument("--soffice", default=None, help="LibreOffice 可执行文件路径（解析 .doc 需要）")
+    ap.add_argument("--soffice", default=None, help="LibreOffice 可执行文件路径（.doc 转换兜底用）")
+    ap.add_argument("--doc-parse", choices=("auto", "python", "soffice"), default="auto",
+                    help=".doc 解析方式：auto=有 LibreOffice 就转 docx、没有就用纯 Python（默认）")
     ap.add_argument("--verbose", action="store_true")
     a = ap.parse_args(argv)
 
@@ -578,8 +606,10 @@ def main(argv: list[str] | None = None) -> int:
 
     soffice = find_soffice(a.soffice)
     has_doc = any(m.get("source_kind") == "doc" for m in manifest)
-    if has_doc and not soffice and sys.platform != "win32":
-        print("⚠ 未找到 LibreOffice：.doc 附件无法转换，会被记为 need-soffice（不猜内容）")
+    if has_doc and a.doc_parse == "soffice" and not soffice:
+        print("⚠ --doc-parse=soffice 但未找到 LibreOffice：.doc 会记为 doc-convert-failed")
+    elif has_doc and a.doc_parse == "auto" and not soffice:
+        print("· 未找到 LibreOffice：.doc 改走 doc_text 纯 Python 解析（不再跳过）")
 
     races: list[dict] = []
     entries: list[dict] = []
@@ -587,7 +617,8 @@ def main(argv: list[str] | None = None) -> int:
     race_report: dict[str, dict] = {}  # 一场赛事一条（去重时记问题用）
     used_uids: set[str] = set()
     for n, meta in enumerate(manifest, 1):
-        race_rows, ents, problems = parse_doc(meta["race_uid"], meta, soffice, a.verbose, used_uids)
+        race_rows, ents, problems = parse_doc(meta["race_uid"], meta, soffice, a.verbose,
+                                              used_uids, a.doc_parse)
         races.extend(race_rows)
         entries.extend(ents)
         for r in race_rows:
