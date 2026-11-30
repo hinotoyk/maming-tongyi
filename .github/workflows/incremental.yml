@@ -75,6 +75,24 @@ jobs:
           restore-keys: |
             hkjc-cache-
 
+      # 缓存没命中（首次跑、缓存过期）时，从 release asset 拉一份完整状态种子。
+      # 种子内容：cache/docs（660 份公告原件 + manifest.csv）、all_titles.json、
+      # jbis/pedigree、archive.csv —— 都是「重新抓一遍很贵」的东西。
+      # 之后的增量新文档会随 actions/cache 累积，种子只在缓存丢了时才用到。
+      - name: 恢复状态种子（缓存未命中时）
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -d cache/docs ]; then
+            echo "缓存已恢复，跳过种子"
+            exit 0
+          fi
+          echo "缓存未命中，下载种子"
+          gh release download pipeline-seed --pattern cache-seed.tar.gz --clobber
+          tar xzf cache-seed.tar.gz
+          rm -f cache-seed.tar.gz
+          echo "种子解压完成：$(find cache/docs -maxdepth 1 -mindepth 1 -type d | wc -l) 份公告"
+
       # 前置闸：cache/docs 是累计状态的唯一载体（660 份原件 + manifest.csv）。
       # 缓存没恢复时 s3 只能解析当天几篇，build_db 会按「全部数据 = 今天」建库，
       # s5 把 public/data 从 61 个分片删到 6 个（2026-11-30 事故，见 commit 370cf4f）。

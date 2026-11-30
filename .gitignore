@@ -41,3 +41,6 @@ Thumbs.db
 
 # 归一复核页的候选数据：派生自 cache/entries.csv，每次 s3b 重生成
 public/review/
+
+# 管线状态种子（传 release asset，不入库）
+cache-seed.tar.gz
