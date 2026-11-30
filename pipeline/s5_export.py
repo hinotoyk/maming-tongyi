@@ -57,6 +57,36 @@ def q(conn: sqlite3.Connection, sql: str, args: tuple = ()) -> list[sqlite3.Row]
     return conn.execute(sql, args).fetchall()
 
 
+def shrink_guard(out, db_counts: dict[str, int], floor: float = 0.8) -> str | None:
+    """数据集断崖式缩水就拒绝导出。返回错误文案，None = 放行。
+
+    为什么需要这道闸：导出是「按当前库全量重写 public/data」，库里少了它就跟着少，
+    没有第二次机会。2026-11-30 的线上事故就是这么发生的——CI 全新 checkout 里
+    `cache/` 是空的，s3 只能解析当天 2 篇公告，build_db 于是按「全部数据 = 10 场」
+    建库，s5 忠实地把 61 个分片删到 6 个、search/all.json 从 56 万行砍到 9 千行。
+
+    阈值取 0.8：正常去重最狠的一次是 −3.2%（2,883 → 2,791 场），离 20% 还很远；
+    真要做大规模删减，用 --allow-shrink 显式放行。
+    """
+    prev = C.read_json(out / "manifest.json", default=None)
+    if not isinstance(prev, dict):
+        return None                                  # 首次导出，没有可比基线
+    old = prev.get("counts") or {}
+    bad = []
+    for key, label in (("races", "赛事"), ("horses", "马匹"), ("persons", "人物")):
+        before, after = old.get(key), db_counts.get(key)
+        if not isinstance(before, int) or before <= 0 or not isinstance(after, int):
+            continue
+        if after < before * floor:
+            bad.append(f"  · {label}：{before:,} → {after:,}（−{100 - after * 100 / before:.0f}%）")
+    if not bad:
+        return None
+    return ("✗ 拒绝导出：本次数据比上次 manifest 少了 20% 以上，像是库里缺了历史数据\n"
+            + "\n".join(bad)
+            + "\n  排查：cache/docs 是否为空？s3 是否只解析了当天几篇？\n"
+              "  确认是有意删减（去重、清洗）再加 --allow-shrink 重跑。")
+
+
 def build_names(conn: sqlite3.Connection) -> dict[tuple[str, str], dict]:
     """name + entity_alias → { (type, uid): {original,en,hk,sc,own,alias[],variants[]} }
 
@@ -90,6 +120,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--quiet", action="store_true", help="只打印结果行")
     ap.add_argument("--char-shards", action="store_true",
                     help="额外生成按首字分片的 search/name-*.json（体积翻倍，默认关）")
+    ap.add_argument("--allow-shrink", action="store_true",
+                    help="允许数据比上次 manifest 少 20%% 以上（去重/清洗时用）")
     a = ap.parse_args(argv)
     char_shards = a.char_shards
     if not C.SQLITE.exists():
@@ -97,6 +129,16 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     conn = sqlite3.connect(C.SQLITE)
+    # 先查断崖，再动 public/data —— 下面的写入会删旧分片，闸必须在前面
+    db_counts = {t: q(conn, f"SELECT COUNT(*) AS c FROM {t}")[0]["c"]
+                 for t in ("race", "horse", "person")}
+    db_counts = {"races": db_counts["race"], "horses": db_counts["horse"],
+                 "persons": db_counts["person"]}
+    if not a.allow_shrink:
+        err = shrink_guard(C.PUBLIC_DATA, db_counts)
+        if err:
+            print(err)
+            return 1
     names = build_names(conn)
 
     # 血统：schema 里没有 pedigree 表，JBIS 结果留在 cache/jbis.csv（原件不入库）

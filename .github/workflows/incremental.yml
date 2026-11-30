@@ -75,6 +75,19 @@ jobs:
           restore-keys: |
             hkjc-cache-
 
+      # 前置闸：cache/docs 是累计状态的唯一载体（660 份原件 + manifest.csv）。
+      # 缓存没恢复时 s3 只能解析当天几篇，build_db 会按「全部数据 = 今天」建库，
+      # s5 把 public/data 从 61 个分片删到 6 个（2026-11-30 事故，见 commit 370cf4f）。
+      # s5 里还有一道 shrink_guard 兜底，这里是更早、更清楚的失败。
+      - name: 状态检查（缓存未恢复则拒绝跑增量）
+        run: |
+          n=$(find cache/docs -maxdepth 1 -mindepth 1 -type d 2>/dev/null | wc -l)
+          echo "cache/docs 里 $n 份公告"
+          if [ "$n" -lt 300 ]; then
+            echo "::error::抓取缓存没恢复（$n < 300 份），此时跑增量会用当天几篇覆盖全部历史数据"
+            exit 1
+          fi
+
       - name: 增量跑
         env:
           PIPELINE: ${{ inputs.pipeline || 'both' }}

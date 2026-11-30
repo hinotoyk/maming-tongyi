@@ -119,6 +119,21 @@ def main() -> int:
         )
 
     picked.sort(key=lambda x: x["date"], reverse=True)
+
+    # 与已有索引合并，别整表重写。s0 --since 只带窗口内的几篇文章，直接覆盖会把
+    # 961 行砍成 2 行（2026-11-30 CI 事故的第二个伤口：索引、地区统计、curation
+    # 覆盖范围一起归零）。口径：本次命中的日期区间 = 窗口，窗口外的旧行原样保留。
+    kept = 0
+    if picked and DST.exists():
+        lo, hi = picked[-1]["date"], picked[0]["date"]
+        with DST.open(encoding="utf-8-sig", newline="") as f:
+            old = [r for r in csv.DictReader(f) if r.get("date") and not lo <= r["date"] <= hi]
+        merged = {r["url"]: r for r in old if r.get("url")}
+        for r in picked:
+            merged[r["url"]] = r
+        kept = sum(1 for u in merged if u not in {p["url"] for p in picked})
+        picked = sorted(merged.values(), key=lambda x: x["date"], reverse=True)
+
     DST.parent.mkdir(parents=True, exist_ok=True)
     with DST.open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["date", "region", "title", "url"])
@@ -126,7 +141,7 @@ def main() -> int:
         w.writerows(picked)
 
     cnt = collections.Counter(p["region"] for p in picked)
-    print(f"total: {len(picked)}")
+    print(f"total: {len(picked)}" + (f"（含窗口外保留 {kept} 行）" if kept else ""))
     for name, n in cnt.most_common():
         print(f"  {name:18} {n:5}")
 
