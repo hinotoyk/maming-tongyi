@@ -178,6 +178,51 @@ REGION_COUNTRY = {
 }
 
 
+# ── 场地 → 国家/地区 ─────────────────────────────────────────────────────
+# 越洋公告的信息行里，场地名自带国家前缀：「英國雅士谷馬場」「南非特夫方丹馬場」
+# 「日本東京競馬場」「沙特阿拉伯安都拉茲馬場」。全库 51 个场地无一例外，所以
+# 从前缀截国家比拿标题猜可靠得多——标题只有一个赛事名，同名赛事遍地都是
+# （「大都會錦標」在南非、「女皇伊利沙伯錦標」日本澳洲各有一场）。
+#
+# 长名在前：`沙特阿拉伯` 必须先于任何更短的候选匹配，否则会截成别的。
+VENUE_COUNTRIES = [
+    "沙特阿拉伯", "紐西蘭", "愛爾蘭", "阿根廷", "加拿大", "意大利", "新加坡", "西班牙",
+    "阿聯酋", "烏拉圭", "卡塔爾", "澳洲", "南非", "日本", "法國", "德國", "英國",
+    "美國", "韓國", "巴西", "智利", "秘魯", "瑞典", "丹麥", "挪威", "土耳其",
+    "中國", "巴林", "阿曼", "印度", "捷克", "波蘭",
+]
+
+# 国家 → 索引里的地区桶（名字必须与 s1_classify.RULES 一致）
+COUNTRY_REGION = {
+    "日本": "日本", "韓國": "韩国", "新加坡": "新加坡", "南非": "南非",
+    "澳洲": "澳洲/新西兰", "紐西蘭": "澳洲/新西兰",
+    "英國": "英国/爱尔兰", "愛爾蘭": "英国/爱尔兰",
+    "法國": "法国", "德國": "德国/欧洲其他", "意大利": "德国/欧洲其他",
+    "西班牙": "德国/欧洲其他", "瑞典": "德国/欧洲其他", "丹麥": "德国/欧洲其他",
+    "挪威": "德国/欧洲其他", "捷克": "德国/欧洲其他", "波蘭": "德国/欧洲其他",
+    "美國": "美国/加拿大", "加拿大": "美国/加拿大",
+    "阿聯酋": "中东（杜拜/沙特）", "沙特阿拉伯": "中东（杜拜/沙特）",
+    "卡塔爾": "中东（杜拜/沙特）", "巴林": "中东（杜拜/沙特）", "阿曼": "中东（杜拜/沙特）",
+    "巴西": "南美", "阿根廷": "南美", "智利": "南美", "秘魯": "南美", "烏拉圭": "南美",
+    "中國": "中国内地",
+}
+
+
+def country_of_venue(venue: str | None) -> str:
+    """「南非特夫方丹馬場」→「南非」。认不出返回空串（调用方再退回标题判定的地区）。"""
+    v = (venue or "").strip()
+    if not v:
+        return ""
+    for c in VENUE_COUNTRIES:
+        if v.startswith(c):
+            return c
+    return ""
+
+
+def region_of_country(country: str) -> str:
+    return COUNTRY_REGION.get(country or "", "")
+
+
 def region_prefix(region: str) -> str:
     return REGION_PREFIX.get(region, FALLBACK_PREFIX)
 
@@ -375,19 +420,27 @@ def norm_variants(text: str) -> list[str]:
 
     只在文本含汉字时才做繁简展开。以前无条件调 zhconv，拉丁名过一遍转换会被
     换成奇怪的符号（`O'Brien` 的撇号被转成 `』`），索引里凭空多出一整套脏键。
+
+    **顺序必须固定**：早先这里用 set 收集再遍历返回，字符串 hash 每个进程随机，
+    于是 search/all.json 的键序每次都不同——同一份库跑两次差 4.3 万行，语义却没变，
+    每天都在提交里制造几万行噪声。现在按「原样 → 简体 → 繁体」去重保序。
     """
     if not text:
         return []
-    keys = {norm_key(text)}
+    keys = [norm_key(text)]
     if has_cjk(text):
         try:
             from zhconv import convert as zc
 
-            keys.add(norm_key(zc(text, "zh-hans")))
-            keys.add(norm_key(zc(text, "zh-hant")))
+            keys.append(norm_key(zc(text, "zh-hans")))
+            keys.append(norm_key(zc(text, "zh-hant")))
         except ImportError:  # pragma: no cover
             pass
-    return [k for k in keys if k]
+    out: list[str] = []
+    for k in keys:
+        if k and k not in out:
+            out.append(k)
+    return out
 
 
 # ── 人工图层（只读）────────────────────────────────────────────────────

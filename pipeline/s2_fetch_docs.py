@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+from datetime import date
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
@@ -106,6 +107,32 @@ def has_inline_table(html: str) -> bool:
     return any(C.looks_like_header(row) for t in C.html_tables(html) for row in t)
 
 
+# 源里压根没有名单的公告（故障通知、空壳页、只有 PDF）给终态，否则每轮都白抓一遍：
+# 实测 3 份 partial 每轮各发 1 个请求、各解析一次，日志里永远是「新增 3」。
+# 但新公告要留宽限——附件常常比正文晚几小时才贴上，当天就判死会漏掉。
+GIVEUP_AFTER_DAYS = 3
+
+
+def announce_age_days(d8: str) -> int:
+    try:
+        return (date.today() - date.fromisoformat((d8 or "")[:10])).days
+    except ValueError:
+        return 0
+
+
+def terminal_reason(attach_url: str, skipped: list[dict]) -> str:
+    """这份公告为什么不值得再抓。空串 = 还有救，保持 partial 继续重试。"""
+    if attach_url:
+        return ""                       # 附件在、只是没下成：网络/风控问题，下轮再来
+    exts = [s for s in skipped if s.get("reason") == "ext"]
+    if exts:
+        m = ATTACH_RE.search(exts[0]["url"])
+        return f"unsupported-attachment:{(m.group(1) if m else '?').lower()}"
+    if skipped:
+        return "attachment-host-not-allowed"
+    return "no-entries-in-source"
+
+
 def build_plan(rows: list[dict]) -> tuple[list[dict], list[dict]]:
     """索引 CSV → 抓取计划。
 
@@ -171,6 +198,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--region", default=None, help="只跑该地区的队列（不改变全量抓取口径）")
     ap.add_argument("--region-priority", default="日本", help="把该地区排到队首（默认日本）")
     ap.add_argument("--only-failed", action="store_true", help="只重跑 status != ok 的条目")
+    ap.add_argument("--retry-giveup", action="store_true",
+                    help="重试 giveup 条目（默认跳过：源里本来就没有名单）")
     ap.add_argument("--max-attach", type=int, default=2, help="每篇最多下载几个附件")
     ap.add_argument("--no-skip", action="store_true", help="忽略断点，全部重抓")
     a = ap.parse_args(argv)
@@ -187,6 +216,10 @@ def main(argv: list[str] | None = None) -> int:
     plan.sort(key=lambda p: p["announce_date"], reverse=True)
     if a.region_priority:
         plan.sort(key=lambda p: p["region"] != a.region_priority)
+    # 整份计划里的 uid（切片之前）：清单只保留这些，把改名前的旧 uid 清出去。
+    # 改了地区 → uid 前缀变（misc- → saf-），旧条目会一直留在 manifest 里，
+    # s3 于是同一场公告解析两遍，产出一对重复赛事。
+    plan_uids = {p["race_uid"] for p in plan}
     plan = plan[a.start:a.end]
 
     old = {} if a.no_skip else load_manifest()
@@ -198,7 +231,12 @@ def main(argv: list[str] | None = None) -> int:
         for i, p in enumerate(plan, 1):
             uid = p["race_uid"]
             prev = metas.get(uid)
-            if prev and prev.get("status") == "ok" and meta_path(uid).exists() and not a.no_skip:
+            # 已定案的两类不再重抓：ok（抓到了）、giveup（源里就没有，抓也没用）
+            settled = bool(prev) and (
+                prev.get("status") == "ok"
+                or (prev.get("status") == "giveup" and not a.retry_giveup)
+            )
+            if settled and meta_path(uid).exists() and not a.no_skip:
                 skipped += 1
                 continue
             # --only-failed：只碰上一批没成功的（failed / partial / 无记录）
@@ -279,6 +317,10 @@ def main(argv: list[str] | None = None) -> int:
                 meta["source_kind"] = ""
                 meta["status"] = "partial" if not meta["attach_url"] else "failed"
                 meta["error"] = meta["error"] or "no-usable-source"
+                why = terminal_reason(meta["attach_url"], skipped_atts)
+                if why and announce_age_days(p["announce_date"]) >= GIVEUP_AFTER_DAYS:
+                    meta["status"] = "giveup"
+                    meta["error"] = why
 
             C.write_json(meta_path(uid), meta)
             metas[uid] = meta
@@ -292,16 +334,21 @@ def main(argv: list[str] | None = None) -> int:
 
     except RiskControlStop as e:
         print(str(e), file=sys.stderr)
+        metas = {u: m for u, m in metas.items() if u in plan_uids}
         write_manifest(list(metas.values()))
         return 2
 
+    metas = {u: m for u, m in metas.items() if u in plan_uids}
     path = write_manifest(list(metas.values()))
     dup_path = write_duplicates(dups)
     ok = sum(1 for m in metas.values() if m.get("status") == "ok")
     partial = sum(1 for m in metas.values() if m.get("status") == "partial")
+    giveup = [m for m in metas.values() if m.get("status") == "giveup"]
     inline = sum(1 for m in metas.values() if m.get("source_kind") == "inline")
     print(f"\n本次：新增 {done} / 跳过 {skipped} / 失败 {failed}")
-    print(f"清单：{len(metas)} 场（ok {ok} / partial {partial} / 内联表 {inline}）")
+    print(f"清单：{len(metas)} 场（ok {ok} / partial {partial} / giveup {len(giveup)} / 内联表 {inline}）")
+    for m in sorted(giveup, key=lambda x: x.get("announce_date") or ""):
+        print(f"  giveup {m.get('announce_date')}  {m.get('error')}  {m.get('title', '')[:40]}")
     print(f"同赛事旧公告：{len(dups)} 条 → {dup_path}")
     print(f"→ {path}")
     print("跑完记得：python pipeline/netguard.py report（结论写进下一批 --interval）")

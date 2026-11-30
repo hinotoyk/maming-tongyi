@@ -142,12 +142,40 @@ export type Person = {
 
 type Shard<T> = { _meta: { schema: string; updated: string; count: number; kind: string }; items: T[] };
 
+/**
+ * 分片按 uid 哈希分配（s5_export.write_shards），拼起来的顺序**不再是**全局顺序，
+ * 所以这里要按后端 SQL 的排序把顺序复原：
+ *   horse  ORDER BY horse_uid
+ *   race   ORDER BY race_date DESC, race_uid
+ *   person ORDER BY role, person_uid
+ * 队列轮转（下方 archiveRows）与 rows.json 的分页顺序都建立在这个顺序上，
+ * 后端 pipeline/s5_export.py 用的是同一组 ORDER BY —— 改一处必须同步另一处。
+ */
+const cmpText = (a: string, b: string) => (a === b ? 0 : a < b ? -1 : 1);
+
+const ORDER: Record<string, (a: any, b: any) => number> = {
+  horses: (a, b) => cmpText(a.uid, b.uid),
+  races: (a, b) => {
+    const x: string = a.race_date ?? '';
+    const y: string = b.race_date ?? '';
+    if (x !== y) {
+      if (!x) return 1;          // SQLite 里 NULL 最小，DESC 时排在末尾
+      if (!y) return -1;
+      return x > y ? -1 : 1;
+    }
+    return cmpText(a.uid, b.uid);
+  },
+  persons: (a, b) => cmpText(a.role, b.role) || cmpText(a.uid, b.uid),
+};
+
 /** 分片在构建期一次性 import；运行期不 fetch 实体数据。 */
 function collect<T>(mods: Record<string, unknown>, kind: string): T[] {
-  return Object.keys(mods)
+  const items = Object.keys(mods)
     .filter((p) => p.includes(`/${kind}/shard-`))
     .sort()
     .flatMap((p) => (mods[p] as Shard<T>).items);
+  items.sort(ORDER[kind]);
+  return items;
 }
 
 const horseShards = import.meta.glob<Shard<Horse>>('../../public/data/horses/shard-*.json', { eager: true });

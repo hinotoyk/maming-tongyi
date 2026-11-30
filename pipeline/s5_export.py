@@ -22,10 +22,13 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import re
 import shutil
 import sqlite3
 import sys
+import zlib
 from collections import defaultdict
 from pathlib import Path
 
@@ -55,6 +58,14 @@ SEX_CN = {"M": "雄", "F": "雌", "G": "骟"}
 def q(conn: sqlite3.Connection, sql: str, args: tuple = ()) -> list[sqlite3.Row]:
     conn.row_factory = sqlite3.Row
     return conn.execute(sql, args).fetchall()
+
+
+def _digest(body) -> str:
+    """内容的稳定指纹：排序序列化后取前 16 位。
+    用来判断「这个文件跟上一次是不是真的同一个东西」，好让 _meta.updated 只在
+    内容变化时前进（否则每天固定重写全部产物，git 里全是噪声）。"""
+    raw = json.dumps(body, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
 
 
 def shrink_guard(out, db_counts: dict[str, int], floor: float = 0.8) -> str | None:
@@ -307,22 +318,62 @@ def main(argv: list[str] | None = None) -> int:
 
     # ── 落盘 ────────────────────────────────────────────────────────────
     out = C.PUBLIC_DATA
+    # 落盘前会把整个目录删掉重建（清陈旧文件最简单可靠），所以先记一份「内容指纹 → updated」。
+    # 用途：内容没变的文件沿用旧的 updated，否则 _meta.updated 天天变，git 里就是
+    # 「全站 61 个文件全部重写」——每天几十 MB 噪声，跟数据有没有变无关。
+    prev: dict[str, tuple[str, str]] = {}
+    prev_gen = ""
+    if out.exists():
+        for f in out.rglob("*.json"):
+            try:
+                doc = json.loads(f.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            if not isinstance(doc, dict):
+                continue
+            rel = str(f.relative_to(out)).replace("\\", "/")
+            if rel == "manifest.json":          # 没有 _meta，时间戳在顶层
+                prev_gen = str(doc.get("generated_at") or "")
+                body = {k: v for k, v in doc.items() if k not in ("generated_at", "updated")}
+                prev[rel] = (_digest(body), str(doc.get("updated") or ""))
+                continue
+            meta = doc.get("_meta")
+            if not isinstance(meta, dict):
+                continue
+            body = {k: v for k, v in doc.items() if k != "_meta"}
+            prev[rel] = (_digest(body), meta.get("updated") or "")
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
     updated = C.today()
 
+    def stamp(rel: str, body: dict) -> str:
+        """内容没变就沿用上次的日期，变了才写今天。"""
+        old = prev.get(rel)
+        return old[1] if old and old[0] == _digest(body) else updated
+
     def write_shards(kind: str, items: list[dict]) -> int:
         d = out / kind
         d.mkdir(parents=True, exist_ok=True)
-        n = 0
-        for i in range(0, max(len(items), 1), SHARD_SIZE):
-            chunk = items[i:i + SHARD_SIZE]
-            C.write_json(d / f"shard-{n:03d}.json", {
-                "_meta": {"schema": SCHEMA, "updated": updated, "count": len(chunk), "kind": kind},
+        n = max(1, (len(items) + SHARD_SIZE - 1) // SHARD_SIZE)
+        # 按 uid 的稳定哈希分配，而不是按位置切片。位置切片下插入一条实体，它后面的
+        # 每个分片都要整体挪一格（实测 +40 匹马/+8 场 → 58 个分片全重写、单次提交
+        # 127 万行）。毛病不在「写了多少」，而在「内容没变的文件也变了」。
+        # 用 crc32 而不是内置 hash()：后者按进程加盐，同一天跑两次结果都不同。
+        buckets: list[list[dict]] = [[] for _ in range(n)]
+        for it in items:
+            buckets[zlib.crc32(str(it["uid"]).encode("utf-8")) % n].append(it)
+        for i, chunk in enumerate(buckets):
+            name = f"shard-{i:03d}.json"
+            C.write_json(d / name, {
+                "_meta": {"schema": SCHEMA, "updated": stamp(f"{kind}/{name}", {"items": chunk}),
+                          "count": len(chunk), "kind": kind},
                 "items": chunk,
             }, indent=0)
-            n += 1
+        # 片数变少时把旧的多余分片删掉，否则前端 glob 会把同一实体读两遍
+        for stale in d.glob("shard-*.json"):
+            if int(re.sub(r"\D", "", stale.stem) or 0) >= n:
+                stale.unlink()
         return n
 
     shards = {
@@ -428,14 +479,17 @@ def main(argv: list[str] | None = None) -> int:
 
     sdir = out / "search"
     sdir.mkdir(parents=True, exist_ok=True)
-    C.write_json(sdir / "all.json", {"_meta": {"schema": "search/v3", "updated": updated,
+    C.write_json(sdir / "all.json", {"_meta": {"schema": "search/v3",
+                                               "updated": stamp("search/all.json",
+                                                                {"items": search, "ped": ped_json}),
                                                "count": len(search),
                                                "fields": ["o", "e", "h", "s", "w", "a"],
                                                "ped": {k: len(v) for k, v in ped_json.items()}},
                                      "items": search, "ped": ped_json}, indent=0)
-    C.write_json(sdir / "rows.json", {"_meta": {"schema": "rows/v2", "updated": updated,
-                                               "count": len(rows), "page": 200,
-                                               "weights": list(WEIGHTS)}, "items": rows}, indent=0)
+    C.write_json(sdir / "rows.json", {"_meta": {"schema": "rows/v2",
+                                                "updated": stamp("search/rows.json", {"items": rows}),
+                                                "count": len(rows), "page": 200,
+                                                "weights": list(WEIGHTS)}, "items": rows}, indent=0)
 
     # 首字分片默认不生成：它是 all.json 的第三份副本（2 万匹马就多出 3000 个文件、
     # 11 MB），而索引页客户端只取 all.json + rows.json。要按首字懒加载时再开 --char-shards。
@@ -486,6 +540,14 @@ def main(argv: list[str] | None = None) -> int:
                    if char_shards else {"all": "search/all.json", "rows": "search/rows.json"}),
         "index_total": sum(regions.values()),
     }
+    # 内容一字未变就不该留下一次提交：manifest 带着 generated_at，每次跑都不同。
+    # 用「除时间戳外的全部字段」做指纹，没变就沿用旧的 generated_at / updated。
+    body = {k: v for k, v in manifest.items() if k not in ("generated_at", "updated")}
+    old = prev.get("manifest.json")
+    if old and old[0] == _digest(body):
+        manifest["updated"] = old[1]
+        if prev_gen:
+            manifest["generated_at"] = prev_gen
     C.write_json(out / "manifest.json", manifest)
 
     total = sum(f.stat().st_size for f in out.rglob("*.json"))

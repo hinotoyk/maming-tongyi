@@ -31,7 +31,12 @@ KEYWORD = "出賽馬匹名單"
 RULES: list[tuple[str, list[str]]] = [
     ("韩国", ["韓國"]),
     ("新加坡", ["新加坡", "克蘭芝"]),
-    ("南非", ["南非", "德班", "花園省"]),
+    (
+        "南非",
+        # 南非的赛事名最容易被别处抢走：「大都會錦標」「基維爾」「金挑戰」这类名字
+        # 在南半球/中东都有同名的，命中顺序和词表位置一样重要。
+        ["南非", "德班", "花園省", "特夫方丹", "夏季盃", "冠軍挑戰錦標"],
+    ),
     ("中东（杜拜/沙特）", ["杜拜", "沙特", "麥通", "金挑戰"]),
     ("南美", ["聖保羅", "拉丁美洲", "卡洛貝格"]),
     (
@@ -54,6 +59,7 @@ RULES: list[tuple[str, list[str]]] = [
             "樂景傑", "基維爾", "史德布克", "土方", "金玫瑰", "太陽戰車", "雍容爾雅",
             "栗馬錦標", "太平洋經典", "英皇查理斯三世", "指標評分", "大都會錦標",
             "鄧格錦標", "羅柏奇勒", "未來錦標", "澳港盃", "諾頓錦標", "全齡錦標",
+            "冬盡錦標",
         ],
     ),
     ("香港", ["香港", "沙田", "跑馬地", "主席錦標", "馬會短途錦標", "中銀香港"]),
@@ -80,13 +86,32 @@ RULES: list[tuple[str, list[str]]] = [
 ]
 
 FALLBACK = "其他/待核对"
+OVERRIDES = ROOT / "data-src" / "region-overrides.json"
 
 
 def clean(t: str) -> str:
     return H.unescape(re.sub(r"<[^>]+>", "", t)).strip()
 
 
-def region(title: str) -> str:
+def load_overrides() -> list[tuple[str, str]]:
+    """人工兜底表 {标题片段: 地区}，按片段长度降序匹配（长的更具体）。
+
+    规则表是启发式，同名赛事迟早还会撞：「大都會錦標」在南非、「女皇伊利沙伯錦標」
+    日本澳洲各一场。改词表怕误伤别处，就在这儿点名指定，不必动代码。
+    """
+    if not OVERRIDES.exists():
+        return []
+    doc = json.loads(OVERRIDES.read_text(encoding="utf-8"))
+    entries = doc.get("entries", doc) if isinstance(doc, dict) else {}
+    pairs = [(k, v) for k, v in entries.items()
+             if not str(k).startswith("_") and isinstance(v, str) and v]
+    return sorted(pairs, key=lambda kv: -len(kv[0]))
+
+
+def region(title: str, overrides: list[tuple[str, str]] | None = None) -> str:
+    for frag, name in (overrides or []):
+        if frag in title:
+            return name
     for name, kws in RULES:
         if any(k in title for k in kws):
             return name
@@ -99,6 +124,7 @@ def main() -> int:
         return 1
 
     rows = json.loads(SRC.read_text(encoding="utf-8"))
+    ov = load_overrides()
     seen: set[str] = set()
     picked: list[dict] = []
     for r in rows:
@@ -112,7 +138,7 @@ def main() -> int:
         picked.append(
             {
                 "date": r["date"][:10],
-                "region": region(title),
+                "region": region(title, ov),
                 "title": title,
                 "url": link,
             }
@@ -134,6 +160,15 @@ def main() -> int:
         kept = sum(1 for u in merged if u not in {p["url"] for p in picked})
         picked = sorted(merged.values(), key=lambda x: x["date"], reverse=True)
 
+    # 地区是标题的纯函数，窗口外的旧行也重新判一遍——补词表/改误判之后，
+    # 2018 年的那条也得跟着改，否则词表只对「下次抓到的新公告」生效。
+    changed = 0
+    for r in picked:
+        new = region(r["title"], ov)
+        if r.get("region") != new:
+            changed += 1
+            r["region"] = new
+
     DST.parent.mkdir(parents=True, exist_ok=True)
     with DST.open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["date", "region", "title", "url"])
@@ -142,6 +177,8 @@ def main() -> int:
 
     cnt = collections.Counter(p["region"] for p in picked)
     print(f"total: {len(picked)}" + (f"（含窗口外保留 {kept} 行）" if kept else ""))
+    if changed:
+        print(f"地区重判：{changed} 行按当前词表改写")
     for name, n in cnt.most_common():
         print(f"  {name:18} {n:5}")
 
