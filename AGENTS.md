@@ -41,6 +41,7 @@
 - 站点：**Astro + Tailwind CSS v4**，静态输出。禁止引入运行时框架（React/Vue）做纯展示页。
 - 样式走 Tailwind utility；站点色 token 在 `src/styles/global.css` 的 `@theme` 里定义，页面里不写死 hex。
 - 站内链接一律 `import.meta.env.BASE_URL` 拼接，**禁止写死 `/`**（项目页部署在子路径下）。
+- 本地预览端口固定 **9094**（`astro.config.mjs` 的 `server.port` / `preview.port` 为唯一出处）。端口是约定不是偏好：四兄弟站 yunji `9090` / kzn `9091` / jbis-sire-rank-history `9092` / racing-calendar `9093`，本站排在其后。端口被占用时**直接报错退出，不要自动顺延**（跨站引用会静默失配）；换端口只改该配置，并连带核对 README。
 - 数据读取统一走 `src/lib/data.ts` 的封装，不在组件里裸 `fetch`。
 - 管线：Python 3.11+，单文件单阶段（`s0_` `s1_` `s2_` …），阶段之间只通过文件/数据库传递，不 import 彼此的私有函数。
 - 表结构唯一出处 = `db/schema.sql`；改表先改它，再用 `build_db.py` 重建，不手改 SQLite。

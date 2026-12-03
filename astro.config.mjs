@@ -53,6 +53,11 @@ export default defineConfig({
   site: 'https://hinotoyk.github.io',
   base,
   trailingSlash: 'ignore',
+  // 端口是约定不是偏好：四兄弟站 yunji 9090 / kzn 9091 / jbis-sire-rank-history 9092
+  // / racing-calendar 9093，本站在其后固定 9094。这里的 server.port 是唯一出处；
+  // 端口被占用时直接报错退出，不要改成自动顺延（跨站引用会静默失配）。
+  server: { port: 9094 },
+  preview: { port: 9094 },
   vite: {
     plugins: [tailwindcss()],
     // 关掉 Vite 对 public/ 的整目录拷贝，交给下面 astro:build:done 手工处理

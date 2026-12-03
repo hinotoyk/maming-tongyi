@@ -42,7 +42,7 @@ src/             Astro 站点
 
 ```bash
 npm install
-npm run dev      # http://localhost:4321/maming-tongyi/
+npm run dev      # http://localhost:9094/maming-tongyi/（端口固定在 astro.config.mjs）
 npm run build    # 产物在 dist/
 ```
 
