@@ -343,6 +343,8 @@ def parse_doc(uid: str, meta: dict, soffice: str | None, verbose: bool = False,
         return [], [], problems
 
     title_zh = C.race_title_zh(meta.get("title", "")) or ""
+    # uid 派生用 title_zh（冻结版），站点/库里的赛事名用 title_disp（会剥掉「暫定」「(更新)」等）
+    title_disp = C.display_title_zh(meta.get("title", "")) or title_zh
     want = title_zh
     best = max(parsed, key=lambda p: table_score(p["info"], p["recs"], want, p["i"]))
 
@@ -366,7 +368,15 @@ def parse_doc(uid: str, meta: dict, soffice: str | None, verbose: bool = False,
         if not facts.get("race_date") or not facts.get("distance"):
             for k, v in fallback.items():
                 facts.setdefault(k, v)
-        per.append({"p": p, "sub": sheet_name(p["info"], title_zh), "facts": facts})
+        sub = sheet_name(p["info"], title_zh)
+        if sub and not C.display_title_zh(sub):
+            # 表前文字只有「宣佈出賽馬匹名單」「最後宣佈出賽馬匹名單及排位」这类套话时，
+            # sheet_name 会把它当成赛名，于是 race.title 丢了真正的赛事名，s4 清洗后又
+            # 得到空串 → 这场赛事没有任何 name 行（fr-2019-法國打吡大賽：站点页在、
+            # 检索索引里查不到，check_data 报「检索索引缺实体」）。
+            # 套话不是赛名，退回公告标题（正赛的 uid 本来就取自公告标题）。
+            sub = None
+        per.append({"p": p, "sub": sub, "facts": facts})
 
     doc_ctx = {}
     for k in ("race_date", "venue", "venue_country", "session"):
@@ -403,7 +413,8 @@ def parse_doc(uid: str, meta: dict, soffice: str | None, verbose: bool = False,
             "uid_suffixed": suffixed,
             "announce_date": announce_date,
             "region": region,
-            "title": sub or title_zh or meta.get("title", ""),
+            # 表名可能整段是套话（「暫定宣佈出賽馬匹名單 歌劇錦標」），显示前先剥噪声
+            "title": C.display_title_zh(sub) or title_disp or meta.get("title", ""),
             "article_url": meta.get("article_url", ""),
             "source_kind": kind or "inline",
             "table_count": len(parsed),

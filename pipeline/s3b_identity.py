@@ -71,7 +71,7 @@ def build_persons(entries: list[dict], races: dict[str, dict]) -> dict[str, I.Pe
     for e in entries:
         r = races.get(e.get("race_uid", ""), {})
         date = r.get("race_date") or r.get("announce_date") or ""
-        sample = C.race_title_zh(r.get("title", "")) or e.get("race_uid", "")
+        sample = C.display_title_zh(r.get("title", "")) or e.get("race_uid", "")
         for role, up, enp, zhp in (
             ("jockey", "jockey_uid", "jockey_en", "jockey_zh"),
             ("trainer", "trainer_uid", "trainer_en", "trainer_zh"),

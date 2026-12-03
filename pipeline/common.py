@@ -232,13 +232,48 @@ _TITLE_TAIL = re.compile(
     r"出賽馬匹名單|排位表|宣佈出賽馬匹).*$"
 )
 _TITLE_SEP = re.compile(r"\s+[–—\-]\s+")
+# 「(暫定)宣佈出賽馬匹名單(及排位)」不是尾巴而是**一段噪声**：真名可能在它后面
+# （「暫定宣佈出賽馬匹名單 歌劇錦標」→ 歌劇錦標），整段截断会把真名一起吞掉。
+_TITLE_NOISE = re.compile(
+    r"(?:最後|暫定|確定)?\s*(?:宣佈出賽馬匹名單(?:及排位)?|出賽馬匹名單(?:及排位)?|排位表)"
+)
+_TITLE_MARK = re.compile(r"[（(]\s*(?:更新|修訂|更正)\s*[)）]")
+# 剥完噪声后残留在末尾的修饰词（「羅斯齊爾德大賽日-暫定」→「羅斯齊爾德大賽日」）
+_TITLE_MOD_TAIL = re.compile(r"\s*(?:[–—\-]\s*)?(?:暫定|最後|確定|排位表?|名單)\s*$")
 
 
 def race_title_zh(title: str) -> str | None:
-    """公告标题 → 赛事中文名（去掉「– 最後宣佈出賽馬匹名單及排位」这类尾巴）。"""
+    """公告标题 → 赛事中文名（去掉「– 最後宣佈出賽馬匹名單及排位」这类尾巴）。
+
+    **uid 派生专用，不要再改行为**：`race_uid_of` 用它算 slug，一旦结果变化，
+    历史 uid 就整体漂移 —— 目录名、public/data 的 URL、索引去重口径全跟着变。
+    要改善显示名用 `display_title_zh`。
+    """
     t = unicodedata.normalize("NFKC", title or "").strip()
     t = _TITLE_SEP.split(t)[0]
     t = _TITLE_TAIL.sub("", t).strip(" -–—")
+    return t or None
+
+
+def display_title_zh(title: str) -> str | None:
+    """公告标题 → 给人看的赛事名（去掉名单类噪声，保留噪声**后面**的真名）。
+
+    与 `race_title_zh` 的差别只有两点，但都是实测出来的：
+      「暫定宣佈出賽馬匹名單 歌劇錦標」→「歌劇錦標」（旧逻辑切成「暫定」）
+      「羅斯齊爾德大賽日-暫定」→「羅斯齊爾德大賽日」（旧逻辑留着「-暫定」）
+    `(更新)` 这类标记也一并剥掉，否则噪声删掉后会剩一截「-  (更新)」。
+    """
+    t = unicodedata.normalize("NFC", title or "").strip()
+    t = _TITLE_SEP.split(t)[0]
+    t = _TITLE_MARK.sub(" ", t)
+    t = _TITLE_NOISE.sub(" ", t)
+    for _ in range(3):                    # 噪声可能叠两层（「宣佈…及暫定宣佈…」）
+        before = t
+        t = _TITLE_TAIL.sub("", t)
+        t = _TITLE_MOD_TAIL.sub("", t)
+        t = t.strip(" -–—、及")
+        if t == before:
+            break
     return t or None
 
 

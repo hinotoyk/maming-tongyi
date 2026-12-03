@@ -108,7 +108,7 @@ def main(argv: list[str] | None = None) -> int:
 
     # ── 1. 赛事名：公告标题去掉「– 最後宣佈…」就是港译 ────────────────────
     for r in races:
-        hk = C.race_title_zh(r["title"])
+        hk = C.display_title_zh(r["title"])
         add_name(names, etype="race", uid=r["race_uid"], field="hk", lang="zh-Hant", value=hk,
                  source_url=r["article_url"], archive_url=archive_map.get(r["article_url"]),
                  decided_at=r["announce_date"] or C.today())

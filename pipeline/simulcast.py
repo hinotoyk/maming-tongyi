@@ -16,6 +16,8 @@
     python pipeline/simulcast.py --day 2026-12-06 --ahead 14          # 顺带刷新未来 14 天
 
 产物：data-src/simulcast_entries.csv（入库，按「赛期+组+场」整块覆盖，幂等）
+     内容未变的块整块沿用旧行，`captured_at` 不跟着每次刷新往前跳——否则前瞻窗口内
+     的场次每天都会产生一份「只有时间戳变化」的 diff。
 """
 from __future__ import annotations
 
@@ -144,6 +146,16 @@ def write_all(blocks: dict[tuple[str, int, int], list[dict]]) -> None:
             w.writerows(blocks[k])
 
 
+# captured_at 是「这行最后一次抓到的时间」，不是内容。它不进指纹，否则每天的前瞻刷新
+# 都会把整块重写一遍、产生一份只有时间戳变化的 diff（2026-12-01/02 两次「空更新」提交
+# 就是这么来的，还连带触发了一次 28k 页的站点重建）。
+CONTENT_FIELDS = [f for f in FIELDS if f != "captured_at"]
+
+
+def signature(block: list[dict]) -> tuple[str, ...]:
+    return tuple("\x1f".join(str(r.get(f, "")) for f in CONTENT_FIELDS) for r in block)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="S0b · 越洋出赛马匹表（官方 CMS）")
     ap.add_argument("--from", dest="d1", default=None, help="起始赛期 YYYY-MM-DD")
@@ -201,12 +213,25 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  {name}: {len(got)} 场", flush=True)
 
     merged = load_existing()
-    fresh = len(blocks)
-    merged.update(blocks)
+    added = changed = same = 0
+    for k, block in blocks.items():
+        old = merged.get(k)
+        if old is None:
+            added += 1
+        elif signature(old) == signature(block):
+            same += 1
+            continue          # 内容没变：整块沿用旧行，captured_at 保持上次真正抓到的时间
+        else:
+            changed += 1
+        merged[k] = block
     rows_total = sum(len(v) for v in merged.values())
-    print(f"本次 {fresh} 场 / {total} 行；合并后 {len(merged)} 场 / {rows_total} 行")
+    print(f"本次 {len(blocks)} 场 / {total} 行：新增 {added} · 变更 {changed} · 未变 {same}")
+    print(f"合并后 {len(merged)} 场 / {rows_total} 行")
     if a.dry_run:
         print("--dry-run：未写文件")
+        return 0
+    if added == 0 and changed == 0 and OUT.exists():
+        print("内容无变化，未写文件")
         return 0
     write_all(merged)
     print(f"→ {OUT.relative_to(ROOT)}")
