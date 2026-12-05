@@ -1,8 +1,8 @@
 {
 "_meta": {
 "schema": "names/v3",
-"updated": "2026-11-30",
-"count": 506,
+"updated": "2026-12-05",
+"count": 507,
 "kind": "horses"
 },
 "items": [
@@ -31621,6 +31621,53 @@
 "sex": "M",
 "age": 2,
 "race_uid": "jra-2026-1115-兩歲新馬賽"
+}
+]
+},
+{
+"uid": "jp-le-valet-d-coeur",
+"names": {
+"original": "ルヴァレドクール",
+"en": "Le Valet D'Coeur",
+"hk": "紅心侍從",
+"sc": "红心侍从",
+"own": null,
+"alias": [],
+"variants": []
+},
+"origin": "JPN",
+"country": "日本",
+"sex": "G",
+"sex_cn": "骟",
+"birth_date": null,
+"birth_year": 2022,
+"color": null,
+"age": 4,
+"rating": 112,
+"lb": 128.0,
+"no": 15,
+"draw": 15,
+"gear": null,
+"pedigree": null,
+"curation": "curated",
+"status": "curated",
+"jockey_uid": "j-yukito-ishikawa",
+"trainer_uid": "t-takanori-tezuka",
+"race_uid": "jra-2026-日本冠軍盃",
+"entries": [
+{
+"no": 15,
+"draw": 15,
+"gear": null,
+"horse_uid": "jp-le-valet-d-coeur",
+"jockey_uid": "j-yukito-ishikawa",
+"trainer_uid": "t-takanori-tezuka",
+"lb": 128.0,
+"claim": null,
+"rating": 112,
+"sex": "G",
+"age": 4,
+"race_uid": "jra-2026-日本冠軍盃"
 }
 ]
 },

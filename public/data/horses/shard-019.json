@@ -1,8 +1,8 @@
 {
 "_meta": {
 "schema": "names/v3",
-"updated": "2026-11-30",
-"count": 493,
+"updated": "2026-12-05",
+"count": 494,
 "kind": "horses"
 },
 "items": [
@@ -45069,9 +45069,9 @@
 "age": 3,
 "rating": 111,
 "lb": 126.0,
-"no": 1,
-"draw": 9,
-"gear": "H",
+"no": 4,
+"draw": 4,
+"gear": null,
 "pedigree": {
 "source": "JBIS",
 "jbis_id": "0001373456",
@@ -45444,10 +45444,24 @@
 },
 "curation": "curated",
 "status": "curated",
-"jockey_uid": "j-james-doyle",
+"jockey_uid": "j-christophe-lemaire",
 "trainer_uid": "t-keiji-yoshimura",
-"race_uid": "me-2026-0328-阿聯酋打吡",
+"race_uid": "jra-2026-日本冠軍盃",
 "entries": [
+{
+"no": 4,
+"draw": 4,
+"gear": null,
+"horse_uid": "jp-pyromancer",
+"jockey_uid": "j-christophe-lemaire",
+"trainer_uid": "t-keiji-yoshimura",
+"lb": 126.0,
+"claim": null,
+"rating": 111,
+"sex": "M",
+"age": 3,
+"race_uid": "jra-2026-日本冠軍盃"
+},
 {
 "no": 1,
 "draw": 9,
@@ -53449,6 +53463,53 @@
 "sex": "M",
 "age": 2,
 "race_uid": "jra-2019-1124-兩歲新馬賽"
+}
+]
+},
+{
+"uid": "jp-tenka-jo",
+"names": {
+"original": "テンカジョウ",
+"en": "Tenka Jo",
+"hk": "天境",
+"sc": "天境",
+"own": null,
+"alias": [],
+"variants": []
+},
+"origin": "JPN",
+"country": "日本",
+"sex": "F",
+"sex_cn": "雌",
+"birth_date": null,
+"birth_year": 2021,
+"color": null,
+"age": 5,
+"rating": 110,
+"lb": 123.0,
+"no": 3,
+"draw": 3,
+"gear": null,
+"pedigree": null,
+"curation": "curated",
+"status": "curated",
+"jockey_uid": "j-kenichi-ikezoe",
+"trainer_uid": "t-inao-okada",
+"race_uid": "jra-2026-日本冠軍盃",
+"entries": [
+{
+"no": 3,
+"draw": 3,
+"gear": null,
+"horse_uid": "jp-tenka-jo",
+"jockey_uid": "j-kenichi-ikezoe",
+"trainer_uid": "t-inao-okada",
+"lb": 123.0,
+"claim": null,
+"rating": 110,
+"sex": "F",
+"age": 5,
+"race_uid": "jra-2026-日本冠軍盃"
 }
 ]
 },

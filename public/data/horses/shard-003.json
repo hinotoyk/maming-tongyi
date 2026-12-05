@@ -1,8 +1,8 @@
 {
 "_meta": {
 "schema": "names/v3",
-"updated": "2026-11-30",
-"count": 455,
+"updated": "2026-12-05",
+"count": 456,
 "kind": "horses"
 },
 "items": [
@@ -43155,6 +43155,20 @@
 "sex": "M",
 "age": 3,
 "race_uid": "jra-2026-0405-三歲一捷馬賽"
+},
+{
+"no": 5,
+"draw": 5,
+"gear": null,
+"horse_uid": "jp-silver-ratio",
+"jockey_uid": "j-cristian-demuro",
+"trainer_uid": "t-kenji-nonaka",
+"lb": 126.0,
+"claim": null,
+"rating": 116,
+"sex": "M",
+"age": 3,
+"race_uid": "jra-2026-日本冠軍盃"
 }
 ]
 },
@@ -48605,6 +48619,53 @@
 "sex": "M",
 "age": 6,
 "race_uid": "jra-2026-1018-三歲以上一捷馬賽"
+}
+]
+},
+{
+"uid": "jp-walzer-schall",
+"names": {
+"original": "ヴァルツァーシャル",
+"en": "Walzer Schall",
+"hk": "圓舞逸響",
+"sc": "圆舞逸响",
+"own": null,
+"alias": [],
+"variants": []
+},
+"origin": "JPN",
+"country": "日本",
+"sex": "M",
+"sex_cn": "雄",
+"birth_date": null,
+"birth_year": 2019,
+"color": null,
+"age": 7,
+"rating": 110,
+"lb": 128.0,
+"no": 1,
+"draw": 1,
+"gear": null,
+"pedigree": null,
+"curation": "curated",
+"status": "curated",
+"jockey_uid": "j-arata-saito",
+"trainer_uid": "t-noboru-takagi",
+"race_uid": "jra-2026-日本冠軍盃",
+"entries": [
+{
+"no": 1,
+"draw": 1,
+"gear": null,
+"horse_uid": "jp-walzer-schall",
+"jockey_uid": "j-arata-saito",
+"trainer_uid": "t-noboru-takagi",
+"lb": 128.0,
+"claim": null,
+"rating": 110,
+"sex": "M",
+"age": 7,
+"race_uid": "jra-2026-日本冠軍盃"
 }
 ]
 },

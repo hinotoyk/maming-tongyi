@@ -1,8 +1,8 @@
 {
 "_meta": {
 "schema": "names/v3",
-"updated": "2026-11-30",
-"count": 481,
+"updated": "2026-12-05",
+"count": 482,
 "kind": "persons"
 },
 "items": [
@@ -442,6 +442,7 @@
 "jp-shooting-guy",
 "jp-sing-that-song",
 "jp-uranus-charm",
+"jp-walzer-schall",
 "jp-weep-delight",
 "us-bravino"
 ],
@@ -7526,6 +7527,7 @@
 "variants": []
 },
 "horses": [
+"jp-battle-cry",
 "jp-beer-for-now",
 "jp-civic-virgo",
 "jp-fidelio-green",
@@ -7660,6 +7662,7 @@
 "jp-oju-chosan",
 "jp-on-your-marks",
 "jp-parallel-career",
+"jp-perriere",
 "jp-photon-blue",
 "jp-plus",
 "jp-precioso",
@@ -14508,6 +14511,7 @@
 },
 "horses": [
 "jp-ammaliare",
+"jp-battle-cry",
 "jp-citrus-cooler",
 "jp-crockford",
 "jp-dear-theory",
@@ -14527,6 +14531,7 @@
 "jp-top-of-jealous",
 "jp-twinkle-stage",
 "jp-ushba-tesoro",
+"jp-walzer-schall",
 "jp-warp-speed",
 "jp-wilson-tesoro",
 "jp-win-activo",
@@ -15246,6 +15251,7 @@
 "jp-gloria-mundi",
 "jp-gold-eclipse",
 "jp-gold-sabel",
+"jp-hapi",
 "jp-kinderpunsch",
 "jp-king-s-cross",
 "jp-memory-effect",
@@ -15255,6 +15261,7 @@
 "jp-shepherd-boy",
 "jp-smart-layer",
 "jp-ten-ace-one",
+"jp-w-heart-bond",
 "jp-win-chatelaine"
 ],
 "counterpart": []
@@ -16083,6 +16090,26 @@
 "nz-sierra-sue",
 "nz-sully",
 "nz-tsitsipas"
+],
+"counterpart": []
+},
+{
+"uid": "t-takanori-tezuka",
+"role": "trainer",
+"role_cn": "练马师",
+"nationality": "JPN",
+"nationality_cn": "日本",
+"names": {
+"original": "Takanori Tezuka",
+"en": "Takanori Tezuka",
+"hk": "手塚貴德",
+"sc": "手冢贵德",
+"own": null,
+"alias": [],
+"variants": []
+},
+"horses": [
+"jp-le-valet-d-coeur"
 ],
 "counterpart": []
 },

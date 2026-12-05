@@ -1,8 +1,8 @@
 {
 "_meta": {
 "schema": "search/v3",
-"updated": "2026-12-03",
-"count": 74856,
+"updated": "2026-12-05",
+"count": 74901,
 "fields": [
 "o",
 "e",
@@ -197500,6 +197500,11 @@
 "kind": "horse",
 "uid": "ire-battle-cry",
 "m": 3
+},
+{
+"kind": "horse",
+"uid": "jp-battle-cry",
+"m": 2
 }
 ],
 "高喊助威": [
@@ -292156,6 +292161,27 @@
 "m": 12
 }
 ],
+"バトルクライ": [
+{
+"kind": "horse",
+"uid": "jp-battle-cry",
+"m": 1
+}
+],
+"戰鼓雷動": [
+{
+"kind": "horse",
+"uid": "jp-battle-cry",
+"m": 12
+}
+],
+"战鼓雷动": [
+{
+"kind": "horse",
+"uid": "jp-battle-cry",
+"m": 12
+}
+],
 "バトルディーバ": [
 {
 "kind": "horse",
@@ -311727,6 +311753,34 @@
 "m": 12
 }
 ],
+"ハピ": [
+{
+"kind": "horse",
+"uid": "jp-hapi",
+"m": 1
+}
+],
+"hapi": [
+{
+"kind": "horse",
+"uid": "jp-hapi",
+"m": 2
+}
+],
+"尼羅河神": [
+{
+"kind": "horse",
+"uid": "jp-hapi",
+"m": 12
+}
+],
+"尼罗河神": [
+{
+"kind": "horse",
+"uid": "jp-hapi",
+"m": 12
+}
+],
 "ハッピーエンジェル": [
 {
 "kind": "horse",
@@ -318331,6 +318385,27 @@
 "m": 12
 }
 ],
+"カズタンジャー": [
+{
+"kind": "horse",
+"uid": "jp-kazu-tanja",
+"m": 1
+}
+],
+"kazutanja": [
+{
+"kind": "horse",
+"uid": "jp-kazu-tanja",
+"m": 2
+}
+],
+"草木威名": [
+{
+"kind": "horse",
+"uid": "jp-kazu-tanja",
+"m": 12
+}
+],
 "ケイアイアギト": [
 {
 "kind": "horse",
@@ -322027,6 +322102,34 @@
 "m": 12
 }
 ],
+"ルヴァレドクール": [
+{
+"kind": "horse",
+"uid": "jp-le-valet-d-coeur",
+"m": 1
+}
+],
+"levaletd'coeur": [
+{
+"kind": "horse",
+"uid": "jp-le-valet-d-coeur",
+"m": 2
+}
+],
+"紅心侍從": [
+{
+"kind": "horse",
+"uid": "jp-le-valet-d-coeur",
+"m": 12
+}
+],
+"红心侍从": [
+{
+"kind": "horse",
+"uid": "jp-le-valet-d-coeur",
+"m": 12
+}
+],
 "ルヴァンヴェール": [
 {
 "kind": "horse",
@@ -323606,6 +323709,34 @@
 {
 "kind": "horse",
 "uid": "jp-lord-blaze",
+"m": 12
+}
+],
+"ロードクロンヌ": [
+{
+"kind": "horse",
+"uid": "jp-lord-couronne",
+"m": 1
+}
+],
+"lordcouronne": [
+{
+"kind": "horse",
+"uid": "jp-lord-couronne",
+"m": 2
+}
+],
+"寶冠王": [
+{
+"kind": "horse",
+"uid": "jp-lord-couronne",
+"m": 12
+}
+],
+"宝冠王": [
+{
+"kind": "horse",
+"uid": "jp-lord-couronne",
 "m": 12
 }
 ],
@@ -330154,6 +330285,34 @@
 "m": 12
 }
 ],
+"ムルソー": [
+{
+"kind": "horse",
+"uid": "jp-meursault",
+"m": 1
+}
+],
+"meursault": [
+{
+"kind": "horse",
+"uid": "jp-meursault",
+"m": 2
+}
+],
+"名酒鄉": [
+{
+"kind": "horse",
+"uid": "jp-meursault",
+"m": 12
+}
+],
+"名酒乡": [
+{
+"kind": "horse",
+"uid": "jp-meursault",
+"m": 12
+}
+],
 "ミアマンテ": [
 {
 "kind": "horse",
@@ -330347,6 +330506,41 @@
 {
 "kind": "horse",
 "uid": "jp-mikki-charm",
+"m": 12
+}
+],
+"ミッキーファイト": [
+{
+"kind": "horse",
+"uid": "jp-mikki-fight",
+"m": 1
+}
+],
+"mikkifight": [
+{
+"kind": "horse",
+"uid": "jp-mikki-fight",
+"m": 2
+}
+],
+"覓奇喝采": [
+{
+"kind": "horse",
+"uid": "jp-mikki-fight",
+"m": 4
+}
+],
+"觅奇喝采": [
+{
+"kind": "horse",
+"uid": "jp-mikki-fight",
+"m": 12
+}
+],
+"覓奇喝採": [
+{
+"kind": "horse",
+"uid": "jp-mikki-fight",
 "m": 12
 }
 ],
@@ -358126,6 +358320,27 @@
 "m": 12
 }
 ],
+"テンカジョウ": [
+{
+"kind": "horse",
+"uid": "jp-tenka-jo",
+"m": 1
+}
+],
+"tenkajo": [
+{
+"kind": "horse",
+"uid": "jp-tenka-jo",
+"m": 2
+}
+],
+"天境": [
+{
+"kind": "horse",
+"uid": "jp-tenka-jo",
+"m": 12
+}
+],
 "テンノメッセージ": [
 {
 "kind": "horse",
@@ -362674,6 +362889,34 @@
 "m": 12
 }
 ],
+"ダブルハートボンド": [
+{
+"kind": "horse",
+"uid": "jp-w-heart-bond",
+"m": 1
+}
+],
+"wheartbond": [
+{
+"kind": "horse",
+"uid": "jp-w-heart-bond",
+"m": 2
+}
+],
+"兩心印": [
+{
+"kind": "horse",
+"uid": "jp-w-heart-bond",
+"m": 12
+}
+],
+"两心印": [
+{
+"kind": "horse",
+"uid": "jp-w-heart-bond",
+"m": 12
+}
+],
 "ワグネリアン": [
 {
 "kind": "horse",
@@ -362755,6 +362998,34 @@
 {
 "kind": "horse",
 "uid": "jp-waltz-for-run",
+"m": 12
+}
+],
+"ヴァルツァーシャル": [
+{
+"kind": "horse",
+"uid": "jp-walzer-schall",
+"m": 1
+}
+],
+"walzerschall": [
+{
+"kind": "horse",
+"uid": "jp-walzer-schall",
+"m": 2
+}
+],
+"圓舞逸響": [
+{
+"kind": "horse",
+"uid": "jp-walzer-schall",
+"m": 12
+}
+],
+"圆舞逸响": [
+{
+"kind": "horse",
+"uid": "jp-walzer-schall",
 "m": 12
 }
 ],
@@ -440317,6 +440588,27 @@
 "kind": "horse",
 "uid": "us-zippy-racer",
 "m": 12
+}
+],
+"日本冠軍盃": [
+{
+"kind": "race",
+"uid": "jra-2026-日本冠軍盃",
+"m": 4
+}
+],
+"日本冠军杯": [
+{
+"kind": "race",
+"uid": "jra-2026-日本冠軍盃",
+"m": 12
+}
+],
+"日本冠軍杯": [
+{
+"kind": "race",
+"uid": "jra-2026-日本冠軍盃",
+"m": 8
 }
 ],
 "日本盃": [
@@ -541915,6 +542207,34 @@
 "kind": "person",
 "uid": "t-takanori-kikuzawa",
 "m": 12
+}
+],
+"takanoritezuka": [
+{
+"kind": "person",
+"uid": "t-takanori-tezuka",
+"m": 3
+}
+],
+"手塚貴德": [
+{
+"kind": "person",
+"uid": "t-takanori-tezuka",
+"m": 4
+}
+],
+"手冢贵德": [
+{
+"kind": "person",
+"uid": "t-takanori-tezuka",
+"m": 12
+}
+],
+"手冢貴德": [
+{
+"kind": "person",
+"uid": "t-takanori-tezuka",
+"m": 8
 }
 ],
 "takashikanari": [

@@ -1,8 +1,8 @@
 {
 "_meta": {
 "schema": "names/v3",
-"updated": "2026-11-30",
-"count": 508,
+"updated": "2026-12-05",
+"count": 509,
 "kind": "horses"
 },
 "items": [
@@ -36736,6 +36736,53 @@
 "sex": "M",
 "age": 3,
 "race_uid": "jra-2026-菊花賞"
+}
+]
+},
+{
+"uid": "jp-kazu-tanja",
+"names": {
+"original": "カズタンジャー",
+"en": "Kazu Tanja",
+"hk": "草木威名",
+"sc": "草木威名",
+"own": null,
+"alias": [],
+"variants": []
+},
+"origin": "JPN",
+"country": "日本",
+"sex": "M",
+"sex_cn": "雄",
+"birth_date": null,
+"birth_year": 2021,
+"color": null,
+"age": 5,
+"rating": 108,
+"lb": 128.0,
+"no": 6,
+"draw": 6,
+"gear": "B",
+"pedigree": null,
+"curation": "curated",
+"status": "curated",
+"jockey_uid": "j-osuke-tayama",
+"trainer_uid": "t-koichi-shintani",
+"race_uid": "jra-2026-日本冠軍盃",
+"entries": [
+{
+"no": 6,
+"draw": 6,
+"gear": "B",
+"horse_uid": "jp-kazu-tanja",
+"jockey_uid": "j-osuke-tayama",
+"trainer_uid": "t-koichi-shintani",
+"lb": 128.0,
+"claim": null,
+"rating": 108,
+"sex": "M",
+"age": 5,
+"race_uid": "jra-2026-日本冠軍盃"
 }
 ]
 },
