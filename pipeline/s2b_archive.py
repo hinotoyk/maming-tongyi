@@ -39,6 +39,7 @@ from urllib.parse import quote, urlencode
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common as C
+import archive_store as A
 from netguard import Guard, RiskControlStop
 
 ARCHIVE_FIELDS = [
@@ -68,6 +69,19 @@ def cdx_probe(g: Guard, url: str) -> str | None:
         return None
     m = re.search(r"(\d{14})", rows[-1])
     return m.group(1) if m else None
+
+
+def _flush(old: dict, attempts: dict) -> None:
+    """写本机表 + 入库的累积表。
+
+    累积表 `data-src/archive.csv` 是「这条链接有哪份副本」的**唯一长期载体**：
+    `cache/archive.csv` 随机器走，换机器就丢，而 `entries[*].a` 全靠这份记录派生
+    （2026-12-11 实测：CI 23 条 vs 本机 59 条，a 被写成 2,057 → 847）。合并规则见
+    `archive_store.merge()`：按链接去重、取最新快照，多的不会被少的覆盖。
+    """
+    C.write_csv(C.ARCHIVE_CSV, list(old.values()), ARCHIVE_FIELDS)
+    C.write_json(ATTEMPTS, attempts)
+    A.absorb()
 
 
 def save_page(g: Guard, url: str) -> tuple[str | None, int, str]:
@@ -275,7 +289,12 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     rows = targets_from_manifest(a.region, a.kind)
-    old = {(r["target_url"], r["target_kind"]): r for r in C.read_csv(C.ARCHIVE_CSV)}
+    # 「已存档就跳过」要认**累积表**，不能只认本机 cache：别的机器（CI / 另一台开发机）已经
+    # 存过的文档，本机 cache 里没有记录，只读 cache 会把它们重抓一遍 —— 表现为每轮 20 个
+    # 「成功」但 `a` 只是换了个更新的快照，白白消耗 IA 配额、还制造只有时间戳的提交。
+    old = {(r["target_url"], r["target_kind"]): r
+           for r in A.merge(C.read_csv(C.ARCHIVE_CSV) if C.ARCHIVE_CSV.exists() else [],
+                            C.read_csv(A.REPO) if A.REPO.exists() else [])}
     attempts = C.read_json(ATTEMPTS, {}) or {}
     todo = []
     for t in rows:
@@ -327,7 +346,7 @@ def main(argv: list[str] | None = None) -> int:
                 elif status == 401:
                     rec["error"] = err
                     old[(t["url"], t["kind"])] = rec
-                    C.write_csv(C.ARCHIVE_CSV, list(old.values()), ARCHIVE_FIELDS)
+                    _flush(old, attempts)
                     print(f"\n{err}\n→ 整批停止。鉴权被拒，先核 IA_ACCESS_KEY / IA_SECRET_KEY，"
                           f"不许绕过（红线 7）。", file=sys.stderr)
                     return 4
@@ -348,18 +367,15 @@ def main(argv: list[str] | None = None) -> int:
             old[(t["url"], t["kind"])] = rec
             done += 1
             if done % 20 == 0:
-                C.write_csv(C.ARCHIVE_CSV, list(old.values()), ARCHIVE_FIELDS)
-                C.write_json(ATTEMPTS, attempts)
+                _flush(old, attempts)
                 print(f"  … {done}/{len(todo)}｜成功 {success} 失败 {failed} 待重试 {pending}"
                       f"｜间隔 {g.interval('web.archive.org'):.0f}s", flush=True)
     except RiskControlStop as e:
         print(str(e), file=sys.stderr)
-        C.write_csv(C.ARCHIVE_CSV, list(old.values()), ARCHIVE_FIELDS)
-        C.write_json(ATTEMPTS, attempts)
+        _flush(old, attempts)
         return 2
 
-    C.write_csv(C.ARCHIVE_CSV, list(old.values()), ARCHIVE_FIELDS)
-    C.write_json(ATTEMPTS, attempts)
+    _flush(old, attempts)
     total_ok = sum(1 for r in old.values() if r.get("status") == "success")
     ratio = total_ok / len(old) if old else 0
     print(f"\n本次 {done} 个：成功 {success} / 失败 {failed} / 待重试 {pending}")

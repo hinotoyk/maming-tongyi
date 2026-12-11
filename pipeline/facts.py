@@ -45,6 +45,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common as C
+import archive_store as A
 
 
 # ── 类型转换（与旧 build_db 逐字一致，空串 → None）──────────────────────
@@ -250,11 +251,10 @@ class Facts:
         self.names = build_names(C.read_csv(C.NAMES_CSV), C.read_csv(C.ALIASES_CSV))
 
         # ── 存档地址 ──────────────────────────────────────────────────
-        self.archive: dict[str, str] = {}
-        for r in C.read_csv(C.ARCHIVE_CSV):
-            url, snap = as_text(r.get("target_url")), as_text(r.get("snapshot_url"))
-            if url and snap:
-                self.archive[url] = snap
+        # 来源是**两份合表**：本机 `cache/archive.csv`（抓取过程）+ 入库的
+        # `data-src/archive.csv`（累积事实）。只读本机那份的话，换机器/CI 就会把
+        # 别人的归档地址写成 null —— 2026-12-11 实测 2,057 → 847，见 archive_store.py。
+        self.archive: dict[str, str] = A.load()
 
         # ── 血统 ──────────────────────────────────────────────────────
         self.ped_nodes: dict[str, dict[str, dict[int, dict[int, dict]]]] = defaultdict(

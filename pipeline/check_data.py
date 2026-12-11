@@ -50,6 +50,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common as C
 import store as ST
+import archive_store as A
 from netguard import RISK_OUTCOMES, _load_journal, policy_for
 
 LB_MIN, LB_MAX = 100.0, 140.0
@@ -214,6 +215,7 @@ def scan_horses(horses: list[dict], person_uids: set[str]) -> dict:
     bad_ad: list[tuple[str, object]] = []
     n_a = n_null = n_bad_a = 0
     bad_a: list[tuple[str, object]] = []
+    a_vals: set[str] = set()
 
     for h in horses:
         uid = str(h.get("uid") or "")
@@ -250,7 +252,7 @@ def scan_horses(horses: list[dict], person_uids: set[str]) -> dict:
             if a is None:
                 n_null += 1
             elif isinstance(a, str) and a.startswith(ARCHIVE_PREFIX):
-                continue
+                a_vals.add(a)
             else:
                 n_bad_a += 1
                 if len(bad_a) < 3:
@@ -260,7 +262,8 @@ def scan_horses(horses: list[dict], person_uids: set[str]) -> dict:
             "n_dang_person": n_dang_person, "dang_person": dang_person,
             "n_bad_rn": n_bad_rn, "bad_rn": bad_rn,
             "n_bad_ad": n_bad_ad, "bad_ad": bad_ad,
-            "n_a": n_a, "n_null": n_null, "n_bad_a": n_bad_a, "bad_a": bad_a}
+            "n_a": n_a, "n_null": n_null, "n_bad_a": n_bad_a, "bad_a": bad_a,
+            "a_vals": a_vals}
 
 
 def scan_persons(persons: list[dict], horse_uids: set[str],
@@ -673,6 +676,18 @@ def report_union(rs: dict, hs: dict, ps: dict) -> None:
         ok("entries[*].a 存档地址",
            f"{hs['n_a']} 条名单：{hs['n_a'] - hs['n_null']} 条归档地址 + "
            f"{hs['n_null']} 条 null，无空串/缺键")
+
+    # 存档可追溯：真源里每个 a 都要能在入库的累积表（data-src/archive.csv）里找到那条快照。
+    # 这条断言防的是 2026-12-11 那种事故的反向版本 —— a 是派生的，若它指向的快照在仓库里
+    # 没有来路（只存在于某台机器的 cache/），换机器后别人就再也补不回来。
+    known = set(A.load().values())
+    dangling = sorted(hs["a_vals"] - known)
+    if dangling:
+        fail("entries[*].a 无来路",
+             f"{len(dangling)} 个快照不在 data-src/archive.csv 里：{dangling[:3]}")
+    else:
+        ok("entries[*].a 可追溯",
+           f"归档地址全部来自 data-src/archive.csv（{len(known)} 个可回放链接）")
 
     if ps["n_bad_len"] or ps["n_bad_val"]:
         fail("人物 horse_names 与 horses 不等长/不同序",
