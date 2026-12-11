@@ -28,12 +28,21 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: 安装前端依赖
-        run: npm ci
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: 安装依赖
+        # s6c 会 import common.py，而它在**模块级**就调 _load_t2s()（不是懒加载），
+        # 缺 zhconv 直接 ImportError —— 2026-12-11 首次部署就是这么挂的。
+        run: |
+          npm ci
+          pip install -r requirements.txt
 
       # public/data/ 是**构建产物**、不入库（见 .gitignore）：真源是 data/ 的 50 个 JSONL 桶。
       # 站点页面是运行期 fetch JSON 的，所以这一步漏了不会报错，只会让线上每个列表和详情
-      # 都 404 —— 必须在 build 之前现拆一份。s6c 只依赖标准库（zhconv 是懒加载）。
+      # 都 404 —— 必须在 build 之前现拆一份。
       - name: 拆部署产物（data/ → public/data/）
         run: python pipeline/s6c_split_public.py
 
