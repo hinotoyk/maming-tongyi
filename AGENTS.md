@@ -28,6 +28,7 @@
    - 提交用 `GET https://web.archive.org/save/{url}`（**匿名可用，实测 302 同步返回**），间隔 **≥10s**、串行、`--max-time 90`；**不要**用 `POST /save`（401，需登录）。
    - 读取（CDX / 回放）≤24/min；提交前先 CDX 探测，命中不重提。
    - 401 = 整批停并切 SPN2 API（需 `IA_ACCESS_KEY` / `IA_SECRET_KEY`，走环境变量，不入库）；不得把 401/5xx 记成「未存档」。
+   - **存档只做「往后」，不追历史**（2026-12-11 定）：只有 `announce_date >= ARCHIVE_SINCE`（`s2b_archive.py` 顶部常量，现为 `2026-12-11`）的公告才提交 IA；历史目标（1,152 个）永久停提交，页面对这些名单行直挂官网原链并标「未存档」。理由：按 20/晚 要跑 58 个晚上，而老公告官网仍可访问、回放价值递减。已经存下的照旧保留（`a` 只增不减）。要重开历史补存档用 `--since all` 或 `--since 2026-10-01`。
    - **存档已在 `daily.py` 链路里**（`s2_fetch_docs` 之后、`s3_parse` 之前），每晚 `ARCHIVE_LIMIT`（默认 20）个目标；`exit=3` 只是「累计成功率未达 90%」的进度提示，不掐断数据管线。
    - **清原件必须先有存档**：`python pipeline/s2b_archive.py --prune-docs [--dry-run]`——文章 success、附件（docx/doc）也 success 才删 `cache/docs/{race_uid}/`，任一未存档就整条保留，不许出现「本地没了、网上也没有」。
 8. **抓取范围全量、维护范围分级**：所有公告、所有地区一律抓取与解析，**禁止按地区跳过**；`region` 只决定队列顺序。译名维护当前只做日本籍马（`horse.curation = curated`），其他地区 `pending`，只保留公告港译与原文名，不生成 L2/L3、不进人工队列。详见 `docs/SCHEMA.md` §2.1。

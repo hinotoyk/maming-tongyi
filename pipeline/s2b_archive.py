@@ -48,6 +48,17 @@ ARCHIVE_FIELDS = [
     "submitted_at", "checked_at", "error",
 ]
 ATTEMPTS = C.CACHE / "archive_attempts.json"
+
+# 存档只做「往后」，不追历史：**announce_date >= 2026-12-11 的公告才提交 IA**。
+#
+# 为什么改口径（2026-12-11）：历史目标共 1,152 个（658 正文 + 577 附件），按 20/晚 要跑
+# 58 个晚上才补完，而这批老公告的回放价值递减、官网链接仍可访问。页面对没有 `a` 的名单行
+# 本来就渲染「原站 ↗ · 未存档」（src/pages/horse/index.astro:179、race/index.astro:165），
+# 出处照样可查，所以停掉历史提交不会让任何一行变成「没有出处」。
+#
+# 已经存下的 83 条照旧保留（`a` 只增不减，见 docs/SCHEMA.md §4.2）。
+# 真要重开历史补存档：`--since all`（或 --since 2026-10-01 指定起点）。
+ARCHIVE_SINCE = "2026-12-11"
 TS_RE = re.compile(r"/web/(\d{14})/")
 SPN2_SAVE = "https://web.archive.org/save"
 SPN2_STATUS = "https://web.archive.org/save/status/"
@@ -71,17 +82,21 @@ def cdx_probe(g: Guard, url: str) -> str | None:
     return m.group(1) if m else None
 
 
-def _flush(old: dict, attempts: dict) -> None:
+def _flush(old: dict, attempts: dict, absorb: bool = True) -> None:
     """写本机表 + 入库的累积表。
 
     累积表 `data-src/archive.csv` 是「这条链接有哪份副本」的**唯一长期载体**：
     `cache/archive.csv` 随机器走，换机器就丢，而 `entries[*].a` 全靠这份记录派生
     （2026-12-11 实测：CI 23 条 vs 本机 59 条，a 被写成 2,057 → 847）。合并规则见
     `archive_store.merge()`：按链接去重、取最新快照，多的不会被少的覆盖。
+
+    `absorb=False` 给 `--dry-run` 用：试跑会把「探测不到 → pending/dry-run」这类过程态
+    也记进本机表，但不该污染入库的累积表（否则仓库里会多出一堆永远 pending 的行）。
     """
     C.write_csv(C.ARCHIVE_CSV, list(old.values()), ARCHIVE_FIELDS)
     C.write_json(ATTEMPTS, attempts)
-    A.absorb()
+    if absorb:
+        A.absorb()
 
 
 def save_page(g: Guard, url: str) -> tuple[str | None, int, str]:
@@ -205,6 +220,7 @@ def targets_from_manifest(region: str | None, kind: str) -> list[dict]:
         if kind in ("article", "all") and m.get("article_url"):
             out.append({"url": m["article_url"], "kind": "article",
                         "entity_type": "race", "entity_uid": m["race_uid"],
+                        "announce_date": m.get("announce_date") or "",
                         "sha1": "", "bytes": m.get("article_bytes") or ""})
         if kind in ("attachment", "all") and m.get("attach_url") and m.get("source_kind") in ("docx", "doc"):
             path = C.DOCS / m["race_uid"] / f"attach.{m['attach_kind']}"
@@ -215,6 +231,7 @@ def targets_from_manifest(region: str | None, kind: str) -> list[dict]:
                 sha1 = hashlib.sha1(path.read_bytes()).hexdigest()
             out.append({"url": m["attach_url"], "kind": "attachment",
                         "entity_type": "race", "entity_uid": m["race_uid"],
+                        "announce_date": m.get("announce_date") or "",
                         "sha1": sha1, "bytes": m.get("attach_bytes") or ""})
     return out
 
@@ -276,6 +293,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--max-attempts", type=int, default=3)
     ap.add_argument("--dry-run", action="store_true", help="只探测 CDX，不提交")
+    ap.add_argument("--since", default=ARCHIVE_SINCE,
+                    help=f"只存档该日（含）之后发布的公告，默认 {ARCHIVE_SINCE}；"
+                         f"传 all 关闭此限制（补历史存档时才用）")
     ap.add_argument("--prune-docs", action="store_true",
                     help="只清理已存档的公告原件，不发请求（配合 --dry-run 先看清单）")
     a = ap.parse_args(argv)
@@ -289,6 +309,13 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     rows = targets_from_manifest(a.region, a.kind)
+    # 存档只做往后：历史公告不再占用配额（口径见文件头 ARCHIVE_SINCE 注释）。
+    since = "" if str(a.since).strip().lower() in ("all", "", "0") else str(a.since).strip()
+    if since:
+        before = len(rows)
+        rows = [t for t in rows if (t.get("announce_date") or "") >= since]
+        print(f"只存档 {since} 起的公告：{len(rows)} 个目标，历史 {before - len(rows)} 个不再提交"
+              f"（页面直挂官网链接并标「未存档」）")
     # 「已存档就跳过」要认**累积表**，不能只认本机 cache：别的机器（CI / 另一台开发机）已经
     # 存过的文档，本机 cache 里没有记录，只读 cache 会把它们重抓一遍 —— 表现为每轮 20 个
     # 「成功」但 `a` 只是换了个更新的快照，白白消耗 IA 配额、还制造只有时间戳的提交。
@@ -367,15 +394,15 @@ def main(argv: list[str] | None = None) -> int:
             old[(t["url"], t["kind"])] = rec
             done += 1
             if done % 20 == 0:
-                _flush(old, attempts)
+                _flush(old, attempts, absorb=not a.dry_run)
                 print(f"  … {done}/{len(todo)}｜成功 {success} 失败 {failed} 待重试 {pending}"
                       f"｜间隔 {g.interval('web.archive.org'):.0f}s", flush=True)
     except RiskControlStop as e:
         print(str(e), file=sys.stderr)
-        _flush(old, attempts)
+        _flush(old, attempts, absorb=not a.dry_run)
         return 2
 
-    _flush(old, attempts)
+    _flush(old, attempts, absorb=not a.dry_run)
     total_ok = sum(1 for r in old.values() if r.get("status") == "success")
     ratio = total_ok / len(old) if old else 0
     print(f"\n本次 {done} 个：成功 {success} / 失败 {failed} / 待重试 {pending}")

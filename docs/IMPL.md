@@ -301,8 +301,14 @@ def save_page(url, timeout=90) -> str:
 **判据**：`archive` 表内 `success / (success + failed) ≥ 0.9`，且每条 `snapshot_url` 回读 200。
 
 **日常跑法（已接进 `daily.py`）**：`s2_fetch_docs` 之后自动跑
-`s2b_archive.py --kind all --limit $ARCHIVE_LIMIT`（默认 20，约 35–40 分钟）；
-累计积压 1,200+ 目标靠每晚消化，`exit=3` 只是未达 90% 的提示，不掐断管线。
+`s2b_archive.py --kind all --limit $ARCHIVE_LIMIT`（默认 20；CI 走 SPN2 时约 9 分钟，本机匿名约 35–40 分钟）；
+`exit=3` 只是未达 90% 的提示，不掐断管线。
+
+**存档只做往后（2026-12-11 定）**：`s2b_archive.ARCHIVE_SINCE = "2026-12-11"`，只有该日（含）之后发布的公告
+才进 IA 队列 —— 历史 1,152 个目标永久停提交。原因：按每晚 20 个要磨 58 个晚上，而老公告的官网链接仍可访问、
+回放价值递减；页面早就支持「没有快照就给原站直链并标未存档」（`src/pages/horse/index.astro:179`、
+`race/index.astro:165`），停掉历史提交不会让任何一行失去出处。已存下的 83 条照旧保留（`a` 只增不减）。
+要重开历史：`--since all`（全部）或 `--since 2026-10-01`（指定起点）。
 
 **实测速率（2026-12-09，30 目标，全部 success，用时 44 分 45 秒）**：单目标 = CDX 探测 + `save`，
 实测 **89.5s/目标**。IA 对匿名提交压得很死——间隔被 429 从 10.5s 一路抬到 68.8s（3 次 429 后稳定），

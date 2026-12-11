@@ -411,6 +411,12 @@ public/data/                   构建产物（.gitignore），由 s6c_split_publ
   在 `cache/` 里，换机器/CI 冷启动可能是空的）而上一版有、且是同一篇公告（`url` 相同），就沿用旧值。
   否则 `entries[*].a` 会被整批写成 null —— 2026-12-11 CI 首跑就把真源里 2,057 条 `a` 砍到 847 条。
 
+**`archive_url` / `entries[*].a` 是「部分覆盖」的字段，不是全量断言**（2026-12-11 起）：存档只做往后
+（`s2b_archive.ARCHIVE_SINCE`），所以**大部分历史赛事本来就没有 `a`**（当前 39,629 条名单里 2,685 条有）。
+消费方必须按「`a` 有就指回放、没有就回退到 `au` 原站链接并标未存档」处理，不许把 `a = null` 当数据缺陷：
+`check_data` 的断言也只有两条 —— `a` 只能是 `null` 或 `web.archive.org/web/` 前缀，且出现的每个值都要能在
+`data-src/archive.csv` 里找到来路。
+
 并集之后**所有显示用冗余一律重算**（`entries[*].a/rn/ad`、`entries[*].hn/jn/tn`、
 `person.horse_names`、`person.counterpart`，以及 `horse` 的首场字段
 `age/rating/lb/no/draw/gear/jockey_uid/trainer_uid/race_uid`）——不重算就会出现
