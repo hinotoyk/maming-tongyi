@@ -380,6 +380,35 @@ def _race_entries_key(e: dict) -> tuple:
         return (2, str(n))
 
 
+def _carry_archive(cur: dict, old: dict) -> int:
+    """`source.{article,attachment}.archive_url` 只增不减：本次没有存档就沿用上一版的。返回沿用条数。
+
+    为什么必须单独特判：`archive.csv` 在 `cache/` 里（不入库），换机器或 CI 冷启动时它可能
+    是空的、或只有几十条。按「标量一律取 DB」处理，就会把**已有**的归档地址整批写成空串；
+    而 `entries[*].a` 是从 race 的 `archive_url` 派生的 —— 2026-12-11 CI 首跑就是这么把真源里
+    2,057 条 `a` 砍到 847 条的（本地 archive.csv 59 条 vs CI 23 条）。
+
+    只在**同一篇公告**（`url` 相同）时才沿用：同一场赛事可能有多篇公告，把另一篇的快照贴到
+    这场上会让出处指错地方，那种情况宁可留空、由页面显示「原件未存档」。
+    """
+    cs = cur.get("source") or {}
+    os_ = old.get("source") or {}
+    kept = 0
+    for kind in ("article", "attachment"):
+        c = cs.get(kind) or {}
+        o = os_.get(kind) or {}
+        if c.get("archive_url") or not o.get("archive_url"):
+            continue
+        if (c.get("url") or "") != (o.get("url") or ""):
+            continue
+        c["archive_url"] = o["archive_url"]
+        cs[kind] = c
+        kept += 1
+    if kept:
+        cur["source"] = cs
+    return kept
+
+
 def merge_horses(db: list[dict], prev: dict[str, dict]) -> tuple[list[dict], int]:
     """马匹并集：标量字段一律取 DB，entries 按 `race_uid` 取并集。返回 (列表, 补录数)。"""
     got = {h["uid"]: h for h in db}
@@ -398,10 +427,15 @@ def merge_horses(db: list[dict], prev: dict[str, dict]) -> tuple[list[dict], int
     return sorted(got.values(), key=lambda h: str(h["uid"])), carried
 
 
-def merge_races(db: list[dict], prev: dict[str, dict]) -> tuple[list[dict], int]:
-    """赛事并集：标量字段取 DB，entries 按 `horse_uid` 取并集、按鞍号升序。"""
+def merge_races(db: list[dict], prev: dict[str, dict]) -> tuple[list[dict], int, int]:
+    """赛事并集：标量字段取 DB，entries 按 `horse_uid` 取并集、按鞍号升序。
+
+    唯一的例外是 `source.*.archive_url` —— 它只增不减（见 `_carry_archive`）。
+    返回 (列表, 补录数, 沿用存档条数)。
+    """
     got = {r["uid"]: r for r in db}
     carried = 0
+    kept_arch = 0
     for uid in sorted(prev):
         old = prev[uid]
         cur = got.get(uid)
@@ -409,6 +443,7 @@ def merge_races(db: list[dict], prev: dict[str, dict]) -> tuple[list[dict], int]
             got[uid] = old
             carried += 1
             continue
+        kept_arch += _carry_archive(cur, old)
         es = union_entries(cur.get("entries") or [], old.get("entries") or [],
                            "horse_uid", f"赛事 {uid}")
         es.sort(key=_race_entries_key)
@@ -417,7 +452,7 @@ def merge_races(db: list[dict], prev: dict[str, dict]) -> tuple[list[dict], int]
     # 两次稳定排序：先 uid 升序，再按日期倒序，同日内自然是 uid 升序。
     out = sorted(got.values(), key=lambda r: str(r["uid"]))
     out.sort(key=lambda r: str(r.get("race_date") or ""), reverse=True)
-    return out, carried
+    return out, carried, kept_arch
 
 
 def merge_persons(db: list[dict], prev: dict[str, dict]) -> tuple[list[dict], int]:
@@ -753,7 +788,9 @@ def main(argv: list[str] | None = None) -> int:
                   f"（entity-merges.json 的 merge 已确认，但 s3b_identity.py 没把它清掉；"
                   f"重跑 s3b_identity.py 可消除）")
         horses, carry["horses"] = merge_horses(horses, prev_ents["horses"])
-        races, carry["races"] = merge_races(races, prev_ents["races"])
+        races, carry["races"], kept_arch = merge_races(races, prev_ents["races"])
+        if kept_arch:
+            print(f"  沿用存档：{kept_arch} 条 archive_url（本次 archive.csv 没有、上一版有）")
         persons, carry["persons"] = merge_persons(persons, prev_ents["persons"])
         refresh_derived(races, horses, persons, race_archive, race_article)
 

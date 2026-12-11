@@ -407,6 +407,9 @@ public/data/                   构建产物（.gitignore），由 s6c_split_publ
   `person.horses` 取 `sorted(set(旧 ∪ 新))`。
 - `data-src/entity-merges.json` 里 `merge` 数组中的 uid（归一前的旧写法）**不参与并集**，
   载入旧真源时直接跳过，否则同一个人会分裂成两条、各分掉一半名单。
+- **`source.{article,attachment}.archive_url` 是唯一只增不减的标量**：本次没有存档（`archive.csv`
+  在 `cache/` 里，换机器/CI 冷启动可能是空的）而上一版有、且是同一篇公告（`url` 相同），就沿用旧值。
+  否则 `entries[*].a` 会被整批写成 null —— 2026-12-11 CI 首跑就把真源里 2,057 条 `a` 砍到 847 条。
 
 并集之后**所有显示用冗余一律重算**（`entries[*].a/rn/ad`、`entries[*].hn/jn/tn`、
 `person.horse_names`、`person.counterpart`，以及 `horse` 的首场字段
