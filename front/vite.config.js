@@ -35,7 +35,10 @@ function shellPlugin() {
         g.items
           .map(
             (it) =>
-              `<a class="nitem" href="${base}${it.url}" data-cap="${it.id}">${it.label}</a>`
+              // 图标列与 yunji 的 nav-item 同构：18px 定宽、居中、opacity .9，
+              // 缺失时文案会顶到 10px 内距上，整条侧栏的节奏就和兄弟站对不上。
+              `<a class="nitem" href="${base}${it.url}" data-cap="${it.id}">` +
+              `<span class="n-ico" aria-hidden="true">${it.icon || ''}</span>${it.label}</a>`
           )
           .join('')
     )

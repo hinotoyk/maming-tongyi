@@ -15,7 +15,15 @@ if (el) {
   getManifest()
     .then((m) => {
       const n = (v: number) => v.toLocaleString('zh-CN');
-      el.textContent = `${n(m.counts.horses)} 匹马 · ${n(m.counts.races)} 场赛事 · ${n(m.counts.persons)} 位人物`;
+      // 三段各自成一个不可断的块，换行只发生在段与段之间：
+      // 分隔符由 flex 间距承担（不写「·」），否则 188px 宽的侧栏底会出现行尾孤零零一个「·」
+      el.innerHTML = [
+        `${n(m.counts.horses)} 匹马`,
+        `${n(m.counts.races)} 场赛事`,
+        `${n(m.counts.persons)} 位人物`,
+      ]
+        .map((t) => `<span>${t}</span>`)
+        .join('');
     })
     .catch(() => {
       el.textContent = '名称索引未能加载';

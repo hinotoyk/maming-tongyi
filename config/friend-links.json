@@ -1,39 +1,49 @@
 {
-  "_about": "「站群导航」友链注册表（渲染 = front/shared/site-nav.ts，构建期随 chunk 内联到 shell 脚本）。数组为空 / 文件缺失 = 侧栏不出现该分组（挂载点保持空白）。字段：id（必填，与本站 site.id 相同者渲染时自动排除）、logo、name、sub、url。本站 id = maming-tongyi。",
+  "_about": "「站群导航」友链注册表（渲染 = front/shared/site-nav.ts，构建期随 chunk 内联到 shell 脚本）。数组为空 / 文件缺失 = 侧栏不出现该分组（挂载点保持空白）。字段：id（必填，与本站 site.id 相同者渲染时自动排除）、logo（1~2 字方块）、color（方块底色）、name（主名）、sub（副名，主副名合计 ≤10 字才与主名拼成一行，否则只显示主名）、desc（第二行小字）、url。字段语义与 yunji 的 config/friend-links.json 一致，方便站群之间互相搬。本站 id = maming-tongyi。",
   "sites": [
     {
       "id": "maming-tongyi",
       "logo": "译",
+      "color": "#0aa7a0",
       "name": "马名通译",
-      "sub": "全球赛马中文名典",
+      "sub": "",
+      "desc": "全球赛马中文名典",
       "url": "https://hinotoyk.github.io/maming-tongyi/"
     },
     {
       "id": "yunji",
       "logo": "雲",
+      "color": "#0aa7a0",
       "name": "云迹",
-      "sub": "云崽档案",
+      "sub": "",
+      "desc": "云崽档案",
       "url": "https://www.yunji.xyz/"
     },
     {
       "id": "kzn",
       "logo": "絆",
+      "color": "#0aa7a0",
       "name": "絆",
       "sub": "绊崽档案",
+      "desc": "キズナ 产驹档案",
       "url": "https://hinotoyk.github.io/kzn-web/dist/"
     },
     {
       "id": "jbis",
       "logo": "LS",
-      "name": "JBIS LS Rank 榜",
-      "sub": "每日快照",
+      "color": "#0aa7a0",
+      "name": "JBIS LS Rank榜",
+      "sub": "",
+      "desc": "每日快照",
       "url": "https://hinotoyk.github.io/jbis-sire-rank-history/"
     },
     {
       "id": "rc",
       "logo": "RC",
+      "color": "#0aa7a0",
       "name": "Racing Calendar",
-      "sub": "一键生成出马表",
+      "sub": "",
+      "desc": "一键生成出马表",
       "url": "https://hinotoyk.github.io/racing-calendar/"
     }
   ]

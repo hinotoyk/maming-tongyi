@@ -19,17 +19,21 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 export const FRONT = resolve(HERE, '..');
 export const ROOT = resolve(FRONT, '..');
 
-/** cap id → 页面文件（相对 front/）+ 导航归属。path 结尾一律带斜杠，与线上 URL 一致。 */
+/**
+ * cap id → 页面文件（相对 front/）+ 导航归属。
+ * path 结尾一律带斜杠，与线上 URL 一致；icon = 侧栏导航项左侧的 18px 图标列
+ * （yunji 的 nav-item 都有这一列，缺了会让中文直接顶到左边 = 侧栏看起来「不是同一套」）。
+ */
 export const CAPS = {
-  home: { file: 'index.html', url: '', nav: '档案', label: '首页' },
-  horses: { file: 'horses/index.html', url: 'horses/', nav: '档案', label: '马匹' },
-  races: { file: 'races/index.html', url: 'races/', nav: '档案', label: '赛事' },
-  jockeys: { file: 'jockeys/index.html', url: 'jockeys/', nav: '档案', label: '骑手' },
-  trainers: { file: 'trainers/index.html', url: 'trainers/', nav: '档案', label: '练马师' },
+  home: { file: 'index.html', url: '', nav: '档案', label: '首页', icon: '🏠' },
+  horses: { file: 'horses/index.html', url: 'horses/', nav: '档案', label: '马匹', icon: '🐎' },
+  races: { file: 'races/index.html', url: 'races/', nav: '档案', label: '赛事', icon: '🏁' },
+  jockeys: { file: 'jockeys/index.html', url: 'jockeys/', nav: '档案', label: '骑手', icon: '🏇' },
+  trainers: { file: 'trainers/index.html', url: 'trainers/', nav: '档案', label: '练马师', icon: '🎓' },
   horse: { file: 'horse/index.html', url: 'horse/', nav: '', label: '马匹详情' },
   race: { file: 'race/index.html', url: 'race/', nav: '', label: '赛事详情' },
   person: { file: 'person/index.html', url: 'person/', nav: '', label: '人物详情' },
-  editor: { file: 'edit/index.html', url: 'edit/', nav: '编辑', label: '编辑台' },
+  editor: { file: 'edit/index.html', url: 'edit/', nav: '编辑', label: '编辑台', icon: '✎' },
 };
 
 function readJson(path, fallback) {
@@ -87,7 +91,7 @@ export function navGroups() {
       groups.set(cap.nav, []);
       order.push(cap.nav);
     }
-    groups.get(cap.nav).push({ id, label: cap.label, url: cap.url });
+    groups.get(cap.nav).push({ id, label: cap.label, url: cap.url, icon: cap.icon || '' });
   }
   return order.map((label) => ({ label, items: groups.get(label) }));
 }

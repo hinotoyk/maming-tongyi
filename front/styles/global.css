@@ -105,6 +105,13 @@ html {
   gap: 10px;
   padding: 18px 18px 14px;
   border-bottom: 1px solid var(--color-border);
+  /* 品牌区是 <a>，全局 a{color:primary} 会把站名染成青绿；
+   * yunji 的站名是默认前景色，青色只出现在 logo 方块里 */
+  color: var(--color-foreground);
+}
+
+.brand:hover {
+  color: var(--color-foreground);
 }
 
 .brand-logo {
@@ -116,7 +123,8 @@ html {
   border-radius: 8px;
   background: var(--color-primary);
   color: var(--color-primary-foreground);
-  font-size: 17px;
+  /* yunji: 30×30 方块 + 15px 粗体单字（17px 会把方块撑满，字显胖） */
+  font-size: 15px;
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0;
@@ -147,6 +155,7 @@ html {
   font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 1.5px;
+  text-transform: uppercase;
   color: var(--color-secondary-foreground);
 }
 
@@ -160,8 +169,11 @@ html {
   padding: 9px 10px;
   border-radius: 8px;
   font-size: 14px;
+  /* yunji 的 nav-item 用 Tailwind 默认行高（1.5），本站 body 是 1.4；
+   * 不定这一行，同样 14px 文字的行盒会矮 1.4px，逐项累下来侧栏整体偏紧 */
+  line-height: 1.5;
   color: var(--color-muted-foreground);
-  transition: background 0.15s, color 0.15s;
+  transition: background-color 0.15s, color 0.15s;
 }
 
 .nitem:hover {
@@ -204,7 +216,23 @@ html {
   border-top: 1px solid var(--color-border);
   padding: 12px 16px;
   font-size: 12px;
+  line-height: 1.7;
   color: var(--color-muted-foreground);
+}
+
+/* 数字行：比说明句再弱一档（yunji 侧栏底部也是「一句话 + 一行更小的数」） */
+.sidefoot-num {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+
+.sidefoot-num span {
+  white-space: nowrap;
 }
 
 .content {
@@ -876,19 +904,15 @@ td.num {
     color: var(--color-foreground);
   }
 
+  /* 抽屉里的品牌区与导航项沿用桌面同一套量值：
+   * yunji 的抽屉就是同一个 aside 平移进来，没有另做一套字号（临时加大会让
+   * 同一位置、同一行的文字在开合之间「变胖」，观感像两次渲染） */
   .brand {
-    padding: 14px 16px;
+    padding: 18px 18px 14px;
   }
 
   .nav {
-    flex: 1;
-    overflow-y: auto;
-    padding: 8px 10px;
-  }
-
-  .nitem {
-    padding: 10px 12px;
-    font-size: 14.5px;
+    padding: 10px;
   }
 
   .page-title {
@@ -2755,12 +2779,15 @@ a.ncell-main:hover {
 
 /* ============================================================
  * 站群导航（侧栏底部）—— 渲染 = front/shared/site-nav.ts
- * 与 yunji 的 friend-links 同一套观感：发丝线分节、无卡片堆叠、
- * 站名两行（主名 + 副标），hover 只换底色不换字色。
+ * 逐值照抄 yunji 的 friend-links.js · skinYJ：
+ *   容器 border-t + px 10 / pb 8；标题与导航分组标签同款（11.5px 600 / 1.5px 字距 / #171717）；
+ *   条目 14px、py 7px、gap 10px、hover 换 muted/40 底并转前景色；
+ *   logo 方块 26px / 圆角 7px / 站色实底 + 白字 12.5px 700；
+ *   主名 14px 500 截断，说明 10.5px 75% 不透明度；hover 时右上 ↗ 浮现。
  * ============================================================ */
 .sgnav {
   border-top: 1px solid var(--color-border);
-  padding: 12px 8px 8px;
+  padding: 0 10px 8px;
 }
 
 .sgnav:empty {
@@ -2768,39 +2795,48 @@ a.ncell-main:hover {
 }
 
 .sgnav-k {
-  padding: 0 8px 6px;
-  font-size: 10.5px;
+  padding: 12px 10px 6px;
+  font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: var(--color-muted-foreground);
+  color: var(--color-secondary-foreground);
 }
 
 .sgitem {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 6px 8px;
+  gap: 10px;
+  margin-bottom: 2px;
+  padding: 7px 10px;
   border-radius: 8px;
-  color: var(--color-secondary-foreground);
-  transition: background-color 0.14s linear;
+  font-size: 14px;
+  color: var(--color-muted-foreground);
+  transition: background-color 0.15s, color 0.15s;
 }
 
 .sgitem:hover {
-  background: rgb(245 245 245 / 0.7);
+  background: rgb(245 245 245 / 0.4);
   color: var(--color-foreground);
 }
 
+.sgitem:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* 站色由注册表逐条注入（style="background:…"），缺省回落主色；
+ * 提前声明 background 会在内联样式缺失时留一块透明，故只兜底文字色 */
 .sglogo {
   display: grid;
   place-items: center;
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
   flex: none;
-  border-radius: 6px;
-  background: var(--color-accent);
-  color: var(--color-accent-foreground);
-  font-size: 11px;
+  border-radius: 7px;
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  font-size: 12.5px;
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0;
@@ -2808,8 +2844,14 @@ a.ncell-main:hover {
 
 .sgname {
   min-width: 0;
-  font-size: 12.5px;
+  flex: 1;
   line-height: 1.25;
+}
+
+.sgname b {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2817,16 +2859,38 @@ a.ncell-main:hover {
 
 .sgname small {
   display: block;
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 400;
-  letter-spacing: 0.6px;
-  color: var(--color-muted-foreground);
+  letter-spacing: 0;
+  opacity: 0.75;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* 站群导航在抽屉里同样常驻（窄屏不隐藏），只是更高 */
+.sgarrow {
+  flex: none;
+  font-size: 12px;
+  color: var(--color-primary);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.sgitem:hover .sgarrow {
+  opacity: 1;
+}
+
+/* 抽屉里同样常驻，只是两侧内距回收一点 */
 @media (max-width: 860px) {
   .sgnav {
-    padding: 10px 8px 6px;
+    padding: 0 10px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sgitem,
+  .sgarrow {
+    transition: none;
   }
 }
 

@@ -55,7 +55,11 @@
     不再用横向滚动条那套。
   - 站群导航 = 侧栏底部 `[data-sitelinks]` 挂载点，渲染 `front/shared/site-nav.ts`，
     注册表 `config/friend-links.json`（构建期内联；与本站 `site.id` 同名的条目自动跳过）。
-    **只在本站加，别去改兄弟站的代码。**
+    **只在本站加，别去改兄弟站的代码。** 字段与 yunji 的 `friend-links.json` 一致
+    （`name` / `sub` / `desc` / `color`），站群之间可整段互搬。
+  - 侧栏导航项左侧的 18px 图标列来自 `CAPS[id].icon`（`front/scripts/features.mjs`），
+    由 `vite.config.js` 的 `shellPlugin` 拼进 `<a class="nitem">`；字体/字号/内距一律照
+    yunji 的 nav-item（14px / py 9px / 圆角 8px / 选中 = accent 底 + 3px 竖条）。
   - 页脚含固定免责口径（仅供个人学习、研究 · 赛马应援 · 非商业用途 · 请以官方发布为准）
     与署名行，只在 `shell.html` 一处维护。
   - 页面自带主标题（首页 hero / 四个列表页首个 `.sec`）时，在 `<!--mmt …-->` 里写
