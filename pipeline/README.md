@@ -1,7 +1,8 @@
 # 管线（P0）
 
-单阶段单文件，阶段之间只通过文件传递，互不 import。所有产物落在仓库内的
-`cache/`（中间件，gitignore）与 `data-src/`、`public/data/`（正式产物，入库）。
+单阶段单文件，阶段之间只通过文件传递，互不 import。中间件落在 `cache/`（gitignore），
+正式产物落在 `data-src/` 与 `data/`（入库，`data/` 是数据真源），部署产物 `public/data/`
+由 `s6c_split_public.py` 从 `data/` 拆出（构建产物，gitignore）。
 
 ## 阶段
 
@@ -11,6 +12,8 @@
 | S0b | `simulcast.py` | 官方 CMS 的越洋 `Entries` 节点 | `data-src/simulcast_entries.csv` | ✅ 已跑通（契约见 `docs/SOURCES.md`） |
 | S1 | `s1_classify.py` | `cache/all_titles.json` | `data-src/hkjc_entries_index.csv`（961 条，全量入队） | ✅ 已跑通 |
 | 共用 | `common.py` | — | 路径 / CSV / slug / 简体派生 / 表头与名单表解析 | ✅ |
+| 共用 | `store.py` | — | 真源 `data/` 的唯一读写层（分桶 JSONL，原子写、桶内 uid 升序、没变不重写） | ✅ |
+| 共用 | `facts.py` | — | 唯一把 `cache/*.csv` 读成内存事实的地方（取代旧 sqlite 工作库） | ✅ |
 | 共用 | `jbis.py` | — | JBIS 三个页面的抓取与解析（检索 / 基本情報 / 5 代血統），出网仍走 netguard | ✅ |
 | S2 | `s2_fetch_docs.py` | 索引 CSV（**956 条全量，不按地区过滤**） | `cache/docs/{race_uid}/` + `manifest.csv` | ✅ 小批量跑通 |
 | S2b | `s2b_archive.py` | `cache/docs/manifest.csv` | `cache/archive.csv`（= `archive` 表） | ✅ 小批量跑通 |
@@ -18,9 +21,9 @@
 | S3b | `s3b_identity.py` | `cache/entries.csv` + `data-src/entity-merges.json` / `person-splits.json` | 改写 entries 的人物 uid + `public/review/merge.json`（复核页数据） | ✅ |
 | S4 | `s4_names.py` | S3b 产物 + JBIS 检索页 + 覆盖层 | `cache/names.csv` + `aliases.csv` + `horses.csv` + `persons.csv` | ✅ 小批量跑通 |
 | S4b | `s4b_pedigree.py` | `cache/jbis.csv` + JBIS 血統页 / 基本情報页 | `cache/pedigree.csv` + `jbis_profile.csv` | ✅ 分批跑（10s/匹） |
-| 建库 | `build_db.py` | 上述 CSV | `cache/maming.sqlite` | ✅ |
-| S5 | `s5_export.py` | SQLite + JBIS + 覆盖层 | `public/data/`（分片 + manifest + 搜索索引） | ✅ |
-| S7 | `check_data.py` | 全量产物 | 通过 / exit 1 | ✅ |
+| S5 | `s5_export.py` | `cache/*.csv`（经 `facts.py`）+ 上一版 `data/` | `data/`（真源：分桶 JSONL + 索引 + manifest + 检索） | ✅ |
+| S6c | `s6c_split_public.py` | 真源 `data/` | `public/data/`（部署产物：一实体一文件；断崖闸 + 覆盖闸） | ✅ |
+| S7 | `check_data.py` | 真源 + 产物 + 流程 | 通过 / exit 1（三道口径） | ✅ |
 | 编排 | `daily.py` | 两个游标 + 上述阶段 | 前进一步 / 补 N 天 | ✅ |
 
 ## 三条踩过的线
@@ -51,43 +54,80 @@
 `giveup` 有 3 天宽限（`GIVEUP_AFTER_DAYS`）：附件常常比正文晚几小时才贴上，当天就判死会漏。
 实测这 3 条每轮各发 1 个请求、各解析一次，日志里永远是「新增 3」——加终态才安静。
 
-### 分片怎么分配（S5）
+### 产物怎么分桶（S5 真源 / S6c 产物，v4）
 
-`public/data/{horses,races,persons}/shard-NNN.json` 按 **`crc32(uid) % 片数`** 分配，
-不按位置切片。位置切片下插入一条实体，它后面每个分片都要整体挪一格（实测 +40 匹马
-→ 58 个分片全重写、单次提交 127 万行）。
+> **2026-12 已改**：本节原讲 `shard-NNN.json` 分片。现在真源是 `data/` 的分桶 JSONL（一桶一文件、
+> 一行一实体），部署产物是「列表索引 + 一实体一文件」——`public/data/index/` 放列表（马匹按 `uid[:2]`
+> 前缀分桶，赛事 / 人物各单文件），`public/data/{horses,races,persons}/{p}/{uid}.json` 一实体一文件。
+> 下面关于「按 crc32 分配」的描述是 v3 的记录，保留只为说明当初为什么不做位置切片。契约见 `docs/SCHEMA.md` §4.2。
 
-代价是**拼起来的顺序不再是全局顺序**，所以 `src/lib/data.ts` 的 `collect()` 要按后端
-SQL 的排序复原（horse 按 uid、race 按 race_date DESC + uid、person 按 role + uid）。
-队列轮转与 `rows.json` 的分页顺序都建立在这个序上——改一处必须同步另一处。
+~~`public/data/{horses,races,persons}/shard-NNN.json` 按 `crc32(uid) % 片数` 分配，不按位置切片。~~
+位置切片下插入一条实体，它后面每个分片都要整体挪一格（实测 +40 匹马 → 58 个分片全重写、
+单次提交 127 万行）。v4 一实体一文件，插入一条只多一个文件，这个问题的起因已不存在。
+
+列表顺序仍**只有一份**：索引文件里的行序就是翻页顺序（horse 按 uid、race 按 race_date DESC + uid、
+person 按 role + uid），前端按桶名升序拼接后与全量序一致（`check_data.py` 的 C 项断言这条）。
 
 `search/all.json` 的键序同理：`common.norm_variants()` 必须返回**固定顺序**（原样→简体→繁体），
-早先用 set 收集再遍历，字符串 hash 每进程加盐，同一份库跑两次差 4.3 万行。
+早先用 set 收集再遍历，字符串 hash 每进程加盐，同一份真源跑两次差 4.3 万行。
+
+### 并集（S5，只增不删）
+
+`s5_export.py` **不「按当前 CSV 全量重建」**：它在写 `data/` 之前先把上一版 `data/`
+读进内存，与本次 CSV 结果按 uid 取并集。原因很具体——输入 `cache/*.csv` 是由 `cache/docs`
+（gitignore，每台机器各一份）解析的，所以同一份真源会被不同完整度的 cache 反复组装：CI 的缓存
+可能比本地旧，本地也可能比 CI 旧。全量重建会让「旧缓存覆盖新数据」**静默**发生。
+
+- 只在本次 CSV → 用本次的；只在旧真源 → 整条带过来（进 `manifest.carry` 计数）；
+  两边都有 → 标量字段一律取本次的，`entries` 按业务键取并集（horse: `race_uid`，race: `horse_uid`），
+  `person.horses` 取 `sorted(set(旧 ∪ 新))`。
+- `data-src/entity-merges.json` 里被并掉的 uid 载入时跳过（旧写法不许复活）。
+- 并集后重算全部显示用冗余（`a/rn/ad`、`hn/jn/tn`、`horse_names`、`counterpart`、horse 首场字段）。
+- 读旧真源失败 → 报错退出，绝不当成空（那等于丢数据）。
+- **两道闸分工**：覆盖闸（公告日不倒退）在 `s5_export.py`、动 `data/` 之前；
+  断崖闸 `shrink_guard`（−20%，判「真源 vs 现有部署产物」）在 `s6c_split_public.py`、
+  `rmtree public/data` 之前。`--allow-shrink` 只对产物生效，`--allow-regress` 两个脚本都有。
+- `check_data.py` 的 E/F/G 三条专查并集留下的累积形态（去重键膨胀、悬空引用）。
+
+要给真源做减法，只能用 `python pipeline/s5_export.py --no-carry`（回到按当前 CSV 全量组装，会真删实体）。
+它适用于「修好解析后重导」「删掉一场错误的赛事」这类**有意删数据**的场合；误用会让真源比 CSV 更旧，
+而且下一轮正常组装也补不回来（旧真源已经没了）。
 
 ## 定时增量（GitHub Actions）
 
 `.github/workflows/incremental.yml` 每天香港时间 02:00 跑一次 `pipeline/daily.py`，
 也可以 `workflow_dispatch` 手动触发补历史（`days` 填天数）。
 
-**两条管道各自记游标**，互不等：
+**两条管道各自记游标**，互不等。游标分两套文件，语义不同，别混：
 
 ```
-data-src/state/cursors.json
-  news       —— 已经处理完的最后一天（新闻公告）
-  simulcast  —— 已经处理完的最后一天（越洋排位表）
+cache/state/cursors.json          本机进度（不入库，随 actions/cache 的 cache/ 一起走）
+  news       —— 这台机器已经处理完的最后一天（新闻公告）
+  simulcast  —— 这台机器已经处理完的最后一天（越洋排位表）
+
+data-src/state/cursors.json       已发布覆盖（入库，由 s5_export 写，daily.py 不写）
+  news.last_date     —— 已发布「处理到」哪天 = max(旧值, 本机 news.last_date)
+  news.data_through  —— 真源里最近一条公告日 = 真源内 max(announce_date)，仅供核对
+  simulcast          —— 原样保留（这条管道不进 DB）
 ```
 
-每次从 `last_date + 1` 开始、前进一天；`--days N` 一次补 N 天。为什么分开：
+`last_date` 与 `data_through` 是**两个不同的量**：处理过的一天可能整天没有新赛事
+（排位表 / 更新通知去重后为 0），于是 `last_date` 会领先 `data_through`。
+覆盖闸只比 `data_through` 与本次真源内 `max(announce_date)`，倒退才拒绝（`--allow-regress` 放行）。
+
+每次从本机 `last_date + 1` 开始、前进一天；`--days N` 一次补 N 天。为什么分开：
 CMS 的排位表赛前 3–5 天就发布，新闻公告要赛前 1–2 天才发，串成一条只会互相等。
 另外排位表是**赛前**产物，所以 CMS 那条即便游标追平了，每天仍会 `--ahead 21`
 刷新今天起三周（游标只负责历史回补，不负责新鲜度）。
+
+本地跑得比 CI 远不需要克制：本机游标只描述本机，推不推它无关仓库；产物覆盖由覆盖闸兜住。
 
 ```bash
 python pipeline/daily.py                       # 两条管道各前进一天
 python pipeline/daily.py --pipeline news       # 只跑新闻
 python pipeline/daily.py --days 7              # 补 7 天
 python pipeline/daily.py --date 2026-11-28     # 指定某天，读写游标
-python pipeline/daily.py --fast                # 只抓解析，跳过 JBIS/建库/导出
+python pipeline/daily.py --fast                # 只抓解析，跳过 JBIS/组装/拆分
 ```
 
 提交用 `GITHUB_TOKEN`，而它推的提交不会触发别的 workflow（GitHub 的防递归规则），
@@ -107,7 +147,7 @@ python pipeline/s3_parse.py                          # 解析 → races / entrie
 python pipeline/s3b_identity.py                      # 人物实体归一（A 档自动并，B 档进复核页）
 python pipeline/s4_names.py                          # 名称 + JBIS id（可 --jbis-limit 分批）
 python pipeline/s4b_pedigree.py --limit 300          # 5 代血统 + 生日/毛色（断点续跑）
-python pipeline/build_db.py && python pipeline/s5_export.py
+python pipeline/s5_export.py && python pipeline/s6c_split_public.py
 python pipeline/check_data.py --partial              # 发布前去掉 --partial
 ```
 

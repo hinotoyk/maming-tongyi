@@ -5,27 +5,36 @@
 输出  cache/archive.csv（表结构与 db/schema.sql 的 archive 表一一对应）
 
 口径（SCHEMA.md §6 / IMPL.md §6，都是实测）：
-  · 提交只能 `GET https://web.archive.org/save/{url}`：匿名可用，**302 同步返回快照**；
+  · **有密钥走 SPN2**（`IA_ACCESS_KEY`/`IA_SECRET_KEY` 环境变量，archive.org/account/s3.php 生成）：
+    `POST https://web.archive.org/save` + `Accept: application/json` 拿 `job_id`，
+    再轮询 `/save/status/{job_id}` 到 success 取 14 位时间戳。鉴权头 `Authorization: LOW key:secret`。
+    这是批量路线：提交即返回、配额与并发都高一个量级，不会像匿名那样一路 429。
+  · 无密钥退回匿名口径：只能 `GET https://web.archive.org/save/{url}`，**302 同步返回快照**；
     `POST /save` 匿名直接 401，不许用。
   · 先 CDX 探测：已有快照就记 `cdx_existing`，不再提交（少发一个请求比调间隔更有效）。
   · 间隔 ≥10s、单线程、串行；走 Guard（web.archive.org：10s 起 / 上限 180s / 熔断 3 次）。
-  · 429 会带 Retry-After，可能是几分钟到几小时：照它睡，别按 10s 硬撞。
-  · 401 = 匿名口径被收紧 → **整批停**、切 SPN2（需账号），绝不记成「未存档」。
-  · 5xx / 超时 → pending，下轮重试（最多 3 次）；4xx / blocked-url → failed 并保留原链接。
+    鉴权后仍走同一道闸，间隔只能由人 `netguard.py tune` 或风控信号决定，脚本自己不许调。
+  · 429 会带 Retry-After，可能是几分钟到几小时：照它睡，别按 10s 硬撞。509 = SPN2 活跃会话超配额。
+  · 401 = 密钥无效/未授权 → **整批停**，绝不记成「未存档」。
+  · 5xx / 超时 / spn2 超时 → pending，下轮重试（最多 3 次）；4xx / blocked-url → failed 并保留原链接。
 
 用法
   python pipeline/s2b_archive.py --kind article --limit 20
   python pipeline/s2b_archive.py --region 日本
+  python pipeline/s2b_archive.py --prune-docs --dry-run   # 先看哪些原件已可清
+  python pipeline/s2b_archive.py --prune-docs             # 真删（只删 success 的）
   python pipeline/netguard.py report        # 跑完必做：IA 是最容易被 429 的站
 """
 from __future__ import annotations
 
 import argparse
+import json
+import os
 import re
 import sys
 import time
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -39,6 +48,9 @@ ARCHIVE_FIELDS = [
 ]
 ATTEMPTS = C.CACHE / "archive_attempts.json"
 TS_RE = re.compile(r"/web/(\d{14})/")
+SPN2_SAVE = "https://web.archive.org/save"
+SPN2_STATUS = "https://web.archive.org/save/status/"
+
 
 
 def cdx_probe(g: Guard, url: str) -> str | None:
@@ -76,6 +88,99 @@ def save_page(g: Guard, url: str) -> tuple[str | None, int, str]:
     return ts, r.status, "" if ts else "saved-but-no-ts"
 
 
+def spn2_creds() -> tuple[str, str] | None:
+    """IA 的 S3 风格密钥（archive.org/account/s3.php）。只走环境变量，不入库（红线 7）。"""
+    ak = os.environ.get("IA_ACCESS_KEY", "").strip()
+    sk = os.environ.get("IA_SECRET_KEY", "").strip()
+    return (ak, sk) if ak and sk else None
+
+
+def _ia_headers(creds: tuple[str, str]) -> dict[str, str]:
+    """SPN2 要 Accept: application/json 才回 JSON；鉴权头是 Authorization: LOW key:secret。"""
+    return {"Accept": "application/json", "Authorization": f"LOW {creds[0]}:{creds[1]}"}
+
+
+def spn2_submit(g: Guard, url: str, creds: tuple[str, str]) -> tuple[str | None, str]:
+    """POST /save 提交抓取作业，返回 (job_id, error)。提交即返回，抓取在 IA 侧排队。
+
+    **必须是 form-encoded**（`url=...`），不是 JSON：JSON body 会被当成空表单，回一个
+    2 字节的 `{}` 200，看着成功其实没提交（2026-12-10 实测踩到）。
+    """
+    form = urlencode({"url": url, "capture_all": "1"}).encode("utf-8")
+    r = g.post(SPN2_SAVE, data=form, content_type="application/x-www-form-urlencoded",
+               headers=_ia_headers(creds), timeout=90)
+    if r.status == 401:
+        return None, "401-密钥无效或未授权（整批停）"
+    if r.status == 429:
+        # 429 的正文是唯一能区分「IP 级限流」和「密钥没被认」的线索，留 160 字符进 error
+        hint = r.body.decode("utf-8", "ignore").strip().replace("\n", " ")[:160]
+        return None, (f"429-retry-after={r.headers.get('retry-after', '') or '未给'}"
+                      f"|body={hint}")
+    if r.status == 509:
+        return None, "509-活跃会话超配额"
+    if not r.ok:
+        return None, f"{r.status}-{r.outcome}/{r.signal or ''}"
+    raw = r.body.decode("utf-8", "ignore").strip()
+    try:
+        j = json.loads(raw)
+    except Exception:
+        return None, f"{r.status}-submit-bad-json:{raw[:80]}"
+    job = str(j.get("job_id") or "").strip()
+    if not job:
+        return None, f"{r.status}-submit-no-job:{str(j.get('message') or raw)[:80]}"
+    return job, ""
+
+
+def spn2_wait(g: Guard, job: str, creds: tuple[str, str],
+              timeout: float = 180.0) -> tuple[str | None, str]:
+    """轮询 /save/status/{job_id} 到 success，返回 (14 位时间戳, error)。
+
+    轮询本身也是请求，一样过闸门（netguard 里按 web.archive.org 的间隔走），所以首查等 8s、
+    再按 1.5 倍放大到 20s 封顶，尽量少查。
+    """
+    deadline = time.time() + timeout
+    delay = 8.0
+    while time.time() < deadline:
+        r = g.get(SPN2_STATUS + job, headers=_ia_headers(creds), timeout=60)
+        if not r.ok:
+            return None, f"{r.status}-status/{r.outcome}{r.signal or ''}"
+        try:
+            j = json.loads(r.body.decode("utf-8", "ignore"))
+        except Exception:
+            return None, "status-bad-json"
+        st = str(j.get("status") or "").lower()
+        if st == "success":
+            ts = str(j.get("timestamp") or "").strip()
+            return (ts, "") if ts else (None, "success-but-no-ts")
+        if st in ("failed", "error", "blocked"):
+            return None, f"spn2-{st}:{str(j.get('message') or '')[:100]}"
+        time.sleep(delay)
+        delay = min(20.0, delay * 1.5)
+    return None, "spn2-timeout"
+
+
+def _status_of(err: str) -> int:
+    m = re.match(r"(\d{3})", err)
+    return int(m.group(1)) if m else 0
+
+
+def archive_one(g: Guard, url: str, creds: tuple[str, str] | None
+                ) -> tuple[str | None, int, str, str, str]:
+    """提交一个目标，返回 (ts, http_status, capture_method, error, job_id)。
+
+    有密钥走 SPN2（作业队列 + 状态轮询），没密钥退回匿名 GET /save 跟 302 拿 ts。
+    两条口径写同一个 archive.csv：`capture_method` 分别是 spn2 / save_get / cdx_existing。
+    """
+    if creds:
+        job, err = spn2_submit(g, url, creds)
+        if not job:
+            return None, _status_of(err), "spn2", err, ""
+        ts, werr = spn2_wait(g, job, creds)
+        return ts, 200, "spn2", werr, job
+    ts, status, err = save_page(g, url)
+    return ts, status, "save_get", err, ""
+
+
 def targets_from_manifest(region: str | None, kind: str) -> list[dict]:
     out: list[dict] = []
     for m in C.read_csv(C.DOCS / "manifest.csv"):
@@ -100,6 +205,56 @@ def targets_from_manifest(region: str | None, kind: str) -> list[dict]:
     return out
 
 
+def prune_docs(dry_run: bool = False) -> int:
+    """删掉已经拿到存档地址的公告原件（红线 7：原件只作解析中间件，对外只给回放地址）。
+
+    只按 archive.csv 的结论动刀：文章必须 success，公告若带 docx/doc 附件则附件也必须
+    success；任一未存档就整条留着，绝不出现「本地没了、网上也没有」的断链。
+    """
+    if not (C.DOCS / "manifest.csv").exists():
+        print("缺少 cache/docs/manifest.csv（先跑 pipeline/s2_fetch_docs.py）")
+        return 1
+    ok = {(r["target_url"], r["target_kind"]) for r in C.read_csv(C.ARCHIVE_CSV)
+          if r.get("status") == "success"}
+    keep: list[str] = []
+    prune: list[str] = []
+    for m in C.read_csv(C.DOCS / "manifest.csv"):
+        if m.get("status") != "ok":
+            continue
+        uid = m["race_uid"]
+        archivable = [(m.get("article_url") or "", "article")]
+        if m.get("attach_url") and m.get("source_kind") in ("docx", "doc"):
+            archivable.append((m["attach_url"], "attachment"))
+        need = [t for t in archivable if t[0]]
+        if need and all(t in ok for t in need):
+            prune.append(uid)
+        else:
+            keep.append(uid)
+
+    freed = files = 0
+    for uid in prune:
+        d = C.DOCS / uid
+        if not d.is_dir():
+            continue
+        for p in d.rglob("*"):
+            if p.is_file():
+                try:
+                    freed += p.stat().st_size
+                    files += 1
+                except OSError:
+                    pass
+        if not dry_run:
+            import shutil
+
+            shutil.rmtree(d, ignore_errors=True)
+    verb = "可清理" if dry_run else "已清理"
+    print(f"{verb} {len(prune)} 个公告原件目录（{files} 个文件，{freed / 2 ** 20:.1f} MB）；"
+          f"未存档保留 {len(keep)} 个")
+    if keep[:5]:
+        print("  保留示例：" + "、".join(keep[:5]))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="S2b · 提交 Internet Archive")
     ap.add_argument("--kind", choices=["article", "attachment", "all"], default="all")
@@ -107,11 +262,17 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--max-attempts", type=int, default=3)
     ap.add_argument("--dry-run", action="store_true", help="只探测 CDX，不提交")
+    ap.add_argument("--prune-docs", action="store_true",
+                    help="只清理已存档的公告原件，不发请求（配合 --dry-run 先看清单）")
     a = ap.parse_args(argv)
 
+    if a.prune_docs:
+        return prune_docs(a.dry_run)
+
     if not (C.DOCS / "manifest.csv").exists():
-        print("缺少 cache/docs/manifest.csv（先跑 pipeline/s2_fetch_docs.py）")
-        return 1
+        # 没抓到任何公告（缓存被清 / 当天无新增）不算失败：daily 链路里紧跟 S2，空手放行。
+        print("cache/docs/manifest.csv 不存在：本批没有可提交的公告，跳过")
+        return 0
 
     rows = targets_from_manifest(a.region, a.kind)
     old = {(r["target_url"], r["target_kind"]): r for r in C.read_csv(C.ARCHIVE_CSV)}
@@ -129,6 +290,8 @@ def main(argv: list[str] | None = None) -> int:
 
     print(f"待提交 {len(todo)} 个（已有记录 {len(old)}，成功 "
           f"{sum(1 for r in old.values() if r.get('status') == 'success')}）")
+    creds = spn2_creds()
+    print(f"存档口径：{'SPN2（已鉴权）' if creds else '匿名 GET /save（未配置 IA_ACCESS_KEY）'}")
     if not todo:
         return 0
 
@@ -153,23 +316,30 @@ def main(argv: list[str] | None = None) -> int:
                 rec.update(status="pending", error="dry-run")
                 pending += 1
             else:
-                ts, status, err = save_page(g, t["url"])
+                ts, status, method, err, job = archive_one(g, t["url"], creds)
                 rec["http_status"] = status
+                rec["capture_method"] = method
+                rec["job_id"] = job
                 if ts:
-                    rec.update(status="success", capture_method="save_get", snapshot_ts=ts,
+                    rec.update(status="success", capture_method=method, snapshot_ts=ts,
                                snapshot_url=f"https://web.archive.org/web/{ts}/{t['url']}")
                     success += 1
                 elif status == 401:
+                    rec["error"] = err
                     old[(t["url"], t["kind"])] = rec
                     C.write_csv(C.ARCHIVE_CSV, list(old.values()), ARCHIVE_FIELDS)
-                    print(f"\n{err}\n→ 整批停止。匿名口径被收紧，需改走 SPN2 API（IA_ACCESS_KEY/IA_SECRET_KEY）。",
-                          file=sys.stderr)
+                    print(f"\n{err}\n→ 整批停止。鉴权被拒，先核 IA_ACCESS_KEY / IA_SECRET_KEY，"
+                          f"不许绕过（红线 7）。", file=sys.stderr)
                     return 4
-                elif status == 429 or (status and 500 <= status < 600):
+                elif status == 429 or status == 509 or (status and 500 <= status < 600):
                     rec.update(status="pending", error=err)
                     pending += 1
-                    time.sleep(min(600.0, float(re.search(r"retry-after=(\d+)", err).group(1))
-                                   if re.search(r"retry-after=(\d+)", err) else 60.0))
+                    m_ra = re.search(r"retry-after=(\d+)", err)
+                    time.sleep(min(600.0, float(m_ra.group(1)) if m_ra else 60.0))
+                elif status == 200 or status == 0:
+                    # 提交被接受但没拿到 job/快照、或网络层空转：都算可重试，不判死
+                    rec.update(status="pending", error=err)
+                    pending += 1
                 else:
                     rec.update(status="failed", error=err)
                     failed += 1

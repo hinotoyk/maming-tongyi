@@ -1,0 +1,89 @@
+<!--mmt {"title":"档案","nav":"races","cap":"race"}-->
+  <!--
+    赛事详情：静态壳 + 运行期渲染（/race/?uid=xxx）。
+
+    下面的骨架是把源码里的循环逐条展开后的静态标记（名称栏 5 列、比赛页记录 6 行、名单 10 行），
+    真实内容（名称栏、比赛页记录、公告名单、来源与存档）由 shared/render/* 在运行期整块替换 #app。
+  -->
+  <div id="app">
+    <div class="crumb">
+      <a href="{{BASE}}">名称档案</a><span>/</span><a href="{{BASE}}races/">赛事</a><span>/</span>
+      <i class="skbar" style="display:inline-block;width:88px"></i>
+    </div>
+
+    <div class="sec">名称 · <span class="en">NAMES</span></div>
+    <div class="names">
+      <div class="ncol">
+        <span class="ncol-lbl">原文</span>
+        <span class="ncol-v"><i class="skbar" style="width:96px"></i></span>
+      </div>
+      <span class="nsep">/</span>
+      <div class="ncol">
+        <span class="ncol-lbl">英文</span>
+        <span class="ncol-v"><i class="skbar" style="width:88px"></i></span>
+      </div>
+      <span class="nsep">/</span>
+      <div class="ncol ncol-big">
+        <span class="ncol-lbl">港译</span>
+        <span class="ncol-v"><i class="skbar" style="width:130px"></i></span>
+      </div>
+      <span class="nsep">/</span>
+      <div class="ncol">
+        <span class="ncol-lbl">简体</span>
+        <span class="ncol-v"><i class="skbar" style="width:92px"></i></span>
+      </div>
+      <span class="nsep">/</span>
+      <div class="ncol">
+        <span class="ncol-lbl">自译</span>
+        <span class="ncol-v"><i class="skbar" style="width:64px"></i></span>
+      </div>
+    </div>
+
+    <div class="sec">比赛页记录 · <span class="en">RACE SHEET</span></div>
+    <div class="info">
+      <div class="frow">
+        <span class="frow-k">赛期</span>
+        <span class="frow-v"><i class="skbar" style="width:170px"></i></span>
+      </div>
+      <div class="frow">
+        <span class="frow-k">级别</span>
+        <span class="frow-v"><i class="skbar" style="width:170px"></i></span>
+      </div>
+      <div class="frow">
+        <span class="frow-k">马场</span>
+        <span class="frow-v"><i class="skbar" style="width:170px"></i></span>
+      </div>
+      <div class="frow">
+        <span class="frow-k">途程</span>
+        <span class="frow-v"><i class="skbar" style="width:170px"></i></span>
+      </div>
+      <div class="frow">
+        <span class="frow-k">场次</span>
+        <span class="frow-v"><i class="skbar" style="width:170px"></i></span>
+      </div>
+      <div class="frow">
+        <span class="frow-k">公告日</span>
+        <span class="frow-v"><i class="skbar" style="width:170px"></i></span>
+      </div>
+    </div>
+
+    <div class="sec">公告名单 · <span class="en">DECLARED</span></div>
+    <div class="card">
+      <table>
+        <tbody>
+          <tr class="skrow"><td colspan="9"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="9"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="9"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="9"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="9"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="9"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="9"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="9"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="9"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="9"><i class="skbar"></i></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script type="module" src="/pages/race.ts"></script>

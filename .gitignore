@@ -20,6 +20,9 @@ raw/
 *.docx
 *.xlsx
 
+# 临时目录：探针 HTML / 截图 / 调试输出 / 实验用浏览器 profile，一次性内容一律进这里
+tmp/
+
 # 但样本附件要保留：用于验证解析器
 !data-src/samples/*.docx
 
@@ -29,7 +32,7 @@ raw/
 *.sqlite-wal
 *.db
 
-# 派生中间产物（public/data 是正式产物，要入库）
+# 派生中间产物
 data-src/_derived/
 
 # 系统与编辑器
@@ -39,8 +42,18 @@ Thumbs.db
 .vscode/
 *.swp
 
+# AI 助手的工作记录（每日日志 / 自动化配置）：属于本机协作痕迹，不进公开仓库
+.workbuddy/
+
 # 归一复核页的候选数据：派生自 cache/entries.csv，每次 s3b 重生成
 public/review/
 
 # 管线状态种子（传 release asset，不入库）
 cache-seed.tar.gz
+
+# 部署产物：由 `python pipeline/s6c_split_public.py` 从 data/ 拆出来（28k 个小文件，
+# 入库既吵又慢）。真源是 data/，产物只在构建机/部署前生成。
+public/data/
+
+# 分桶真源 data/ 是**入库**的（50 个文件、75 MB、git diff 精确到行），别加到这里。
+# 迁移期的临时忽略已撤除（2026-12-10，P4 完成）。

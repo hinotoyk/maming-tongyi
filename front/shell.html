@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="{{SITE_LANG}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{TITLE}} · {{SITE_NAME}}</title>
+    <meta name="description" content="{{SITE_DESC}}" />
+    <link rel="icon" href="{{BASE}}favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="{{SITE_THEME}}" />
+    <link rel="stylesheet" href="/styles/global.css" />
+  </head>
+
+  <body data-cap="{{CAP}}">
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="{{BASE}}">
+          <span class="brand-logo" aria-hidden="true">译</span>
+          <div class="brand-name">
+            {{SITE_NAME}}<small class="brand-sub">{{SITE_TAGLINE}}</small>
+          </div>
+        </a>
+
+        <nav class="nav">{{NAV}}</nav>
+
+        <div class="sidefoot">
+          P0 · 全量档案
+          <div id="sidefoot-count">名称索引加载中…</div>
+        </div>
+      </aside>
+
+      <main class="content">
+        <header class="page-title{{NARROW}}">{{TITLE}}</header>
+        <div class="wrap{{NARROW}}">
+<!--CONTENT-->
+          <div class="foot">
+            非官方站点，与香港赛马会及各赛马机构无隶属关系 · 只陈列名称与事实字段，不转载原文
+            <br />
+            代码 MIT · 派生数据 CC BY-NC 4.0 · 数据取自香港赛马会赛事公告及 JBIS 血统档案，快照存于 Internet Archive
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="/scripts/shell.ts"></script>
+  </body>
+</html>

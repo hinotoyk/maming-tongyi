@@ -5,13 +5,18 @@
   "type": "module",
   "description": "马名通译 · 全球赛马中文名典 — 港译/民间通译/机器译名的对照与溯源",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
+    "dev": "vite --config front/vite.config.js",
+    "build": "vite build --config front/vite.config.js",
+    "serve": "python serve.py",
+    "build:astro": "astro build",
+    "dev:astro": "astro dev",
+    "preview": "python serve.py"
   },
-  "dependencies": {
+  "dependencies": {},
+  "devDependencies": {
     "@tailwindcss/vite": "^4.0.0",
-    "astro": "^5.0.0",
-    "tailwindcss": "^4.0.0"
+    "tailwindcss": "^4.0.0",
+    "vite": "^8.0.0",
+    "astro": "^5.0.0"
   }
 }

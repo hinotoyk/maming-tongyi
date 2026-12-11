@@ -1,0 +1,170 @@
+/**
+ * 赛事详情页入口 —— 从 src/pages/race/index.astro 的 <script> 原样迁出，只改了模块前缀：
+ *   ../scripts/* → ../shared/*
+ *   ../lib/*    → ../lib/*（同级不动）
+ */
+import { baseUrl, loadEntity } from '../shared/data-client';
+import { esc, fmtDate, nameCols, primaryName } from '../lib/format';
+import { queryUid, renderLoadError, renderPlaceholder, setDocTitle } from '../shared/detail';
+import { renderAliases } from '../shared/render/aliases';
+import { renderInfo } from '../shared/render/info';
+import { renderNames } from '../shared/render/names';
+import type { RaceView } from '../shared/render/types';
+
+const root = document.getElementById('app');
+const base = baseUrl();
+const listHref = `${base}races/`;
+
+/** 赛事名单只给 M/F/G 三个码，中文按马档案同一套口径（雄 / 雌 / 骟） */
+const SEX_CN: Record<string, string> = { M: '雄', F: '雌', G: '骟' };
+
+function sexCell(sex: string | null): string {
+  const cn = sex ? SEX_CN[sex] : '';
+  if (!cn) return '—';
+  const cls = sex === 'F' ? 'sex sex-f' : sex === 'M' ? 'sex sex-m' : 'sex';
+  return `<span class="${cls}">${cn}</span>`;
+}
+
+function renderRace(r: RaceView): string {
+  const cols = nameCols(r.names);
+  const gradeCls = r.grade ? `grade-${r.grade.toLowerCase()}` : 'grade-open';
+
+  // 六行全部来自公告表头：赛期 / 级别 / 马场 / 途程·场地类型 / 场次 / 公告日
+  const facts = [
+    { k: '赛期', v: `${fmtDate(r.race_date)}${r.race_time ? ` · ${esc(r.race_time)}` : ''}`, r: '公告表头' },
+    {
+      k: '级别',
+      v: r.grade ? `<span class="grade ${esc(gradeCls)}">${esc(r.grade)}</span>` : '—',
+      r: r.grade_cn ? esc(r.grade_cn) : '',
+    },
+    { k: '马场', v: esc(r.course || r.venue || '—'), r: r.venue_country ? esc(r.venue_country) : '' },
+    { k: '途程', v: `${esc(r.distance || '—')} · ${esc(r.surface || '—')}`, r: '公告表头' },
+    { k: '场次', v: esc(r.session || '—') },
+    { k: '公告日', v: fmtDate(r.announce_date), r: `${r.entries.length} 匹名单` },
+  ];
+
+  const rows = r.entries
+    .map((e) => {
+      const horse = e.horse_uid
+        ? `<a href="${base}horse/?uid=${encodeURIComponent(e.horse_uid)}">${esc(e.hn || '—')}</a>`
+        : '—';
+      const jockey = e.jockey_uid
+        ? `<a href="${base}person/?uid=${encodeURIComponent(e.jockey_uid)}">${esc(e.jn || '—')}</a>`
+        : '—';
+      const trainer = e.trainer_uid
+        ? `<a href="${base}person/?uid=${encodeURIComponent(e.trainer_uid)}">${esc(e.tn || '—')}</a>`
+        : '—';
+      // 减磅 / 超磅按公告写法：-3 → (-3)，+1 → (+1)；未标就不加括号
+      const claim =
+        typeof e.claim === 'number'
+          ? `<span class="orig">(${e.claim > 0 ? '+' : ''}${e.claim})</span>`
+          : '';
+      return (
+        `<tr>` +
+        `<td class="num" style="font-weight:600">${e.no ?? '—'}</td>` +
+        `<td class="num">${e.draw ?? '—'}</td>` +
+        `<td>${horse}</td>` +
+        `<td>${jockey}</td>` +
+        `<td style="color:#52525b">${trainer}</td>` +
+        `<td class="num">${e.lb ?? '—'}${claim}</td>` +
+        `<td class="num">${e.rating ?? '—'}</td>` +
+        `<td>${sexCell(e.sex)}</td>` +
+        `<td class="num">${e.age ?? '—'}</td>` +
+        `</tr>`
+      );
+    })
+    .join('');
+
+  // 来源：优先 Internet Archive 快照（回放地址不会随原站改版失效），没有快照就退回
+  // **原站直链**并标注「未存档」。站内不转载公告正文（只记事实字段），外链只是出处指引——
+  // 2026-12 之前这里只肯渲染回放地址，结果没存档的场次整行只剩「原件未存档」，用户看不到出处。
+  const art = r.source?.article;
+  const att = r.source?.attachment;
+  const fileName = att?.url ? att.url.split('/').pop() ?? '' : '';
+  const hostOf = (u: string): string => {
+    try {
+      return new URL(u).hostname.replace(/^www\./, '');
+    } catch {
+      return '';
+    }
+  };
+  const srcLink = (url: string, label: string): string =>
+    `<a href="${esc(url)}" target="_blank" rel="noopener">${label} ↗</a>`;
+  /** 一行的「值 + 右侧说明」：存档优先，其次原站，两者都没有才说没出处。 */
+  const srcCell = (url: string, archived: string, label: string, missing: string) => {
+    if (archived) return { v: srcLink(archived, label), r: 'Internet Archive · 回放' };
+    if (url) return { v: srcLink(url, '原站链接'), r: `未存档 · ${hostOf(url)}` };
+    return { v: '<span class="lv lv-l3">无出处</span>', r: missing };
+  };
+  const sourceRows = [
+    { k: '公告原件', ...srcCell(art?.url ?? '', art?.archive_url ?? '', '公告原件', '这篇公告没有落地地址') },
+  ];
+  if (att?.url || att?.archive_url) {
+    const attCell = srcCell(att?.url ?? '', att?.archive_url ?? '', '名单附件', '这篇公告没有附件');
+    // 右侧说明换成文件名：附件本身不对外分发，只有公告页/存档页是可点的
+    sourceRows.push({ k: '名单附件', v: attCell.v, r: fileName ? esc(fileName) : attCell.r });
+  }
+  sourceRows.push({ k: '本地校验', v: '<code>cache/</code> 保留原件并记 sha256，不入库', r: '已核' });
+
+  return (
+    `<div class="crumb">` +
+    `<a href="${esc(base)}">名称档案</a><span>/</span>` +
+    `<a href="${esc(listHref)}">赛事</a><span>/</span>${esc(primaryName(r.names))}` +
+    `</div>` +
+    `<div class="sec">名称 · <span class="en">NAMES</span>` +
+    `<span class="sec-right"><span class="lv lv-src">公告直取</span></span></div>` +
+    renderNames(cols) +
+    renderAliases(r.names) +
+    // 公告日放在名称之后、档案之前：它是这一页的「出处时间戳」，不是赛期
+    `<div class="subline"><span>公告 ${esc(r.announce_date)}</span>` +
+    `<span class="sep">·</span><span>${esc(r.venue || r.course || '—')}</span>` +
+    `<span class="sep">·</span><span>${r.entries.length} 匹名单</span></div>` +
+    `<div class="sec">比赛页记录 · <span class="en">RACE SHEET</span></div>` +
+    renderInfo(facts) +
+    `<div class="srcnote">` +
+    `只记录抓取到的这一页公告本身：赛期、马场、途程、名单、出处全部来自公告表头与附件，` +
+    `没有一项是推断的。赛果、名次、跑道状态不在此维护。` +
+    `</div>` +
+    `<div class="sec">公告名单 · <span class="en">DECLARED</span>` +
+    `<span class="sec-right">原样抓取 · ${r.entries.length} 匹</span></div>` +
+    `<div class="card"><table>` +
+    `<thead><tr>` +
+    `<th style="width:64px">号</th><th style="width:64px">排位</th><th>马名</th>` +
+    `<th style="width:132px">骑师</th><th style="width:140px">练马师</th>` +
+    `<th style="width:76px" class="num">磅重</th><th style="width:62px" class="num">评分</th>` +
+    `<th style="width:56px">性别</th><th style="width:56px" class="num">年龄</th>` +
+    `</tr></thead>` +
+    `<tbody>${rows || '<tr><td colspan="9" class="nores">公告里没有名单行。</td></tr>'}</tbody>` +
+    `</table></div>` +
+    `<div class="sec">来源与存档 · <span class="en">ARCHIVE</span></div>` +
+    renderInfo(sourceRows) +
+    `<div class="srcnote">` +
+    `站内不转载公告正文：有 Internet Archive 快照就指回放地址，没有快照就给<b>原站链接</b>并标「未存档」——` +
+    `出处始终可查，即使当年没赶上存档。` +
+    `</div>`
+  );
+}
+
+async function mount(uid: string): Promise<void> {
+  if (!root) return;
+  let r: RaceView | null;
+  try {
+    r = await loadEntity<RaceView>('race', uid);
+  } catch {
+    root.innerHTML = renderLoadError();
+    return;
+  }
+  if (!r) {
+    root.innerHTML = renderPlaceholder({ kindCn: '赛事', listHref, uid });
+    return;
+  }
+  root.innerHTML = renderRace(r);
+  setDocTitle(r.names);
+}
+
+const uid = queryUid();
+if (!uid) {
+  if (root) root.innerHTML = renderPlaceholder({ kindCn: '赛事', listHref, uid });
+} else {
+  void mount(uid);
+}

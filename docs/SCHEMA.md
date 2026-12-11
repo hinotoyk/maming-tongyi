@@ -1,7 +1,8 @@
 # 字段契约 · v3（结构已定稿）
 
 > 这份文件是**唯一口径**。实现细节（阶段划分、函数、命令、验收）见 [`IMPL.md`](IMPL.md)。
-> 表结构唯一出处是 [`db/schema.sql`](../db/schema.sql)；本文件解释「为什么这么定」。
+> 数据真源是 `data/` 的分桶 JSONL（§4.2）；[`db/schema.sql`](../db/schema.sql) 只作**历史关系模型存档**，
+> 用来查 `cache/*.csv` 这一列是什么意思，不再用于建库。本文件解释「为什么这么定」。
 > v2 及以前的「首页 / 赛果 / 生涯 / 译名对照 / 赛历 / 地区页」等设计**已作废**，不要再加回来。
 
 ---
@@ -15,9 +16,9 @@
 | 记什么 | 抓到的**比赛页**（赛期、马场、途程、名单）+ **名称**；不记生涯、赛果、名次、赔率 |
 | 抓多少 | 全量 956 篇公告，全地区；**译名只人工维护日本籍**（`curation`） |
 | 人名 / 马名出处 | 一律 HKJC 公告；日本马血统补 JBIS |
-| 原件 | 不进库、不对外分发；对外只给 `web.archive.org` 回放地址 |
+| 原件 | 不入库、不对外分发；对外只给 `web.archive.org` 回放地址 |
 | 人工判断 | 只落在 `data-src/name-overrides.json`，脚本只读不写 |
-| 站点 | Astro 静态：`/` 名称档案（平铺一张表）、三个实体页、`/edit/` 批量改名、`/sources/` 说明 |
+| 站点 | Vite 多页静态 9 个入口（`/` `/horses/` `/races/` `/jockeys/` `/trainers/` `/horse/` `/race/` `/person/` `/edit/`），实体详情运行期按 `?uid=` 渲染 |
 
 一句话：**名称是带出处的声明，简称是人的省略，简体是字的转换——三件事互不冒充。**
 
@@ -41,7 +42,7 @@ review_queue 待人工确认：合并、译名、简称撞车
    用字段存就只能记一条 `source`，`(JPN)` 后缀来的港译和 JBIS 来的假名会共用一个出处，等于没出处。
    `horse` / `race` / `person` 三张表里**不许再出现** `cn_name` / `local_name` 这类名称列。
 2. **简体不落库。** `sc` 是 `hk` 的纯函数（逐字繁转简）。落库必然出现「hk 改了、sc 还是旧的」，
-   而这正是本项目最怕的那类脏数据。导出时现算，一次构建一份，永远不会不一致。
+   而这正是本项目最怕的那类脏数据。组装时现算，一次构建一份，永远不会不一致。
 3. **简称不进名称表。** 简称是**多对一**的简写（傲登龍門 → `M.傲`、`S.门`），没有语种、没有置信度、
    不能当主名。塞进 `name` 表会让「一匹马几个名字」和「一个名字几种写法」混成一件事。
 
@@ -51,7 +52,7 @@ review_queue 待人工确认：合并、译名、简称撞车
 | --- | --- | --- |
 | 抓取 / 解析 | 全部 956 篇公告、全部地区 | `data-src/hkjc_entries_index.csv`，**禁止按地区过滤** |
 | 名称维护 | **仅日本籍马** | `horse.curation = curated` |
-| 对外发布 | 全量（含 `pending`） | 导出产物 |
+| 对外发布 | 全量（含 `pending`） | 部署产物 |
 
 | 值 | 含义 | 名称数据 | 进人工队列 |
 | --- | --- | --- | :---: |
@@ -112,7 +113,7 @@ review_queue 待人工确认：合并、译名、简称撞车
 | 主名 | 全名 > 无世代后缀 > 场次多 > 出现早 > uid 字典序（确定性规则，重跑不漂移） |
 | 人工层 | `data-src/entity-merges.json`（确认合并）/ `data-src/person-splits.json`（确认不合并），脚本只读 |
 | 跨角色 | 同一人既骑且练时**不合并**（`role` 是 person 的主键维度），两页互链 |
-| 复核 | `/edit/merge/` 页面把待判组摊开，判定结果贴回上面两个文件，重跑 s3b 生效 |
+| 复核 | `/edit/?tab=merge` 把待判组摊开，判定结果贴回上面两个文件，重跑 s3b 生效（原 `/edit/merge/` 路由 2026-12 并入编辑台 tab） |
 
 ### 2.2 分级（只对中文译名）
 
@@ -125,7 +126,7 @@ review_queue 待人工确认：合并、译名、简称撞车
 - **L2 暂不实现**：没有稳定、可指回原件的中文来源时不单开字段，避免「用 `own` 冒充 L2」。
   将来若接入，新增 `name.field = 'folk'`，与 `hk` / `own` 平级，不动现有数据。
 - L3 永不覆盖 L1：`hk` 存在时，`own` 只作为并列的另一套译名展示，不替换主名。
-- `curation = pending` 是**维护状态**，不是名称级别。页面表现为「待维护」虚线徽章，
+- `curation = pending` 是**维护状态**，不是名称级别。页面表现为「待确认」虚线徽章，
   不新增 `l0` 之类级别，分级只有三档。
 
 ### 2.3 简体 `sc`：派生规则（禁止变动）
@@ -176,7 +177,7 @@ def simplified(text):                       # text = hk
    检索串里与四栏名称平级（搜 `M.傲` 直接命中该马）。
 
 **存储**：人工层只写 `data-src/name-overrides.json` 的 `entries[uid].alias`；
-导出到 JSON 时变成 `names.alias: [{ "text": "M.傲", "note": null }]`。
+组装进实体时变成 `names.alias: [{ "text": "M.傲", "note": null }]`。
 `note` 是「为什么这么简写」，可空，不展示成正文、只做 `title`。
 
 ### 2.5 名称的「同形转灰」
@@ -226,15 +227,17 @@ def simplified(text):                       # text = hk
 2. **空值不清空**：`""` / `null` = 「不覆盖」，要清空请显式写 `[]`（简称）或删掉整个 patch。
 3. **只允许改名称层**：`hk` / `own` / `alias`。赛事事实字段（磅重、名次、赛期）一律以公告为准，
    要改就改解析器，不改覆盖表。
-4. **套用顺序**：抓取结果 → `hk` / `own` 覆盖 → 重算 `sc` → `alias` 覆盖 → 导出。
-5. 套用记录写 `override_apply` 表（`old_value` / `new_value` / 文件 `sha256`），
+4. **套用顺序**：抓取结果 → `hk` / `own` 覆盖 → 重算 `sc` → `alias` 覆盖 → 组装。
+5. 套用记录写 `override_apply` 流水（`old_value` / `new_value` / 文件 `sha256`；v3 模型定义见 §5），
    用于回答「这个名是谁改的、哪次构建生效的」。
 
 ---
 
-## 4. 导出产物
+## 4. 数据产物（真源 `data/` + 部署产物 `public/data/`）
 
-### 4.1 演示期（当前）：`src/data/demo.json`
+### 4.1 演示期（历史，已停用）：`src/data/demo.json`
+
+> 2026-12 起不再生成，`src/data/` 已移除；现行数据形态见 §4.2。下面保留只为说明字段来源。
 
 由 `pipeline/_explore/make_demo_json.py` 生成，**可重跑、不手抄**。Schema `names/v3`。
 
@@ -283,25 +286,259 @@ def simplified(text):                       # text = hk
 字段裁剪（`pending` 实体）：`pedigree = null`；`names.own = null`；`names.alias = []`；
 事实字段照常。**没有「占位数字」**：不知道就 `null`，页面显示「—」。
 
-### 4.2 全量后：`public/data/` 分片
+### 4.2 真源 `data/`（分桶 JSONL）+ 部署产物 `public/data/`（一实体一文件）
 
-- 一实体一 URL 不变，但**存储分片**：`horses/shard-000.json` 每片 500 条，
-  `races/`、`persons/` 同理。2 万个碎文件会拖死 Windows 文件系统与 git 索引。
-- `manifest.json` 是唯一清单：版本、生成时间、各实体计数、分片数、`curation` 覆盖范围。
-- 每个产物带 `_meta`：`schema` + `updated` + `count`。裸数组无法判断新旧。
-- 构建期由 `src/lib/demo.ts`（全量后改名 `data.ts`）一次性 `import`，运行期不 fetch 实体数据。
+数据分两层，**真源入库、产物是构建物**：
+
+| 层 | 位置 | 形态 | 谁写 |
+| --- | --- | --- | --- |
+| 真源 | `data/` | 分桶 JSONL，一行一实体 | `pipeline/s5_export.py`（组装；唯一读写入口 `pipeline/store.py`） |
+| 部署产物 | `public/data/` | 一实体一文件 | `pipeline/s6c_split_public.py`（从 `data/` 机械拆分，进 `.gitignore`） |
+
+链路：`cache/*.csv`（S3/S4）→ `s5_export.py` 用 `pipeline/facts.py` 读成内存事实、组装实体、与上一版
+`data/` 取并集 → 写 `data/` → `s6c_split_public.py` 过两道闸后全量拆成 `public/data/`。
+**部署 / 预览前必须先跑这两个脚本**（`daily.py` 已按 `s3_parse → s3b_identity → s4_names → s5_export → s6c_split_public` 排好）。
+`s5_export.py` 一个字节都不写 `public/`，`s6c_split_public.py` 一个字节都不改 `data/`。
+
+#### 真源 `data/`（store 形态，入库）
+
+```
+data/                                  入库，50 个文件 / 约 76 MB
+  manifest.json                        版本 / 计数 / curation / 桶清单 / 索引列定义（cols）/ carry
+  index/horses.jsonl                   马匹列表索引（列式，一行一行，第 0 列恒为 uid）
+  index/races.jsonl                    赛事列表索引
+  index/persons.jsonl                  人物列表索引
+  index/recent.json                    赛事索引前 20 行（首页，派生视图）
+  horses/{p}.jsonl                     马匹实体，一桶一文件，一行一个完整实体，桶内按 uid 升序
+  races/{p}.jsonl                      赛事实体
+  persons/{p}.jsonl                    人物实体（桶名 j_ / t_）
+  search/all.json                      名称检索索引（派生视图）
+  edit/names.json                      编辑台扁平行（派生视图）
+```
+
+**为什么是 JSONL，不是「一个桶一个 JSON 数组」**：
+
+- **git diff 精确到行**：改一匹马只动一行。JSON 数组用紧凑输出时整个桶是一行，改一匹等于重写整桶，diff 变成「一行全变」。
+- **追加便宜**：新实体写进桶尾再按 uid 重排，不需要「读全桶 → append → 重写」。
+- **代价**：JSONL 不是合法 JSON，`json.load` 读不了 —— 所以**读写只能走 `pipeline/store.py`**
+  （原子写 `tmp → replace`、内容没变的桶不重写；`iter_all` / `read_one` / `write_kind` /
+  `write_index_rows` / `write_manifest` / `write_blob`），别的脚本不许直接 `open()` 这些文件。
+
+**索引为什么也是 JSONL**：索引是列式行（`["uid","name","orig","en","hk","sc","region","sex","birth_year","runs","curation"]`，
+一匹马一行）。写成一行的 JSON 数组时「加一匹马」等于重写整份索引；JSONL 只增一行。
+表头（`cols`）不进屋，记在 `manifest.index.{kind}.cols` —— 表头改了就是一次明确的 manifest 变更，不必每行重复字段名。
+
+**桶名 `p`**：`p = uid[:2].lower()`，非 `[a-z0-9]` 一律换成 `_`。
+人物 uid 是 `j-` / `t-`，所以桶是 `j_` / `t_`（`-` 不进目录名）。桶按 `p` 升序；
+uid 不足两位就取实际长度（空 uid → `_`），不补位——桶名只是分片键，不是 uid 的一部分。
+
+**覆盖声明**：`data-src/state/cursors.json`（入库，`schema: coverage/v1`）是**产物覆盖声明**，
+不是抓取进度——由 `s5_export.py` 写，两个字段分开存：`news.last_date` = 已发布「处理到」哪天
+（取本机 `cache/state/cursors.json` 的高水位，冷启动沿用旧值，只增不减）；
+`news.data_through` = 真源里最近一条公告日（真源内 `max(announce_date)`，仅供核对）；
+`simulcast` 原样保留。本机抓到哪天记在 `cache/state/cursors.json`（不入库）。
+**覆盖闸在 `s5_export.py`、动 `data/` 之前**：本次 `max(announce_date)` 低于已发布 `data_through` 就拒绝
+（`--allow-regress` 才放行），因为它防的是「真源被一份更旧的 CSV 覆盖」。
+**断崖闸 `shrink_guard`（−20%）在 `s6c_split_public.py`、`rmtree public/data` 之前**：判的是「真源实体数 vs 现有部署产物」，
+掉超 20% 拒绝；`--allow-shrink` 只对产物生效。两道闸各管各的，别混。
+
+#### 部署产物 `public/data/`（`names/v4`）
+
+一实体一 URL；**存储**是「列表索引 + 一实体一文件」：列表页只读 `index/`
+（几十行一个文件，几万行也不过十几个文件），详情页只读单个实体文件。
+
+```
+public/data/                   构建产物（.gitignore），由 s6c_split_public 从 data/ 拆出
+  manifest.json                 唯一清单：版本 / 计数 / curation / 桶清单 / formats
+  index/horses/{p}.json         马匹索引，一桶一文件
+  index/races.json              赛事索引（单文件）
+  index/persons.json            人物索引（单文件）
+  index/recent.json             赛事索引前 20 行（首页）
+  horses/{p}/{uid}.json         马匹详情：horses/ir/ir-xxxx.json
+  races/{p}/{uid}.json          赛事详情
+  persons/{p}/{uid}.json        人物详情：persons/j_/j-xxxx.json
+  search/all.json               名称检索索引（键 → 实体列表 + 位掩码）
+  edit/names.json               编辑台扁平行
+```
+
+`manifest.json`（`names/v4`）：
+
+```json
+{
+  "v": "names/v4",
+  "_meta": { "rev": 2 },
+  "generated_at": "2026-12-09T18:12:00+08:00", "updated": "2026-12-09",
+  "counts": { "horses": 21660, "races": 2812, "persons": 3675, "names": 28147, "aliases": 2, "pedigree": 3003 },
+  "carry": { "horses": 0, "races": 0, "persons": 0 },
+  "curation": { "curated": 3009, "pending": 18651, "policy": "…", "regions": [ … ] },
+  "buckets": {
+    "horses":  [ { "p": "ar", "n": 103 }, … ],
+    "races":   [ { "p": "gb", "n": 1032 }, … ],
+    "persons": [ { "p": "j_", "n": 1360 }, { "p": "t_", "n": 2315 } ]
+  },
+  "formats": { "index": "index/v4", "entity": "entity/v4" },
+  "search": { "all": "search/all.json" },
+  "index_total": 962
+}
+```
+
+- `shards` / `shard_size` / `search.rows` **已删除**；`search/rows.json` 不再生成。
+- `carry`（2026-12）是**并集补录量**：只存在于上一版 `data/`、本次被带过来的实体数
+  （不是「两边都有」的数量）。三项全 0 = 本次纯增量、没补录。不变式
+  `counts[kind] == 本次 CSV 组装出的实体数 + carry[kind]`（`--no-carry` 时 `carry` 必为全 0），
+  `check_data.py` 的 E/F/G 项按这条断言。
+- `formats` 不变（`index/v4` / `entity/v4`）；详情侧**增量**改动只用 `_meta.rev` 标识：
+  `rev = 2` 才有 `hn/jn/tn` + `rn/ad` + `horse_names`（见下文「详情」一节）。
+- `buckets` 是前端**唯一**的分桶清单（静态站点不能列目录），三类都列，按 `p` 升序。
+- `counts` / `curation` / `updated` / `generated_at` 保留；内容一字未变时仍沿用上次的
+  `generated_at` / `updated`（否则每天都是一次「全站重写」的空提交）。
+
+**组装时对 `data/` 取并集（只增不删，2026-12）**
+
+组装的输入是 `cache/*.csv`，由 `cache/docs`（gitignore，每台机器各一份）解析而来，所以同一份
+真源会被**不同机器、不同完整度**的 cache 反复组装：CI 的缓存可能比本地旧，本地也可能比 CI 旧。
+`s5_export.py` 落盘前先把上一版 `data/` 读进内存，与本次 CSV 结果**按 uid 取并集**：
+
+- 只在本次 CSV → 用本次的；
+- 只在旧真源 → 整条带过来（这就是 `carry` 记的那些）；
+- 两边都有 → 标量字段（`names` / `country` / `curation` / `pedigree` / `race_date` / `venue` /
+  `grade` / `source` / `role` / `nationality` …）**一律取本次的**（本地新算的值绝不被旧值冲掉）；
+  `entries` 按业务键取并集（horse 用 `race_uid`，race 用 `horse_uid`），同键取本次的那条；
+  `person.horses` 取 `sorted(set(旧 ∪ 新))`。
+- `data-src/entity-merges.json` 里 `merge` 数组中的 uid（归一前的旧写法）**不参与并集**，
+  载入旧真源时直接跳过，否则同一个人会分裂成两条、各分掉一半名单。
+
+并集之后**所有显示用冗余一律重算**（`entries[*].a/rn/ad`、`entries[*].hn/jn/tn`、
+`person.horse_names`、`person.counterpart`，以及 `horse` 的首场字段
+`age/rating/lb/no/draw/gear/jockey_uid/trainer_uid/race_uid`）——不重算就会出现
+「entries 里有这场、首场字段却指着上一版另一场」。`entries[*].a` 的取值映射也扩到合并后的
+赛事（旧真源里的 race 自带 `source.article.archive_url`）。
+
+三类列表的最终顺序与全量组装时完全一致：horses 按 uid 升序、races 按 `race_date` 倒序 + uid 升序、
+persons 按 `role` 升序 + uid 升序；`index/`、`edit/names.json`、`search/all.json` 都是这三个列表的
+派生物，所以只要并集做在列表上，下游三处自动跟着对。
+
+真要删数据（修好解析后重导、删掉一场错误的赛事）用 `python pipeline/s5_export.py --no-carry`：
+回到「按当前 CSV 全量组装」，旧真源里多出来的实体会被删除。
+
+**索引：列式存储**。真源侧是 JSONL（`data/index/*.jsonl`，一行一列式行，`cols` 在 manifest）；
+产物侧拆成 `{_meta, rows}` 的列式 JSON（`cols` 是表头，`rows` 是等长数组——省掉两万多个重复键名）：
+
+```json
+{"_meta": {"schema": "index/v4", "kind": "horse", "prefix": "ar", "count": 103,
+           "cols": ["uid","name","orig","en","hk","sc","region","sex","birth_year","runs","curation"]},
+ "rows": [["arg-acento-final","壓軸呼聲","Acento Final","Acento Final","壓軸呼聲","压轴呼声","阿根廷","雄",2021,1,"pending"]]}
+```
+
+| 索引 | `cols` | 取值口径 | 行序 |
+| --- | --- | --- | --- |
+| `index/horses/{p}.json` | `uid,name,orig,en,hk,sc,region,sex,birth_year,runs,curation` | `name` = `primaryName()`（hk → original → en → `—`）；`orig`/`en`/`hk`/`sc` = `names` 同名列（`sc` 是派生值，不是另起的名字）；`region` = 马匹 `country`（中文国名）；`sex` = `sex_cn`；`runs` = `entries` 长度（列表不再显示，留着给将来排序） | **桶内 uid 升序** |
+| `index/races.json` | `uid,name,orig,date,venue,grade,region,runners` | `date` = `race_date`；`region` = `venue_country`（**按本场 `venue` 前缀派生**，不是公告的地区桶，见 §4.4）；`runners` = 名单人数 | `race_date` 倒序，同日 `uid` 升序 |
+| `index/persons.json` | `uid,name,orig,role,nationality,horses,variants` | `nationality` = `nationality_cn`；`horses` = 关联马匹 uid 列表（原值，不换成计数）；`variants` = 其他写法（`names.variants` 里 `en`/`hk` 两栏的值，只收 `fold_name` 折不动的异写，列表页「其他写法」列直接用） | `role` 升序，同角色 `uid` 升序 |
+| `index/recent.json` | 同 `races.json` | `races.json` 的前 20 行 | 同上 |
+
+`name` 用主名规则（`hk \|\| original \|\| en \|\| '—'`）是**硬约束**：组装侧不复刻这条，
+页面就得自己算一遍，两处规则一分叉就会出现「索引里叫 A、详情页叫 B」。
+
+**详情：一实体一文件**
+
+```json
+{"_meta": {"schema": "entity/v4", "kind": "horse", "uid": "ar-folie-ninja", "rev": 2},
+ "entity": { … }}      // 与 v3 shard 里的对象逐字段同构（键名、值、顺序都不变）
+```
+
+`_meta.rev`：详情契约的**修订号**，与 `manifest._meta.rev` 同值。`schema` 保持 `entity/v4`
+（`formats.entity` 也不变）——rev 2 的改动全部是**在末尾新增键**，老读者按名取键不受影响，
+所以不升版本，只用 rev 区分。
+
+rev 2 新增的字段（一共 6 个，都是**显示用冗余，权威值仍在被引用实体里**——
+赛事页本来要为每匹马再拉一次马名、每个骑练再拉一次人名，一场 18 匹就是 54 次请求；
+带一份副本后这些请求全省掉）：
+
+| 位置 | 字段 | 取值 | 缺省 |
+| --- | --- | --- | --- |
+| `race.entity.entries[*]` | `hn` | 该匹马显示名（主名规则 `hk → original → en → —`） | 恒为字符串 |
+| `race.entity.entries[*]` | `jn` | 该骑师显示名，同主名规则 | 无 `jockey_uid` 或 person 里查不到 → `null` |
+| `race.entity.entries[*]` | `tn` | 该练马师显示名，同主名规则 | 无 `trainer_uid` 或查不到 → `null` |
+| `horse.entity.entries[*]` | `rn` | 该场赛事显示名 | 恒为字符串（查不到写 `—`） |
+| `horse.entity.entries[*]` | `ad` | 该场赛事 `announce_date`，`YYYY-MM-DD` | 恒为字符串 |
+| `horse.entity.entries[*]` | `au` | 该场公告的**原站**地址（`race.article_url`），无存档时页面指这个 | 无则 `null` |
+| `person.entity` | `horse_names` | `string[]`，与 `horses` **等长、同序**，元素为该马显示名 | 查不到写 `—` |
+
+旧字段一个都没改：`race.entity.entries[*]` 原有的 `no/draw/gear/horse_uid/jockey_uid/
+trainer_uid/lb/claim/rating/sex/age/race_uid` 顺序不变，三个新键追加在末尾；
+`horse.entity.entries[*]` 的 `a` 仍在原位，`rn`/`ad`/`au` 排在 `a` 之后；
+`person.entity` 的 `horse_names` 追加在 `counterpart` 之后。
+名字全部来自内存里的 `horses` / `races` / `persons`（组装期已读进内存，不再查库），映射按 uid 升序构建，
+不迭代无序 set —— 同一份数据连跑两次这些字段字节一致。
+
+原有的唯一形态差异：`horse.entity.entries[*].a` = **该场赛事公告的存档地址**，无存档写 `null`
+（空串一律写 `null`——空串会被前端当成「有地址」）。取值来自 `cache/archive.csv`
+（`article_url → snapshot_url`），与该场赛事 `source.article.archive_url` 同源。
+`race.entity` 的条目因此也不再「不加字段」（见上表 `hn/jn/tn`）。
+
+**出处是逐场落的，不是公告级**：`race.article_url` / `race.attach_url` 两列（S3 写 `article_url`，
+`facts.py` 组装时按 `article_url` 从 manifest 回填附件直链）。越洋「賽馬日」一篇公告拆出好几场，
+只有正赛的 uid 等于公告 uid——早先 `s5_export` 拿 race_uid 去查 manifest，其余场次全部查空，
+2813 场里 2590 场连原站地址都没有（2026-12 修）。所以 `source.article.url` 的取值顺序是
+「本场 `race.article_url` → 公告级 meta 兜底」，`archive_url` 再按这个 url 去 `cache/archive.csv` 查。
+
+**确定性**：详情文件里**没有时间戳**（`_meta` 只有 schema / kind / uid），索引里也没有。
+同一份数据连跑两次，除 `manifest.generated_at` 外字节完全一致——已实测 28,195 个文件
+两次拆分 sha256 全相同（内容没变，连 `generated_at` 也是沿用的）。
+
+**清理**：`s6c_split_public.py` 拆分前整棵 `public/data` 删掉重建，所以 v3 遗留的
+`horses|races|persons/shard-*.json` 与 `search/rows.json` 自动消失；桶目录是重建后才创建的，不会被误删。
+`--char-shards` 仍可额外生成 `search/name-*.json`（调试用，不进 manifest）。
+
+**验收**（`pipeline/check_data.py` 产物层，失败 exit 1）：
+
+| 断言 | 内容 |
+| --- | --- |
+| A | 索引 uid 集合 == 详情文件 uid 集合（三类各查） |
+| B | `manifest.counts` == 索引行数 == 详情文件数 |
+| C | 马匹：桶内 uid 升序，且「桶名升序拼接」== 全量 uid 升序（跨桶翻页的唯一保障） |
+| D | `entries[*].a` 只能是 `null` 或 `https://web.archive.org/web/…` |
+| E | `race.entries[*]` 的 `hn/jn/tn` 三个键都在；`hn` 非空字符串，`jn/tn` 只允许字符串或 `null` |
+| F | `horse.entries[*].rn` 非空、`ad` 形如 `YYYY-MM-DD` |
+| G | `person.horse_names` 与 `horses` 等长、同序，且逐条等于该马在索引里的主名 |
+
+E/F/G 只在 `manifest._meta.rev == 2` 时核对；rev 1 的旧产物没有这些键，报 WARN 不判失败。
+
+C 只对马匹成立：赛事索引按契约是 `race_date` 倒序（`aus-2026-1107-…` 必然排在
+`aus-2026-1105-…` 之前），与「桶内 uid 升序」互斥；赛事/人物又是单文件、前端不跨桶翻页，
+桶只是派生属性。所以这两类改查它们**声明的排序键**（赛事：日期倒序 + uid；人物：role + uid），
+不把 uid 升序硬套上去，也不改数据语义。
 
 ### 4.3 检索
 
 - 演示期：行级 `data-q`（原文+英文+港译+简体+自译+简称+国籍，小写空格拼接），
   纯前端 `includes` 过滤，一次渲染 55 行没有压力。
-- 全量后：索引页**不能**一次渲染 2 万行。改为
-  「默认 200 行 + 搜索走构建期生成的 `public/search/name-*.json`（按名词首字符分片）+
-  命中后客户端渲染」，分页与筛选仍是静态页，不引入服务端。
+- 全量后：索引页**不能**一次渲染 2 万行。列表数据来自 `index/`（列式、按桶取），
+  详情按需读 `horses|races|persons/{p}/{uid}.json`；搜索走 `search/all.json`
+  （构建期生成，「归一化名称 → 实体列表 + 位掩码」，值必须是列表：同名不同实体是常态）。
+  `search/rows.json`（7 MB 的加权轮转扁平行）已停用，翻页顺序 = 索引行序。
+
+### 4.4 赛事地区 `venue_country`
+
+- **口径**：`venue_country` = 场地名的国家前缀（`common.venue_country_of()`）——「英國新市場馬場」→ 英国，
+  「澳門氹仔馬場」→ 中国澳门（港澳带「中国」前缀），繁体前缀转简体；**只有认不出场地时**才退回公告的地区桶。
+- **为什么不能按公告地区回填**：越洋公告会把好几个国家的赛事排在同一个「賽馬日」里，公告桶只有
+  「英国/爱尔兰」「澳洲/新西兰」这种粒度，回填就会出现「英國新市場馬場 · 日本」这种行列不符
+  （2026-12 实测 511/2813 行错，用户报的就是这个）。
+- **场地本身缺失**（纯名单公告没有信息行，`venue = NULL`）才用地区桶——那是当时唯一能拿到的证据。
+- **实现位置**：`s3_parse` 写 CSV 时按它算；`s5_export` 组装时**再按 `venue` 重算一遍**，
+  这样旧 CSV 里回填错的行不必重解析也能纠正（`entries` 里的 `hn/jn/tn` 同属「组装侧重算」这一类）。
+
 
 ---
 
-## 5. 数据库
+## 5. 历史关系模型（存档）
+
+> **2026-12-10 起不再用于建库。** 真源已换成 `data/` 的分桶 JSONL（§4.2，组装器 `pipeline/s5_export.py` +
+> `pipeline/store.py`），`pipeline/build_db.py` 与 `cache/maming.sqlite` 已删除。
+> 本节与 [`db/schema.sql`](../db/schema.sql) 保留为 **v3 关系模型的结构记录**，用途只剩一个：
+> S3/S4 写出的 `cache/*.csv` 的列名与语义仍照着这份模型定义 —— 查「这一列是什么意思」看这里。
 
 结构以 [`db/schema.sql`](../db/schema.sql) 为准（v3）。要点：
 
@@ -334,7 +571,7 @@ def simplified(text):                       # text = hk
 | 归档对象 | 正文内联表格型 → 只提 `article`；仅有附件链接型 → `article` + `attachment` |
 | 失败 | 4xx / `blocked-url` → `failed` 并保留原链接；5xx / 超时 → `pending`，下轮重试（最多 3 次） |
 | 401 | 匿名口径被收紧 → 整批停、切 SPN2（需账号）；**不得记成「未存档」** |
-| 页面 | 有存档 → 「存档 ↗」指向回放；无存档 → 「原件未存档」+ 原始链接，不渲染成错误 |
+| 页面 | 有存档 → 「公告原件 ↗」指回放（右注 Internet Archive · 回放）；无存档 → 「原站链接 ↗」+ 右注「未存档 · 原站域名」，不渲染成错误 |
 
 `archive` 表空着不影响站点可用：`source.url` 永远在。
 
@@ -342,19 +579,26 @@ def simplified(text):                       # text = hk
 
 ## 7. 页面契约
 
-### 7.1 路由（现役 6 类 / 58 页）
+### 7.1 路由（现役 9 条，全部静态入口 / 运行期取数）
 
 | 路由 | 页面 | 数据 |
 | --- | --- | --- |
-| `/` | 名称档案：搜索 + 5 段筛选 + 平铺一张表 | `demo.json` |
-| `/horse/{uid}/` | 马匹：名称五栏 + 简称 + 档案 + 血统 + 出处 | 同上 |
-| `/race/{uid}/` | 赛事：名称五栏 + 简称 + 比赛页记录 + 名单 | 同上 |
-| `/person/{uid}/` | 人物：名称五栏 + 简称 + 档案 + 本场关联 | 同上 |
-| `/edit/` | 批量改名：改名 / 自译 / 简称，输出覆盖片段 | 同上 |
-| `/sources/` | 来源、分级、维护范围、存档政策 | 静态 + `regions` |
+| `/` | 名称档案：搜索 + 5 段筛选 + 平铺一张表（马匹默认） | `index/*` + `search/all.json` |
+| `/horses/` | 马匹列表 | `index/horses/{p}.json` |
+| `/races/` | 赛事列表 | `index/races.json` |
+| `/jockeys/` | 骑师列表 | `index/persons.json`（`role = jockey`） |
+| `/trainers/` | 练马师列表 | `index/persons.json`（`role = trainer`） |
+| `/horse/` | 马匹详情外壳：名称五栏 + 简称 + 档案 + 血统 + 出处 | `?uid=` → `horses/{p}/{uid}.json` |
+| `/race/` | 赛事详情外壳：名称五栏 + 简称 + 比赛页记录 + 名单 | `?uid=` → `races/{p}/{uid}.json` |
+| `/person/` | 人物详情外壳：名称五栏 + 简称 + 档案 + 本场关联 | `?uid=` → `persons/{p}/{uid}.json` |
+| `/edit/` | 编辑台：`?tab=names`（改名 / 自译 / 简称）/ `?tab=merge`（归一复核） | `edit/names.json` + `review/merge.json` |
 
-**作废路由**（不要再建）：`/races/`、`/horses/`、`/persons/`、`/dict/`、`/name/`、
-`/calendar/`、`/country/`、`/curation/`，以及首页。
+**构建产出 = 9 个 HTML**。实体不急生成静态页：`getStaticPaths` 摊开实体等于把实体数写进构建时间，
+新增一条数据就得整站重建（2026-12 前就是这样，28,215 页）。现在详情走 `?uid=`，加数据只加文件。
+
+**作废路由**（不要再建）：`/horse/{uid}/`、`/race/{uid}/`、`/person/{uid}/`（改成查询串）、
+`/sources/`、`/edit/merge/`（并入 `/edit/?tab=merge`）、`/persons/`、`/dict/`、`/name/`、
+`/calendar/`、`/country/`、`/curation/`。
 
 ### 7.2 版式骨架（对齐 yunji-web，逐值同源）
 
@@ -393,7 +637,7 @@ def simplified(text):                       # text = hk
 
 - 类型：马匹 / 赛事 / 骑手 / 练马师（不再带「· 2 号」这类赛事上下文）。
 - 国籍：马匹取产地、赛事取举办地、人物取国籍。**只放国籍，不塞其他副信息**（旧的「说明」列已删）。
-- 状态：已校订 / 待维护 / 公告直取（赛事、骑手、练马师直接取自公告，未做交叉核对；
+- 状态：已确定 / 待确认 / 公告直取（赛事、骑手、练马师直接取自公告，未做交叉核对；
   用中性描边徽章，**不占 L2 的灰底**——L2 是民间通译，混用等于把 L1 港译标成二级）。
 - 筛选 5 段：全部 / 马匹 / 赛事 / 骑手 / 练马师。
 
@@ -402,20 +646,23 @@ def simplified(text):                       # text = hk
 | 情况 | 展示 |
 | --- | --- |
 | 缺某一栏名称 | 值写「—」，灰色；不写「待接入」长句 |
-| `curation = pending` | 马匹页顶部细提示「本区译名未纳入维护」；索引状态「待维护」 |
+| `curation = pending` | 马匹页顶部细提示「本区译名未纳入维护」；索引状态「待确认」 |
 | 无简称 | 简称列写「—」；不显示「暂无简称」 |
 | 无血统 | 空态卡「本区暂不维护血统」/「JBIS 待接入」，说明字段同形可扩 |
-| 无存档 | 「原件未存档」+ 原始链接，不渲染成错误 |
+| 无存档 | 「原站链接 ↗」+ 右注「未存档 · 域名」（2026-12 起：出处必须可点，哪怕没赶上存档；站内仍不转载正文） |
 | 未抓赛果 | 不建「赛果」区块（本阶段根本没有这个区块） |
 
 ### 7.5 组件
 
-| 组件 | 输入 | 输出 |
+组件已改为运行期渲染函数（`src/scripts/render/*.ts`），不再有 `.astro` 组件；版式与 class 与原组件逐值一致。
+
+| 渲染函数 | 输入 | 输出 |
 | --- | --- | --- |
-| `Names.astro` | `nameCols(names)` | 名称栏（5 列，含简体的灰/亮两态） |
-| `Aliases.astro` | `names` | 简称行（无简称时整块不渲染） |
-| `Info.astro` | `rows[]` | 缝线资料表 |
-| `Base.astro` | `title` / `nav` | 外壳、侧栏、页脚 |
+| `render/names.ts` | `nameCols(names)` | 名称栏（5 列，含简体的灰/亮两态） |
+| `render/aliases.ts` | `names` | 简称行（无简称时整块不渲染） |
+| `render/info.ts` | `rows[]` | 缝线资料表 |
+| `render/pedigree.ts` | `pedigree` | 血统图（5 代） |
+| `Base.astro` | `title` / `nav` | 外壳、侧栏、页脚（唯一保留的 Astro 组件） |
 
 ---
 
@@ -423,6 +670,8 @@ def simplified(text):                       # text = hk
 
 | 版本 | 日期 | 变更 |
 | --- | --- | --- |
+| `store/v1` | 2026-12-10 | P4：真源迁到 `data/` 分桶 JSONL，删除 sqlite 与 build_db，新增 store/facts/s6c |
+| `names/v4` | 2026-12-09 | 站点改「9 个静态入口 + 运行期取分类 JSON」：产物从分片改为「列表索引 + 一实体一文件」，实体详情走 `?uid=` 运行期渲染；`/sources/` 与 `/edit/merge/` 下线 |
 | v3 | 2026-11-24 | 结构定稿：只剩名称档案 + 编辑；名称拆六栏（含派生简体、人工简称）；删除首页 / 赛果 / 生涯 / 对照 / 赛历 / 地区页；人物拆骑手与练马师 |
 | v2 | 2026-11-24 | 新增 `curation` 分层（抓取全量 / 维护日本）；JBIS 血统接检索页 |
 | v1 | 2026-11-23 | 初版：三级译名 + 全站页面规划 |

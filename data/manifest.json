@@ -1,0 +1,363 @@
+{
+ "v": "store/v1",
+ "_meta": {
+  "schema": "store-manifest/v1",
+  "note": "分桶 JSONL 真源：桶内一行一实体、按 uid 升序；站点产物由 s6c_split_public 拆出来",
+  "source": "cache/*.csv（S3 / S4）经 pipeline/facts.py 组装"
+ },
+ "generated_at": "2026-12-10T17:56:10+08:00",
+ "counts": {
+  "horses": 21670,
+  "races": 2813,
+  "persons": 3676,
+  "names": 28159,
+  "aliases": 2,
+  "pedigree": 3003
+ },
+ "entities": {
+  "horses": 21670,
+  "races": 2813,
+  "persons": 3676
+ },
+ "curation": {
+  "curated": 3019,
+  "pending": 18651,
+  "policy": "抓取全量、译名只维护日本籍（horse.curation = curated）",
+  "regions": [
+   {
+    "region": "澳洲/新西兰",
+    "announcements": 244,
+    "status": "pending"
+   },
+   {
+    "region": "日本",
+    "announcements": 237,
+    "status": "curated"
+   },
+   {
+    "region": "英国/爱尔兰",
+    "announcements": 172,
+    "status": "pending"
+   },
+   {
+    "region": "法国",
+    "announcements": 109,
+    "status": "pending"
+   },
+   {
+    "region": "中东（杜拜/沙特）",
+    "announcements": 51,
+    "status": "pending"
+   },
+   {
+    "region": "德国/欧洲其他",
+    "announcements": 50,
+    "status": "pending"
+   },
+   {
+    "region": "新加坡",
+    "announcements": 26,
+    "status": "pending"
+   },
+   {
+    "region": "香港",
+    "announcements": 25,
+    "status": "pending"
+   },
+   {
+    "region": "南非",
+    "announcements": 16,
+    "status": "pending"
+   },
+   {
+    "region": "美国/加拿大",
+    "announcements": 14,
+    "status": "pending"
+   },
+   {
+    "region": "韩国",
+    "announcements": 11,
+    "status": "pending"
+   },
+   {
+    "region": "南美",
+    "announcements": 6,
+    "status": "pending"
+   },
+   {
+    "region": "中国内地",
+    "announcements": 1,
+    "status": "pending"
+   }
+  ]
+ },
+ "buckets": {
+  "horses": [
+   {
+    "p": "ar",
+    "n": 103
+   },
+   {
+    "p": "au",
+    "n": 3563
+   },
+   {
+    "p": "be",
+    "n": 1
+   },
+   {
+    "p": "br",
+    "n": 37
+   },
+   {
+    "p": "ca",
+    "n": 11
+   },
+   {
+    "p": "ch",
+    "n": 16
+   },
+   {
+    "p": "cr",
+    "n": 2
+   },
+   {
+    "p": "cz",
+    "n": 3
+   },
+   {
+    "p": "de",
+    "n": 2
+   },
+   {
+    "p": "fr",
+    "n": 1909
+   },
+   {
+    "p": "gb",
+    "n": 3448
+   },
+   {
+    "p": "ge",
+    "n": 537
+   },
+   {
+    "p": "ho",
+    "n": 1
+   },
+   {
+    "p": "hu",
+    "n": 2
+   },
+   {
+    "p": "ir",
+    "n": 4988
+   },
+   {
+    "p": "it",
+    "n": 10
+   },
+   {
+    "p": "jp",
+    "n": 3019
+   },
+   {
+    "p": "ko",
+    "n": 65
+   },
+   {
+    "p": "ks",
+    "n": 2
+   },
+   {
+    "p": "mo",
+    "n": 1
+   },
+   {
+    "p": "nz",
+    "n": 1003
+   },
+   {
+    "p": "pe",
+    "n": 4
+   },
+   {
+    "p": "po",
+    "n": 1
+   },
+   {
+    "p": "sa",
+    "n": 1558
+   },
+   {
+    "p": "sp",
+    "n": 3
+   },
+   {
+    "p": "sw",
+    "n": 8
+   },
+   {
+    "p": "tu",
+    "n": 5
+   },
+   {
+    "p": "un",
+    "n": 379
+   },
+   {
+    "p": "ur",
+    "n": 12
+   },
+   {
+    "p": "us",
+    "n": 977
+   }
+  ],
+  "races": [
+   {
+    "p": "au",
+    "n": 608
+   },
+   {
+    "p": "eu",
+    "n": 77
+   },
+   {
+    "p": "fr",
+    "n": 281
+   },
+   {
+    "p": "gb",
+    "n": 1032
+   },
+   {
+    "p": "hk",
+    "n": 24
+   },
+   {
+    "p": "jr",
+    "n": 447
+   },
+   {
+    "p": "ko",
+    "n": 15
+   },
+   {
+    "p": "me",
+    "n": 168
+   },
+   {
+    "p": "sa",
+    "n": 34
+   },
+   {
+    "p": "si",
+    "n": 101
+   },
+   {
+    "p": "us",
+    "n": 26
+   }
+  ],
+  "persons": [
+   {
+    "p": "j_",
+    "n": 1360
+   },
+   {
+    "p": "t_",
+    "n": 2316
+   }
+  ]
+ },
+ "index": {
+  "horses": {
+   "file": "index/horses.jsonl",
+   "cols": [
+    "uid",
+    "name",
+    "orig",
+    "en",
+    "hk",
+    "sc",
+    "region",
+    "sex",
+    "birth_year",
+    "runs",
+    "curation"
+   ],
+   "count": 21670,
+   "buckets": [
+    "ar",
+    "au",
+    "be",
+    "br",
+    "ca",
+    "ch",
+    "cr",
+    "cz",
+    "de",
+    "fr",
+    "gb",
+    "ge",
+    "ho",
+    "hu",
+    "ir",
+    "it",
+    "jp",
+    "ko",
+    "ks",
+    "mo",
+    "nz",
+    "pe",
+    "po",
+    "sa",
+    "sp",
+    "sw",
+    "tu",
+    "un",
+    "ur",
+    "us"
+   ]
+  },
+  "races": {
+   "file": "index/races.jsonl",
+   "cols": [
+    "uid",
+    "name",
+    "orig",
+    "date",
+    "venue",
+    "grade",
+    "region",
+    "runners"
+   ],
+   "count": 2813
+  },
+  "persons": {
+   "file": "index/persons.jsonl",
+   "cols": [
+    "uid",
+    "name",
+    "orig",
+    "role",
+    "nationality",
+    "horses",
+    "variants"
+   ],
+   "count": 3676
+  }
+ },
+ "formats": {
+  "store": "store/v1",
+  "index": "index/v4",
+  "entity": "entity/v4"
+ },
+ "carry": {
+  "horses": 0,
+  "races": 0,
+  "persons": 0
+ },
+ "index_total": 962
+}

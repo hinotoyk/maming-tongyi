@@ -1,0 +1,17 @@
+{
+  "_meta": {
+    "schema": "features/v1",
+    "note": "页面级能力的「意图」层：只写要关的，缺文件/缺字段一律视为全部启用（yunji 家族同语义）。「事实」由 front/scripts/features.mjs 扫目录决定，两者分工：目录 = 有这页，features = 要不要露出。"
+  },
+  "caps": {
+    "home": true,
+    "horses": true,
+    "races": true,
+    "jockeys": true,
+    "trainers": true,
+    "horse": true,
+    "race": true,
+    "person": true,
+    "editor": true
+  }
+}

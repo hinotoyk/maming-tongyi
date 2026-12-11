@@ -17,14 +17,34 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    # 28,589 页 SSG，本地 4m22s，runner 更慢，留足余量
+    # P4 之后构建只剩两件重活：s6c 拆 28k 个小文件（约 5 分钟）+ vite 把 public/
+    # 整目录拷进 dist（约 7 分钟）。实体页早在 2026-12 就收成 9 个静态入口，不再摊页。
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - name: Build with Astro
-        uses: withastro/action@v3
+
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+
+      - name: 安装前端依赖
+        run: npm ci
+
+      # public/data/ 是**构建产物**、不入库（见 .gitignore）：真源是 data/ 的 50 个 JSONL 桶。
+      # 站点页面是运行期 fetch JSON 的，所以这一步漏了不会报错，只会让线上每个列表和详情
+      # 都 404 —— 必须在 build 之前现拆一份。s6c 只依赖标准库（zhconv 是懒加载）。
+      - name: 拆部署产物（data/ → public/data/）
+        run: python pipeline/s6c_split_public.py
+
+      # 站点是 Vite 构建（package.json 的 build），不在这里跑 astro build。
+      - name: 构建站点
+        run: npm run build
+
+      - name: 打包 Pages 产物
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
 
   deploy:
     needs: build

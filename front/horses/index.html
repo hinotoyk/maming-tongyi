@@ -1,0 +1,20 @@
+<!--mmt {"title":"马匹","nav":"horses","cap":"horses"}-->
+  <div class="sec">
+    马匹 · <span class="en">HORSES</span>
+    <span class="sec-right">每页 200 条 · 按桶分页</span>
+  </div>
+
+  <p class="lead">
+    一匹马一条名档，四栏名称并列：原名是公告或血统书里的原始书写（日文片假名 / 拉丁写法），
+    英文名是拉丁拼写，港译取香港赛马会公告，简体由港译逐字转换（不是另起的名字）。地区与性别来自公告，
+    生年来自 JBIS 与公告记录。<b>已确定</b>只覆盖日本籍马（译名逐条人工过），其他地区<b>待确认</b>——事实照记，译名不加工。
+  </p>
+
+  <div id="horses-list"></div>
+
+  <div class="srcnote">
+    数据源：HKJC 赛事公告 + JBIS。分页按 uid 桶序（`data/index/horses/*.json`）推进，深页只取当前桶；
+    一旦启用筛选或关键词，则一次性装配全量索引（约 2 MB，浏览器缓存常驻），在内存里过滤后再分页。
+  </div>
+
+  <script type="module" src="/pages/horses.ts"></script>

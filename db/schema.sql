@@ -1,5 +1,10 @@
--- 马名通译 · 工作库表结构（v3 · 唯一出处）
--- 改表先改这里，再用 pipeline/build_db.py 重建；不要手改 *.sqlite。
+-- 【历史存档 · 2026-12-10】本文件是 v3 关系模型（sqlite 工作库）的结构记录，已不再用于建库：
+-- P4 把数据真源换成了 data/ 的分桶 JSONL（组装器 pipeline/s5_export.py + store.py），
+-- build_db.py 与 cache/maming.sqlite 已删除。这里保留，是因为 S3/S4 写出的 cache/*.csv
+-- 的列名与语义仍然照着这份模型定义 —— 查「这一列是什么意思」看这里。
+--
+-- 马名通译 · 工作库表结构（v3 · 历史存档）
+-- 结构改动只作记录，不再驱动建库；现行真源见 data/ 与 pipeline/store.py。
 --
 -- v3 与 v2 的差别（结构定型，勿回退）：
 --   1. 名称统一进 name 表：四栏（original / en / hk / own）都是行，不是列。
@@ -7,6 +12,8 @@
 --   2. 简体 sc 不入库——它是 hk 的纯函数（逐字繁转简），落了库就会出现「hk 改了 sc 没改」的脏数据。
 --   3. 新增 entity_alias：简称 / 缩写，多对一，人工维护，与名称层完全分开。
 --   4. horse.curation 保留（curated / pending）：抓取全量、译名只维护日本。
+--   5. race.article_url / race.attach_url（v3.1）：出处逐场落库。越洋「賽馬日」一篇公告
+--      拆出好几场，只有正赛 uid 等于公告 uid，公告级映射会让其余场次没有出处。
 
 PRAGMA foreign_keys = ON;
 
@@ -24,6 +31,8 @@ CREATE TABLE IF NOT EXISTS race (
   course        TEXT,                      -- 去掉国名的马场名
   distance      TEXT,                      -- 「1600 米」
   surface       TEXT,                      -- 草地 / 泥地 / 全天候 / 膠沙地
+  article_url   TEXT,                      -- 这一场出自哪篇公告（S3 逐场落，不是公告级）
+  attach_url    TEXT,                      -- 该公告的名单附件（docx/doc）直链，没有就 NULL
   first_seen_at TEXT NOT NULL              -- 首次入队时间
 );
 

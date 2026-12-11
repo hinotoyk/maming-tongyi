@@ -1,0 +1,134 @@
+/* tab 条：两个按钮长得像分段控件，但语义是 tablist（aria-selected 由脚本改） */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    margin: 18px 0 22px;
+    padding: 3px;
+    border-radius: 10px;
+    background: var(--color-secondary);
+    width: fit-content;
+  }
+  .tabs .tab {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 13px;
+    color: var(--color-muted-foreground);
+    padding: 7px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .tabs .tab[aria-selected='true'] {
+    background: var(--color-card);
+    color: var(--color-foreground);
+    font-weight: 500;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  }
+  .tabs .tab:hover {
+    color: var(--color-foreground);
+  }
+
+  /*
+   * 复核卡片写在 `is:global` 里，并且统一挂在 #pane-merge 下：
+   * 卡片是脚本 innerHTML 生成的，Astro 的 scoped 样式只会给**模板里**的元素加
+   * data-astro-cid，动态插入的节点拿不到，所以旧 merge.astro 的 .grp 规则其实没生效过。
+   * 挂 id 前缀是为了不把 .mini/.acts 这类通用名漏到全站。
+   */
+  #pane-merge .grp {
+    border: 1px solid var(--color-line, var(--color-border));
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 12px 0;
+    background: var(--color-card, var(--color-card));
+  }
+  #pane-merge .grp-h {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  #pane-merge .grp-hk {
+    font-size: 15px;
+    font-weight: 500;
+  }
+  #pane-merge .grp-r {
+    font-size: 12px;
+    color: var(--color-muted-foreground);
+  }
+  #pane-merge .grp-why {
+    font-size: 12px;
+    color: var(--color-warn-foreground);
+    background: var(--color-warn);
+    border-radius: 6px;
+    padding: 1px 8px;
+  }
+  #pane-merge .grp-ok {
+    font-size: 12px;
+    color: var(--color-accent-foreground);
+    background: var(--color-accent);
+    border-radius: 6px;
+    padding: 1px 8px;
+  }
+  #pane-merge .grp-done {
+    font-size: 12px;
+    color: var(--color-muted-foreground);
+    background: var(--color-secondary);
+    border-radius: 6px;
+    padding: 1px 8px;
+  }
+  #pane-merge table.mem {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  #pane-merge table.mem th {
+    text-align: left;
+    font-weight: 500;
+    color: var(--color-muted-foreground);
+    padding: 4px 6px;
+    border-bottom: 1px solid var(--color-border);
+    white-space: nowrap;
+  }
+  #pane-merge table.mem td {
+    padding: 5px 6px;
+    border-bottom: 1px solid var(--color-secondary);
+    vertical-align: top;
+  }
+  #pane-merge table.mem tr:last-child td {
+    border-bottom: 0;
+  }
+  #pane-merge .nm {
+    font-family: var(--font-mono, ui-monospace, monospace);
+  }
+  #pane-merge .uid {
+    color: var(--color-muted-foreground);
+    font-size: 11px;
+  }
+  #pane-merge .acts {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  #pane-merge .mini {
+    font-size: 11px;
+    padding: 1px 8px;
+  }
+  #pane-merge .outbox {
+    margin: 14px 0;
+  }
+  #pane-merge .outbox-h {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--color-muted-foreground);
+    margin-bottom: 6px;
+  }
+
+/* 提交结果提示：成功走默认 .srcnote，失败转红（class 由 edit-names/merge 在写回后切换） */
+.srcnote.err {
+  color: var(--color-destructive);
+}

@@ -1,0 +1,78 @@
+<!--mmt {"title":"档案","nav":"jockeys","cap":"person"}-->
+  <!--
+    人物详情：静态壳 + 运行期渲染（/person/?uid=xxx）。
+
+    骑师与练马师共用这一个壳：两者字段同形（role / role_cn 定身份），
+    只有侧栏高亮要按角色挪一次（壳里先写 jockeys，数据到了再切）。
+    下面的骨架是把源码里的循环逐条展开后的静态标记（名称栏 5 列、档案 3 行、关联马匹 10 行）。
+  -->
+  <div id="app">
+    <div class="crumb">
+      <a href="{{BASE}}">名称档案</a><span>/</span><a href="{{BASE}}jockeys/">骑师</a><span>/</span>
+      <i class="skbar" style="display:inline-block;width:88px"></i>
+    </div>
+
+    <div class="sec">名称 · <span class="en">NAMES</span></div>
+    <div class="names">
+      <div class="ncol">
+        <span class="ncol-lbl">原文</span>
+        <span class="ncol-v"><i class="skbar" style="width:96px"></i></span>
+      </div>
+      <span class="nsep">/</span>
+      <div class="ncol">
+        <span class="ncol-lbl">英文</span>
+        <span class="ncol-v"><i class="skbar" style="width:88px"></i></span>
+      </div>
+      <span class="nsep">/</span>
+      <div class="ncol ncol-big">
+        <span class="ncol-lbl">港译</span>
+        <span class="ncol-v"><i class="skbar" style="width:130px"></i></span>
+      </div>
+      <span class="nsep">/</span>
+      <div class="ncol">
+        <span class="ncol-lbl">简体</span>
+        <span class="ncol-v"><i class="skbar" style="width:92px"></i></span>
+      </div>
+      <span class="nsep">/</span>
+      <div class="ncol">
+        <span class="ncol-lbl">自译</span>
+        <span class="ncol-v"><i class="skbar" style="width:64px"></i></span>
+      </div>
+    </div>
+
+    <div class="sec">档案 · <span class="en">PROFILE</span></div>
+    <div class="info">
+      <div class="frow">
+        <span class="frow-k">身份</span>
+        <span class="frow-v"><i class="skbar" style="width:150px"></i></span>
+      </div>
+      <div class="frow">
+        <span class="frow-k">国籍</span>
+        <span class="frow-v"><i class="skbar" style="width:150px"></i></span>
+      </div>
+      <div class="frow">
+        <span class="frow-k">关联马匹</span>
+        <span class="frow-v"><i class="skbar" style="width:150px"></i></span>
+      </div>
+    </div>
+
+    <div class="sec">关联马匹 · <span class="en">HORSES</span></div>
+    <div class="card">
+      <table>
+        <tbody>
+          <tr class="skrow"><td colspan="2"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="2"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="2"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="2"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="2"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="2"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="2"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="2"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="2"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="2"><i class="skbar"></i></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script type="module" src="/pages/person.ts"></script>

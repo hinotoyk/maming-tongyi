@@ -1,46 +1,93 @@
 #!/usr/bin/env python3
-"""S5 · 导出站点数据 → public/data/
+"""S5 · 组装实体 → 真源 `data/`（分桶 JSONL；站点产物由 s6c_split_public 拆出来）
 
-输入  cache/maming.sqlite（事实表 + name + entity_alias）+ cache/jbis.csv（血统）+ 覆盖层
-输出
-  public/data/manifest.json          版本 / 生成时间 / 计数 / curation 覆盖 / 分片数
-  public/data/horses/shard-000.json  每片 500
-  public/data/races/shard-000.json
-  public/data/persons/shard-000.json
-  public/data/search/all.json        名称检索索引（给索引页客户端搜索）
-  public/data/search/name-XXXX.json  按词首字符分片（每个首字一片，十六进制码位命名）
-  public/data/search/index.json      首字 → 分片文件
+输入  cache/*.csv（S3 / S4 的事实：races / entries / names / aliases / persons / horses /
+      pedigree / jbis / jbis_profile / archive）+ cache/docs/manifest.csv + 覆盖层
+      —— 经 `pipeline/facts.py` 一次性读成内存事实，**不再经过 sqlite**
+输出（真源，入库）
+  data/manifest.json                     版本 / 计数 / 桶清单 / 索引列定义 / carry
+  data/horses|races|persons/{p}.jsonl    一桶一文件、一行一实体（按 uid 升序）
+  data/index/{horses,races,persons}.jsonl 列表索引（列式，一行一行）
+  data/index/recent.json                 赛事索引前 RECENT_N 行（首页用）
+  data/search/all.json                   名称检索索引
+  data/edit/names.json                   编辑台扁平行（马/赛事/骑/练混排，四栏名 + 简称 + 状态）
+  data-src/state/cursors.json            已发布覆盖（news.last_date = 处理到哪天（本机游标高水位）/
+                                         news.data_through = 真源内 max(announce_date) 供核对）
 
-口径（SCHEMA.md §4）：
-  · 一实体一 URL 不变，但**存储分片**：2 万个碎文件会拖死 Windows 文件系统与 git 索引。
-  · 每个文件带 `_meta`（schema / updated / count），裸数组无法判断新旧。
+部署产物 `public/data/{kind}/{p}/{uid}.json` 由 `s6c_split_public.py` 从 data/ 拆出来，
+本脚本一个字节都不写 public/。
+
+口径（SCHEMA.md §4.2）：
+  · 真源是分桶 JSONL：桶内一行一实体、按 uid 升序；改一匹马只动一行（git diff 精确到行）。
+  · 桶名 p = uid[:2] 小写、非 [a-z0-9] → `_`（人物 j- / t- → j_ / t_），按 p 升序。
+  · 实体里**没有任何时间戳**：同一份输入连跑两次，除 manifest.generated_at 外字节一致。
   · `sc` 在这一步现算（不落库），永远跟着 hk 走。
   · `curation` 的覆盖范围必须进 manifest —— 哪些地区校过、哪些没校，公开可查。
+  · **并集（只增不删）**：落盘前先把上一版 data/ 读进内存，与本次 CSV 结果按 uid 取
+    并集——只在本次 → 用本次的；只在旧真源 → 整条带过来；两边都有 → 标量字段一律取本次的、
+    entries 按业务键（horse: race_uid / race: horse_uid）取并集、person.horses 取并集。
+    旧真源来自另一台机器、另一份 cache/docs，比当前 CSV 旧是常态；全量重建会让旧缓存**静默**
+    覆盖新数据。`carry` 记补录量。真要删数据用 `--no-carry`（唯一能删东西的开关）。
+  · 断崖闸（shrink_guard）不在这一步：它判的是「真源 vs 已发布产物」，属于 s6c 的活。
+    这里只留覆盖闸（公告日不许倒退），因为它防的是「真源被一份更旧的 CSV 覆盖」。
+  · 详情 rev 2 起带**显示用名冗余**（race.entries.hn/jn/tn、horse.entries.rn/ad、
+    person.horse_names）：赛事页/人物页不必为每个关联实体再发一次请求。权威值仍在
+    被引用的实体里，schema 仍是 entity/v4，只把 `_meta.rev` 提到 2。
+  · 并集之后这些冗余名**一律重算**（包括 horse 的首场字段 age/rating/lb/no/draw/gear/
+    jockey_uid/trainer_uid/race_uid），否则会出现「entries 里有这场、首场字段指着旧的」。
 
-用法：python pipeline/s5_export.py
+用法
+  python pipeline/s5_export.py                # 正常组装（与旧真源取并集）
+  python pipeline/s5_export.py --no-carry     # 关闭并集：真的删数据时才用
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
-import re
-import shutil
-import sqlite3
 import sys
-import zlib
-from collections import defaultdict
+from collections import Counter, defaultdict
+from datetime import date, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import common as C
+import facts as FT
+import store as ST
 
-SHARD_SIZE = 500
-# 分页行的加权轮转顺序：curated 马 / 其他马 / 赛事 / 骑手 / 练马师。
-# 与 src/lib/data.ts 的 WEIGHTS 一一对应；两边不一致会导致首屏与第 1 页不是同一批行。
+# ── 已发布覆盖（data-src/state/cursors.json，入库）──────────────────────
+# 这个文件回答「仓库里的产物覆盖到哪天」，不是「本机抓到哪天」——后者在
+# cache/state/cursors.json（不入库，与 cache/docs 一起随 actions/cache 走）。
+# 两者共用一个文件时有过一次死锁：本地跑得比 CI 远、却不敢推游标，一推 CI 就拿自己
+# 那份只到 12-07 的 cache/docs 全量重导，12-08 之后的实体消失且游标已越过、永久空洞。
+PUBLISHED = C.DATA_SRC / "state" / "cursors.json"
+# 本机进度：与 cache/docs 同生共死（都在 actions/cache 里），是「这台机器确实处理到哪天」
+# 的证据。比从产物反推准：处理过的一天可能整天没有新赛事（排位表 / 更新通知去重后为 0）。
+LOCAL = C.CACHE / "state" / "cursors.json"
+COVERAGE_NOTE = ("news.last_date = 已发布处理到的日期（取本机 cache/state/cursors.json 的高水位）；"
+                 "news.data_through = 产物里最近一条公告日（库内 max(announce_date)，仅供核对）。"
+                 "本机抓取进度见 cache/state/cursors.json（不入库）。")
+
+# 分页顺序不再由导出侧算「加权轮转」：v4 的翻页顺序 = 索引行序（马匹按桶名 + uid，
+# 赛事按 race_date 倒序，人物按 role + uid），前端直接按索引切片，不再复制一份 rows.json。
+SCHEMA = "names/v4"
+INDEX_SCHEMA = "index/v4"
+ENTITY_SCHEMA = "entity/v4"
+EDIT_SCHEMA = "edit/v4"
+# 编辑台的扁平行（edit/names.json）仍是「五条队列加权轮转」的旧顺序：
+# 维护队列（curated 马）在前，其余马、赛事、骑手、练马师依次在后，每轮按 3/2/1/1/1 交错。
+# 为什么不改成一类接一类：/edit/ 的表是混排的干活界面，逐类铺完要翻 100 多页才见到骑手；
+# 交错能让第一页里四类都露脸。这份顺序只在编辑页内部使用，列表页翻页读的是 index/，
+# 两者互不影响，所以这里的 WEIGHTS 不再需要与前端任何常量对齐。
 WEIGHTS = (3, 2, 1, 1, 1)
-SCHEMA = "names/v3"
+# 编辑行的字段表：字段名就是页面 `Row` 类型的键名，顺序固定（改成别的顺序 = 前端错位）
+EDIT_COLS = ["k", "uid", "cn", "f", "o", "e", "h", "s", "w", "a", "c", "cc", "st", "cls"]
+
+# 详情文件的修订号：schema 仍是 entity/v4（下面这些字段全是**新增**，老读者按名取值不受影响），
+# 但 `_meta.rev` 从 1 提到 2，前端/排查据此区分「带显示名冗余的产物」与初版。
+ENTITY_REV = 2
+RECENT_N = 20
 ROLE_CN = {"jockey": "骑手", "trainer": "练马师"}
 COUNTRY_CN = {
     "JPN": "日本", "USA": "美国", "CAN": "加拿大", "GBR": "英国", "IRL": "爱尔兰",
@@ -55,9 +102,23 @@ COUNTRY_CN = {
 SEX_CN = {"M": "雄", "F": "雌", "G": "骟"}
 
 
-def q(conn: sqlite3.Connection, sql: str, args: tuple = ()) -> list[sqlite3.Row]:
-    conn.row_factory = sqlite3.Row
-    return conn.execute(sql, args).fetchall()
+def primary_name(names: dict) -> str:
+    """主名：港译 → 原文 → 英文 → 「—」。
+
+    必须与 src/lib/data.ts 的 `primaryName()` 逐字一致（`names.hk || names.original ||
+    names.en || '—'`）；索引里存的是这一条，页面就不再自己算主名，两边不会分叉。
+    """
+    return names.get("hk") or names.get("original") or names.get("en") or "—"
+
+
+def bucket_of(uid: str) -> str:
+    """uid → 桶名 p：取前两位小写，非 [a-z0-9] 一律换成 `_`。
+
+    人物 uid 是 `j-xxx` / `t-xxx`，所以桶是 `j_` / `t_`（不能用 `-` 当目录名，部分工具会误判成选项）。
+    uid 不足两位就给实际长度（`""` → `_`），不补位：桶名只是分片键，不是 uid 的一部分。
+    """
+    p = str(uid or "")[:2].lower()
+    return "".join(ch if ("a" <= ch <= "z" or "0" <= ch <= "9") else "_" for ch in p) or "_"
 
 
 def _digest(body) -> str:
@@ -68,13 +129,17 @@ def _digest(body) -> str:
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
 
 
-def shrink_guard(out, db_counts: dict[str, int], floor: float = 0.8) -> str | None:
-    """数据集断崖式缩水就拒绝导出。返回错误文案，None = 放行。
+def shrink_guard(out, merged_counts: dict[str, int], carry: dict[str, int] | None = None,
+                 floor: float = 0.8, carry_off: bool = False) -> str | None:
+    """**产物**断崖式缩水就拒绝导出。返回错误文案，None = 放行。
 
-    为什么需要这道闸：导出是「按当前库全量重写 public/data」，库里少了它就跟着少，
-    没有第二次机会。2026-11-30 的线上事故就是这么发生的——CI 全新 checkout 里
-    `cache/` 是空的，s3 只能解析当天 2 篇公告，build_db 于是按「全部数据 = 10 场」
-    建库，s5 忠实地把 61 个分片删到 6 个、search/all.json 从 56 万行砍到 9 千行。
+    为什么判的是「并集后的产物计数」而不是「库内计数」：导出本身已经不再按库全量重写，
+    而是与上一版产物取并集（只增不删）。判库内计数会把两件完全不同的事混在一起：
+      · 库缩了、产物不缩（CI 冷启动、cache/docs 空）——carry 已经兜住，**不该拦**；
+      · 产物真会缩（--no-carry、并集源 public/data 丢失）——这才是 2026-11-30 那类事故。
+    11-30 事故的保护目标现在由 carry 承担（并集后产物仍有 2,813 场），所以这道闸必须
+    挪到并集之后、看最终产物。判库内计数的旧写法会把第一种情况误杀（库里 10 场 → 判 −99%），
+    从而永远走不到 carry——闸在你最需要它放行的时候失效。
 
     阈值取 0.8：正常去重最狠的一次是 −3.2%（2,883 → 2,791 场），离 20% 还很远；
     真要做大规模删减，用 --allow-shrink 显式放行。
@@ -85,102 +150,476 @@ def shrink_guard(out, db_counts: dict[str, int], floor: float = 0.8) -> str | No
     old = prev.get("counts") or {}
     bad = []
     for key, label in (("races", "赛事"), ("horses", "马匹"), ("persons", "人物")):
-        before, after = old.get(key), db_counts.get(key)
+        before, after = old.get(key), merged_counts.get(key)
         if not isinstance(before, int) or before <= 0 or not isinstance(after, int):
             continue
         if after < before * floor:
             bad.append(f"  · {label}：{before:,} → {after:,}（−{100 - after * 100 / before:.0f}%）")
     if not bad:
         return None
-    return ("✗ 拒绝导出：本次数据比上次 manifest 少了 20% 以上，像是库里缺了历史数据\n"
+    carry = carry or {}
+    if carry_off:
+        note = "  并集补录：关（--no-carry）——补录必然为 0，产物只跟着当前库走"
+    else:
+        note = (f"  并集补录：马 {carry.get('horses', 0)} · 赛 {carry.get('races', 0)} · "
+                f"人 {carry.get('persons', 0)}"
+                + ("（全 0 = 旧产物里没有可补的实体）"
+                   if not any(carry.get(k) for k in ("horses", "races", "persons")) else
+                   "（补录已经算进上面的数字，仍缩水说明库和旧产物同时少了）"))
+    return ("✗ 拒绝导出：本次**产物**比上次 manifest 少了 20% 以上，这次是真的会删数据\n"
             + "\n".join(bad)
-            + "\n  排查：cache/docs 是否为空？s3 是否只解析了当天几篇？\n"
-              "  确认是有意删减（去重、清洗）再加 --allow-shrink 重跑。")
+            + "\n" + note
+            + "\n  排查：\n"
+              "    · --no-carry 是否被误开？（它会关掉并集，产物只跟着当前库走）\n"
+              "    · public/data 是否被清空/丢失？（并集源没了，carry 只能是 0）\n"
+              "    · 确认是有意删减（去重、清洗）再加 --allow-shrink 重跑。")
 
 
-def build_names(conn: sqlite3.Connection) -> dict[tuple[str, str], dict]:
-    """name + entity_alias → { (type, uid): {original,en,hk,sc,own,alias[],variants[]} }
+def local_cursor_news() -> str | None:
+    """本机 `cache/state/cursors.json` 的 news.last_date；读不到就不是一份证据（返回 None）。
 
-    同一栏可以有多行：主名一行，其余是同一个人的其他写法（归一后并进来的）。
-    主名按 is_primary DESC 先取，剩下的进 `variants`——检索要吃全部写法，
-    页面只显示主名，人物页把 variants 列成「其他写法」。
+    冷启动（全新 checkout、缓存没恢复）时这个文件不存在，绝不能拿「库内公告日」顶替成
+    「处理到哪天」——那会让覆盖声明跟着库一起倒退。
     """
-    out: dict[tuple[str, str], dict] = defaultdict(
-        lambda: {"original": None, "en": None, "hk": None, "sc": None, "own": None,
-                 "alias": [], "variants": []}
-    )
-    for r in q(conn, "SELECT * FROM name ORDER BY is_primary DESC, decided_at DESC"):
-        key = (r["entity_type"], r["entity_uid"])
-        field = r["field"]
-        if field not in ("original", "en", "hk", "own"):
-            continue
-        if not out[key].get(field):
-            out[key][field] = r["value"]
-            continue
-        if r["value"] != out[key][field]:
-            out[key]["variants"].append({"field": field, "value": r["value"]})
-    for r in q(conn, "SELECT * FROM entity_alias ORDER BY entity_type, entity_uid, seq"):
-        out[(r["entity_type"], r["entity_uid"])]["alias"].append({"text": r["text"], "note": r["note"] or None})
-    for names in out.values():
-        names["sc"] = C.simplified(names["hk"])
+    doc = C.read_json(LOCAL, default=None)
+    v = ((doc.get("news") or {}).get("last_date") if isinstance(doc, dict) else None)
+    try:
+        date.fromisoformat(str(v))
+    except (TypeError, ValueError):
+        return None
+    return str(v)
+
+
+def _fmt_days(days: list[str], cap: int = 10) -> str:
+    """日子列表：超过 cap 天只列前 cap 天 + 总数（缺口几十天时不该糊满一屏）。"""
+    if len(days) <= cap:
+        return "、".join(days)
+    return "、".join(days[:cap]) + f" 等 {len(days)} 天"
+
+
+def _hole_hint(dates: list[str]) -> None:
+    """最近 30 天里「夹在中间的无公告日」：只打印一行提示，绝不因此返回非零。
+
+    为什么要提示而不拒绝：上游确实有整天没有公告的日子（非赛马日）。把它当错误会天天
+    误报，久了这道闸就会被 `--allow-*` 绕过、失去意义。首尾不完整不算空洞（窗口切出来的）。
+    """
+    if len(dates) < 2:
+        return
+    have = set(dates)
+    today = date.today()
+    start = today - timedelta(days=29)
+    present = sorted(d for d in have if date.fromisoformat(d) >= start)
+    if len(present) < 2:
+        return
+    lo, hi = date.fromisoformat(present[0]), date.fromisoformat(present[-1])
+    holes = [(lo + timedelta(days=i)).isoformat() for i in range(1, (hi - lo).days)
+             if (lo + timedelta(days=i)).isoformat() not in have]
+    if holes:
+        print(f"  · 提示：最近 30 天有 {len(holes)} 个无公告日"
+              f"（上游可能整天无公告，不阻断）：{_fmt_days(holes)}")
+
+
+def coverage_gate(dates: list[str], allow_regress: bool) -> str | None:
+    """覆盖不倒退闸。返回拒绝文案，None = 放行。
+
+    比较的是**同一种量**：已发布的 `news.data_through`（产物里最近一条公告日） vs 本次
+    库内的 `max(announce_date)`。此前错拿 `news.last_date`（处理到哪天）来比，处理过但
+    整天没有新赛事的那几天（排位表 / 更新通知去重后为 0）会被误判成「数据少了」，
+    正常导出被自己的闸拦下——两件事必须分开存、分开比。
+
+    为什么必须在 rmtree 之前：导出是「按当前库全量重写 public/data」，库里真的缺了那几天，
+    实体就会跟着消失，没有第二次机会。
+    """
+    prev = C.read_json(PUBLISHED, default=None)
+    prev_news = (prev.get("news") or {}) if isinstance(prev, dict) else {}
+    prev_pub = prev_news.get("last_date") or "—"
+    prev_dt = prev_news.get("data_through")
+    try:
+        prev_day = date.fromisoformat(str(prev_dt))
+    except (TypeError, ValueError):
+        prev_day = None                      # 文件缺失 / 结构不对 → 没有基线，跳过闸
+
+    _hole_hint(dates)                        # 提示与拦停是两件事，先提示
+
+    new_cov = max(dates) if dates else None
+    if new_cov is None or prev_day is None:
+        return None                          # 库内还没数据：交给 shrink_guard 判空库
+    new_day = date.fromisoformat(new_cov)
+    if new_day >= prev_day or allow_regress:
+        return None
+
+    have = set(dates)
+    missing = [d.isoformat() for d in
+               (new_day + timedelta(days=i) for i in range(1, (prev_day - new_day).days + 1))
+               if d.isoformat() not in have]
+    return ("✗ 拒绝导出：本次产物里最近一条公告只到 "
+            f"{new_cov}，低于已发布的 data_through {prev_dt}\n"
+            f"  已发布覆盖：处理到 {prev_pub} / 公告至 {prev_dt}\n"
+            f"  · 缺 {_fmt_days(missing)}（这 {len(missing)} 天在库内没有任何公告）\n"
+            "  本机的 cache/docs 不完整。先补历史再导出：\n"
+            f"      python pipeline/daily.py --pipeline news --days {(prev_day - new_day).days}\n"
+            "  确认是要主动回退覆盖范围（删数据），加 --allow-regress 重跑。")
+
+
+def write_published(dates: list[str]) -> None:
+    """把「已发布覆盖」写回 data-src/state/cursors.json —— 高水位，只增不减。
+
+    `last_date` = 处理到哪天，取 `max(旧 published, 本机 cache/state cursor)`：
+    本机游标与 cache/docs 同生共死，是「确实处理过」的证据；冷启动读不到就沿用旧值，
+    绝不拿 `data_through` 顶替（那会让覆盖声明倒退）。
+    `data_through` = 产物里最近一条公告日，仅供核对，不当作处理进度。
+    runs / simulcast 原样保留（simulcast 不进这张库，由它自己的实现管）。
+    除 published_at / updated_at 外一字未变就整份不重写——否则每天一次纯噪声提交。
+    """
+    doc = C.read_json(PUBLISHED, default=None)
+    old = doc if isinstance(doc, dict) else {}
+    old_news = old.get("news") if isinstance(old.get("news"), dict) else {}
+    old_date = old_news.get("last_date") or None
+
+    data_through = max(dates) if dates else (old_news.get("data_through") or None)
+    local = local_cursor_news()
+    if local:
+        new_date = max(str(old_date), local) if old_date else local
+    elif old_date:
+        new_date = old_date                 # 冷启动：没有新证据，声明原地不动
+    else:
+        new_date = data_through             # 首次导出唯一的可用值
+    if not new_date:
+        return                               # 既没处理进度也没数据：不造一个空声明出来
+
+    advanced = new_date != old_date
+    today = C.today()
+    # 没前进时沿用旧值；旧文件里还没有 published_at（首次迁移成新结构）就退回它自己的
+    # updated_at 日期，而不是硬写「今天发布」——那会凭空造出一条没发生过的发布记录。
+    keep_pub = old_news.get("published_at") or str(old.get("updated_at") or "")[:10] or today
+    new = {
+        "news": {"last_date": new_date, "data_through": data_through,
+                 "runs": old_news.get("runs", 0),
+                 "published_at": today if advanced else keep_pub},
+        "simulcast": old.get("simulcast") if isinstance(old.get("simulcast"), dict) else {},
+        "updated_at": C.now_iso() if advanced else old.get("updated_at", today),
+        "_meta": {"schema": "coverage/v1", "note": COVERAGE_NOTE},
+    }
+
+    def core(d: dict) -> str:
+        """去掉两个时间戳后的稳定序列化，用来判断「这份声明实质变了没有」。"""
+        d = json.loads(json.dumps(d, ensure_ascii=False))
+        d.pop("updated_at", None)
+        for k in ("news", "simulcast"):
+            if isinstance(d.get(k), dict):
+                d[k].pop("published_at", None)
+                d[k].pop("updated_at", None)
+        return json.dumps(d, sort_keys=True, ensure_ascii=False)
+
+    if core(new) == core(old):
+        return
+    C.write_json(PUBLISHED, new)
+    print(f"已发布覆盖：处理到 {old_date or '—'} → {new_date}，公告至 {data_through or '—'}"
+          + ("" if advanced else "（处理进度未前进，仅同步文件结构）"))
+
+
+# ── 并集（只增不删）─────────────────────────────────────────────────────
+# 为什么要并集：输入 cache/*.csv 由 cache/docs（gitignore，每台机器各一份）解析而来。
+# 同一份真源会被「不同机器、不同完整度的 cache」反复组装：CI 的缓存可能比本地旧，本地也可能比
+# CI 旧。如果每次都按当前 CSV 全量重写，旧缓存会把新数据**静默**覆盖掉——`shrink_guard`
+# 阈值是 −20%，单日增量只占 0.04%，永远不触发。并集之后，旧真源里多出来的实体只可能被
+# `--no-carry` 显式删掉，「静默丢数据」这件事从机制上不再可能。
+KINDS = (("horses", "horse"), ("races", "race"), ("persons", "person"))
+
+
+def merged_uids(p: Path | None = None) -> set[str]:
+    """`entity-merges.json` 里所有被并掉的 uid（`merge` 数组）。
+
+    并集会把旧产物里的实体整条带回来，其中包括这些「归一之前的旧写法」。它们本该只作为
+    `name` 的非主名行存在，再变回独立实体会让同一个人出现两条、各自分掉一半名单，
+    所以载入旧产物时就跳过它们（不是靠导出后再删）。
+    """
+    doc = C.read_json(p or (C.DATA_SRC / "entity-merges.json"), default=None)
+    out: set[str] = set()
+    if not isinstance(doc, dict):
+        return out
+    for ent in (doc.get("entries") or {}).values():
+        if isinstance(ent, dict):
+            out.update(u for u in (ent.get("merge") or []) if isinstance(u, str) and u)
     return out
 
 
+def union_entries(db_es: list[dict], prev_es: list[dict], key: str, label: str) -> list[dict]:
+    """entries 按业务键取并集：同键取 DB 那条，只有一边有就保留。
+
+    同键出现两次在正常产物里不可能（DB 侧有主键、旧产物侧是上次导出按 key 唯一写出的）。
+    真出现就留 DB 那条并告警一次：悄悄去重会把上游的归一问题藏起来。
+    """
+    out: dict[str, dict] = {}
+    for e in db_es:
+        out[str(e.get(key) or "")] = e
+    dup_db = len(db_es) - len(out)
+    dup_prev = len(prev_es) - len({str(e.get(key) or "") for e in prev_es})
+    if dup_db or dup_prev:
+        print(f"  · 警告：{label} 的 entries 里 {key} 有重复（本次 {dup_db} / 旧 {dup_prev}），"
+              f"同键只留 DB 那条")
+    # 先放 DB 的（dict 插入序 = DB 顺序），再补旧产物独有的
+    for e in prev_es:
+        out.setdefault(str(e.get(key) or ""), e)
+    return list(out.values())
+
+
+def _race_entries_key(e: dict) -> tuple:
+    """赛事 entries 的排序键 = 鞍号 `no` 升序。
+
+    不用「鞍号 + horse_uid」当键：同一场里鞍号重复是真实存在的（实测 173 组，其中 1822 行
+    鞍号为空全挤在 NULL 那一组），加第二键会把这些行的相对顺序打乱、整份产物跟着漂。
+    SQL 的 `ORDER BY saddle_no` 把 NULL 排最前，这里照抄，靠稳定排序保住其余同键的原有顺序。
+    """
+    n = e.get("no")
+    if n is None:
+        return (0, 0.0)
+    try:
+        return (1, float(n))
+    except (TypeError, ValueError):
+        return (2, str(n))
+
+
+def merge_horses(db: list[dict], prev: dict[str, dict]) -> tuple[list[dict], int]:
+    """马匹并集：标量字段一律取 DB，entries 按 `race_uid` 取并集。返回 (列表, 补录数)。"""
+    got = {h["uid"]: h for h in db}
+    carried = 0
+    for uid in sorted(prev):
+        old = prev[uid]
+        cur = got.get(uid)
+        if cur is None:
+            got[uid] = old                           # 整条带过来，派生字段稍后统一重算
+            carried += 1
+            continue
+        es = union_entries(cur.get("entries") or [], old.get("entries") or [],
+                           "race_uid", f"马 {uid}")
+        es.sort(key=lambda e: str(e.get("race_uid") or ""))
+        cur["entries"] = es
+    return sorted(got.values(), key=lambda h: str(h["uid"])), carried
+
+
+def merge_races(db: list[dict], prev: dict[str, dict]) -> tuple[list[dict], int]:
+    """赛事并集：标量字段取 DB，entries 按 `horse_uid` 取并集、按鞍号升序。"""
+    got = {r["uid"]: r for r in db}
+    carried = 0
+    for uid in sorted(prev):
+        old = prev[uid]
+        cur = got.get(uid)
+        if cur is None:
+            got[uid] = old
+            carried += 1
+            continue
+        es = union_entries(cur.get("entries") or [], old.get("entries") or [],
+                           "horse_uid", f"赛事 {uid}")
+        es.sort(key=_race_entries_key)
+        cur["entries"] = es
+    # 顺序：race_date 倒序 + uid 升序（NULL 日期的排最后，与 SQL 的 DESC 一致）。
+    # 两次稳定排序：先 uid 升序，再按日期倒序，同日内自然是 uid 升序。
+    out = sorted(got.values(), key=lambda r: str(r["uid"]))
+    out.sort(key=lambda r: str(r.get("race_date") or ""), reverse=True)
+    return out, carried
+
+
+def merge_persons(db: list[dict], prev: dict[str, dict]) -> tuple[list[dict], int]:
+    """人物并集：标量字段取 DB，关联马匹取 `sorted(set(旧 ∪ 新))`。"""
+    got = {p["uid"]: p for p in db}
+    carried = 0
+    for uid in sorted(prev):
+        old = prev[uid]
+        cur = got.get(uid)
+        if cur is None:
+            got[uid] = old
+            carried += 1
+            continue
+        cur["horses"] = sorted({str(u) for u in (cur.get("horses") or [])}
+                               | {str(u) for u in (old.get("horses") or [])})
+    return sorted(got.values(), key=lambda p: (str(p.get("role") or ""), str(p["uid"]))), carried
+
+
+def link_counterparts(persons: list[dict]) -> None:
+    """同港译跨角色互链：一个人可能既是骑手又是练马师（Donnacha O'Brien）。
+
+    按 P0 的口径不并成一条（role 是 person 的主键维度），但两页要互链。
+    并集之后人物集合变了，必须整批重算——抽成函数是为了「DB 侧」与「并集侧」共用同一份逻辑，
+    两处各写一遍迟早会分叉。结果排序，不迭代无序 set。
+    """
+    def key_of(p: dict) -> str | None:
+        hk = (p.get("names") or {}).get("hk")
+        if not hk:
+            return None
+        try:
+            return C.norm_key(C.simplified(hk))
+        except Exception:
+            return C.norm_key(hk)
+
+    hk_role: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
+    for p in persons:
+        k = key_of(p)
+        if k:
+            hk_role[k][p["role"]].append(p["uid"])
+    for p in persons:
+        k = key_of(p)
+        other = "trainer" if p["role"] == "jockey" else "jockey"
+        p["counterpart"] = (sorted(u for u in hk_role[k].get(other, []) if u != p["uid"])
+                            if k else [])
+
+
+def refresh_derived(races: list[dict], horses: list[dict], persons: list[dict],
+                    archive_of: dict[str, str | None],
+                    article_of: dict[str, str | None] | None = None) -> None:
+    """并集之后，用合并好的三个列表**重建**所有显示用冗余字段。
+
+    为什么必须重算：并集改动了 entries/horses，旧的 `rn/ad/a`（马匹侧）与 `hn/jn/tn`
+    （赛事侧）还是各自按原来那一半算出来的，留着就自相矛盾——典型症状是「entries 里有这场，
+    而首场字段（race_uid / age / rating…）还指着上一版的另一场」。
+    映射一律按 uid 升序构建、结果排序后写出：同一份输入连跑两次，字节必须完全一致。
+    """
+    by_uid = lambda items: sorted(items, key=lambda x: str(x["uid"]))  # noqa: E731
+    horse_label = {h["uid"]: primary_name(h.get("names") or {}) for h in by_uid(horses)}
+    person_label = {p["uid"]: primary_name(p.get("names") or {}) for p in by_uid(persons)}
+    race_label = {r["uid"]: primary_name(r.get("names") or {}) for r in by_uid(races)}
+    race_announce = {r["uid"]: r.get("announce_date") for r in by_uid(races)}
+
+    # 公告存档地址：DB 的 archive 表优先（本地新算的值不许被旧值冲掉）；库里没有的（被并集
+    # 带回来的那场、或库里没存档但旧产物有的）退回旧产物 race 自带的 source.article.archive_url。
+    arch = dict(archive_of)
+    for r in by_uid(races):
+        if arch.get(r["uid"]):
+            continue
+        url = ((r.get("source") or {}).get("article") or {}).get("archive_url")
+        arch[r["uid"]] = url or None
+
+    def person_label_of(uid: str | None) -> str | None:
+        return person_label.get(uid) if uid else None
+
+    for r in races:
+        # 地区是场地的纯函数：并集带回来的旧行也按场地重算，否则一份产物里
+        # 新算的行与旧行会各说各话（「英國新市場馬場 · 日本」就是这么来的）。
+        vc = C.venue_country_of(r.get("venue"))
+        if vc:
+            r["venue_country"] = vc
+        r["entries"] = [dict(e, hn=horse_label.get(e.get("horse_uid")) or "—",
+                             jn=person_label_of(e.get("jockey_uid")),
+                             tn=person_label_of(e.get("trainer_uid")))
+                        for e in r.get("entries") or []]
+
+    for h in horses:
+        es = sorted(h.get("entries") or [], key=lambda e: str(e.get("race_uid") or ""))
+        h["entries"] = [dict(e, a=arch.get(e.get("race_uid")),
+                             rn=race_label.get(e.get("race_uid")) or "—",
+                             ad=race_announce.get(e.get("race_uid")),
+                             au=(article_of or {}).get(e.get("race_uid")) or e.get("au"))
+                        for e in es]
+        # 首场字段 = entries[0]（按 race_uid 升序的第一条）。并集后 entries 变了，必须重取，
+        # 否则会出现「entries 里有这场，首场字段却指着旧的」。
+        first = h["entries"][0] if h["entries"] else {}
+        for k in ("age", "rating", "lb", "no", "draw", "gear",
+                  "jockey_uid", "trainer_uid", "race_uid"):
+            h[k] = first.get(k)
+
+    for p in persons:
+        hs = sorted({str(u) for u in (p.get("horses") or [])})
+        p["horses"] = hs
+        p["horse_names"] = [horse_label.get(u) or "—" for u in hs]
+    link_counterparts(persons)
+
+
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="S5 · 导出分片 + manifest + 搜索索引")
+    ap = argparse.ArgumentParser(description="S5 · 导出列表索引 + 一实体一文件 + manifest + 搜索索引")
     ap.add_argument("--quiet", action="store_true", help="只打印结果行")
     ap.add_argument("--char-shards", action="store_true",
                     help="额外生成按首字分片的 search/name-*.json（体积翻倍，默认关）")
     ap.add_argument("--allow-shrink", action="store_true",
-                    help="允许数据比上次 manifest 少 20%% 以上（去重/清洗时用）")
+                    help="允许**产物**比上次 manifest 少 20%% 以上（去重/清洗时用）")
+    ap.add_argument("--allow-regress", action="store_true",
+                    help="允许已发布覆盖倒退（主动删数据时用；默认拒绝）")
+    ap.add_argument("--no-carry", action="store_true",
+                    help="关闭并集补录：按当前 CSV 全量重写真源 data/，旧真源里多出来的实体会被删除。"
+                         "只在**有意删数据**时用（修好解析后重导、删掉一场错误的赛事、清理脏实体）；"
+                         "误用会让真源比 CSV 还旧，且下一轮正常导出也补不回来（旧真源已经没了）")
     a = ap.parse_args(argv)
     char_shards = a.char_shards
-    if not C.SQLITE.exists():
-        print(f"缺少 {C.SQLITE}（先跑 python pipeline/build_db.py）")
+
+    # 事实全部来自 CS(V) —— 一次装载，s5 不再碰 sqlite（见 facts.py 的说明）
+    F = FT.load()
+    if not F.races:
+        print("缺少 cache/races.csv（先跑 python pipeline/s3_parse.py）")
         return 1
 
-    conn = sqlite3.connect(C.SQLITE)
-    # 先查断崖，再动 public/data —— 下面的写入会删旧分片，闸必须在前面
-    db_counts = {t: q(conn, f"SELECT COUNT(*) AS c FROM {t}")[0]["c"]
-                 for t in ("race", "horse", "person")}
-    db_counts = {"races": db_counts["race"], "horses": db_counts["horse"],
-                 "persons": db_counts["person"]}
-    if not a.allow_shrink:
-        err = shrink_guard(C.PUBLIC_DATA, db_counts)
-        if err:
-            print(err)
-            return 1
-    names = build_names(conn)
+    # 先查覆盖闸，再动 data/。**断崖闸不在这里**：它判的是「真源 vs 已发布产物」，
+    # 属于 s6c 的活；这里挡的是「真源被一份更旧的 CSV 覆盖」。
+    cov_dates = F.announce_dates()
+    err = coverage_gate(cov_dates, a.allow_regress)
+    if err:
+        print(err)
+        return 1
+    names = F.names
 
-    # 血统：schema 里没有 pedigree 表，JBIS 结果留在 cache/jbis.csv（原件不入库）
-    jbis = {r["horse_uid"]: r for r in C.read_csv(C.JBIS_CSV)}
+    # 血统：JBIS 结果留在 cache/jbis.csv（原件不入库）
+    jbis = F.jbis
 
-    # 公告页 / 附件的存档地址：archive 表里有就用回放地址，没有就留空
-    archive = {r["target_url"]: r["snapshot_url"] for r in q(conn, "SELECT target_url, snapshot_url FROM archive")
-               if r["snapshot_url"]}
-    doc_meta = {m["race_uid"]: m for m in C.read_csv(C.DOCS / "manifest.csv")}
+    # 公告页 / 附件的存档地址：有回放地址就用，没有就留空
+    archive = F.archive
+    doc_meta = F.doc_meta
+
+    # 赛事公告的存档地址：entries[*].a 用。空串（没存档）一律写 null ——
+    # 空串会被前端当成「有地址」，与「没存档」分不开。
+    # 按**每场**的 article_url 算（同 §race.source，见下面 races 的注释）；老行没有
+    # article_url 时才退回公告级 manifest。
+    race_archive: dict[str, str | None] = {}
+    race_article: dict[str, str | None] = {}
+    for r in sorted(F.races, key=lambda x: x["race_uid"]):
+        url = r["article_url"] or (doc_meta.get(r["race_uid"]) or {}).get("article_url") or ""
+        race_archive[r["race_uid"]] = archive.get(url) or None
+        race_article[r["race_uid"]] = url or None
+
+    # ── 显示用冗余（entity/v4 rev 2）──────────────────────────────────
+    # 赛事页要显示每匹马的**马名**、骑师名、练马师名；马匹页要显示每场的赛事名与公告日。
+    # 这些值的权威副本仍在 horses / races / persons 三个列表里，详情只是各带一份显示用副本，
+    # 省掉「列表页为每个关联实体再发一次请求」（一场 18 匹就是 54 次额外请求）。
+    # 映射一律按 uid 升序构建、只读已装载的事实，不迭代无序 set：
+    # 同一份 CSV 连跑两次，这些字段的字节必须完全相同。
+    horse_label = {r["horse_uid"]: primary_name(names.get(("horse", r["horse_uid"])) or {})
+                   for r in F.horses}
+    person_label = {r["person_uid"]: primary_name(names.get(("person", r["person_uid"])) or {})
+                    for r in sorted(F.persons, key=lambda x: x["person_uid"])}
+    race_label = {r["race_uid"]: primary_name(names.get(("race", r["race_uid"])) or {})
+                  for r in sorted(F.races, key=lambda x: x["race_uid"])}
+    race_announce = {r["race_uid"]: r["announce_date"] for r in F.races}
+
+    def person_label_of(uid: str | None) -> str | None:
+        """骑师/练马师的显示名：无 uid 或该 uid 不在 person 里 → null（不是空串）。
+
+        person_label 里查得到就照主名规则给（该人物没有任何名栏时是 `—`），
+        查不到则是「引用了一个不存在的人」，这种多半是归一改 uid 时漏改，写 null 让页面显示「—」。
+        """
+        return person_label.get(uid) if uid else None
 
     entries_by_race: dict[str, list[dict]] = defaultdict(list)
     entries_by_horse: dict[str, list[dict]] = defaultdict(list)
-    for e in q(conn, "SELECT * FROM entry ORDER BY race_uid, saddle_no"):
+    for e in F.entries:
+        # 键名与键序都照旧（产物的字节取决于键序，别顺手重排）
         row = {
-            "no": e["saddle_no"], "draw": e["draw"], "gear": e["gear"],
+            "no": e["no"], "draw": e["draw"], "gear": e["gear"],
             "horse_uid": e["horse_uid"], "jockey_uid": e["jockey_uid"], "trainer_uid": e["trainer_uid"],
-            "lb": e["weight_lb"], "claim": e["claim_lb"],
-            "rating": e["intl_rating"], "sex": e["sex"], "age": e["age"],
+            "lb": e["lb"], "claim": e["claim"],
+            "rating": e["rating"], "sex": e["sex"], "age": e["age"],
             "race_uid": e["race_uid"],
         }
         entries_by_race[e["race_uid"]].append(row)
         entries_by_horse[e["horse_uid"]].append(row)
 
     races = []
-    for r in q(conn, "SELECT * FROM race ORDER BY race_date DESC, race_uid"):
+    for r in F.races:
         meta = doc_meta.get(r["race_uid"], {})
+        # 出处顺序：先认这一场自己落的 article_url（越洋「賽馬日」一篇公告拆出好几场，
+        # 只有正赛的 uid 等于公告 uid，按 uid 去查 manifest 会让其余场次全空 —— 2026-12 实测
+        # 2590/2813 场没有出处），再退回公告级 meta（老行没有 article_url 时的兜底）。
+        art_url = r["article_url"] or meta.get("article_url", "") or ""
+        att_url = r["attach_url"] or meta.get("attach_url", "") or ""
         src = {
-            "article": {"url": meta.get("article_url", ""),
-                        "archive_url": archive.get(meta.get("article_url", ""), "")},
-            "attachment": {"url": meta.get("attach_url", ""),
-                           "archive_url": archive.get(meta.get("attach_url", ""), "")},
+            "article": {"url": art_url, "archive_url": archive.get(art_url, "")},
+            "attachment": {"url": att_url, "archive_url": archive.get(att_url, "")},
         }
         races.append({
             "uid": r["race_uid"],
@@ -188,34 +627,29 @@ def main(argv: list[str] | None = None) -> int:
             "announce_date": r["announce_date"],
             "race_date": r["race_date"], "race_time": r["race_time"], "session": r["session"],
             "grade": r["grade"], "grade_cn": r["grade_cn"],
-            "venue": r["venue"], "venue_country": r["venue_country"], "course": r["course"],
+            "venue": r["venue"],
+            # 地区按**本场场地**重算，不沿用 CSV 里的值：那列旧行是「公告地区桶」回填的，
+            # 越洋公告一场公告好几个国家，会把「英國新市場馬場」标成日本（2026-12 修）。
+            # 场地认不出时才退回 CSV 值（那本来就是地区桶回填的结果）。
+            "venue_country": C.venue_country_of(r["venue"]) or r["venue_country"],
+            "course": r["course"],
             "distance": r["distance"], "surface": r["surface"],
-            "entries": entries_by_race.get(r["race_uid"], []),
+            # entries 末尾追加三个显示用名：hn 马名 / jn 骑师名 / tn 练马师名。
+            # 逐条复制一份再补键，不从共享的 entry 行里就地改 —— 同一行对象马匹页也在用，
+            # 就地改会让马匹详情的 entries 多出这三个不该有的键。
+            "entries": [dict(e, hn=horse_label.get(e["horse_uid"]) or "—",
+                             jn=person_label_of(e["jockey_uid"]),
+                             tn=person_label_of(e["trainer_uid"]))
+                        for e in entries_by_race.get(r["race_uid"], [])],
             "source": src,
         })
 
     horses = []
-    # 血统：pedigree_node 一行一格 → 每匹一棵 {父:[[..]]×5, 母:[[..]]×5}
-    ped_nodes: dict[str, dict[str, dict[int, dict[int, dict]]]] = defaultdict(
-        lambda: {"父": defaultdict(dict), "母": defaultdict(dict)}
-    )
-    for r in q(conn, "SELECT horse_uid, side, depth, idx, name, sex, birth_year, color, jbis_id "
-                     "FROM pedigree_node ORDER BY horse_uid, side, depth, idx"):
-        node = {"n": r["name"]}
-        if r["sex"]:
-            node["s"] = r["sex"]
-        if r["birth_year"]:
-            node["y"] = r["birth_year"]
-        # 深代（4-5 代）只留名字与生年：62 格全塞毛色/ID 会让分片从 22 MB 涨到 30 MB 以上
-        if r["depth"] <= 3:
-            if r["color"]:
-                node["c"] = r["color"]
-            if r["jbis_id"]:
-                node["id"] = r["jbis_id"]
-        ped_nodes[r["horse_uid"]][r["side"]][r["depth"]][r["idx"]] = node
-    ped_meta = {r["horse_uid"]: r for r in q(conn, "SELECT * FROM pedigree_meta")}
+    # 血统：pedigree.csv 一行一格 → 每匹一棵 {父:[[..]]×5, 母:[[..]]×5}
+    ped_nodes = F.ped_nodes
+    ped_meta = F.ped_meta
 
-    def pedigree_of(h: sqlite3.Row) -> dict | None:
+    def pedigree_of(h: dict) -> dict | None:
         uid = h["horse_uid"]
         jb = jbis.get(uid) or {}
         meta = ped_meta.get(uid)
@@ -253,10 +687,17 @@ def main(argv: list[str] | None = None) -> int:
             "fetched_at": (jb.get("fetched_at") or "")[:10],
         }
 
-    for h in q(conn, "SELECT * FROM horse ORDER BY horse_uid"):
+    for h in F.horses:
         uid = h["horse_uid"]
-        es = sorted(entries_by_horse.get(uid, []), key=lambda e: e["race_uid"])
-        first = es[0] if es else {}
+        raw_es = sorted(entries_by_horse.get(uid, []), key=lambda e: e["race_uid"])
+        first = raw_es[0] if raw_es else {}
+        # entries[*].a = 该场公告的存档地址（无则 null）；rev 2 再追加 rn = 该场赛事显示名、
+        # ad = 该场公告日（YYYY-MM-DD）。其余键名/顺序不变，新键只往末尾加。
+        es = [dict(e, a=race_archive.get(e["race_uid"]),
+                   rn=race_label.get(e["race_uid"]) or "—",
+                   ad=race_announce.get(e["race_uid"]),
+                   au=race_article.get(e["race_uid"]))
+              for e in raw_es]
         ped = pedigree_of(h)
         horses.append({
             "uid": uid,
@@ -275,76 +716,72 @@ def main(argv: list[str] | None = None) -> int:
             "entries": es,
         })
 
-    horses_by_person: dict[str, set[str]] = defaultdict(set)
-    for e in q(conn, "SELECT jockey_uid, trainer_uid, horse_uid FROM entry"):
-        if e["jockey_uid"]:
-            horses_by_person[e["jockey_uid"]].add(e["horse_uid"])
-        if e["trainer_uid"]:
-            horses_by_person[e["trainer_uid"]].add(e["horse_uid"])
+    horses_by_person = F.horses_by_person()
     persons = []
-    for p in q(conn, "SELECT * FROM person ORDER BY role, person_uid"):
+    for p in F.persons:
+        linked = sorted(horses_by_person.get(p["person_uid"], ()))
         persons.append({
             "uid": p["person_uid"], "role": p["role"], "role_cn": ROLE_CN.get(p["role"], p["role"]),
             "nationality": p["country_code"] or "", "nationality_cn": COUNTRY_CN.get(p["country_code"], "—"),
             "names": names[("person", p["person_uid"])],
-            "horses": sorted(horses_by_person.get(p["person_uid"], ())),
+            "horses": linked,
             # 同名跨角色：一个人可能既是骑手又是练马师（Donnacha O'Brien）。
             # 按 P0 的口径不并成一条（role 是 person 的主键维度），但两页要互链。
             "counterpart": [],
+            # rev 2：与 horses 等长、同序的马名副本（查不到写「—」）。人物页直接渲染，
+            # 不必为每匹关联马再各发一次请求。顺序就是 horses 的顺序，页面按下标对。
+            "horse_names": [horse_label.get(u) or "—" for u in linked],
         })
 
-    # 港译 → 角色 → uid：用来给跨角色的同名人物互相指路
-    hk_role: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
-    for p in persons:
-        hk = p["names"].get("hk")
-        if not hk:
-            continue
-        try:
-            k = C.norm_key(C.simplified(hk))
-        except Exception:
-            k = C.norm_key(hk)
-        hk_role[k][p["role"]].append(p["uid"])
-    for p in persons:
-        hk = p["names"].get("hk")
-        if not hk:
-            continue
-        try:
-            k = C.norm_key(C.simplified(hk))
-        except Exception:
-            k = C.norm_key(hk)
-        other = "trainer" if p["role"] == "jockey" else "jockey"
-        p["counterpart"] = sorted(u for u in hk_role[k].get(other, []) if u != p["uid"])
-    conn.close()
+    # 港译 → 角色 → uid 的互链在并集之后还要重算一次，所以这边只调公共函数（本次结果先跑一遍，
+    # --no-carry 时它就是最终结果）。
+    link_counterparts(persons)
 
-    # ── 落盘 ────────────────────────────────────────────────────────────
-    out = C.PUBLIC_DATA
-    # 落盘前会把整个目录删掉重建（清陈旧文件最简单可靠），所以先记一份「内容指纹 → updated」。
-    # 用途：内容没变的文件沿用旧的 updated，否则 _meta.updated 天天变，git 里就是
-    # 「全站 61 个文件全部重写」——每天几十 MB 噪声，跟数据有没有变无关。
+    # ── 并集：与上一版**真源**取并集（只增不删）────────────────────────────
+    # 读的是 data/ 自己（不是 public/data）：真源是累积的，产物只是它的一次拆分。
+    prev_ents: dict[str, dict[str, dict]] = {k: {} for k, _ in KINDS}
+    carry = {"horses": 0, "races": 0, "persons": 0}
+    if not a.no_carry:
+        drop = merged_uids()
+        prev_ents = {k: {str(e["uid"]): e for e in ST.iter_all(k)} for k, _ in KINDS}
+        # 归一没生效的信号：被并掉的 uid 还在本次 CSV 里。这不是并集的锅（旧写法根本没进旧真源），
+        # 但必须说出来——它会让同一个人分裂成两条，各自分掉一半名单。
+        still = sorted({it["uid"] for it in horses + races + persons} & drop)
+        if still:
+            print(f"  · 警告：{len(still)} 个已归一的 uid 仍出现在本次结果内："
+                  f"{', '.join(still[:5])}{' 等' if len(still) > 5 else ''}"
+                  f"（entity-merges.json 的 merge 已确认，但 s3b_identity.py 没把它清掉；"
+                  f"重跑 s3b_identity.py 可消除）")
+        horses, carry["horses"] = merge_horses(horses, prev_ents["horses"])
+        races, carry["races"] = merge_races(races, prev_ents["races"])
+        persons, carry["persons"] = merge_persons(persons, prev_ents["persons"])
+        refresh_derived(races, horses, persons, race_archive, race_article)
+
+    # ── 落盘（真源）──────────────────────────────────────────────────────
+    # 只有 manifest 与 search/all.json 带时间戳，其余文件的字节只取决于数据本身：
+    # 「这份内容和上次一样吗」只需读这两个文件的旧值，不必把两万多个实体重读一遍。
     prev: dict[str, tuple[str, str]] = {}
     prev_gen = ""
-    if out.exists():
-        for f in out.rglob("*.json"):
-            try:
-                doc = json.loads(f.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError):
-                continue
-            if not isinstance(doc, dict):
-                continue
-            rel = str(f.relative_to(out)).replace("\\", "/")
-            if rel == "manifest.json":          # 没有 _meta，时间戳在顶层
-                prev_gen = str(doc.get("generated_at") or "")
-                body = {k: v for k, v in doc.items() if k not in ("generated_at", "updated")}
-                prev[rel] = (_digest(body), str(doc.get("updated") or ""))
-                continue
+    for rel in ("manifest.json", "search/all.json"):
+        f = ST.DATA / rel
+        if not f.exists():
+            continue
+        try:
+            doc = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if not isinstance(doc, dict):
+            continue
+        if rel == "manifest.json":          # 没有 _meta，时间戳在顶层
+            prev_gen = str(doc.get("generated_at") or "")
+            body = {k: v for k, v in doc.items() if k not in ("generated_at", "updated")}
+            prev[rel] = (_digest(body), str(doc.get("updated") or ""))
+        else:
             meta = doc.get("_meta")
             if not isinstance(meta, dict):
                 continue
             body = {k: v for k, v in doc.items() if k != "_meta"}
             prev[rel] = (_digest(body), meta.get("updated") or "")
-    if out.exists():
-        shutil.rmtree(out)
-    out.mkdir(parents=True)
     updated = C.today()
 
     def stamp(rel: str, body: dict) -> str:
@@ -352,35 +789,116 @@ def main(argv: list[str] | None = None) -> int:
         old = prev.get(rel)
         return old[1] if old and old[0] == _digest(body) else updated
 
-    def write_shards(kind: str, items: list[dict]) -> int:
-        d = out / kind
-        d.mkdir(parents=True, exist_ok=True)
-        n = max(1, (len(items) + SHARD_SIZE - 1) // SHARD_SIZE)
-        # 按 uid 的稳定哈希分配，而不是按位置切片。位置切片下插入一条实体，它后面的
-        # 每个分片都要整体挪一格（实测 +40 匹马/+8 场 → 58 个分片全重写、单次提交
-        # 127 万行）。毛病不在「写了多少」，而在「内容没变的文件也变了」。
-        # 用 crc32 而不是内置 hash()：后者按进程加盐，同一天跑两次结果都不同。
-        buckets: list[list[dict]] = [[] for _ in range(n)]
-        for it in items:
-            buckets[zlib.crc32(str(it["uid"]).encode("utf-8")) % n].append(it)
-        for i, chunk in enumerate(buckets):
-            name = f"shard-{i:03d}.json"
-            C.write_json(d / name, {
-                "_meta": {"schema": SCHEMA, "updated": stamp(f"{kind}/{name}", {"items": chunk}),
-                          "count": len(chunk), "kind": kind},
-                "items": chunk,
-            }, indent=0)
-        # 片数变少时把旧的多余分片删掉，否则前端 glob 会把同一实体读两遍
-        for stale in d.glob("shard-*.json"):
-            if int(re.sub(r"\D", "", stale.stem) or 0) >= n:
-                stale.unlink()
-        return n
+    def write_json(rel: str, doc) -> None:
+        """派生视图（search / edit / recent）原样写进 data/，字节与旧 C.write_json(indent=0) 相同，
+        这样 s6c 复制到 public/data 时不产生任何差异。"""
+        ST.write_blob(rel, json.dumps(doc, ensure_ascii=False, indent=0).encode("utf-8"))
 
-    shards = {
-        "horses": write_shards("horses", horses),
-        "races": write_shards("races", races),
-        "persons": write_shards("persons", persons),
-    }
+    # 实体：分桶 JSONL（一桶一行一实体、按 uid 升序；只有内容变了的桶会被重写）
+    for kind, items in (("horses", horses), ("races", races), ("persons", persons)):
+        r = ST.write_kind(kind, items)
+        print(f"  {kind:8s} {r['count']:>6,} 个实体 → 重写 {r['written']} / 未变 {r['skipped']}"
+              f" / 删空桶 {r['removed']}")
+
+    # ── 索引 ────────────────────────────────────────────────────────────
+    # 马匹：一桶一文件，桶按 p 升序、桶内按 uid 升序。
+    # 「按桶名升序拼接所有桶」必须等于全量 uid 升序，这是前端跨桶翻页唯一的保证（check_data C）。
+    HCOLS = ["uid", "name", "orig", "en", "hk", "sc", "region", "sex", "birth_year", "runs", "curation"]
+    horse_rows = [[
+        h["uid"], primary_name(h["names"]), h["names"]["original"],
+        h["names"]["en"], h["names"]["hk"], h["names"]["sc"],
+        h["country"], h["sex_cn"], h["birth_year"], len(h["entries"]), h["curation"],
+    ] for h in horses]
+    # 真源里的索引是**一行一行**的（data/index/horses.jsonl），行序 = 全量 uid 升序；
+    # 「按桶名升序拼接 == 全量 uid 升序」由 check_data 断言，s6c 拆桶时按 uid 再切一次。
+    horse_rows.sort(key=lambda r: str(r[0]))
+    ST.write_index_rows("horses", horse_rows)
+
+    # 赛事 / 人物：单文件。顺序与旧导出一致（赛事 race_date 倒序 + uid；人物 role + uid）。
+    RCOLS = ["uid", "name", "orig", "date", "venue", "grade", "region", "runners"]
+    race_rows = [[r["uid"], primary_name(r["names"]), r["names"]["original"], r["race_date"],
+                  r["venue"], r["grade"], r["venue_country"], len(r["entries"])] for r in races]
+    ST.write_index_rows("races", race_rows)
+    # 首页「最近 20 场」：与 races 索引同结构、同前 20 行，不另算一遍顺序
+    write_json("index/recent.json", {"_meta": {"schema": INDEX_SCHEMA, "kind": "race",
+                                               "count": len(race_rows[:RECENT_N]), "cols": RCOLS},
+                                     "rows": race_rows[:RECENT_N]})
+
+    # 其他写法：人物列表要按行看（「A P O'Brien」是「Aidan O'Brien」的另一写法），
+    # 带一份纯字符串列比逐条去详情页取省 200 次请求。只带 en / hk 两栏——
+    # original 与 en 在人物上恒同值，重复展示等于同一句话说两遍。
+    PCOLS = ["uid", "name", "orig", "role", "nationality", "horses", "variants"]
+    person_rows = [[p["uid"], primary_name(p["names"]), p["names"]["original"], p["role"],
+                    p["nationality_cn"], p["horses"],
+                    [v["value"] for v in (p["names"].get("variants") or [])
+                     if v["field"] in ("en", "hk")]] for p in persons]
+    ST.write_index_rows("persons", person_rows)
+
+    # ── 编辑台扁平行（edit/names.json）───────────────────────────────────
+    # 为什么单独一份产物：/edit/ 要在一张表里同时列马匹/赛事/骑手/练马师，一行同时带
+    # 四栏名称 + 简称 + 状态 + 国籍。index/ 是列式的、还按类分文件，拼不出这种混排视图；
+    # search/all.json 是「键 → 命中实体」，更不是行。旧版这些行跟着 search/rows.json 一起导出，
+    # v4 停写那份之后编辑页 fetch 到 404 —— 于是把同一份扁平行改写到 edit/，只给编辑页读。
+    # 行对象形状、字段顺序、行的顺序全部与旧 rows.json 一致（页面 Row 类型与分页口径照旧），
+    # 唯一的变化是路径与 _meta.schema。
+    queues: list[list[dict]] = [
+        [{
+            "k": "horse", "uid": h["uid"], "cn": "马匹", "f": "horse",
+            "o": h["names"]["original"], "e": h["names"]["en"], "h": h["names"]["hk"],
+            "s": h["names"]["sc"], "w": h["names"]["own"],
+            "a": [x["text"] for x in h["names"]["alias"]],
+            "c": h["country"], "cc": h["origin"] or "",
+            "st": "已确定", "cls": "lv-l1",
+        } for h in horses if h["curation"] == "curated"],
+        [{
+            "k": "horse", "uid": h["uid"], "cn": "马匹", "f": "horse",
+            "o": h["names"]["original"], "e": h["names"]["en"], "h": h["names"]["hk"],
+            "s": h["names"]["sc"], "w": h["names"]["own"],
+            "a": [x["text"] for x in h["names"]["alias"]],
+            "c": h["country"], "cc": h["origin"] or "",
+            "st": "待确认", "cls": "lv-l3",
+        } for h in horses if h["curation"] != "curated"],
+        [{
+            "k": "race", "uid": r["uid"], "cn": "赛事", "f": "race",
+            "o": r["names"]["original"], "e": r["names"]["en"], "h": r["names"]["hk"],
+            "s": r["names"]["sc"], "w": r["names"]["own"],
+            "a": [x["text"] for x in r["names"]["alias"]],
+            "c": r["venue_country"] or "—", "cc": "", "st": "公告直取", "cls": "lv-src",
+        } for r in races],
+        [{
+            "k": "person", "uid": p["uid"], "cn": p["role_cn"], "f": p["role"],
+            "o": p["names"]["original"], "e": p["names"]["en"], "h": p["names"]["hk"],
+            "s": p["names"]["sc"], "w": p["names"]["own"],
+            "a": [x["text"] for x in p["names"]["alias"]],
+            "c": p["nationality_cn"] or "—", "cc": p["nationality"] or "",
+            "st": "公告直取", "cls": "lv-src",
+        } for p in persons if p["role"] == "jockey"],
+        [{
+            "k": "person", "uid": p["uid"], "cn": p["role_cn"], "f": p["role"],
+            "o": p["names"]["original"], "e": p["names"]["en"], "h": p["names"]["hk"],
+            "s": p["names"]["sc"], "w": p["names"]["own"],
+            "a": [x["text"] for x in p["names"]["alias"]],
+            "c": p["nationality_cn"] or "—", "cc": p["nationality"] or "",
+            "st": "公告直取", "cls": "lv-src",
+        } for p in persons if p["role"] != "jockey"],
+    ]
+    rows: list[dict] = []
+    cursor = [0] * len(queues)
+    while any(cursor[i] < len(queues[i]) for i in range(len(queues))):
+        for i, w in enumerate(WEIGHTS):
+            take = queues[i][cursor[i]: cursor[i] + w]
+            cursor[i] += len(take)
+            rows.extend(take)
+    # 三条队列拼装不许丢行：漏一类就是「翻到底也找不到骑手」，重一类就是重复的 uid
+    assert len(rows) == len(horses) + len(races) + len(persons), "编辑行数与实体数不一致"
+    write_json("edit/names.json", {
+        "_meta": {"schema": EDIT_SCHEMA, "count": len(rows), "cols": EDIT_COLS},
+        "items": rows,
+    })
+
+    def bucket_stats(items: list[dict]) -> list[dict]:
+        c = Counter(bucket_of(it["uid"]) for it in items)
+        return [{"p": p, "n": c[p]} for p in sorted(c)]
 
     # 检索索引：键 = 归一化名称（小写去空白 + 繁简双向展开），值 = **列表** [{kind, uid, m}]
     # m 是「这个键命中哪些名栏」的位掩码：o 原文 1 / e 英文 2 / h 港译 4 / s 简体 8 /
@@ -409,59 +927,9 @@ def main(argv: list[str] | None = None) -> int:
                     else:
                         bucket.append({"kind": kind, "uid": it["uid"], "m": MASK[field]})
 
-    # 索引页 / 改名页的分页行。顺序就是翻页顺序：SSR 首屏是它前 200 条，
-    # 客户端第 N 页也按这个数组切片——两边必须同一份顺序，否则翻页会跳行或重复。
-    #
-    # 排序规则：五条队列加权轮转（curated 马 3、其他马 2、赛事 1、骑手 1、练马师 1）。
-    # 等价实现写在 src/lib/data.ts 的 WEIGHTS，改这里要同步那边；check_data 会比对两边首屏。
-    queues: list[list[dict]] = [
-        [{
-            "k": "horse", "uid": h["uid"], "cn": "马匹", "f": "horse",
-            "o": h["names"]["original"], "e": h["names"]["en"], "h": h["names"]["hk"],
-            "s": h["names"]["sc"], "w": h["names"]["own"],
-            "a": [x["text"] for x in h["names"]["alias"]],
-            "c": h["country"], "cc": h["origin"] or "",
-            "st": "已校订", "cls": "lv-l1",
-        } for h in horses if h["curation"] == "curated"],
-        [{
-            "k": "horse", "uid": h["uid"], "cn": "马匹", "f": "horse",
-            "o": h["names"]["original"], "e": h["names"]["en"], "h": h["names"]["hk"],
-            "s": h["names"]["sc"], "w": h["names"]["own"],
-            "a": [x["text"] for x in h["names"]["alias"]],
-            "c": h["country"], "cc": h["origin"] or "",
-            "st": "待维护", "cls": "lv-l3",
-        } for h in horses if h["curation"] != "curated"],
-        [{
-            "k": "race", "uid": r["uid"], "cn": "赛事", "f": "race",
-            "o": r["names"]["original"], "e": r["names"]["en"], "h": r["names"]["hk"],
-            "s": r["names"]["sc"], "w": r["names"]["own"],
-            "a": [x["text"] for x in r["names"]["alias"]],
-            "c": r["venue_country"] or "—", "cc": "", "st": "公告直取", "cls": "lv-src",
-        } for r in races],
-        [{
-            "k": "person", "uid": p["uid"], "cn": p["role_cn"], "f": p["role"],
-            "o": p["names"]["original"], "e": p["names"]["en"], "h": p["names"]["hk"],
-            "s": p["names"]["sc"], "w": p["names"]["own"],
-            "a": [x["text"] for x in p["names"]["alias"]],
-            "c": p["nationality_cn"] or "—", "cc": p["nationality"] or "",
-            "st": "公告直取", "cls": "lv-src",
-        } for p in persons if p["role"] == "jockey"],
-        [{
-            "k": "person", "uid": p["uid"], "cn": p["role_cn"], "f": p["role"],
-            "o": p["names"]["original"], "e": p["names"]["en"], "h": p["names"]["hk"],
-            "s": p["names"]["sc"], "w": p["names"]["own"],
-            "a": [x["text"] for x in p["names"]["alias"]],
-            "c": p["nationality_cn"] or "—", "cc": p["nationality"] or "",
-            "st": "公告直取", "cls": "lv-src",
-        } for p in persons if p["role"] != "jockey"],
-    ]
-    rows = []
-    cursor = [0] * len(queues)
-    while any(cursor[i] < len(queues[i]) for i in range(len(queues))):
-        for i, w in enumerate(WEIGHTS):
-            take = queues[i][cursor[i]: cursor[i] + w]
-            cursor[i] += len(take)
-            rows.extend(take)
+    # v4 起**列表页**不再读扁平行（那份「加权轮转的行」既大又与索引重复）：
+    # 列表页读 index/（列式），详情读单实体文件。那份行的唯一用途只剩编辑台，
+    # 所以它现在写在 edit/names.json（见上），列表页与它无关。
 
     # 血统检索：父 / 母 / 母父 / 父父 各自一张「名字 → 马 uid 列表」。
     # 名称索引是「键 → 单个实体」，一个种马名会挂几百匹产驹，塞不进 items，所以单开一节。
@@ -477,22 +945,17 @@ def main(argv: list[str] | None = None) -> int:
     ped_json = {role: {k: sorted(set(v)) for k, v in names_map.items() if k}
                 for role, names_map in ped_index.items()}
 
-    sdir = out / "search"
-    sdir.mkdir(parents=True, exist_ok=True)
-    C.write_json(sdir / "all.json", {"_meta": {"schema": "search/v3",
-                                               "updated": stamp("search/all.json",
-                                                                {"items": search, "ped": ped_json}),
-                                               "count": len(search),
-                                               "fields": ["o", "e", "h", "s", "w", "a"],
-                                               "ped": {k: len(v) for k, v in ped_json.items()}},
-                                     "items": search, "ped": ped_json}, indent=0)
-    C.write_json(sdir / "rows.json", {"_meta": {"schema": "rows/v2",
-                                                "updated": stamp("search/rows.json", {"items": rows}),
-                                                "count": len(rows), "page": 200,
-                                                "weights": list(WEIGHTS)}, "items": rows}, indent=0)
-
-    # 首字分片默认不生成：它是 all.json 的第三份副本（2 万匹马就多出 3000 个文件、
-    # 11 MB），而索引页客户端只取 all.json + rows.json。要按首字懒加载时再开 --char-shards。
+    write_json("search/all.json", {"_meta": {"schema": "search/v3",
+                                             "updated": stamp("search/all.json",
+                                                              {"items": search, "ped": ped_json}),
+                                             "count": len(search),
+                                             "fields": ["o", "e", "h", "s", "w", "a"],
+                                             "ped": {k: len(v) for k, v in ped_json.items()}},
+                                   "items": search, "ped": ped_json})
+    # v4 不再生成 search/rows.json：那份「加权轮转的扁平行」是 7 MB 的第三份副本，
+    # 与 index/ 重复且顺序口径要两边同步。列表页改为直接读 index/。
+    # 首字分片默认也不生成：它是 all.json 的第二份副本（2 万匹马就多出 3000 个文件、
+    # 11 MB）。要按首字懒加载时再开 --char-shards。
     if char_shards:
         by_char: dict[str, dict] = defaultdict(dict)
         for key, v in search.items():
@@ -500,31 +963,36 @@ def main(argv: list[str] | None = None) -> int:
         index: dict[str, dict] = {}
         for ch, items in by_char.items():
             fname = f"name-{ord(ch):04x}.json"
-            C.write_json(sdir / fname, {"_meta": {"schema": "search/v1", "updated": updated,
-                                                 "char": ch, "count": len(items)}, "items": items}, indent=0)
+            write_json(f"search/{fname}", {"_meta": {"schema": "search/v1", "updated": updated,
+                                                     "char": ch, "count": len(items)}, "items": items})
             index[ch] = {"file": fname, "count": len(items)}
-        C.write_json(sdir / "index.json", {"_meta": {"schema": "search/v1", "updated": updated,
-                                                    "count": len(index)}, "chars": index}, indent=0)
+        write_json("search/index.json", {"_meta": {"schema": "search/v1", "updated": updated,
+                                                   "count": len(index)}, "chars": index})
     else:
-        for stale in sdir.glob("name-*.json"):
+        for stale in (ST.DATA / "search").glob("name-*.json"):
             stale.unlink()
-        (sdir / "index.json").unlink(missing_ok=True)
+        (ST.DATA / "search" / "index.json").unlink(missing_ok=True)
 
     # curation 覆盖范围：哪些地区已校订、哪些只抓不维（公开可查）
     regions: dict[str, int] = defaultdict(int)
     for r in C.read_csv(C.INDEX_CSV):
         regions[r["region"]] += 1
     curated_n = sum(1 for h in horses if h["curation"] == "curated")
+    ent_counts = {"horses": len(horses), "races": len(races), "persons": len(persons)}
     manifest = {
-        "v": SCHEMA,
+        "v": ST.SCHEMA,
+        "_meta": {"schema": "store-manifest/v1",
+                  "note": "分桶 JSONL 真源：桶内一行一实体、按 uid 升序；站点产物由 s6c_split_public 拆出来",
+                  "source": "cache/*.csv（S3 / S4）经 pipeline/facts.py 组装"},
         "generated_at": C.now_iso(),
-        "updated": updated,
+        # 计数保留全部维度：names / aliases / pedigree 是 check_data 与页面都要读的口径
         "counts": {
-            "horses": len(horses), "races": len(races), "persons": len(persons),
+            **ent_counts,
             "names": sum(1 for h in horses + races + persons if h["names"].get("hk")),
             "aliases": sum(len(h["names"].get("alias") or []) for h in horses + races + persons),
             "pedigree": sum(1 for h in horses if h["pedigree"]),
         },
+        "entities": ent_counts,
         "curation": {
             "curated": curated_n,
             "pending": len(horses) - curated_n,
@@ -534,31 +1002,54 @@ def main(argv: list[str] | None = None) -> int:
                 for k, v in sorted(regions.items(), key=lambda kv: -kv[1])
             ],
         },
-        "shards": shards,
-        "shard_size": SHARD_SIZE,
-        "search": ({"all": "search/all.json", "rows": "search/rows.json", "index": "search/index.json"}
-                   if char_shards else {"all": "search/all.json", "rows": "search/rows.json"}),
+        # 桶清单：s6c 据此把真源拆成 `index/horses/{p}.json` 与 `{kind}/{p}/{uid}.json`，
+        # 前端则据此知道要取哪几个桶，不必猜或列目录（静态站点列不了目录）。
+        "buckets": {
+            "horses": bucket_stats(horses),
+            "races": bucket_stats(races),
+            "persons": bucket_stats(persons),
+        },
+        # 索引表头与行数：行在 data/index/{kind}.jsonl，表头在这里（改表头 = 一次明确的变更）
+        "index": {
+            "horses": {"file": "index/horses.jsonl", "cols": HCOLS,
+                       "count": len(horse_rows), "buckets": sorted({bucket_of(h["uid"]) for h in horses})},
+            "races": {"file": "index/races.jsonl", "cols": RCOLS, "count": len(race_rows)},
+            "persons": {"file": "index/persons.jsonl", "cols": PCOLS, "count": len(person_rows)},
+        },
+        # 格式版本：store（真源）/ index / entity 各自独立演进，页面按后两个判断该怎么读
+        "formats": {"store": ST.SCHEMA, "index": INDEX_SCHEMA, "entity": ENTITY_SCHEMA},
+        # 并集补录量：**只存在于旧真源、本次被带过来**的实体数（不是「两边都有」的数量）。
+        # 全 0 = 本次是纯增量、没补录。
+        "carry": carry,
         "index_total": sum(regions.values()),
     }
     # 内容一字未变就不该留下一次提交：manifest 带着 generated_at，每次跑都不同。
-    # 用「除时间戳外的全部字段」做指纹，没变就沿用旧的 generated_at / updated。
+    # 用「除时间戳外的全部字段」做指纹，没变就沿用旧的 generated_at。
     body = {k: v for k, v in manifest.items() if k not in ("generated_at", "updated")}
     old = prev.get("manifest.json")
-    if old and old[0] == _digest(body):
-        manifest["updated"] = old[1]
-        if prev_gen:
-            manifest["generated_at"] = prev_gen
-    C.write_json(out / "manifest.json", manifest)
+    if old and old[0] == _digest(body) and prev_gen:
+        manifest["generated_at"] = prev_gen
+    ST.write_manifest(manifest)
 
-    total = sum(f.stat().st_size for f in out.rglob("*.json"))
+    # 覆盖声明放在最后写：只有整份真源真的落盘了，才有资格说「已发布到哪天」。
+    write_published(cov_dates)
+
+    files = list(ST.DATA.rglob("*.json")) + list(ST.DATA.rglob("*.jsonl"))
+    total = sum(f.stat().st_size for f in files)
     print(f"赛事 {len(races)} · 马匹 {len(horses)} · 人物 {len(persons)}"
-          f"（已校订 {curated_n}）")
+          f"（已确定 {curated_n}）")
+    if a.no_carry:
+        print("并集：关（--no-carry）——按当前 CSV 全量重写真源，旧真源里多出来的实体已删除")
+    else:
+        print(f"并集补录：马 {carry['horses']} · 赛 {carry['races']} · 人 {carry['persons']}")
+    bh, br, bp = bucket_stats(horses), bucket_stats(races), bucket_stats(persons)
+    print(f"索引：马 {len(bh)} 桶 / 赛 {len(br)} 桶 / 人 {len(bp)} 桶"
+          f"（实体 {sum(ent_counts.values())} 个 / 桶文件 {len(bh) + len(br) + len(bp)} 个）")
     print(f"名称检索键 {len(search)} 个"
-          + (f"，首字分片 {len(list((out / 'search').glob('name-*.json')))} 片" if char_shards else ""))
-    # 体积只报数、不设阈值：裸字节不是用户成本（GitHub Pages 按 gzip 传，
-    # 65.6 MB → 8.63 MB / 7.6x），而 100 MB 处 return 1 会让增量管线无谓变红。
-    # 真到仓库撑不住那天，再单独立规矩。分析见 pipeline/_explore/size_attribution.py。
-    print(f"产物 {total / 1e6:.2f} MB → {out}")
+          + (f"，首字分片 {len(list((ST.DATA / 'search').glob('name-*.json')))} 片" if char_shards else ""))
+    # 体积只报数、不设阈值：裸字节不是用户成本（按 gzip 传），而 100 MB 处 return 1
+    # 会让增量管线无谓变红。真到仓库撑不住那天，再单独立规矩。
+    print(f"真源 {total / 1e6:.2f} MB / {len(files)} 个文件 → {ST.DATA}")
     return 0
 
 

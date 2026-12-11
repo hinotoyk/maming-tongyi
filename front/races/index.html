@@ -1,0 +1,18 @@
+<!--mmt {"title":"赛事","nav":"races","cap":"races"}-->
+  <div class="sec">
+    赛事 · <span class="en">RACES</span>
+    <span class="sec-right">每页 200 条 · 按日期倒序</span>
+  </div>
+
+  <p class="lead">
+    一行一场公告赛：日期、赛事名、场地、级别、出赛数与地区。级别只抄公告原文（G1 / G2 / G3 / Listed / Handicap），
+    公告没标就空着，不倒推。点任意一行看该场的出赛名单。
+  </p>
+
+  <div id="races-list"></div>
+
+  <div class="srcnote">
+    数据源：HKJC 赛事公告。索引为单文件 <code>data/index/races.json</code>（约 400 KB，一次加载后本地筛选 / 分页）。
+  </div>
+
+  <script type="module" src="/pages/races.ts"></script>

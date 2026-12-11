@@ -16,8 +16,9 @@ python pipeline/check_data.py --partial       # 当前数据健康度（分批�
 ```
 
 跑完看一眼 `http://localhost:4400/maming-tongyi/`（`npm run preview -- --port 4400` 起服务）。
-**当前站点读 `public/data/` 分片**：结构不变，数据量随 S2–S5 跑多少变多少；
-S5 不跑就没有产物，`npm run build` 会因找不到 `manifest.json` 直接失败——这是有意的，不许拿旧产物顶。
+**当前站点读 `public/data/`**（部署产物，由 `s6c_split_public.py` 从真源 `data/` 拆出）：结构不变，
+数据量随 S2–S6c 跑多少变多少；`s5_export.py` / `s6c_split_public.py` 不跑就没有产物，
+`npm run build` 会因找不到 `manifest.json` 直接失败——这是有意的，不许拿旧产物顶。
 
 ---
 
@@ -31,7 +32,7 @@ S5 不跑就没有产物，`npm run build` 会因找不到 `manifest.json` 直�
 | 出马表筛选 + 地区分类 | `pipeline/s1_classify.py` | 产出 `data-src/hkjc_entries_index.csv`，956 条 |
 | 公告表头解析 | `pipeline/_explore/make_demo_json.py` 的 `parse_header()` / `cn_num()` | 级别、途程、场地、赛期、马场、场次、开跑时间，**零推断** |
 | JBIS 血统抓取 | `pipeline/_explore/fetch_jbis_horses.py` / `fetch_jbis_retry.py` | 检索页一次取 5 字段，15/15 命中 |
-| 名称模型 + 站点 | `src/`（58 页） | 六栏名称、简称、编辑页、来源页全部就位 |
+| 名称模型 + 站点 | `src/`（9 个入口页） | 六栏名称、简称、编辑页全部就位；实体详情运行期渲染（2026-12 已从 58 页 / 28,215 个实体页收为 9 页） |
 | 简体派生 | `make_demo_json.simplified()` | 逐字转换 + 长度不变式 |
 | 人工图层 | `data-src/name-overrides.json` | 已被管线读取，改 `hk` 会连带重算 `sc` |
 | **出网闸门** | `pipeline/netguard.py` | 限速 + 风控识别 + 自适应退避 + 流水 + 收尾报告，见 §3。**所有抓取脚本只能用它的 `Guard`** |
@@ -47,9 +48,10 @@ S5 不跑就没有产物，`npm run build` 会因找不到 `manifest.json` 直�
 | S3b | `pipeline/s3b_identity.py` | entries + `data-src/entity-merges.json` / `person-splits.json` → 改写人物 uid + `public/review/merge.json` | ✅ |
 | S4 | `pipeline/s4_names.py` | S3b 产物 + JBIS + 覆盖层 → `cache/names.csv` | ✅ |
 | S4b | `pipeline/s4b_pedigree.py` | JBIS 血統页 + 基本情報页 → `cache/pedigree.csv` + `cache/jbis_profile.csv` | ✅ 分批跑 |
-| S5 | `pipeline/s5_export.py` | 上述全部 + `db/schema.sql` → `public/data/*.json` | ✅ |
-| S6 | 站点切换 | `demo.json` → 分片数据（页面结构不变） | ✅ |
-| S7 | `pipeline/check_data.py` | 全量产物 → 通过/退出码 1 | ✅ |
+| S5 | `pipeline/s5_export.py` | `cache/*.csv` 经 `facts.py` 读成事实 → 组装实体 → 与上一版 `data/` 取并集 → `data/`（分桶 JSONL） | ✅ |
+| S6c | `pipeline/s6c_split_public.py` | `data/` → `public/data/`（一实体一文件；断崖闸 + 覆盖闸） | ✅ |
+| S6 | 站点切换 | 9 个静态入口 + 运行期取分类 JSON（页面结构不变） | ✅ |
+| S7 | `pipeline/check_data.py` | 真源 + 产物 + 流程三道口径 → 通过/退出码 1 | ✅ |
 
 实现与实测的偏差、以及本轮跑批状态，见 §16。
 
@@ -200,25 +202,38 @@ pipeline/
 ├── netguard.py             ✅ 出网闸门（限速/风控/流水/报告），先读 §3
 ├── s0_enumerate_all.py     ✅
 ├── s1_classify.py          ✅
-├── s2_fetch_docs.py        ⬜ 抓正文 + 附件
-├── s2b_archive.py          ⬜ 提交 IA 存档
+├── s2_fetch_docs.py        ✅ 抓正文 + 附件
+├── s2b_archive.py          ✅ 提交 IA 存档
 ├── s3_parse.py             ✅ 解析 docx/doc/内联表 → races.csv + entries.csv
 ├── s3b_identity.py         ✅ 人物实体归一（字符层折叠在 common.fold_name）
-├── s4_names.py             ⬜ 名称（港译/原文/简体/简称）+ JBIS 血统
-├── s5_export.py            ⬜ 导分片 + manifest + 搜索索引
-├── build_db.py             ⬜ 按 db/schema.sql 重建 *.sqlite
-├── check_data.py           ⬜ 数据体检
+├── s4_names.py             ✅ 名称（港译/原文/简体/简称）+ JBIS 血统
+├── facts.py                ✅ 唯一把 cache/*.csv 读成内存事实的地方（取代旧 sqlite 工作库）
+├── store.py                ✅ 唯一读写真源 data/ 的地方（原子写、桶内 uid 升序、没变不重写）
+├── s5_export.py            ✅ 组装实体 → 真源 data/（分桶 JSONL，与上一版取并集）
+├── s6c_split_public.py     ✅ data/ → public/data/（一实体一文件；断崖闸 + 覆盖闸）
+├── check_data.py           ✅ 数据体检（真源 / 产物 / 流程三道口径）
 └── _explore/               ✅ 一次性验证脚本，不进正式链路
 
 cache/                      gitignore，全部中间件
-├── docs/{race_uid}/        article.html / attach.docx
+├── docs/{race_uid}/        article.html / attach.docx（存档 success 后由 --prune-docs 清）
+├── state/cursors.json      本机私有游标（抓取进度）；随 actions/cache 的 cache/ 一起走，与 docs 同生共死
 ├── http/                   journal.jsonl（请求流水）/ state.json（各站间隔）/ ratelimit-report.md
 ├── entries.csv  races.csv  names.csv  archive.csv
+tmp/                        gitignore，一次性内容专用区
+├── shots/                  调试截图
+├── scratch/                探针 HTML / dump / 临时解包
+└── _probe-trash/           旧探针残留（等确认后清）
+data/                       入库，**数据真源**：分桶 JSONL，一行一实体（读写只走 store.py）
+├── manifest.json           版本 / 计数 / 桶清单 / 索引列定义 / carry
+├── index/{horses,races,persons}.jsonl  列表索引（列式，一行一行）
+├── {horses,races,persons}/{p}.jsonl    一桶一文件、一行一实体、桶内 uid 升序
+└── search/all.json  edit/names.json    派生视图（原样 JSON）
 data-src/                   入库
 ├── hkjc_entries_index.csv  956 条公告索引（S1 产出）
+├── state/cursors.json      已发布覆盖（s5_export 反推，只增不减）；不是抓取进度，daily.py 不写它
 ├── name-overrides.json     人工图层（唯一人工入口）
-public/data/                入库，站点读这里（全量后）
-src/                        Astro 站点
+public/data/                **构建产物**（.gitignore），s6c 从 data/ 拆出，站点读这里
+src/                        Vite 多页站点
 ```
 
 ---
@@ -284,6 +299,19 @@ def save_page(url, timeout=90) -> str:
 - 页面显示规则见 `SCHEMA.md` §6：有存档给回放地址，没有就明说，不渲染成错误。
 
 **判据**：`archive` 表内 `success / (success + failed) ≥ 0.9`，且每条 `snapshot_url` 回读 200。
+
+**日常跑法（已接进 `daily.py`）**：`s2_fetch_docs` 之后自动跑
+`s2b_archive.py --kind all --limit $ARCHIVE_LIMIT`（默认 20，约 35–40 分钟）；
+累计积压 1,200+ 目标靠每晚消化，`exit=3` 只是未达 90% 的提示，不掐断管线。
+
+**实测速率（2026-12-09，30 目标，全部 success，用时 44 分 45 秒）**：单目标 = CDX 探测 + `save`，
+实测 **89.5s/目标**。IA 对匿名提交压得很死——间隔被 429 从 10.5s 一路抬到 68.8s（3 次 429 后稳定），
+`report` 结论 `web.archive.org` 偏紧、建议 **56.5s**。按此推算剩余 1,200 个目标 ≈ **30 小时**纯请求时间，
+每晚 20 个要磨 **约 2 个月**；想快只能减请求或换 SPN2 API（按 key 限速、可批量）。
+
+**清原件（红线 7 的落地动作）**：`--prune-docs` 只按 `archive.csv` 的 success 结论删
+`cache/docs/{race_uid}/`——文章 success、公告带 docx/doc 附件时附件也 success 才动刀，
+任一未存档整条保留。先 `--dry-run` 看清单和可回收体积，再真跑。
 
 ---
 
@@ -365,83 +393,152 @@ JBIS 口径（**2026-11-25 修订**：三个页面各管一件事，别再照抄
 
 ---
 
-## 9. S5 · 导出
+## 9. S5 · 组装真源 → S6c · 拆分产物
 
-**输入** SQLite + 覆盖层
-**输出**
+### S5 · `s5_export.py`：组装真源 `data/`
+
+**输入** `cache/*.csv`（S3 / S4 的事实：races / entries / names / aliases / persons / horses /
+pedigree / jbis / jbis_profile / archive）+ `cache/docs/manifest.csv` + 覆盖层 + 上一版 `data/`
+（经 `pipeline/facts.py` 一次性读成内存事实，**不再经过 sqlite**）
+
+**输出**（真源，入库；形态见 `docs/SCHEMA.md` §4.2）
 
 ```
-public/data/
-├── manifest.json                 v/generated_at/counts/curation/shards
-├── horses/shard-000.json         每片 500
-├── races/shard-000.json          每片 500
-├── persons/shard-000.json        每片 500
-└── search/name-00.json …         名称检索索引，按词首字符分片
+data/                                 分桶 JSONL，一行一实体
+├── manifest.json                     v/generated_at/counts/curation/buckets/index.cols/carry
+├── index/horses.jsonl                马匹列表索引（列式，一行一行，第 0 列恒为 uid）
+├── index/races.jsonl                 赛事列表索引
+├── index/persons.jsonl               人物列表索引
+├── index/recent.json                 赛事索引前 20 行（首页）
+├── horses/{p}.jsonl                  马匹实体，一桶一文件、一行一个完整实体、桶内 uid 升序
+├── races/{p}.jsonl                   赛事实体
+├── persons/{p}.jsonl                 人物实体（桶名 j_ / t_）
+├── search/all.json                   名称检索索引（键 → 实体列表 + 位掩码）
+└── edit/names.json                   编辑台扁平行（与索引合计等长）
 ```
+
+`s5_export.py` **一个字节都不写 `public/`**；读写 `data/` 只能走 `pipeline/store.py`。
+
+组装的**副作用**（入库）：`data-src/state/cursors.json` —— 已发布覆盖声明，两个字段分开存：
+`news.last_date` = 已发布「处理到」哪天（取本机 `cache/state/cursors.json` 的高水位，冷启动沿用旧值）；
+`news.data_through` = 真源里最近一条公告日（`max(announce_date)`，仅供核对）。
+处理过的一天可能整天没有新赛事（排位表 / 更新通知去重后为 0），所以 `last_date` 会领先 `data_through`。
+`simulcast` 原样保留；除 `published_at` / `updated_at` 外内容没变就整份不重写。
+这不是抓取进度（抓取进度在 `cache/state/cursors.json`，不入库），详见 §4 目录树与 AGENTS.md §4.1。
+
+**覆盖不倒退闸（在 S5、动 `data/` 之前）**：`s5_export.py` 写盘**之前**比一次
+「本次 `max(announce_date)` vs 已发布 `news.data_through`」，倒退就 exit 1 并列出缺哪几天
+（`(旧, 新]` 区间内真源里没有的公告日，>30 天只列前 10 天）。最近 30 天里夹在中间的**无公告日**
+只打一行提示、不拦（上游确有整天零公告的日子）。真要做主动删减才加 `--allow-regress`。
+这道闸防的是「真源被一份更旧的 CSV 覆盖」。
+
+**组装时对 `data/` 取并集（只增不删）**：`s5_export.py` 落盘前先把上一版 `data/` 读进内存，
+与本次 CSV 结果按 uid 取并集 —— 输入由 `cache/docs`（gitignore，每台机器各一份）解析而来，
+不同机器完整度不同，全量重建会让旧缓存**静默**覆盖新数据。
+
+- 只在本次 CSV → 用本次的；只在旧真源 → 整条带过来（进 `manifest.carry` 计数）；
+  两边都有 → 标量字段一律取本次的，`entries` 按业务键取并集（horse: `race_uid`，race: `horse_uid`），
+  `person.horses` 取 `sorted(set(旧 ∪ 新))`。
+- `data-src/entity-merges.json` 里被并掉的 uid 载入时跳过（旧写法不许复活）。
+- 并集后重算全部显示用冗余（`a/rn/ad`、`hn/jn/tn`、`horse_names`、`counterpart`、horse 首场字段）。
+- 读旧真源失败 → 报错退出，绝不当成空（那等于丢数据）。
+
+要给真源做减法，只能用 `python pipeline/s5_export.py --no-carry`（回到按当前 CSV 全量组装，会真删实体）。
+它适用于「修好解析后重导」「删掉一场错误的赛事」这类**有意删数据**的场合；误用会让真源比 CSV 更旧，
+而且下一轮正常组装也补不回来（旧真源已经没了）。
 
 要求：
 
-1. **每个文件带 `_meta`**：`schema` / `updated` / `count`。
-2. **分片是存储形态，不是路由**：仍是一实体一 URL，`uid` 直接进路径。
-3. `sc` 在这一步算，**不落库**。
+1. **`manifest.json` 带 `_meta`**（`schema` / `note` / `source`）；产物侧每个文件再带 `_meta`（`schema` / `updated` / `count`）。
+2. **一实体一文件、一实体一 URL**（这是产物侧；真源侧一桶一文件）：详情 URL 是 `/horse/?uid=…`，`uid` 走查询串，不再进路径。
+3. `sc` 在这一步现算，**不单独存成字段**（跟着 `hk` 走，`hk` 一改下次组装自动变）。
 4. `curation` 的覆盖范围必须进 `manifest.json`（哪些地区校过、哪些没有，公开可查）。
-5. `search/name-*.json`：`{归一化名称 → {kind, uid}}`，键包含 原文 / 英文 / 港译 / 简体 / 自译 / **简称**，
+5. `search/all.json`：`{归一化名称 → [{kind,uid}, …]}`，键包含 原文 / 英文 / 港译 / 简体 / 自译 / **简称**，
    归一化 = lower + 去空白 + 繁简双向展开（简体由 `sc` 提供，不需要跑两遍转换）。
+
+> **2026-12 已改动**：v3 的 `horses|races|persons/shard-NNN.json`（每片 500）与 `search/rows.json`
+> （7 MB 扁平行）全部停用。再跑 `s5_export.py` 之前先读 `SCHEMA.md` §4.2，别再按分片描述核对产物。
 
 **判据**：产物只报数、**不设体积阈值**（裸字节不是用户成本，GitHub Pages 按 gzip 传：
 65.6 MB → 8.63 MB；设硬上限只会让数据正常增长时增量 CI 无谓变红。真要拆分时看
-单文件 gzip 体积，见 `pipeline/_explore/size_attribution.py`）；`manifest.counts` 与库内
-`SELECT COUNT(*)` 一致；任取 5 个 uid 能在分片里找到且字段完整。
+单文件 gzip 体积，见 `pipeline/_explore/size_attribution.py`）；`manifest.counts` 与真源实体数一致；
+任取 5 个 uid 能在索引与实体文件里找到且字段完整。组装一次约 9 秒（旧链路 build_db + s5 约 3.5 分钟）。
+
+### S6c · `s6c_split_public.py`：拆出部署产物 `public/data/`
+
+**输入** 真源 `data/`　**输出** `public/data/`（`names/v4`，一实体一文件，`.gitignore`）
+
+```
+public/data/
+├── manifest.json                 v/generated_at/counts/curation/buckets/formats
+├── index/horses/{p}.json         马匹列表索引，一桶一文件（p = uid[:2]）
+├── index/races.json              赛事列表索引（单文件，race_date 倒序）
+├── index/persons.json            人物列表索引（单文件，role 升序）
+├── index/recent.json             赛事索引前 20 行（首页）
+├── horses/{p}/{uid}.json         马匹详情，一实体一文件
+├── races/{p}/{uid}.json          赛事详情
+├── persons/{p}/{uid}.json        人物详情
+├── search/all.json               名称检索索引
+└── edit/names.json               编辑台扁平行
+```
+
+**两道闸都在这一步、`rmtree public/data` 之前**：
+
+- **断崖闸 `shrink_guard`**（−20%）：判「真源实体数 vs 现有部署产物」，掉超 20% 拒绝拆分。
+  判真源计数是对的——产物是机械拆出来的，真源少了产物必然少；`--allow-shrink` 只对产物生效。
+- **覆盖闸 `coverage_gate`**：真源最近公告日比已发布的 `data_through` 还早就拒绝（`--allow-regress` 放行）。
+
+**并集不在这里**：`data/` 本身已是累积的（S5 组装时与旧真源并集过），拆分永远是「真源有什么就有什么」。
+这就是 P4 的收益——2026-11-30 那类「旧产物补新数据 / 冷启动丢实体」的 carry 复杂度整段消失。
+
+**判据**：`find public/data -type f | wc -l` 与 `manifest.counts` 对得上（实测 28,195 个文件）；
+拆分一次约 2.5 分钟；同一份真源连跑两次字节一致（`_meta` 无时间戳）。
 
 ---
 
 ## 10. S6 · 站点切换到全量
 
-页面结构**不动**，只换数据源。三处改动：
+> **2026-12 已改为运行期渲染**：本节原来描述的是「页面结构不动、只换数据源，每个实体一个静态页」，
+> 那是 28,215 个 HTML 的 SSG 方案，已作废。现行结构见下表与 `AGENTS.md` §3、`SCHEMA.md` §7.1。
 
-1. `src/lib/demo.ts` → `src/lib/data.ts`：从 `import demo.json` 改为读分片，
-   导出同名函数（`archive` / `nameCols` / `primaryName` / `aliasText` / `searchKey` / `href`），
-   页面 import 换成新模块即可。
-   注意：仓库里已有一个**未被引用**的旧 `src/lib/data.ts`（`dataUrl` / `loadJson` 那套 fetch 封装），
-   迁移时直接替换掉它，不要留两个同名入口。
-2. 索引页：**不能一次渲染 2 万行**。首屏 200 行（按类型分组截断），
-   搜索改为 `fetch('search/name-*.json')` 后客户端渲染结果行；
-   `?q=` 分享链接语义保留。
-3. 路由规模：`getStaticPaths()` 从分片遍历。2 万页构建约 10–20 分钟，属可接受；
-   若超时，先减到 `curation=curated` 的日本马 + 全部赛事，其余按需增量。
+现行路由（静态 9 条，实体详情运行期渲染）：
 
-**判据**：`npm run build` 通过；索引页首屏 < 1.5 s；随机点 10 个马匹/赛事/人物页，名称六栏与简称均正确；
+| 路由 | 数据 |
+| --- | --- |
+| `/` `/horses/` `/races/` `/jockeys/` `/trainers/` | `data/index/*`，按前缀分桶取 |
+| `/horse/` `/race/` `/person/` | 按 `?uid=` 取 `data/{horses,races,persons}/{p}/{uid}.json` |
+| `/edit/` | `data/edit/names.json` |
+
+1. `src/lib/data.ts`（构建期 glob 分片）已退役，数据层是 `src/scripts/data-client.ts`。
+2. 索引页：列表按桶懒加载 / 分页，**不**一次渲染 2 万行；搜索 `fetch('data/search/all.json')` 后客户端渲染。
+3. 路由规模：**不再有 `getStaticPaths` 摊开实体**。新增实体不需要重建站点，产物只是 `dist/data/` 多一个文件。
+
+**判据**：`npm run build` 产出 9 个 HTML；索引页首屏 < 1.5 s；随机点 10 个马匹/赛事/人物页，名称六栏与简称均正确；
 `/edit/` 改简称后，页面提示「已改 N 项」且 patch 里有 `alias` 数组。
 
 ---
 
 ## 11. S7 · 数据体检 `check_data.py`
 
-不通过就 `exit 1`，不许「先上线再说」：
+不通过就 `exit 1`，不许「先上线再说」。**三道口径，各查各的**（零 SQLite，实测 54 通过 · 4 告警 · 0 失败，约 3.5 秒）：
 
-| 检查 | 阈值 |
-| --- | --- |
-| 赛事数 vs 索引 CSV | 必须相等（956） |
-| 每场名单行数 | ≥ 8 |
-| `entry.lb` 区间 | 100–130，超范围即错（列错位） |
-| `name` 缺 `source_url` | 0 条 |
-| `len(sc) != len(hk)` | 0 条 |
-| `sc` 在覆盖层里出现 | 0 次（简体的唯一来源是派生） |
-| 简称来源 | 100% 来自 `name-overrides.json` |
-| 简称撞车 | 全部在 `review_queue` 里有记录 |
-| 日本马血统覆盖 | ≥ 95% |
-| 断链 | `href()` 拼出的站内链接 100% 有对应页面 |
-| 整批为空字段 | 任何字段整列为空都要报错并说明原因 |
-| 限速流水存在 | `cache/http/journal.jsonl` 非空（没流水 = 有脚本绕过了 `Guard`） |
-| 低于下限的请求 | 0 条（任何 `interval < floor` 都是违规，直接失败） |
-| 各站风控率 | ≤ 5%，超了打印 `report` 摘要并要求先调间隔 |
-| 熔断次数 | 记录在案；同站 ≥ 3 次需人工确认后才允许继续跑 |
+| 口径 | 查什么 | 代表断言 |
+| --- | --- | --- |
+| **真源层** `data/` | 业务断言全部对着它做：名单行数、磅重、血统覆盖、引用完整性、排序、去重键 | 赛事数 ≥ 去重后公告数；每场名单 ≥ 4（< 8 告警）；`entry.lb` 落在地区磅制区间；`len(sc) == len(hk)`；日本马血统覆盖 ≥ 95%（`--strict` 才判失败）；桶内 uid 升序、`index` 行数与实体数一致 |
+| **产物层** `public/data/` | 只查「三方一致」，不重复业务断言 | 索引行数 == 详情文件数 == `manifest.counts`；索引 uid 集合 == 详情文件 uid 集合；`hn/jn/tn`、`rn/ad`、`horse_names`（rev 2）；桶序「按桶名升序拼接 == 全量 uid 升序」 |
+| **流程层** `cache/` + `data-src/` | 「数据从哪来、谁改过、有没有破线」 | `cache/names.csv` 每行都有 `source_url`；简称 100% 来自 `name-overrides.json`；简称撞车都在 `review_queue.csv`；`cache/http/journal.jsonl` 非空；无 `interval < floor` 的请求；各站风控率 ≤ 5% |
+
+另外：`sc` 在覆盖层里出现 0 次（简体的唯一来源是派生）；任何字段整列为空都要报错并说明原因；
+熔断次数记录在案，同站 ≥ 3 次需人工确认后才允许继续跑。
 
 ---
 
 ## 12. 验收清单
 
-- [ ] 956 场赛事页、全部马匹页、全部人物页可访问，无 404
+> 2026-12 起「一实体一静态页」已作废，验收口径改为：9 个入口全部 200、`dist/data` 六个目录齐全、
+> 随机 uid 能运行期取到详情。下面勾选项保留原样，只作历史记录。
+
+- [ ] ~~956 场赛事页、全部马匹页、全部人物页可访问~~ → 改为：`/horse|race|person/?uid=` 任取 10 条可渲染
 - [ ] 索引页九列：类型 / 原文 / 英文 / 港译 / 简体 / 自译 / 简称 / 国籍 / 状态
 - [ ] 五段筛选：全部 / 马匹 / 赛事 / 骑手 / 练马师（计数与行数一致）
 - [ ] 搜索：任一种写法都能命中（`巧繡` / `巧绣` / `M.傲` / `Embroidery` / `マイル` / `Lemaire`）
@@ -449,7 +546,7 @@ public/data/
 - [ ] 详情页名称栏 5 列 + 简称行（无简称时整行不渲染）
 - [ ] `/edit/` 能改港译 / 自译 / 简称，输出 `name-overrides/v2` 片段；恢复原值后「已改 0 项」
 - [ ] 改完 `hk` 重建，`sc` 自动跟着变，且页面无残留
-- [ ] `/sources/` 与实现一致（分级、维护范围、存档政策三块）
+- [ ] ~~`/sources/` 与实现一致（分级、维护范围、存档政策三块）~~ → 2026-12 该路由已下线，来源与存档信息改在详情页内联
 - [ ] `python pipeline/check_data.py` 通过
 - [ ] `python pipeline/netguard.py selftest` 全 ok（不联网）
 - [ ] 全量跑批结束后 `cache/http/ratelimit-report.md` 已生成，结论表三项（稳定性/建议间隔/依据）齐全
@@ -486,11 +583,15 @@ public/data/
 
 **这一节记录「实现时跟本文哪几句不一样、为什么」。改口径先改这里，再改代码。**
 
+> **时效说明（2026-12）**：§16 全部小节是 2026-11 的实况记录。凡涉及 `shard-*.json`、
+> `search/rows.json`、首页 SSR 200 行、28k 页构建时间的描述，**均已被「运行期渲染 + v4 产物」取代**
+> （见 §9 / §10 / `SCHEMA.md` §4.2）。保留原文只为追溯当时的数字，不要照着实现。
+
 ### 16.1 数字口径三处修正
 
 | 本文原话 | 实测 | 处理 |
 | --- | --- | --- |
-| 956 篇公告 = 956 场赛事（§7 判据、§11 体检） | 同一赛事先发「宣佈出賽馬匹名單」（只有馬名/練馬師），几天后再发「最後宣佈…」（含马号/磅重）。956 篇按 `race_uid` 去重后是 **657 场公告**；而一篇公告又含多场（见 16.2），展开后是 **2,883 场** | S2 按 uid 去重，只抓最新一条；被覆盖的旧公告记 `cache/docs/duplicates.csv`（不入 races，存档阶段仍可提交）。`check_data` 判据是**库内场数 ≥ 去重后的公告数**（657），少于它才算丢场 |
+| 956 篇公告 = 956 场赛事（§7 判据、§11 体检） | 同一赛事先发「宣佈出賽馬匹名單」（只有馬名/練馬師），几天后再发「最後宣佈…」（含马号/磅重）。956 篇按 `race_uid` 去重后是 **657 场公告**；而一篇公告又含多场（见 16.2），展开后是 **2,883 场** | S2 按 uid 去重，只抓最新一条；被覆盖的旧公告记 `cache/docs/duplicates.csv`（不入 races，存档阶段仍可提交）。`check_data` 判据是**真源场数 ≥ 去重后的公告数**（657），少于它才算丢场 |
 | `entry.lb` 必须落在 100–130 | 日本让赛实测 131 / 132 磅属正常（`冠軍盃賽馬日`） | 体检区间放到 **100–140**；超范围仍判失败（列错位的信号） |
 | 每场名单 ≥ 8 匹 | 「賽馬日」型公告里的小场次实测最少 **5 匹** | 硬门槛 ≥4（明显是列错位才失败），<8 匹只告警并列出来 |
 
@@ -521,6 +622,9 @@ public/data/
 
 ### 16.4 索引页搜索
 
+> **2026-12 已改为运行期渲染**：`search/rows.json` 那一层没有了，列表与检索都从 `index/*` + `search/all.json`
+> 在浏览器里拼行；下面这段是当期的实现记录，口径已被现行结构取代（见 §10）。
+
 `search/all.json`（归一化名称 → `{kind, uid}`）+ `search/rows.json`（渲染用的紧凑行）在**首次输入时懒加载**；
 首屏只 SSR 200 行（马 80 / 赛事 60 / 人物 60，不足则补满）。
 
@@ -537,6 +641,8 @@ public/data/
 - **S4**：80,660 条名称（港译 28,984），21,535 匹马 / 4,566 位人物；港译多写法 27 条 → `review_queue(kind='name')`
   （原先只打提示、名会静默丢，已改为入队等人工判定）。
 - **S5**：47.6 MB（16 个分片 + manifest + 两份搜索索引），建站 **28,987 页**、Astro 65–147 秒。
+  → **2026-12 已改为运行期渲染**：现行产物是 v4（索引 + 一实体一文件），构建只出 9 个 HTML。
+  本行数字是 v3 分片时代的实测记录，不要拿它当现在的验收基线。
 - **体检**：11 通过 / 3 告警 / 0 失败。磅重按地区放宽上限（德/英/爱/法 168、澳/美 165），
   个别越界（≤0.1%）降为告警——实测 92 行 141–152 磅全是欧洲让赛真实磅制，不是列错位。
 - **JBIS**：436/3,013 = 14.5%（本批 300 匹 435 ok / 1 weak，零风控）。剩 2,577 匹 × 10s ≈ 7 小时，
@@ -556,10 +662,10 @@ python pipeline/netguard.py status                 # 每 50 条看一眼
 python pipeline/netguard.py report                 # 跑完必做，结论写进下一批间隔
 python pipeline/s2b_archive.py --kind article --limit 20
 python pipeline/s3_parse.py                        # .doc 转换已缓存，重跑约 1 分钟
-python pipeline/s3b_identity.py                    # 人物归一：A 档自动并，B 档进 /edit/merge/ 复核
+python pipeline/s3b_identity.py                    # 人物归一：A 档自动并，B 档进 /edit/?tab=merge 复核
 python pipeline/s4_names.py --no-jbis              # 只出公告名称（秒级）
 python pipeline/s4_names.py --jbis-limit 200       # 分批抓 JBIS，已有缓存会跳
-python pipeline/build_db.py && python pipeline/s5_export.py
+python pipeline/s5_export.py && python pipeline/s6c_split_public.py
 python pipeline/check_data.py                      # 分批阶段加 --partial
 npm run build
 ```
@@ -670,8 +776,8 @@ headless 截图核对 `/horse/jp-access/`：档案三行、血统 5 列 62 格�
 2. `feat(pipeline): s2 抓取 + s2b 存档`（含 `manifest.csv`、`archive` 表）
 3. `feat(pipeline): s3 解析 docx/doc/内联表 → races/entries`
 4. `feat(pipeline): s4 名称与血统（含 sc 派生、alias 套用）`
-5. `feat(pipeline): s5 导出分片 + manifest + 搜索索引`
-6. `feat(web): 站点切全量数据源，索引领 200 行 + 搜索分片`
+5. `feat(pipeline): s5 组装真源 data/ + s6c 拆分产物 + 两道闸`
+6. `feat(web): 站点切全量数据源，9 个静态入口 + 运行期取分类 JSON`
 7. `chore: check_data.py + 文档更新`
 
 （按 `AGENTS.md` §0：commit 只在用户明确要求时做，push 永远不做。）
@@ -690,8 +796,8 @@ headless 截图核对 `/horse/jp-access/`：档案三行、血统 5 列 62 格�
 | 简称 | `alias[]` | 人工简写，多对一，不是名称 |
 | 骑手 | `jockey` / `role_cn = 骑手` | 术语统一用「骑手」，不用「骑师」 |
 | 练马师 | `trainer` | |
-| 已校订 | `curation = curated` | 日本籍 |
-| 待维护 | `curation = pending` | 其他地区 |
+| 已确定 | `curation = curated` | 日本籍 |
+| 待确认 | `curation = pending` | 其他地区 |
 | 待接入 | 页面态 | 字段结构在、数据未到 |
 
 ### 16.10 全量血统补完（2026-11-26 17:15）

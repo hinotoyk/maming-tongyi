@@ -1,0 +1,209 @@
+<!--mmt {"title":"编辑台","nav":"edit","cap":"editor"}-->
+  <link rel="stylesheet" href="/styles/edit.css" />
+  <div class="sec">
+    编辑台 · <span class="en">EDIT DESK</span>
+    <span class="sec-right" id="edit-who">未解锁</span>
+  </div>
+
+  <!-- tab 按钮：role=tablist 让读屏能读出「这是分区切换」，不是普通按钮组 -->
+  <div class="tabs" id="tabs" role="tablist" aria-label="编辑台分区">
+    <button
+      class="tab"
+      id="tab-names"
+      role="tab"
+      data-tab="names"
+      aria-selected="true"
+      aria-controls="pane-names"
+    >
+      批量改名 <span class="en">NAMES</span>
+    </button>
+    <button
+      class="tab"
+      id="tab-merge"
+      role="tab"
+      data-tab="merge"
+      aria-selected="false"
+      aria-controls="pane-merge"
+    >
+      归一复核 <span class="en">MERGE</span>
+    </button>
+  </div>
+
+  <section id="pane-names" role="tabpanel" aria-labelledby="tab-names">
+    <p class="lead">
+      改的是<b>名称</b>，不动事实字段。改动进入 <code>data-src/name-overrides.json</code>，
+      脚本每次重建都先读这份覆盖表再抓取，所以不会被下一轮抓取抹掉。
+      简体列由港译自动转写，这里不开放编辑，改完港译重建即同步；
+      简称是稿中简写，一个实体可以写好几个，用顿号分隔。
+    </p>
+
+    <div class="searchrow">
+      <div class="sbox">
+        <input
+          id="nq"
+          type="search"
+          autocomplete="off"
+          placeholder="搜索要改的实体：原文 / 英文 / 港译 / 简体 / 简称"
+          aria-label="搜索实体"
+        />
+      </div>
+      <label class="chk">
+        <input type="checkbox" id="nOnlyEmpty" />
+        只看缺自译
+      </label>
+    </div>
+
+    <!-- 计数先给占位：三类行数由数据在运行期算，模板里写死数字第二天就会骗人 -->
+    <div class="seg" id="nSeg" role="group" aria-label="按类型筛选">
+      <button aria-pressed="true" data-kind="all">全部 <b>—</b></button>
+      <button aria-pressed="false" data-kind="horse">马匹 <b>—</b></button>
+      <button aria-pressed="false" data-kind="race">赛事 <b>—</b></button>
+      <button aria-pressed="false" data-kind="jockey">骑手 <b>—</b></button>
+      <button aria-pressed="false" data-kind="trainer">练马师 <b>—</b></button>
+    </div>
+
+    <div class="card scroll">
+      <table class="edittbl">
+        <thead>
+          <tr>
+            <th style="width:88px">类型</th>
+            <th>实体</th>
+            <th style="width:92px">国籍</th>
+            <th style="width:170px">港译</th>
+            <th style="width:170px">自译</th>
+            <th style="width:160px">简称</th>
+            <th style="width:78px">状态</th>
+          </tr>
+        </thead>
+        <tbody id="nRows">
+          <tr>
+            <td colspan="7" class="dim">正在加载编辑索引…</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pager">
+      <span>
+        显示 <b id="nFrom">0</b>–<b id="nTo">0</b> / <b id="nCntTotal">0</b> 条
+      </span>
+      <span class="pgs">
+        <button class="pg" id="nPgFirst" disabled>首页</button>
+        <button class="pg" id="nPgPrev" disabled>上一页</button>
+        <span class="pgn">第 <b id="nPageN">1</b> / <b id="nPageT">1</b> 页</span>
+        <button class="pg" id="nPgNext">下一页</button>
+        <button class="pg" id="nPgLast">末页</button>
+      </span>
+    </div>
+
+    <div class="srcnote">
+      每页 200 条 · 翻页不会丢改动（改过的行记在草稿里，跨页保留）· 简称用顿号分隔（M.傲、S.门）·
+      港译留空 = 确认无港译，自译留空 = 未生成
+    </div>
+
+    <div class="editbar" id="nBar">
+      <span class="eb-cnt">已改 <b id="nDirtyN">0</b> 项</span>
+      <span class="eb-spacer"></span>
+      <button class="btn-ghost" id="nUndo">撤销全部</button>
+      <button class="btn" id="nSave">提交到仓库</button>
+    </div>
+
+    <div id="nPanel" hidden>
+      <div class="sec">将写入 <span class="en">NAME OVERRIDES</span></div>
+      <div class="srcnote">
+        提交后直接写进仓库的 <code>data-src/name-overrides.json</code>（与远端已有条目合并，不会覆盖别人改的）。下面这段是本次要写入的 <code>entries</code>：
+        管线每次重建都先读它，再套用在抓取结果上（简称直接覆盖，港译改了会连带重算简体）。
+      </div>
+      <pre class="patch" id="nPatch"></pre>
+    </div>
+
+    <div class="note">
+      <span class="ni">◇</span>
+      <div>
+        <b>为什么覆盖表要单独一个文件。</b>
+        抓取是可重复的，改名是人的判断。把判断混进抓取结果里，下一次重建就没了；
+        独立成表后，任何人都能审阅「谁在什么时候把哪个名字改成了什么」。
+        本页按维护队列排序（日本籍已确定马优先），每页 200 条；
+        改过的行留在草稿里，翻页、筛选都不会丢，最后一起保存。
+      </div>
+    </div>
+  </section>
+
+  <section id="pane-merge" role="tabpanel" aria-labelledby="tab-merge" hidden>
+    <div class="sec">
+      归一复核 · <span class="en">IDENTITY MERGE</span>
+      <span class="sec-right" id="mMeta">读取候选…</span>
+    </div>
+
+    <p class="lead">
+      同一港译下有多条拉丁写法时，机器只能给出<b>候选</b>：姓氏＋名字首字母对得上就自动并了，
+      剩下判不准的（父子、昵称、拼写差异、称谓）留在这里等人。每个组默认全选并指向建议主名，
+      改完点「确认这一组」；勾掉的成员会写进否决表，以后重跑不再提出同样的合并。
+    </p>
+
+    <div class="searchrow">
+      <div class="sbox">
+        <input id="mq" type="search" autocomplete="off" placeholder="搜港译 / 拉丁写法 / uid" aria-label="搜索分组" />
+      </div>
+      <label class="chk">
+        <input type="checkbox" id="mOnlyOpen" checked />
+        只看未判
+      </label>
+    </div>
+
+    <div class="seg" id="mSeg" role="group" aria-label="按判定筛选">
+      <button aria-pressed="false" data-kind="all">全部 <b id="mNAll">0</b></button>
+      <button aria-pressed="true" data-kind="review">待判 <b id="mNReview">0</b></button>
+      <button aria-pressed="false" data-kind="auto">已自动合并 <b id="mNAuto">0</b></button>
+      <button aria-pressed="false" data-kind="done">已判 <b id="mNDone">0</b></button>
+    </div>
+
+    <div id="mList"></div>
+
+    <div id="mEmpty" class="card" hidden>
+      <p class="srcnote" id="mEmptyMsg">没有匹配的分组。</p>
+    </div>
+
+    <div class="editbar" id="mBar">
+      <span class="eb-cnt">已判 <b id="mDoneN">0</b> 组</span>
+      <span class="eb-spacer"></span>
+      <button class="btn-ghost" id="mUndo">清空判定</button>
+      <button class="btn" id="mSave">提交到仓库</button>
+    </div>
+
+    <div id="mPanel" hidden>
+      <div class="sec">将写入 <span class="en">MERGES / SPLITS</span></div>
+      <div class="srcnote">
+        提交后分别写进 <code>data-src/entity-merges.json</code> 与 <code>data-src/person-splits.json</code>（与远端合并），
+        然后重跑
+        <code>s3b_identity.py → s4_names.py → build_db.py → s5_export.py → npm run build</code>。
+        合并只改 uid，被并掉的写法会作为非主名行留着，搜索照样命中，页面显示「其他写法」。
+      </div>
+      <div class="outbox">
+        <div class="outbox-h">
+          <span>entity-merges.json</span>
+          <button class="btn-ghost mini" data-copy="merges">复制</button>
+        </div>
+        <pre class="patch" id="mOutMerges"></pre>
+      </div>
+      <div class="outbox">
+        <div class="outbox-h">
+          <span>person-splits.json</span>
+          <button class="btn-ghost mini" data-copy="splits">复制</button>
+        </div>
+        <pre class="patch" id="mOutSplits"></pre>
+      </div>
+    </div>
+
+    <div class="note">
+      <span class="ni">◇</span>
+      <div>
+        <b>为什么不自动判到底。</b>
+        港译是 HKJC 人工分配的，同一个中文名基本同一个人，但父子会共用姓氏（伍活 / Woodworth）、
+        昵称与拼写差异（Cliff / Clifford）也判不了。误合的代价比漏合大——两个人并成一条，
+        几万条出赛记录就串了，还得靠人工翻回来；所以宁可留一批在这里，判一次写进文件，之后永久生效。
+      </div>
+    </div>
+  </section>
+
+  <script type="module" src="/pages/edit.ts"></script>

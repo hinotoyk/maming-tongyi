@@ -1,0 +1,84 @@
+<!--mmt {"title":"档案","nav":"horses","cap":"horse"}-->
+  <!--
+    马匹详情：静态壳 + 运行期渲染（/horse/?uid=xxx）。
+
+    壳里放的是**静态骨架**（不是 spinner）：首屏直接有版式高度，
+    数据到了整块替换，不产生大跳。骨架的行高/块高与真实块对齐。
+    下面的骨架是把源码里的循环逐条展开后的静态标记（名称栏 5 列、档案 3 行、出处 8 行），
+    真实内容由 shared/render/* 在运行期整块替换 #app。
+  -->
+  <div id="app">
+    <div class="crumb">
+      <a href="{{BASE}}">名称档案</a><span>/</span><a href="{{BASE}}horses/">马匹</a><span>/</span>
+      <i class="skbar" style="display:inline-block;width:88px"></i>
+    </div>
+
+    <div class="sec">名称 · <span class="en">NAMES</span></div>
+    <div class="names">
+      <div class="ncol">
+        <span class="ncol-lbl">原文</span>
+        <span class="ncol-v"><i class="skbar" style="width:96px"></i></span>
+      </div>
+      <span class="nsep">/</span>
+      <div class="ncol">
+        <span class="ncol-lbl">英文</span>
+        <span class="ncol-v"><i class="skbar" style="width:88px"></i></span>
+      </div>
+      <span class="nsep">/</span>
+      <div class="ncol ncol-big">
+        <span class="ncol-lbl">港译</span>
+        <span class="ncol-v"><i class="skbar" style="width:130px"></i></span>
+      </div>
+      <span class="nsep">/</span>
+      <div class="ncol">
+        <span class="ncol-lbl">简体</span>
+        <span class="ncol-v"><i class="skbar" style="width:92px"></i></span>
+      </div>
+      <span class="nsep">/</span>
+      <div class="ncol">
+        <span class="ncol-lbl">自译</span>
+        <span class="ncol-v"><i class="skbar" style="width:64px"></i></span>
+      </div>
+    </div>
+
+    <div class="sec">档案 · <span class="en">PROFILE</span></div>
+    <div class="info">
+      <div class="frow">
+        <span class="frow-k">产地</span>
+        <span class="frow-v"><i class="skbar" style="width:150px"></i></span>
+      </div>
+      <div class="frow">
+        <span class="frow-k">性别</span>
+        <span class="frow-v"><i class="skbar" style="width:150px"></i></span>
+      </div>
+      <div class="frow">
+        <span class="frow-k">出生日期</span>
+        <span class="frow-v"><i class="skbar" style="width:150px"></i></span>
+      </div>
+    </div>
+
+    <div class="sec">血统 · <span class="en">PEDIGREE</span></div>
+    <div class="ped">
+      <div class="ped-hd"><i class="skbar" style="width:120px"></i></div>
+      <!-- 空 .pgrid：32 行 × 25px + 31 条 1px gap，高度恰与真实血统图一致 -->
+      <div class="pgrid"></div>
+    </div>
+
+    <div class="sec">出处记录 · <span class="en">SOURCES</span></div>
+    <div class="card">
+      <table>
+        <tbody>
+          <tr class="skrow"><td colspan="4"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="4"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="4"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="4"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="4"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="4"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="4"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="4"><i class="skbar"></i></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script type="module" src="/pages/horse.ts"></script>

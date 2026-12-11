@@ -179,7 +179,10 @@ Meisho Tabaru  原名（日）
 
 ## 4. 数据模型
 
-SQLite 作工作库，构建期导出 JSON 分片给前端。
+数据真源是 `data/` 的分桶 JSONL（一行一实体，读写只走 `pipeline/store.py`），由 `s5_export.py` 从
+`cache/*.csv` 组装、`s6c_split_public.py` 拆成部署产物 `public/data/`。下面这份关系模型是
+**v3 的历史结构记录**（`db/schema.sql`），用途只剩「查 `cache/*.csv` 这一列是什么意思」——
+`build_db.py` 与 sqlite 工作库已删除，不再用于建库。
 
 ```sql
 -- 赛事
@@ -220,8 +223,8 @@ xid(entity_type, entity_uid, system, external_id)
 
 ## 5. 数据管线（6 段）
 
-> 编号说明：本节按方案阶段编号（Stage 0–5）；`pipeline/README.md` 按脚本编号（S0–S5），
-> 颗粒度更细（S2 抓取 / S3 解析 / S4 对齐 / S5 发布），执行以该文件为准。
+> 编号说明：本节按方案阶段编号（Stage 0–5）；`pipeline/README.md` 按脚本编号（S0–S6c），
+> 颗粒度更细（S2 抓取 / S3 解析 / S4 名称 / S5 组装真源 / S6c 拆产物），执行以该文件为准。
 
 ### Stage 0 · 采集
 
@@ -290,9 +293,10 @@ L2/L3、不进 `review_queue`。这样扩区时不需要重抓，只是把 `cura
 
 ### Stage 5 · 发布
 
-- SQLite → JSON 分片（每 500 实体一个文件）+ 轻量索引。
-- 构建期生成静态页，搜索索引用 Pagefind。
-- 增量：新增公告只重跑对应 race_uid 的解析与对齐。
+- `cache/*.csv` → 组装真源 `data/`（分桶 JSONL，一行一实体；`s5_export.py`）→ 拆出部署产物
+  `public/data/`（列表索引 + 一实体一文件；`s6c_split_public.py`）。
+- 构建期只出 9 个静态入口，实体详情运行期按 `?uid=` 取分类 JSON（不再逐实体生成静态页）。
+- 增量：新增公告只重跑对应 race_uid 的解析与组装。
 
 ---
 
@@ -349,7 +353,7 @@ L2/L3、不进 `review_queue`。这样扩区时不需要重抓，只是把 `cura
 | --- | --- | --- |
 | 采集/解析 | Python + httpx + lxml + python-docx | 与现有 `scripts/` 同语言，重试/限速骨架可复用 |
 | `.doc` 转换 | LibreOffice headless | antiword 对表格支持太差 |
-| 工作库 | SQLite | 单文件、可版本化、导出方便 |
+| 工作库 | 无（`data/` 分桶 JSONL 即真源） | 入库、可 diff 到行；旧的 sqlite 工作库已删除 |
 | 站点 | **Astro + Tailwind** | 页面多、内容型、SEO 关键；静态输出，无需运行时 |
 | 搜索 | Pagefind | 构建期索引，纯静态，中文分词够用 |
 | 部署 | Cloudflare Pages | 仓库已有 `wrangler.jsonc`，与现站同一套 |
@@ -362,7 +366,7 @@ L2/L3、不进 `review_queue`。这样扩区时不需要重抓，只是把 `cura
 
 | 阶段 | 内容 | 产出 | 验收 |
 | --- | --- | --- | --- |
-| **P0**（2 周） | **956 篇全量解析（全地区，不按地区过滤）**；netkeiba 只对齐日本；译名维护只做日本马 | SQLite + 三张对照 CSV | race 级 ≥90%、entry 级 ≥85% |
+| **P0**（2 周） | **956 篇全量解析（全地区，不按地区过滤）**；netkeiba 只对齐日本；译名维护只做日本马 | `data/` 真源 + 三张对照 CSV | race 级 ≥90%、entry 级 ≥85% |
 | **P1**（2 周） | 静态站上线：赛事页 / 马匹页 / 译名对照 / 搜索（全量数据，非日本马标注「港译 · 未复核」） | 约 3000 页可访问 | 搜索零结果率 <10% |
 | **P2**（3–4 周） | 译名维护扩到澳/英/法/美（**只翻 `curation`，不重抓数据**）；简评接入做中文摘要 | 5 个地区译名层级齐 | 各地区 race 级 ≥70% |
 | **P3**（持续） | 关系图、时间线、译名纠错（用户提交 + 审核） | 社区层 | 每月新增译名 ≥200 条 |
@@ -470,17 +474,18 @@ maming-tongyi/
 ├── package.json
 ├── public/
 │   ├── CNAME             自定义域名（若绑）
-│   └── data/             派生的 JSON 分片（要入库，前端直接吃）
+│   └── data/             部署产物（构建产物，由 s6c_split_public 从 data/ 拆出，gitignore）
+├── data/                 数据真源（入库）：分桶 JSONL，一行一实体
 ├── src/
 │   ├── pages/            race / horse / jockey / trainer / name / calendar
 │   ├── components/
 │   └── lib/              名称徽章、来源卡片
-├── pipeline/             Python：采集/解析/对齐/归并
-│   ├── fetch.py
-│   ├── parse_docx.py
-│   ├── align_netkeiba.py
-│   └── build_db.py
-└── db/schema.sql         表结构（§4）
+├── pipeline/             Python：采集/解析/名称/组装/拆分
+│   ├── store.py          真源 data/ 的唯一读写层
+│   ├── facts.py          唯一把 cache/*.csv 读成内存事实的地方
+│   ├── s5_export.py      组装真源 data/
+│   └── s6c_split_public.py  拆出部署产物 public/data/
+└── db/schema.sql         历史关系模型存档（§4，只查列含义，不再建库）
 ```
 
 ### 12.6 `.gitignore` 要点
@@ -500,13 +505,13 @@ raw/
 *.doc
 *.docx
 
-# 工作库不入库：二进制会天天冲突，靠 schema.sql + 管线重建
-*.sqlite
-*.sqlite-journal
-db/*.db
+# 部署产物不入库：由 s6c_split_public 从 data/ 拆出，重建即可
+public/data/
 ```
 
-**数据入库策略**：只入库**派生产物**（`public/data/*.json`，体量小、可 diff、前端直接用），原件与 SQLite 一律 gitignore，靠管线重建。这样既避开版权与体积，也不会天天解二进制冲突。
+**数据入库策略**：入库**真源 `data/`**（分桶 JSONL，一行一实体、可 diff 到行）与人工层 `data-src/`；
+原件（`cache/`）、部署产物（`public/data/`）一律 gitignore，靠 `s5_export.py` + `s6c_split_public.py` 重建。
+这样既避开版权与体积，也不会天天解二进制冲突。
 
 ### 12.7 许可证怎么分
 

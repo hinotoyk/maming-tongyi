@@ -1,0 +1,78 @@
+/**
+ * 详情页三兄弟共用的运行期小工具。
+ *
+ * 只放「三个页面逐字相同」的东西：取 ?uid、改标题、占位档案、加载失败。
+ * 每个页面自己的版式在各自的页面脚本里——三页的区块顺序差别很大，
+ * 抽成一个通用渲染器只会变成一堆 if (kind === ...)。
+ */
+import { baseUrl } from './data-client';
+import { esc, primaryName } from '../lib/format';
+import type { Names } from '../lib/types';
+
+/** `?uid=`：去空白；没有就是空串（占位档案要区分「缺 uid」与「查不到」） */
+export function queryUid(): string {
+  return (new URLSearchParams(location.search).get('uid') ?? '').trim();
+}
+
+/**
+ * 标题：`主名（原名）· 马名通译`。
+ * 原名缺失或与主名同字（人物/赛事常见）时不摆一对空括号。
+ */
+export function setDocTitle(names: Names | null | undefined): void {
+  if (!names) return;
+  const main = primaryName(names);
+  const orig = names.original;
+  document.title = orig && orig !== main ? `${main}（${orig}）· 马名通译` : `${main} · 马名通译`;
+}
+
+/**
+ * 占位档案：未知 uid / 缺 uid 都走这里。
+ *
+ * 为什么不跳转、不返回 404：详情页是纯静态壳，HTTP 状态在构建时就定死了；
+ * 运行期再「跳回列表」会让分享出去的链接变成一次静默重定向，用户看不到
+ * 「你给的 uid 是什么」。占位档案把请求的 uid 原样摆出来，是可诊断的。
+ */
+export function renderPlaceholder(opts: { kindCn: string; listHref: string; uid: string }): string {
+  const { kindCn, listHref, uid } = opts;
+  const base = baseUrl();
+  const tail = uid ? esc(uid) : '未指定';
+  const body = uid
+    ? `请求的 uid：<code>${esc(uid)}</code>`
+    : '请求地址里没有 <code>uid</code> 参数。';
+  return (
+    `<div class="crumb">` +
+    `<a href="${esc(base)}">名称档案</a><span>/</span>` +
+    `<a href="${esc(listHref)}">${esc(kindCn)}</a><span>/</span>${tail}` +
+    `</div>` +
+    `<div class="sec">档案 · <span class="en">NOT FOUND</span></div>` +
+    `<div class="empty">` +
+    `<b>该条目尚未收录</b>` +
+    `${body}` +
+    `<div style="margin-top:6px">数据每日重导：这条可能刚下线，或链接里的 uid 拼写有误。</div>` +
+    `<div style="margin-top:12px"><a class="btn btn-ghost" href="${esc(listHref)}">返回列表</a></div>` +
+    `</div>`
+  );
+}
+
+/** 网络/解析失败（不是 404）：给刷新入口，不假装「条目不存在」 */
+export function renderLoadError(): string {
+  return (
+    `<div class="sec">档案 · <span class="en">ERROR</span></div>` +
+    `<div class="empty"><b>数据未能加载</b>` +
+    `检查网络后刷新重试；一直失败的话，可能是数据正在重导。` +
+    `<div style="margin-top:12px"><a class="btn btn-ghost" href="${esc(location.href)}">刷新</a></div>` +
+    `</div>`
+  );
+}
+
+/**
+ * 侧栏高亮切换：人物页的壳只能写死一个 nav（jockeys），
+ * 数据到了才知道是骑师还是练马师，这里按角色挪一次 aria-current。
+ */
+export function setNav(key: 'horses' | 'races' | 'jockeys' | 'trainers'): void {
+  const target = `${baseUrl()}${key}/`;
+  document.querySelectorAll<HTMLAnchorElement>('.nav .nitem').forEach((a) => {
+    if (a.getAttribute('href') === target) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+}

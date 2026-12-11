@@ -1,10 +1,13 @@
 name: 增量更新
 
-# 两条管道各自按日游标前进，游标在 data-src/state/cursors.json（入库）：
-#   news       —— 赛马新闻公告（s0 → s1 → s2 → s3 → s3b → s4 → build_db → s5）
+# 两条管道各自按日游标前进。游标有两个文件，语义不同，别混：
+#   cache/state/cursors.json       —— 本机抓取进度（不入库，随下面 actions/cache 的 cache/ 一起搬）
+#   data-src/state/cursors.json    —— 已发布覆盖（入库，由 s5_export 从产物反推，只增不减）
+#                                    它进提交信息 / step summary，读的是「产物覆盖到哪天」。
+#   news       —— 赛马新闻公告（s0 → s1 → s2 → s3 → s3b → s4 → s5 → s6c）
 #   simulcast  —— 官方 CMS 的越洋排位表（pipeline/simulcast.py）
 # 一次跑一天。要补历史就用 workflow_dispatch 手动触发，days 填天数。
-# 推送到 main 之后会触发 deploy.yml 重新构建站点（28,589 页 SSG，约 5–15 分钟）。
+# 推送到 main 之后会触发 deploy.yml 重新构建站点（9 个静态入口，数据在运行期取）。
 
 on:
   schedule:
@@ -31,6 +34,14 @@ on:
         default: "21"
       fast:
         description: "只抓取解析，跳过 JBIS / 建库 / 导出"
+        type: boolean
+        default: false
+      archive_limit:
+        description: "本轮提交存档的目标数（SPN2 鉴权后可调大；留空用 20）"
+        type: string
+        default: "20"
+      reset_ia_gate:
+        description: "把 web.archive.org 闸门重置到下限（仅在确认上一轮 429 已过去时勾选）"
         type: boolean
         default: false
 
@@ -66,7 +77,9 @@ jobs:
       - name: 依赖自检
         run: python pipeline/selfcheck.py
 
-      # 抓取原件在 cache/（不入库）：命中缓存就不用把 660+ 篇公告重抓一遍
+      # 抓取原件在 cache/（不入库）：命中缓存就不用把 660+ 篇公告重抓一遍。
+      # 路径写 cache 整目录而不是 cache/docs：`cache/state/`（本机游标）必须和 cache/docs
+      # 同生共死——游标跟着原件走，才不会有「游标比手头的文档跑得远」的窗口。
       - name: 恢复抓取缓存
         uses: actions/cache@v4
         with:
@@ -98,9 +111,9 @@ jobs:
           echo "种子解压完成：$(find cache/docs -maxdepth 1 -mindepth 1 -type d | wc -l) 份公告"
 
       # 前置闸：cache/docs 是累计状态的唯一载体（660 份原件 + manifest.csv）。
-      # 缓存没恢复时 s3 只能解析当天几篇，build_db 会按「全部数据 = 今天」建库，
-      # s5 把 public/data 从 61 个分片删到 6 个（2026-11-30 事故，见 commit 370cf4f）。
-      # s5 里还有一道 shrink_guard 兜底，这里是更早、更清楚的失败。
+      # 缓存没恢复时 s3 只能解析当天几篇，s5 会按「全部数据 = 今天」组装真源，
+      # s6c 再把产物从 61 个分片删到 6 个（2026-11-30 事故，见 commit 370cf4f）。
+      # s6c 里还有一道 shrink_guard 兜底，这里是更早、更清楚的失败。
       - name: 状态检查（缓存未恢复则拒绝跑增量）
         run: |
           n=$(find cache/docs -maxdepth 1 -mindepth 1 -type d 2>/dev/null | wc -l)
@@ -110,6 +123,14 @@ jobs:
             exit 1
           fi
 
+      # 闸门间隔只在「人工明确勾选」时重置：不勾就不动，绝不每轮自动重置
+      # （那等于把风控退避记忆关掉）。重置后靠 actions/cache 保住新的 state.json。
+      - name: 人工放闸（仅在勾选时执行）
+        if: ${{ inputs.reset_ia_gate == true }}
+        run: |
+          python pipeline/netguard.py tune --host web.archive.org --reset
+          echo "::notice::已按人工指令把 web.archive.org 闸门重置到下限"
+
       - name: 增量跑
         env:
           PIPELINE: ${{ inputs.pipeline || 'both' }}
@@ -117,7 +138,17 @@ jobs:
           ONLY_DATE: ${{ inputs.date }}
           AHEAD: ${{ inputs.ahead || '21' }}
           FAST: ${{ inputs.fast }}
+          ARCHIVE_LIMIT: ${{ inputs.archive_limit || '20' }}
+          # Save Page Now 2（SPN2）鉴权。密钥只走 repo secrets → 环境变量，绝不入源码
+          # （AGENTS.md 红线 7）。没有密钥时 s2b 自动退回匿名 GET /save 口径。
+          IA_ACCESS_KEY: ${{ secrets.IA_ACCESS_KEY }}
+          IA_SECRET_KEY: ${{ secrets.IA_SECRET_KEY }}
         run: |
+          if [ -z "$IA_ACCESS_KEY" ] || [ -z "$IA_SECRET_KEY" ]; then
+            echo "::warning::IA_ACCESS_KEY / IA_SECRET_KEY 未配置，存档退回匿名口径（慢，易 429）"
+          else
+            echo "存档走 SPN2 鉴权口径（每轮上限 $ARCHIVE_LIMIT 个）"
+          fi
           ARGS=(--pipeline "$PIPELINE" --days "$DAYS" --ahead "$AHEAD" --verify)
           if [ -n "$ONLY_DATE" ]; then ARGS+=(--date "$ONLY_DATE"); fi
           if [ "$FAST" = "true" ]; then ARGS+=(--fast); fi
@@ -131,7 +162,13 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A data-src public/data pipeline
+          # -A data 是真源（P4 之后它是分桶 JSONL，50 个文件，必须入库）；
+          # data-src 覆盖 data-src/state/cursors.json（已发布覆盖）+ 索引 CSV；
+          # cache/ 在 .gitignore 里，本机游标天然不会被提交。
+          # 千万别再写 public/data：它是构建产物、已被 .gitignore 忽略，而 `git add` 碰到
+          # 被忽略的路径会返回 1，配合 `set -eo pipefail` 整步直接失败（一个字节都提交不上去）。
+          # 部署产物由 deploy.yml 在构建前现拆（python pipeline/s6c_split_public.py）。
+          git add -A data data-src pipeline
           if git diff --cached --quiet; then
             echo "没有变更，跳过提交" | tee -a "$GITHUB_STEP_SUMMARY"
             exit 0
@@ -139,12 +176,15 @@ jobs:
           python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
           import json, pathlib
           st = json.loads(pathlib.Path("data-src/state/cursors.json").read_text(encoding="utf-8"))
-          print("### 游标")
-          print(f"- news: `{st.get('news', {}).get('last_date')}`")
+          n = st.get("news", {})
+          print("### 已发布覆盖")
+          print(f"- 处理到（last_date）: `{n.get('last_date')}`")
+          print(f"- 公告至（data_through）: `{n.get('data_through')}`")
           print(f"- simulcast: `{st.get('simulcast', {}).get('last_date')}`")
+          print("（本机抓取进度见 cache/state/cursors.json，不入库）")
           PY
           CURSOR=$(python -c "import json;print(json.load(open('data-src/state/cursors.json'))['news']['last_date'])")
-          git commit -m "chore(data): 增量更新至 ${CURSOR}" -m "由 .github/workflows/incremental.yml 自动提交：news 与 simulcast 两条管道各自按日游标前进。"
+          git commit -m "chore(data): 已发布至 ${CURSOR}" -m "由 .github/workflows/incremental.yml 自动提交：日期是已发布「处理到」的日期（data-src/state/cursors.json 的 news.last_date），产物里最近一条公告日是 news.data_through，两者不同——处理过的一天可能整天没有新赛事。"
           git push
 
       # 用 GITHUB_TOKEN 推的提交不会触发其他 workflow（防递归），所以站点构建要显式叫起来

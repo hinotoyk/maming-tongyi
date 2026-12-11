@@ -1,0 +1,20 @@
+{
+  "_meta": {
+    "schema": "site/v1",
+    "note": "站点身份唯一出处：astro.config（site/base）、serve.py（本地子路径）、layouts/Base.astro（站名/副标题/描述）都读这里。合并进 yunji 家族时，这份文件对应 config/sire.json 的 site 段，空值语义按「缺了只是少一块」处理。"
+  },
+  "id": "maming-tongyi",
+  "name": "马名通译",
+  "name_tw": "馬名通譯",
+  "tagline": "全球赛马中文名典",
+  "description": "马匹、赛事、骑手、练马师的中文名档案：原文、英文、港译、简体、自译逐栏对照，每条名称都带出处。",
+  "url": "https://hinotoyk.github.io",
+  "base": "/maming-tongyi/",
+  "lang": "zh-Hans",
+  "theme_color": "#0aa7a0",
+  "repo": "hinotoyk/maming-tongyi",
+  "deploy": {
+    "target": "github-pages",
+    "workflow": "deploy.yml"
+  }
+}

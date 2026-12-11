@@ -387,6 +387,12 @@ html {
   overflow: hidden;
 }
 
+/* 列表卡：列数与内容随页面不同，窄屏宁可整表横向滚动，也不要静默裁掉右侧的列
+ * （与 .card.scroll 同一条原则；那边设了 min-width，这边交给内容自己撑）。 */
+.listcard {
+  overflow-x: auto;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
@@ -775,7 +781,7 @@ td.num {
   color: #737373;
 }
 
-/* 已校订：只在需要强调时用小号深青文字，不用彩色块 */
+/* 已确定：只在需要强调时用小号深青文字，不用彩色块 */
 .kk {
   font-size: 11.5px;
   font-weight: 600;
@@ -1278,7 +1284,7 @@ td.kind {
   color: #a1a1aa;
 }
 
-/* 待维护提示条 */
+/* 待确认提示条 */
 .warn {
   display: flex;
   gap: 10px;
@@ -1940,8 +1946,8 @@ a.ncell-main:hover {
 }
 
 /* ── 港译格：从竖线起读。主名最大最重，校订勾跟在名字后面（不另起一列）。
- * 原先「待维护 / 公告直取」做成徽章占了 11% 宽，而那两值覆盖 89% 的行，
- * 等于用一整列反复说同一句话；现在只留「已校订」才有的一枚勾。 */
+ * 原先「待确认 / 公告直取」做成徽章占了 11% 宽，而那两值覆盖 89% 的行，
+ * 等于用一整列反复说同一句话；现在只留「已确定」才有的一枚勾。 */
 .card.names td.c-hk {
   position: relative;
   border-left: 1px solid #e4e4e4;
@@ -2244,4 +2250,423 @@ a.ncell-main:hover {
   .nmain:hover {
     background-size: 0 1px;
   }
+}
+
+/* ============================================================
+ * 列表页（马匹 / 赛事 / 骑手 / 练马师）与首页
+ * 只补这里缺的东西：骨架、行级链接、筛选标签、首页 hero 与搜索下拉。
+ * 颜色 / 间距全部沿用上面的 token 与既有类，不另立一套设计语言。
+ * ============================================================ */
+
+/* 筛选下拉：标签 + 控件，与搜索框同一条基线 */
+.flt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--color-muted-foreground);
+  white-space: nowrap;
+}
+
+/* 长列表里「出赛 / 出场 / 关联马匹」这类数字列右对齐，表头跟着走 */
+.listtbl th.num {
+  text-align: right;
+}
+
+/* 骨架：12 行等高灰条。行高与真实行一致（td 34–38px），数据到达后整块替换，
+ * 不产生 CLS。刻意不做脉冲动画——全站只有「我刚做了什么」才动。 */
+.skrow td {
+  height: 38px;
+  padding: 0 13px;
+}
+
+.skbar {
+  display: block;
+  width: 72%;
+  height: 11px;
+  border-radius: 4px;
+  background: #f0f0f0;
+}
+
+.skrow:nth-child(3n) .skbar {
+  width: 54%;
+}
+
+.skrow:nth-child(4n) .skbar {
+  width: 63%;
+}
+
+/* 行即入口：指针与 hover 底已在 tbody tr 上，这里只补「可点」的光标 */
+.rowlink {
+  cursor: pointer;
+}
+
+/* 首列的行内链接：整格可点，但颜色继承正文（表格里不该泛蓝绿） */
+.cellgo {
+  display: block;
+  color: inherit;
+}
+
+.cellgo:hover {
+  color: inherit;
+}
+
+.cellgo:hover .tzh {
+  color: var(--color-primary);
+}
+
+/* 只有一页时分页按钮组整个藏起来（.pgs 是 flex，hidden 属性需要显式覆盖） */
+.pgs[hidden] {
+  display: none;
+}
+
+/* 地区 chip 可点：hover 换成主色描边，和 .chip 的静态形态只差一个信号 */
+.chip-link {
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.chip-link:hover {
+  border-color: #bfe6e3;
+  background: #f2fbfa;
+  color: var(--color-accent-foreground);
+}
+
+/* ── 首页 hero + 全局搜索下拉 ─────────────────────────── */
+.hero {
+  padding: 6px 0 18px;
+}
+
+.hero-k {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
+
+.hero-t {
+  margin: 6px 0 8px;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  line-height: 1.15;
+  color: var(--color-foreground);
+}
+
+.hero-sub {
+  max-width: 640px;
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: #52525b;
+}
+
+.gsearch {
+  position: relative;
+  max-width: 640px;
+}
+
+.gsearch .sbox {
+  max-width: 640px;
+}
+
+/* 下拉：与主色同一套发丝边，最多 420px 高后内部滚动 */
+.gsug {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  max-height: 420px;
+  overflow-y: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 10px 26px rgb(23 23 23 / 0.08);
+}
+
+.gsug-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid #f3f3f3;
+  color: var(--color-secondary-foreground);
+}
+
+.gsug-item:last-child {
+  border-bottom: 0;
+}
+
+.gsug-item:hover,
+.gsug-item.on {
+  background: var(--color-accent);
+}
+
+/* 类型标签定宽，名称左边界对齐成一列 */
+.gsug-kind {
+  flex: none;
+  width: 52px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #9d9d9d;
+}
+
+.gsug-kind.k-horse {
+  color: var(--color-accent-foreground);
+}
+
+.gsug-name {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13.5px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.gsug-empty {
+  padding: 16px 12px;
+  text-align: center;
+  font-size: 12.5px;
+  color: #8a8a8a;
+}
+
+/* 统计条：把 KPI 收进一张发丝边卡里，首页段与段之间只留一条线 */
+.stats {
+  margin: 4px 0 2px;
+  padding: 14px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-card);
+  gap: 12px 0;
+}
+
+@media (max-width: 640px) {
+  .hero-t {
+    font-size: 26px;
+  }
+  .stats {
+    padding: 12px 14px;
+  }
+}
+
+/* 首页 hero 必须压在后面几段之上：.wrap > * 的入场动画（transform）让每个直接子元素
+ * 各自成为层叠上下文，DOM 顺序靠后的 .stats 会盖住搜索下拉。抬高 hero 而不是抬 z-index
+ * 到 999，是因为下拉只需要越过同级的下一段。 */
+.hero {
+  position: relative;
+  z-index: 2;
+}
+
+/* ============================================================
+ * 血统图（/horse/ 运行期渲染）
+ * 原在 Pedigree.astro 的 <style> 里——组件作用域样式只随组件一起发，
+ * 详情页改成字符串模板后组件不再被引用，样式就会整段消失。
+ * 这里逐条搬过来（选择器与数值不变），DOM 结构也保持原样，
+ * 所以两组样式是同一套版式，不是另起一份设计。
+ * ============================================================ */
+.ped {
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  background: var(--color-card);
+  padding: 10px 12px 12px;
+  overflow-x: auto;
+  /* 窄屏靠这层横滚；必须给 min-width:0，否则 grid 父级按 min-content 撑宽整页 */
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ped-hd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 0 2px 8px;
+  font-size: 11.5px;
+  color: #52525b;
+}
+
+.ped-hd b {
+  color: #0b6b64;
+  font-weight: 600;
+  margin-right: 3px;
+  letter-spacing: 0.3px;
+}
+
+.ped-key {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--color-muted-foreground);
+}
+
+.ped-key i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+  margin-left: 6px;
+}
+
+.ped-key .km {
+  background: #ccf0fd;
+  border: 1px solid #a9ddf2;
+}
+
+.ped-key .kf {
+  background: #fddbd5;
+  border: 1px solid #f2c0b8;
+}
+
+/* 6 列 × 32 行；1px gap 用底色画成网格线 */
+.pgrid {
+  display: grid;
+  grid-template-columns: 1.06fr repeat(5, 1fr);
+  grid-template-rows: repeat(32, 25px);
+  gap: 1px;
+  background: #e5e5e5;
+  border: 1px solid #e5e5e5;
+  border-radius: 7px;
+  overflow: hidden;
+  min-width: 980px;
+}
+
+.pcell {
+  min-width: 0;
+  background: #fff;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 2px 7px;
+}
+
+.pcell .pin {
+  min-width: 0;
+  width: 100%;
+}
+
+.pcell.m {
+  background: #ccf0fd;
+}
+
+.pcell.f {
+  background: #fddbd5;
+}
+
+.pcell.m .pname {
+  color: #1a5c8a;
+}
+
+.pcell.f .pname {
+  color: #ab3832;
+}
+
+.pcell.m .pctry,
+.pcell.m .pyr,
+.pcell.m .pmeta {
+  color: #5f8fae;
+}
+
+.pcell.f .pctry,
+.pcell.f .pyr,
+.pcell.f .pmeta {
+  color: #b57d76;
+}
+
+.pcell.x {
+  background: repeating-linear-gradient(45deg, #fbfbfb, #fbfbfb 6px, #f1f1f1 6px, #f1f1f1 12px);
+}
+
+.pcell:hover {
+  box-shadow: inset 0 0 0 1.5px rgba(11, 107, 100, 0.35);
+}
+
+.pr1 {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  min-width: 0;
+}
+
+.pname {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-decoration: none;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.pname:hover {
+  text-decoration: underline;
+}
+
+.pctry {
+  flex: none;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.pyr {
+  flex: none;
+  margin-left: auto;
+  padding-left: 3px;
+  font-size: 9.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.pmeta {
+  font-size: 9.5px;
+  line-height: 1.3;
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pcell.g3 .pname {
+  font-size: 11px;
+}
+
+.pcell.g4 .pname,
+.pcell.g5 .pname {
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.pcell.g4 .pctry,
+.pcell.g5 .pctry {
+  font-size: 8.5px;
+}
+
+.pcell.g4 .pyr,
+.pcell.g5 .pyr {
+  font-size: 9px;
+}
+
+/* 5 代一格只有 1 行高：名字让位给年份，长名用省略号收 */
+.pcell.g5 .pname {
+  flex: 0 1 auto;
+}
+
+.pcell.self .pin {
+  text-align: left;
+}
+
+.self-name {
+  display: block;
+  font-size: 13px;
+}
+
+.pcell.self .pmeta {
+  margin-top: 2px;
 }

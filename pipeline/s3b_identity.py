@@ -14,7 +14,7 @@
   cache/identity_map.csv                   旧 uid → 主 uid（审计用）
   cache/identity_variants.csv              各实体的拉丁写法（主名 + 非主名），s4 据此落 name 行
   cache/review_identity.csv                verdict=review 的组 → s4 合并进 review_queue
-  public/review/merge.json                 复核页数据（/edit/merge/）
+  public/review/merge.json                 复核页数据（/edit/?tab=merge，原 /edit/merge/ 路由已并入编辑台）
 
 原则
   · 合并只改 uid，不改名字：被并掉的写法作为 name 的非主名行留着，各自带出处，搜索照样命中。

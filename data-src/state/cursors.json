@@ -1,11 +1,17 @@
 {
  "news": {
-  "last_date": "2026-12-08",
-  "runs": 12
+  "last_date": "2026-12-09",
+  "data_through": "2026-12-04",
+  "runs": 12,
+  "published_at": "2026-12-10"
  },
  "simulcast": {
-  "last_date": "2026-12-09",
+  "last_date": "2026-12-10",
   "runs": 9
  },
- "updated_at": "2026-12-10T07:17:54+00:00"
+ "updated_at": "2026-12-10T12:39:24+08:00",
+ "_meta": {
+  "schema": "coverage/v1",
+  "note": "news.last_date = 已发布处理到的日期（取本机 cache/state/cursors.json 的高水位）；news.data_through = 产物里最近一条公告日（库内 max(announce_date)，仅供核对）。本机抓取进度见 cache/state/cursors.json（不入库）。"
+ }
 }

@@ -239,9 +239,17 @@ class Guard:
         timeout: int = 90,
         accept_language: str = "",
         want_body: bool = True,
+        headers: dict[str, str] | None = None,
     ) -> Reply:
+        """GET。headers 只用于业务头（SPN2 的 Authorization / Accept），
+        UA 与转发类身份头一律不接受——换 UA 是红线。
+        """
+        if headers:
+            banned = {k.lower() for k in headers} & {"user-agent", "x-forwarded-for", "x-real-ip"}
+            if banned:
+                raise ValueError(f"get() 不允许覆盖身份头：{sorted(banned)}")
         return self._fetch(url, timeout=timeout, accept_language=accept_language,
-                           want_body=want_body, dest=None)
+                           want_body=want_body, dest=None, extra_headers=headers)
 
     def post(
         self,

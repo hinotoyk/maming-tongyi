@@ -2,7 +2,8 @@
 """管线共用层：路径、CSV / JSON 读写、slug 与 uid 规则、简体派生、公告表头与名单表格解析。
 
 阶段脚本（s2 / s3 / s4 / s5）只共享**纯函数与常量**，不互相 import 私有逻辑；
-阶段之间仍然只通过 `cache/*.csv` 与 `cache/maming.sqlite` 传递数据（见 docs/IMPL.md §4）。
+阶段之间仍然只通过文件传递：`cache/*.csv`（抓取解析）与 `data/`（分桶 JSONL 真源），
+没有任何数据库（见 docs/IMPL.md §4）。
 
 三条硬规则在本文件里只有一份实现，别的脚本不许重写：
   1. `simplified()` —— 港译 → 简体，逐字，长度必须不变（SCHEMA.md §2.3）
@@ -40,7 +41,6 @@ NAMES_CSV = CACHE / "names.csv"
 ALIASES_CSV = CACHE / "aliases.csv"
 ARCHIVE_CSV = CACHE / "archive.csv"
 JBIS_CSV = CACHE / "jbis.csv"
-SQLITE = CACHE / "maming.sqlite"
 
 W_NS = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
@@ -74,9 +74,15 @@ def read_json(p: Path, default=None):
 
 
 def write_json(p: Path, obj, *, indent: int = 1) -> Path:
+    """落盘 JSON。**换行一律 LF**（`newline="\\n"`）。
+
+    不写 newline 时，Windows 上 write_text 会把 `\\n` 翻成 CRLF、Linux 上仍是 LF ——
+    同一份数据在开发机与 CI 上产出不同字节，产物「同一输入同一输出」的承诺就断了，
+    而且 git 里会出现整文件级的行尾差异。JSON 解析不看行尾，统一成 LF 只有好处。
+    """
     p = Path(p)
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(obj, ensure_ascii=False, indent=indent), encoding="utf-8")
+    p.write_text(json.dumps(obj, ensure_ascii=False, indent=indent), encoding="utf-8", newline="\n")
     return p
 
 
@@ -189,8 +195,15 @@ VENUE_COUNTRIES = [
     "沙特阿拉伯", "紐西蘭", "愛爾蘭", "阿根廷", "加拿大", "意大利", "新加坡", "西班牙",
     "阿聯酋", "烏拉圭", "卡塔爾", "澳洲", "南非", "日本", "法國", "德國", "英國",
     "美國", "韓國", "巴西", "智利", "秘魯", "瑞典", "丹麥", "挪威", "土耳其",
-    "中國", "巴林", "阿曼", "印度", "捷克", "波蘭",
+    "中國香港", "中國澳門", "中國", "巴林", "阿曼", "印度", "捷克", "波蘭", "澳門",
 ]
+
+# 场地前缀是繁体（「英國」「澳門」），索引里的地区是简体国名（「英国」）。
+# 港澳要带「中国」前缀（口径见 AGENTS.md）：场地写「澳門氹仔馬場」，索引落「中国澳门」。
+VENUE_COUNTRY_ALIAS = {
+    "香港": "中国香港", "中國香港": "中国香港",
+    "澳門": "中国澳门", "中國澳門": "中国澳门",
+}
 
 # 国家 → 索引里的地区桶（名字必须与 s1_classify.RULES 一致）
 COUNTRY_REGION = {
@@ -221,6 +234,22 @@ def country_of_venue(venue: str | None) -> str:
 
 def region_of_country(country: str) -> str:
     return COUNTRY_REGION.get(country or "", "")
+
+
+def venue_country_of(venue: str | None, region: str | None = None) -> str | None:
+    """场地 → 索引里的地区（简体国名）。认不出场地前缀时退回公告的地区桶。
+
+    这是 `race.venue_country` 的**唯一口径**：一场赛事在哪个国家，看它自己的场地名，
+    不看它挂在哪篇公告下。越洋公告常把好几个国家的赛事排在同一个「賽馬日」里，
+    拿公告的地区桶回填会出现「英國新市場馬場 · 日本」这种行列不符（2026-12 用户报的错，
+    全库 511/2813 行如此）。
+    """
+    c = country_of_venue(venue)
+    if c in VENUE_COUNTRY_ALIAS:
+        return VENUE_COUNTRY_ALIAS[c]
+    if c:
+        return simplified(c)
+    return REGION_COUNTRY.get(region or "")
 
 
 def region_prefix(region: str) -> str:
