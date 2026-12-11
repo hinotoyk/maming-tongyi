@@ -293,8 +293,11 @@ function renderWho(msg: string): void {
 }
 
 function renderLock(opts: { title: string; body: string; form: boolean }): void {
-  const main = document.querySelector('main.content');
-  if (!main) return;
+  // 只换 .wrap 里的内容，不重写整个 main：main 里还挂着页脚（免责声明 / 署名），
+  // 整块替换会把页脚从 DOM 里抹掉——锁屏态是公开访客最常看到的编辑台形态。
+  const wrap = document.querySelector<HTMLElement>('main.content > .wrap');
+  if (!wrap) return;
+  wrap.classList.add('narrow');
   const form = opts.form
     ? `<div class="gate-form">
          <input id="gate-pat" type="password" autocomplete="off" placeholder="ghp_… 或 github_pat_…" />
@@ -302,11 +305,14 @@ function renderLock(opts: { title: string; body: string; form: boolean }): void 
        </div>
        <p class="gate-msg" id="gate-msg"></p>`
     : '';
-  main.innerHTML =
-    `<header class="page-title">编辑台</header>` +
-    `<div class="wrap narrow"><div class="gate">` +
-    `<h1>${opts.title}</h1><p>${opts.body}</p>${form}` +
-    `</div></div>`;
+  wrap.insertAdjacentHTML(
+    'afterbegin',
+    `<div class="gate">` + `<h1>${opts.title}</h1><p>${opts.body}</p>${form}` + `</div>`,
+  );
+  // 页面自带的编辑台正文（tab / 表格）在锁屏态一律撤掉，避免露出半截空表
+  for (const el of [...wrap.children]) {
+    if (!el.classList.contains('gate') && !el.classList.contains('foot')) el.remove();
+  }
 
   if (!opts.form) return;
   const input = document.getElementById('gate-pat') as HTMLInputElement | null;

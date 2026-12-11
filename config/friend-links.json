@@ -1,0 +1,40 @@
+{
+  "_about": "「站群导航」友链注册表（渲染 = front/shared/site-nav.ts，构建期随 chunk 内联到 shell 脚本）。数组为空 / 文件缺失 = 侧栏不出现该分组（挂载点保持空白）。字段：id（必填，与本站 site.id 相同者渲染时自动排除）、logo、name、sub、url。本站 id = maming-tongyi。",
+  "sites": [
+    {
+      "id": "maming-tongyi",
+      "logo": "译",
+      "name": "马名通译",
+      "sub": "全球赛马中文名典",
+      "url": "https://hinotoyk.github.io/maming-tongyi/"
+    },
+    {
+      "id": "yunji",
+      "logo": "雲",
+      "name": "云迹",
+      "sub": "云崽档案",
+      "url": "https://www.yunji.xyz/"
+    },
+    {
+      "id": "kzn",
+      "logo": "絆",
+      "name": "絆",
+      "sub": "绊崽档案",
+      "url": "https://hinotoyk.github.io/kzn-web/dist/"
+    },
+    {
+      "id": "jbis",
+      "logo": "LS",
+      "name": "JBIS LS Rank 榜",
+      "sub": "每日快照",
+      "url": "https://hinotoyk.github.io/jbis-sire-rank-history/"
+    },
+    {
+      "id": "rc",
+      "logo": "RC",
+      "name": "Racing Calendar",
+      "sub": "一键生成出马表",
+      "url": "https://hinotoyk.github.io/racing-calendar/"
+    }
+  ]
+}

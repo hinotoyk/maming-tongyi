@@ -1,134 +1,579 @@
-/* tab 条：两个按钮长得像分段控件，但语义是 tablist（aria-selected 由脚本改） */
-  .tabs {
-    display: flex;
-    gap: 6px;
-    margin: 18px 0 22px;
-    padding: 3px;
-    border-radius: 10px;
-    background: var(--color-secondary);
-    width: fit-content;
-  }
-  .tabs .tab {
-    appearance: none;
-    border: 0;
-    background: transparent;
-    font: inherit;
-    font-size: 13px;
-    color: var(--color-muted-foreground);
-    padding: 7px 14px;
-    border-radius: 8px;
-    cursor: pointer;
-  }
-  .tabs .tab[aria-selected='true'] {
-    background: var(--color-card);
-    color: var(--color-foreground);
-    font-weight: 500;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-  }
-  .tabs .tab:hover {
-    color: var(--color-foreground);
+/* ============================================================
+ * 编辑台（/edit/ 专属样式，只有这一页加载本文件）
+ *
+ * 本页在新外壳里的位置：侧栏（220px）+ 内容区，页头已有
+ * `.page-title`，所以页面自己的身体从 `.sec`（谁在编辑）开始，
+ * 不再重复一个大标题。
+ *
+ * 视觉语言沿用 yunji 那一套：
+ *   · 控件 32px 高、发丝边（var(--color-border)）、圆角 8；
+ *   · 选中态 = --color-accent 底 + --color-accent-foreground 字 + 600；
+ *     **不用实心主色块**——220px 侧栏旁一块饱和色会把视线从表格上拉走；
+ *   · 主色只留给「聚焦边」「提交按钮」「已改行标记」这三处。
+ *
+ * 颜色一律走 var(--color-*)，不写死 hex；写入路径只在 .ts 里，样式层不碰数据。
+ * ============================================================ */
+
+/* ── tab 分段：与 .seg 同构（32px + 发丝边 + accent 选中） ──── */
+.tabs {
+  display: inline-flex;
+  max-width: 100%;
+  margin: 4px 0 18px;
+  padding: 0; /* 旧版是灰底凹槽，改成与 .seg 一样的发丝边框 */
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-card);
+  overflow: hidden;
+}
+
+.tabs .tab {
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-right: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  color: var(--color-muted-foreground);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.tabs .tab:last-child {
+  border-right: 0;
+}
+
+.tabs .tab:hover:not([aria-selected='true']) {
+  background: var(--color-secondary);
+  color: var(--color-foreground);
+}
+
+/* 选中态：accent 底 + accent 字 + 600，不用实心主色 */
+.tabs .tab[aria-selected='true'] {
+  background: var(--color-accent);
+  color: var(--color-accent-foreground);
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.tabs .tab .en {
+  margin-left: 6px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  opacity: 0.55;
+}
+
+/* ── 工具行：搜索框 / 复选框 / 分段控件同高 32px ─────────── */
+.searchrow {
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.searchrow .sbox {
+  flex: 1 1 240px;
+  min-width: 220px;
+  max-width: 460px;
+}
+
+.searchrow .sbox input {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.searchrow .sbox input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgb(10 167 160 / 0.18);
+}
+
+/* 复选框收成筛选用的小胶囊：与分段控件同高、同一条发丝边，
+   勾上时转 accent 底——和 tab 选中态是同一句话 */
+.searchrow .chk {
+  height: 32px;
+  padding: 0 12px;
+  gap: 7px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-card);
+  font-size: 12.5px;
+  color: var(--color-muted-foreground);
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.searchrow .chk:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 30%, var(--color-border));
+  color: var(--color-secondary-foreground);
+}
+
+.searchrow .chk:has(input:checked) {
+  border-color: color-mix(in srgb, var(--color-primary) 30%, var(--color-border));
+  background: var(--color-accent);
+  color: var(--color-accent-foreground);
+  font-weight: 600;
+}
+
+.searchrow .chk input {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+}
+
+/* 分段控件：全局那份选中是实心主色，编辑台弱一档，换成 accent */
+.seg {
+  border-radius: 8px;
+  border-color: var(--color-border);
+  background: var(--color-card);
+}
+
+.seg button {
+  height: 32px;
+  padding: 0 14px;
+  border-right: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-muted-foreground);
+}
+
+.seg button:hover:not([aria-pressed='true']) {
+  background: var(--color-secondary);
+  color: var(--color-foreground);
+}
+
+.seg button[aria-pressed='true'] {
+  background: var(--color-accent);
+  color: var(--color-accent-foreground);
+  font-weight: 600;
+}
+
+.seg button b {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+
+/* ── 改名表：200 行的重表格 ─────────────────────────────── */
+
+/* 桌面（≥861）：卡片不是滚动容器，表头才能真正粘在 .content 的滚动口上。
+   整表用 fixed 布局收进栏宽，所以不会溢出、不需要卡片自滚。 */
+#pane-names .card.scroll {
+  overflow: visible;
+}
+
+/* 全局给 .card.scroll 的整表压了 min-width: 1060（那是八列宽表的口径）。
+   本页是八列 fixed 布局，宽度交给栏宽；只有窄屏才重新抬起 min-width 横滑 */
+#pane-names .card.scroll table {
+  min-width: 0;
+}
+
+/* 861–1147px 这一档栏宽（侧栏 220 + 内容区）塞不下八列的可读宽度，
+   硬挤会挤出「马…」这种残字：宁可让卡片横滑也不要残字。
+   代价是这一档表头随卡片滚（卡片成了滚动口，粘滞失效），宽屏不受影响。 */
+@media (min-width: 861px) and (max-width: 1147px) {
+  #pane-names .card.scroll {
+    overflow-x: auto;
   }
 
-  /*
-   * 复核卡片写在 `is:global` 里，并且统一挂在 #pane-merge 下：
-   * 卡片是脚本 innerHTML 生成的，Astro 的 scoped 样式只会给**模板里**的元素加
-   * data-astro-cid，动态插入的节点拿不到，所以旧 merge.astro 的 .grp 规则其实没生效过。
-   * 挂 id 前缀是为了不把 .mini/.acts 这类通用名漏到全站。
-   */
-  #pane-merge .grp {
-    border: 1px solid var(--color-line, var(--color-border));
-    border-radius: 12px;
-    padding: 14px 16px;
-    margin: 12px 0;
-    background: var(--color-card, var(--color-card));
+  #pane-names .card.scroll table {
+    min-width: 880px;
   }
-  #pane-merge .grp-h {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 8px;
-  }
-  #pane-merge .grp-hk {
-    font-size: 15px;
-    font-weight: 500;
-  }
-  #pane-merge .grp-r {
-    font-size: 12px;
-    color: var(--color-muted-foreground);
-  }
-  #pane-merge .grp-why {
-    font-size: 12px;
-    color: var(--color-warn-foreground);
-    background: var(--color-warn);
-    border-radius: 6px;
-    padding: 1px 8px;
-  }
-  #pane-merge .grp-ok {
-    font-size: 12px;
-    color: var(--color-accent-foreground);
-    background: var(--color-accent);
-    border-radius: 6px;
-    padding: 1px 8px;
-  }
-  #pane-merge .grp-done {
-    font-size: 12px;
-    color: var(--color-muted-foreground);
-    background: var(--color-secondary);
-    border-radius: 6px;
-    padding: 1px 8px;
-  }
-  #pane-merge table.mem {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 12px;
-  }
-  #pane-merge table.mem th {
-    text-align: left;
-    font-weight: 500;
-    color: var(--color-muted-foreground);
-    padding: 4px 6px;
-    border-bottom: 1px solid var(--color-border);
-    white-space: nowrap;
-  }
-  #pane-merge table.mem td {
-    padding: 5px 6px;
-    border-bottom: 1px solid var(--color-secondary);
-    vertical-align: top;
-  }
-  #pane-merge table.mem tr:last-child td {
-    border-bottom: 0;
-  }
-  #pane-merge .nm {
-    font-family: var(--font-mono, ui-monospace, monospace);
-  }
-  #pane-merge .uid {
-    color: var(--color-muted-foreground);
-    font-size: 11px;
-  }
-  #pane-merge .acts {
-    display: flex;
-    gap: 8px;
-    margin-top: 10px;
-    flex-wrap: wrap;
-  }
-  #pane-merge .mini {
-    font-size: 11px;
-    padding: 1px 8px;
-  }
-  #pane-merge .outbox {
-    margin: 14px 0;
-  }
-  #pane-merge .outbox-h {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 12px;
-    color: var(--color-muted-foreground);
-    margin-bottom: 6px;
-  }
+}
 
-/* 提交结果提示：成功走默认 .srcnote，失败转红（class 由 edit-names/merge 在写回后切换） */
+.edittbl {
+  table-layout: fixed; /* 列宽不随内容跳：200 行重绘时整表不左右抖 */
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+}
+
+/* 列宽：三列输入框等宽，实体列吃剩下的宽度（合计 73% + 27%）。
+   顺序：类型 / 实体 / 国籍 / 港译 / 简体 / 自译 / 简称 / 状态 */
+.edittbl thead th:nth-child(1) { width: 6%; }
+.edittbl thead th:nth-child(3) { width: 8%; }
+.edittbl thead th:nth-child(4),
+.edittbl thead th:nth-child(6) { width: 14%; }
+.edittbl thead th:nth-child(5) { width: 13%; }
+.edittbl thead th:nth-child(7) { width: 12%; }
+.edittbl thead th:nth-child(8) { width: 6%; }
+
+/* 表头粘住：发丝下边 + 不透明底，滚过的行不会透出来。
+   z-index 压在行之上、编辑栏（z-index: 5）之下。 */
+.edittbl thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-muted-foreground);
+}
+
+/* 卡片在桌面不裁剪，用表头自己的圆角接住卡片上沿 */
+.edittbl thead th:first-child { border-top-left-radius: 9px; }
+.edittbl thead th:last-child { border-top-right-radius: 9px; }
+
+/* 行高收紧：旧版 6px 上下留白 + 30px 输入 = 43px，这里 35px */
+.edittbl tbody td {
+  height: 35px;
+  padding: 3px 12px;
+  vertical-align: middle;
+}
+
+/* 实体 / 简体都可能很长：非输入列一律单行省略，不把定宽表撑破 */
+.edittbl tbody td:nth-child(1),
+.edittbl tbody td:nth-child(2),
+.edittbl tbody td:nth-child(3),
+.edittbl tbody td:nth-child(5),
+.edittbl tbody td:nth-child(8) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.edittbl .tname {
+  min-width: 0;
+}
+
+.edittbl .tname .tzh,
+.edittbl .tname .ten {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 只读格用 muted 底：一眼看出哪几格能改，港译 / 自译 / 简称三列才是白底可写区。
+   类型 / 国籍 是分类信息，字也压一档；简体 / 状态 是真数据，只换底色不换字色 */
+.edittbl tbody td.kind {
+  background: var(--color-muted);
+  color: var(--color-muted-foreground);
+}
+
+.edittbl tbody td.ro {
+  background: var(--color-muted);
+  color: var(--color-secondary-foreground);
+}
+
+/* 改过的行：左沿一道主色竖线（不用整行变色去抢注意力） */
+.edittbl tbody tr.dirty td:first-child {
+  box-shadow: inset 2px 0 0 var(--color-primary);
+}
+
+/* 单元格输入框：边框比表格线再浅一档，聚焦才升到主色 */
+.editin {
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--color-input);
+  border-radius: 6px;
+  background: var(--color-card);
+  font-size: 12.5px;
+  color: var(--color-secondary-foreground);
+}
+
+.editin::placeholder {
+  color: var(--color-muted-foreground);
+  opacity: 0.65;
+}
+
+.editin:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 34%, var(--color-border));
+}
+
+/* 聚焦：边框转主色 + 2px 主色环（不改变控件尺寸，不推挤相邻列） */
+.editin:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgb(10 167 160 / 0.18);
+  outline: none;
+}
+
+/* ── 悬浮编辑栏：与卡片同宽，浮在内容底部 ─────────────────── */
+.editbar {
+  position: sticky;
+  bottom: 12px;
+  z-index: 5;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-card); /* 老浏览器没有 color-mix 时的兜底：不透明底 */
+  background: color-mix(in srgb, var(--color-card) 94%, transparent);
+  backdrop-filter: saturate(140%) blur(6px);
+  box-shadow: 0 4px 16px rgb(23 23 23 / 0.07);
+}
+
+/* 有未保存改动时只换边框与极浅底，不整条变色 */
+.editbar.on {
+  border-color: color-mix(in srgb, var(--color-primary) 28%, var(--color-border));
+  background: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 46%, var(--color-card));
+}
+
+/* 「已改 N 项」：数字等宽，翻页回来位数不变时宽度也不跳 */
+.editbar .eb-cnt b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 提交 = 主色实心，撤销 = ghost（两者都是全局 .btn / .btn-ghost 的语义） */
+.editbar .btn,
+.editbar .btn-ghost {
+  border-radius: 8px;
+  flex: none;
+}
+
+/* ── 提交面板 ────────────────────────────────────────── */
+#nPanel,
+#mPanel {
+  margin-top: 16px;
+}
+
+.patch {
+  max-height: 320px; /* 超过就内部滚，页面不被一段 JSON 拽长 */
+  margin: 8px 0 0;
+  padding: 12px 14px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-secondary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--color-secondary-foreground);
+}
+
+.patch:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+/* 复制按钮：和编辑栏按钮同高 32px，不再缩成 11px 小字 */
+#pane-merge .outbox {
+  margin: 12px 0;
+}
+
+#pane-merge .outbox-h {
+  margin-bottom: 6px;
+}
+
+#pane-merge .outbox-h .mini {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+/* ── 复核 tab 的元信息行 ─────────────────────────────────
+ * tab 本身已经写着「归一复核」，面板里不再重复一个 .sec 大标题，
+ * 只留一行状态（#mMeta 由 edit-merge.ts 写入）。 */
+.metarow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 0 0 12px;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--color-muted-foreground);
+}
+
+/* ── 复核卡片 ─────────────────────────────────────────────
+ * 卡片是脚本 innerHTML 生成的，样式挂在 #pane-merge 下：
+ * 一是动态节点拿不到外层作用域，二是不让 .mini/.acts 这类通用名漏到别处。
+ */
+#pane-merge .grp {
+  padding: 12px 14px;
+  margin: 10px 0;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-card);
+  box-shadow: 0 1px 2px rgb(23 23 23 / 0.03);
+}
+
+#pane-merge .grp-h {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+#pane-merge .grp-hk {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+#pane-merge .grp-r {
+  font-size: 12px;
+  color: var(--color-muted-foreground);
+}
+
+#pane-merge .grp-why {
+  font-size: 12px;
+  color: var(--color-warn-foreground);
+  background: var(--color-warn);
+  border-radius: 6px;
+  padding: 1px 8px;
+}
+
+#pane-merge .grp-ok {
+  font-size: 12px;
+  color: var(--color-accent-foreground);
+  background: var(--color-accent);
+  border-radius: 6px;
+  padding: 1px 8px;
+}
+
+#pane-merge .grp-done {
+  font-size: 12px;
+  color: var(--color-muted-foreground);
+  background: var(--color-secondary);
+  border-radius: 6px;
+  padding: 1px 8px;
+}
+
+#pane-merge table.mem {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+#pane-merge table.mem th {
+  padding: 5px 6px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-secondary);
+  text-align: left;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--color-muted-foreground);
+  white-space: nowrap;
+}
+
+#pane-merge table.mem td {
+  padding: 5px 6px;
+  border-bottom: 1px solid var(--color-secondary);
+  vertical-align: top;
+}
+
+#pane-merge table.mem tr:last-child td {
+  border-bottom: 0;
+}
+
+#pane-merge .nm {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+#pane-merge .uid {
+  color: var(--color-muted-foreground);
+  font-size: 11px;
+}
+
+#pane-merge .acts {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+#pane-merge .mini {
+  font-size: 12px;
+  padding: 0 10px;
+}
+
+/* 提交结果提示：成功走默认 .srcnote，失败转红（class 由 edit-names/edit-merge 在写回后切换） */
 .srcnote.err {
   color: var(--color-destructive);
+}
+
+/* 面板里的小节标题（「将写入 NAME OVERRIDES」）贴近正文，不再拉 36px */
+#nPanel > .sec,
+#mPanel > .sec {
+  margin-top: 0;
+}
+
+/* ── 窄屏（≤860）：重表格页，横滑但不卡片化 ───────────────── */
+@media (max-width: 860px) {
+  /* tab：两个分区名都带英文，窄屏横向滑，不换行也不被截断 */
+  .tabs {
+    display: flex;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tabs .tab {
+    flex: 1 0 auto;
+  }
+
+  .searchrow .sbox {
+    flex: 1 1 100%;
+    min-width: 0;
+    max-width: none;
+  }
+
+  /* 整表横滑：列不被裁、行不折成卡片（这是重表格，卡片化会看不全八列）。
+     横滑留在卡片里、不动整页；顶栏 48px 用 scroll-margin 让位，
+     翻页的 scrollIntoView 不会把表格顶到栏下。 */
+  #pane-names .card.scroll {
+    overflow-x: auto;
+    scroll-margin-top: 56px;
+  }
+
+  /* 整表抬起 1040px：八列不会被压成一条线，横向滚动交给卡片 */
+  #pane-names .card.scroll table {
+    min-width: 1040px;
+  }
+
+  /* 卡片在窄屏同时是横向滚动口，纵向粘滞不跨滚动口：表头在卡片内归零，
+     不写 48px（那会把表头推出卡片、盖住第一行） */
+  .edittbl thead th {
+    top: 0;
+  }
+
+  .editbar {
+    bottom: 8px;
+  }
+}
+
+/* 编辑栏在很窄的屏上换行，按钮各占一半，不横向溢出 */
+@media (max-width: 640px) {
+  .editbar {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .editbar .eb-spacer {
+    display: none;
+  }
+
+  .editbar .eb-cnt {
+    width: 100%;
+  }
+
+  .editbar .btn,
+  .editbar .btn-ghost {
+    flex: 1 1 0;
+  }
+}
+
+/* 动效：只给 tab 切换留一次整块淡入（.view-in 由 pages/edit.ts 挂上），
+   输入框不加动画。减弱动效设置下全局已关。 */
+@media (prefers-reduced-motion: reduce) {
+  .tabs .tab,
+  .searchrow .chk,
+  .editin {
+    transition: none;
+  }
+
+  .editbar {
+    backdrop-filter: none;
+  }
 }

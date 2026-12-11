@@ -1,12 +1,14 @@
 <!--mmt {"title":"编辑台","nav":"edit","cap":"editor"}-->
   <link rel="stylesheet" href="/styles/edit.css" />
+  <!-- 页头：外壳已经在 .page-title 里写了「编辑台」，这里换一个不重复的分区标题，
+       右侧仍是解锁状态（#edit-who，由 edit-gate 写入） -->
   <div class="sec">
-    编辑台 · <span class="en">EDIT DESK</span>
+    名称校对 · <span class="en">EDIT DESK</span>
     <span class="sec-right" id="edit-who">未解锁</span>
   </div>
 
   <!-- tab 按钮：role=tablist 让读屏能读出「这是分区切换」，不是普通按钮组 -->
-  <div class="tabs" id="tabs" role="tablist" aria-label="编辑台分区">
+  <div class="tabs" id="tabs" role="tablist" aria-label="编辑台分区" aria-orientation="horizontal">
     <button
       class="tab"
       id="tab-names"
@@ -62,22 +64,25 @@
       <button aria-pressed="false" data-kind="trainer">练马师 <b>—</b></button>
     </div>
 
+    <!-- 列宽写在 edit.css 里（.edittbl 是 fixed 布局，宽度按表头第一行算），
+         模板只留列名，宽度不散落在行内样式上 -->
     <div class="card scroll">
       <table class="edittbl">
         <thead>
           <tr>
-            <th style="width:88px">类型</th>
-            <th>实体</th>
-            <th style="width:92px">国籍</th>
-            <th style="width:170px">港译</th>
-            <th style="width:170px">自译</th>
-            <th style="width:160px">简称</th>
-            <th style="width:78px">状态</th>
+            <th scope="col">类型</th>
+            <th scope="col">实体</th>
+            <th scope="col">国籍</th>
+            <th scope="col">港译</th>
+            <th scope="col">简体</th>
+            <th scope="col">自译</th>
+            <th scope="col">简称</th>
+            <th scope="col">状态</th>
           </tr>
         </thead>
         <tbody id="nRows">
           <tr>
-            <td colspan="7" class="dim">正在加载编辑索引…</td>
+            <td colspan="8" class="dim">正在加载编辑索引…</td>
           </tr>
         </tbody>
       </table>
@@ -114,7 +119,7 @@
         提交后直接写进仓库的 <code>data-src/name-overrides.json</code>（与远端已有条目合并，不会覆盖别人改的）。下面这段是本次要写入的 <code>entries</code>：
         管线每次重建都先读它，再套用在抓取结果上（简称直接覆盖，港译改了会连带重算简体）。
       </div>
-      <pre class="patch" id="nPatch"></pre>
+      <pre class="patch" id="nPatch" tabindex="0" aria-label="本次要写入 name-overrides.json 的内容"></pre>
     </div>
 
     <div class="note">
@@ -130,9 +135,11 @@
   </section>
 
   <section id="pane-merge" role="tabpanel" aria-labelledby="tab-merge" hidden>
-    <div class="sec">
-      归一复核 · <span class="en">IDENTITY MERGE</span>
-      <span class="sec-right" id="mMeta">读取候选…</span>
+    <!-- tab 已经写着「归一复核」，面板里不再重复一个 .sec 大标题，
+         只留一行候选规模（#mMeta 由 edit-merge.ts 写入） -->
+    <div class="metarow">
+      <span class="metarow-k">候选</span>
+      <span id="mMeta" role="status">读取候选…</span>
     </div>
 
     <p class="lead">
@@ -184,14 +191,14 @@
           <span>entity-merges.json</span>
           <button class="btn-ghost mini" data-copy="merges">复制</button>
         </div>
-        <pre class="patch" id="mOutMerges"></pre>
+        <pre class="patch" id="mOutMerges" tabindex="0" aria-label="entity-merges.json 的内容"></pre>
       </div>
       <div class="outbox">
         <div class="outbox-h">
           <span>person-splits.json</span>
           <button class="btn-ghost mini" data-copy="splits">复制</button>
         </div>
-        <pre class="patch" id="mOutSplits"></pre>
+        <pre class="patch" id="mOutSplits" tabindex="0" aria-label="person-splits.json 的内容"></pre>
       </div>
     </div>
 

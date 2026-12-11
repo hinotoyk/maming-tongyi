@@ -5,7 +5,7 @@
  */
 import { baseUrl, loadEntity } from '../shared/data-client';
 import { esc, fmtDate, nameCols, primaryName } from '../lib/format';
-import { queryUid, renderLoadError, renderPlaceholder, setDocTitle } from '../shared/detail';
+import { queryUid, renderLoadError, renderPlaceholder, revealApp, setDocTitle } from '../shared/detail';
 import { renderAliases } from '../shared/render/aliases';
 import { renderInfo } from '../shared/render/info';
 import { renderNames } from '../shared/render/names';
@@ -152,19 +152,25 @@ async function mount(uid: string): Promise<void> {
     r = await loadEntity<RaceView>('race', uid);
   } catch {
     root.innerHTML = renderLoadError();
+    revealApp();
     return;
   }
   if (!r) {
     root.innerHTML = renderPlaceholder({ kindCn: '赛事', listHref, uid });
+    revealApp();
     return;
   }
   root.innerHTML = renderRace(r);
+  revealApp();
   setDocTitle(r.names);
 }
 
 const uid = queryUid();
 if (!uid) {
-  if (root) root.innerHTML = renderPlaceholder({ kindCn: '赛事', listHref, uid });
+  if (root) {
+    root.innerHTML = renderPlaceholder({ kindCn: '赛事', listHref, uid });
+    revealApp();
+  }
 } else {
   void mount(uid);
 }

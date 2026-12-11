@@ -675,60 +675,230 @@ td.num {
 
 /* ── 页脚 ───────────────────────────────────────────── */
 .foot {
-  margin-top: 40px;
-  padding-top: 12px;
+  margin-top: 48px;
+  padding: 16px 0 8px;
   border-top: 1px solid var(--color-border);
   text-align: center;
   font-size: 11px;
-  line-height: 1.8;
-  color: rgb(115 115 115 / 0.7);
+  line-height: 1.85;
+  color: rgb(115 115 115 / 0.72);
 }
 
-/* ── 窄屏：侧栏收起，三栏上段纵排 ─────────────────────── */
+.foot-line + .foot-line {
+  margin-top: 2px;
+}
+
+/* 第一行是站点立场（免责声明），比下面的版权信息重一档：颜色加深、字号不变 */
+.foot-lead {
+  margin-bottom: 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  color: var(--color-secondary-foreground);
+}
+
+.foot-dim {
+  color: rgb(115 115 115 / 0.62);
+}
+
+.foot-by {
+  /* 按用户原话保留小写：这是署名，不是标签，不需要全大写处理 */
+  margin-top: 8px;
+  font-size: 10.5px;
+  letter-spacing: 0.8px;
+  color: rgb(115 115 115 / 0.62);
+}
+
+.foot-by b {
+  margin-left: 3px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: var(--color-accent-foreground);
+}
+
+/* ── 顶栏 + 抽屉（仅窄屏）：与 yunji 同一套「汉堡 → 遮罩 → 滑入」交互 ──── */
+.topbar {
+  display: none;
+}
+
+.navtoggle {
+  display: none;
+}
+
+.backdrop {
+  display: none;
+}
+
+.sidebar-close {
+  display: none;
+}
+
+.skip {
+  position: fixed;
+  z-index: 100;
+  top: 8px;
+  left: 8px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--color-foreground);
+  color: #fff;
+  font-size: 12.5px;
+  transform: translateY(-160%);
+  transition: transform 0.16s ease;
+}
+
+.skip:focus-visible {
+  transform: translateY(0);
+}
+
+/* ── 窄屏：侧栏收成抽屉，内容区全宽 ─────────────────────── */
 @media (max-width: 860px) {
   .shell {
     display: block;
     height: auto;
     overflow: visible;
   }
-  .sidebar {
-    width: 100%;
-    border-right: 0;
-    border-bottom: 1px solid var(--color-border);
-  }
-  .brand {
-    padding: 12px 14px;
-  }
-  /* 窄屏不做汉堡菜单：导航改为横向滚动条，一屏能看到全部入口 */
-  .nav {
+
+  /* 顶栏：粘在顶部，滚长表时仍能唤出导航 */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
     display: flex;
-    flex: none;
+    align-items: center;
+    gap: 10px;
+    height: 48px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--color-border);
+    background: rgb(255 255 255 / 0.92);
+    backdrop-filter: saturate(140%) blur(8px);
+  }
+
+  .navtoggle {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
     gap: 4px;
-    overflow-x: auto;
+    width: 32px;
+    height: 32px;
+    flex: none;
+    padding: 0 6px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+  }
+
+  .navtoggle span {
+    display: block;
+    height: 1.5px;
+    border-radius: 2px;
+    background: var(--color-secondary-foreground);
+    transition: transform 0.18s ease, opacity 0.18s ease;
+  }
+
+  .navtoggle[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(5.5px) rotate(45deg);
+  }
+
+  .navtoggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .navtoggle[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-5.5px) rotate(-45deg);
+  }
+
+  .topbar-name {
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .topbar-sub {
+    font-size: 10.5px;
+    letter-spacing: 1px;
+    color: var(--color-muted-foreground);
+  }
+
+  .sidebar {
+    position: fixed;
+    z-index: 50;
+    inset: 0 auto 0 0;
+    width: 268px;
+    max-width: 82vw;
+    border-right: 1px solid var(--color-border);
+    box-shadow: 0 0 28px rgb(0 0 0 / 0.14);
+    transform: translateX(-100%);
+    transition: transform 0.2s ease-out;
+    will-change: transform;
+  }
+
+  .sidebar[data-open="true"] {
+    transform: translateX(0);
+  }
+
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgb(0 0 0 / 0.34);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s;
+  }
+
+  .backdrop[data-show="true"] {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .sidebar-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin-left: auto;
+    flex: none;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--color-muted-foreground);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .sidebar-close:hover {
+    background: var(--color-muted);
+    color: var(--color-foreground);
+  }
+
+  .brand {
+    padding: 14px 16px;
+  }
+
+  .nav {
+    flex: 1;
+    overflow-y: auto;
     padding: 8px 10px;
-    scrollbar-width: none;
   }
-  .nav::-webkit-scrollbar {
-    display: none;
-  }
-  .nlabel,
-  .sidefoot {
-    display: none;
-  }
+
   .nitem {
-    margin-bottom: 0;
-    padding: 7px 12px;
-    white-space: nowrap;
+    padding: 10px 12px;
+    font-size: 14.5px;
   }
-  .nitem::before {
-    display: none;
-  }
+
   .page-title {
-    padding: 14px;
+    padding: 14px 14px 12px;
   }
+
   .wrap {
     padding: 0 14px 32px;
   }
+
   .band {
     padding: 16px 18px;
   }
@@ -2365,102 +2535,10 @@ a.ncell-main:hover {
   color: #52525b;
 }
 
-.gsearch {
-  position: relative;
-  max-width: 640px;
-}
-
-.gsearch .sbox {
-  max-width: 640px;
-}
-
-/* 下拉：与主色同一套发丝边，最多 420px 高后内部滚动 */
-.gsug {
-  position: absolute;
-  z-index: 40;
-  top: calc(100% + 6px);
-  left: 0;
-  right: 0;
-  max-height: 420px;
-  overflow-y: auto;
-  border: 1px solid var(--color-border);
-  border-radius: 10px;
-  background: #fff;
-  box-shadow: 0 10px 26px rgb(23 23 23 / 0.08);
-}
-
-.gsug-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 12px;
-  border-bottom: 1px solid #f3f3f3;
-  color: var(--color-secondary-foreground);
-}
-
-.gsug-item:last-child {
-  border-bottom: 0;
-}
-
-.gsug-item:hover,
-.gsug-item.on {
-  background: var(--color-accent);
-}
-
-/* 类型标签定宽，名称左边界对齐成一列 */
-.gsug-kind {
-  flex: none;
-  width: 52px;
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  color: #9d9d9d;
-}
-
-.gsug-kind.k-horse {
-  color: var(--color-accent-foreground);
-}
-
-.gsug-name {
-  min-width: 0;
-  overflow: hidden;
-  font-size: 13.5px;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.gsug-empty {
-  padding: 16px 12px;
-  text-align: center;
-  font-size: 12.5px;
-  color: #8a8a8a;
-}
-
-/* 统计条：把 KPI 收进一张发丝边卡里，首页段与段之间只留一条线 */
-.stats {
-  margin: 4px 0 2px;
-  padding: 14px 18px;
-  border: 1px solid var(--color-border);
-  border-radius: 10px;
-  background: var(--color-card);
-  gap: 12px 0;
-}
-
 @media (max-width: 640px) {
   .hero-t {
     font-size: 26px;
   }
-  .stats {
-    padding: 12px 14px;
-  }
-}
-
-/* 首页 hero 必须压在后面几段之上：.wrap > * 的入场动画（transform）让每个直接子元素
- * 各自成为层叠上下文，DOM 顺序靠后的 .stats 会盖住搜索下拉。抬高 hero 而不是抬 z-index
- * 到 999，是因为下拉只需要越过同级的下一段。 */
-.hero {
-  position: relative;
-  z-index: 2;
 }
 
 /* ============================================================
@@ -2673,4 +2751,379 @@ a.ncell-main:hover {
 
 .pcell.self .pmeta {
   margin-top: 2px;
+}
+
+/* ============================================================
+ * 站群导航（侧栏底部）—— 渲染 = front/shared/site-nav.ts
+ * 与 yunji 的 friend-links 同一套观感：发丝线分节、无卡片堆叠、
+ * 站名两行（主名 + 副标），hover 只换底色不换字色。
+ * ============================================================ */
+.sgnav {
+  border-top: 1px solid var(--color-border);
+  padding: 12px 8px 8px;
+}
+
+.sgnav:empty {
+  display: none;
+}
+
+.sgnav-k {
+  padding: 0 8px 6px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
+
+.sgitem {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  color: var(--color-secondary-foreground);
+  transition: background-color 0.14s linear;
+}
+
+.sgitem:hover {
+  background: rgb(245 245 245 / 0.7);
+  color: var(--color-foreground);
+}
+
+.sglogo {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 6px;
+  background: var(--color-accent);
+  color: var(--color-accent-foreground);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.sgname {
+  min-width: 0;
+  font-size: 12.5px;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sgname small {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.6px;
+  color: var(--color-muted-foreground);
+}
+
+/* 站群导航在抽屉里同样常驻（窄屏不隐藏），只是更高 */
+@media (max-width: 860px) {
+  .sgnav {
+    padding: 10px 8px 6px;
+  }
+}
+
+/* ============================================================
+ * 首页统计总览（2026-12 改版：首页只做统计，不再承接跨实体搜索）
+ * 四种砖：数字砖 / 进度砖 / 地区条 / 最近赛事表。
+ * ============================================================ */
+.ovgrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ovcard {
+  padding: 16px 16px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-card);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ovcard:hover {
+  border-color: #d8d8d8;
+  box-shadow: 0 6px 18px rgb(23 23 23 / 0.05);
+}
+
+.ov-k {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  color: var(--color-muted-foreground);
+}
+
+.ov-num {
+  margin-top: 6px;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.05;
+  color: var(--color-foreground);
+}
+
+.ov-num.hi {
+  color: var(--color-primary);
+}
+
+.ov-num.dim {
+  color: #a1a1aa;
+}
+
+.ov-sub {
+  margin-top: 6px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--color-muted-foreground);
+}
+
+/* 进度条：已确定 / 待确认 的构成（段宽 ∝ 数量） */
+.ovbar {
+  display: flex;
+  overflow: hidden;
+  margin-top: 10px;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--color-muted);
+}
+
+.ovbar i {
+  display: block;
+  height: 100%;
+}
+
+/* 地区分布：一行一条，条长 ∝ 公告数 */
+.regionrow {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr) 64px;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid #f3f3f3;
+}
+
+.regionrow:last-child {
+  border-bottom: 0;
+}
+
+.region-k {
+  font-size: 12.5px;
+  color: var(--color-secondary-foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.region-track {
+  height: 6px;
+  border-radius: 99px;
+  background: var(--color-muted);
+  overflow: hidden;
+}
+
+.region-track i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--color-primary);
+  transform-origin: left center;
+  animation: barGrow 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+}
+
+.regionrow.is-pending .region-track i {
+  background: #cfdedd;
+}
+
+.region-v {
+  font-size: 12.5px;
+  text-align: right;
+  color: var(--color-muted-foreground);
+  white-space: nowrap;
+}
+
+@keyframes barGrow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (max-width: 860px) {
+  .ovgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ov-num {
+    font-size: 26px;
+  }
+
+  .regionrow {
+    grid-template-columns: 96px minmax(0, 1fr) 52px;
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .region-track i {
+    animation: none;
+  }
+  .ovcard,
+  .sgitem {
+    transition: none;
+  }
+}
+
+/* ============================================================
+ * 详情页切换淡入（与 yunji .yj-view-in 同参数）：
+ * 运行期渲染整块替换 #app 后由脚本挂 .view-in。
+ * ============================================================ */
+.view-in {
+  animation: viewIn 0.26s ease;
+}
+
+@keyframes viewIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 搜索/筛选下拉入场（yunji yjDropIn 同参数） */
+.drop {
+  animation: dropIn 0.15s ease;
+}
+
+@keyframes dropIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view-in,
+  .drop {
+    animation: none;
+  }
+}
+
+/* ============================================================
+ * 页面自带主标题时不再重复外壳标题（meta "hideTitle": true）
+ * 首页有 hero、四个列表页有首个 .sec —— 两个「马匹」上下叠着是排版事故。
+ * 只作用于外壳直接注入的那一个，页面自己注入的 .page-title（编辑台门禁）不受影响。
+ * ============================================================ */
+.no-ptitle .content > .page-title {
+  display: none;
+}
+
+/* ============================================================
+ * 编辑台门禁卡（未解锁 / 无仓库）
+ * 结构由 shared/edit-gate.ts 生成（.gate + .gate-form + .gate-msg），
+ * 之前没有样式，落地成一段裸文本。这里只补外观，不给它任何行为。
+ * ============================================================ */
+.gate {
+  max-width: 720px;
+  margin-top: 8px;
+  padding: 24px 24px 22px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-card);
+}
+
+.gate h1 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: var(--color-foreground);
+}
+
+.gate p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.85;
+  color: #52525b;
+}
+
+.gate code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--color-muted);
+  font-size: 12px;
+  color: var(--color-secondary-foreground);
+}
+
+.gate b {
+  font-weight: 600;
+  color: var(--color-secondary-foreground);
+}
+
+.gate-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.gate-form input {
+  flex: 1 1 260px;
+  min-width: 0;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--color-input);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 13px;
+  color: var(--color-foreground);
+}
+
+.gate-form input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgb(10 167 160 / 0.16);
+}
+
+.gate-msg {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--color-destructive);
+}
+
+.gate-msg:empty {
+  display: none;
+}
+
+/* 地区条里「译名未维护」的那一半：原来的 #cfdedd 在白卡上几乎看不见，
+ * 换成带一点青的中间灰——仍是次要信息，但能读出条长。 */
+.regionrow.is-pending .region-track i {
+  background: #bfd0ce;
+}
+
+/* 去掉了外壳标题，就得把它原本占据的上缘留白补回来——
+ * 首页 hero / 列表页首个 .sec 不能贴着视口顶端开始。 */
+.no-ptitle .wrap {
+  padding-top: 22px;
+}
+
+@media (max-width: 860px) {
+  .no-ptitle .wrap {
+    padding-top: 16px;
+  }
 }

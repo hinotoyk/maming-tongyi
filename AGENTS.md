@@ -50,6 +50,18 @@
   **目录结构 = URL 结构**，产物天然是 `/horses/` 而不是 `/horses.html`。页面文件只写正文 + 一行
   `<!--mmt {"title":"…","nav":"…","cap":"…"}-->`，外壳（导航/站名/页脚）由 `front/shell.html` +
   `vite.config.js` 的 `shellPlugin` 注入，改导航只改一处。
+- **外壳四件套（2026-12 改版）**：
+  - 窄屏导航 = 抽屉（顶栏汉堡 → 遮罩 → 滑入，`front/scripts/shell.ts`），桌面侧栏常驻；
+    不再用横向滚动条那套。
+  - 站群导航 = 侧栏底部 `[data-sitelinks]` 挂载点，渲染 `front/shared/site-nav.ts`，
+    注册表 `config/friend-links.json`（构建期内联；与本站 `site.id` 同名的条目自动跳过）。
+    **只在本站加，别去改兄弟站的代码。**
+  - 页脚含固定免责口径（仅供个人学习、研究 · 赛马应援 · 非商业用途 · 请以官方发布为准）
+    与署名行，只在 `shell.html` 一处维护。
+  - 页面自带主标题（首页 hero / 四个列表页首个 `.sec`）时，在 `<!--mmt …-->` 里写
+    `"hideTitle":true`，外壳不再重复渲染 `.page-title`（否则「马匹」会上下出现两次）。
+  - 页面级样式拆在 `front/styles/{list,detail,edit}.css`，由对应页面 `<link>` 引入；
+    `global.css` 只放外壳与跨页组件（卡片/表格/KPI/站群/统计总览/动效）。
 - **站点身份与能力**：站名 / 副标题 / 描述 / `base` / `repo` 的唯一出处 = `config/site.json`；
   页面能力开关 = `config/features.json`（只写要关的，缺字段 = 启用），能力表
   `front/scripts/features.mjs` 的 `CAPS` 是唯一出处，Vite 入口由目录派生（删页面不会让 build 报错）。

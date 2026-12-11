@@ -76,3 +76,22 @@ export function setNav(key: 'horses' | 'races' | 'jockeys' | 'trainers'): void {
     else a.removeAttribute('aria-current');
   });
 }
+
+/**
+ * 整块替换 #app 之后的入场：260ms 上浮淡入（`.view-in`，见 global.css）。
+ *
+ * 先 remove、强制回流、再 add —— 与 yunji profile 页同一套写法：只有真的
+ * 「重新挂一次类」动画才会重播；少了这层，「占位档案 → 真档案」这类第二次
+ * 替换在浏览器看来类没变，动画不会重跑。
+ *
+ * 为什么由脚本挂而不是直接写在 HTML 上：骨架在首屏就存在，若 #app 一开局
+ * 就带 .view-in，用户看到的是骨架自己在淡入；数据到了再挂，才是「内容入场」。
+ * 骨架那条 riseIn 已在 detail.css 里对 `#app:not(.view-in)` 关掉，不双动画叠加。
+ */
+export function revealApp(): void {
+  const el = document.getElementById('app');
+  if (!el) return;
+  el.classList.remove('view-in');
+  void el.offsetWidth;
+  el.classList.add('view-in');
+}

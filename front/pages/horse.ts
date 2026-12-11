@@ -5,7 +5,7 @@
  */
 import { baseUrl, getManifest, loadEntity } from '../shared/data-client';
 import { esc, fmtDate, nameCols, primaryName } from '../lib/format';
-import { queryUid, renderLoadError, renderPlaceholder, setDocTitle } from '../shared/detail';
+import { queryUid, renderLoadError, renderPlaceholder, revealApp, setDocTitle } from '../shared/detail';
 import { renderAliases } from '../shared/render/aliases';
 import { renderInfo } from '../shared/render/info';
 import { renderNames } from '../shared/render/names';
@@ -157,13 +157,16 @@ async function mount(uid: string): Promise<void> {
   } catch {
     // 404 之外（断网 / 数据重导）不能吞成「条目不存在」，否则最难查
     root.innerHTML = renderLoadError();
+    revealApp();
     return;
   }
   if (!h) {
     root.innerHTML = renderPlaceholder({ kindCn: '马匹', listHref, uid });
+    revealApp();
     return;
   }
   root.innerHTML = renderHorse(h);
+  revealApp();
   setDocTitle(h.names);
 
   // 血统未接入时的进度条：manifest 已在本次取数中拉过（缓存命中），这里直接读
@@ -181,7 +184,10 @@ async function mount(uid: string): Promise<void> {
 
 const uid = queryUid();
 if (!uid) {
-  if (root) root.innerHTML = renderPlaceholder({ kindCn: '马匹', listHref, uid });
+  if (root) {
+    root.innerHTML = renderPlaceholder({ kindCn: '马匹', listHref, uid });
+    revealApp();
+  }
 } else {
   void mount(uid);
 }

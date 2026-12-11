@@ -5,7 +5,7 @@
  */
 import { baseUrl, loadEntity } from '../shared/data-client';
 import { esc, nameCols, primaryName } from '../lib/format';
-import { queryUid, renderLoadError, renderPlaceholder, setDocTitle, setNav } from '../shared/detail';
+import { queryUid, renderLoadError, renderPlaceholder, revealApp, setDocTitle, setNav } from '../shared/detail';
 import { renderAliases } from '../shared/render/aliases';
 import { renderInfo } from '../shared/render/info';
 import { renderNames } from '../shared/render/names';
@@ -171,14 +171,17 @@ async function mount(uid: string): Promise<void> {
     p = await loadEntity<PersonView>('person', uid);
   } catch {
     root.innerHTML = renderLoadError();
+    revealApp();
     return;
   }
   if (!p) {
     root.innerHTML = renderPlaceholder({ kindCn: '人物', listHref, uid });
+    revealApp();
     return;
   }
   person = p;
   root.innerHTML = renderPerson(p);
+  revealApp();
   setDocTitle(p.names);
   // 壳里写死 jockeys：练马师要挪到 trainers，否则侧栏一直亮着骑手
   setNav(p.role === 'trainer' ? 'trainers' : 'jockeys');
@@ -198,7 +201,10 @@ root?.addEventListener('click', (e) => {
 
 const uid = queryUid();
 if (!uid) {
-  if (root) root.innerHTML = renderPlaceholder({ kindCn: '人物', listHref, uid });
+  if (root) {
+    root.innerHTML = renderPlaceholder({ kindCn: '人物', listHref, uid });
+    revealApp();
+  }
 } else {
   void mount(uid);
 }

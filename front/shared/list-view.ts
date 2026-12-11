@@ -11,6 +11,9 @@
  *
  * 一条纪律：所有用户数据（名称、地区、场地、筛选值）进 DOM 前一律 esc()，
  * 因为这里的行是字符串模板拼出来的，不是 Astro 的自动转义。
+ *
+ * 版式（吸顶表头 / 筛选条 / 分页条 / 空态）在 styles/list.css：只有四个列表页
+ * 引它，首页也走 mountList 却不引 —— 所以这里的结构必须能被 global.css 单独撑住。
  */
 import { esc } from '../lib/format';
 
@@ -57,6 +60,8 @@ export type ListOpts = {
   /** 关键词输入框的提示语 */
   placeholder?: string;
   emptyText?: string;
+  /** 是否渲染翻页条：首页的「最近赛事」只放一屏，翻页条在那里是噪音 */
+  withPager?: boolean;
 };
 
 const SKELETON_ROWS = 12;
@@ -74,14 +79,17 @@ export function mountList(opts: ListOpts): void {
     keyword,
     rowHref,
     placeholder = '按名称检索（原文 / 港译 / 简体）',
-    emptyText = '没有匹配的记录。换个关键词，或清空筛选。',
+    // 空态：陈述事实 + 给出下一步动作，不道歉、不说「抱歉」
+    emptyText = '没有匹配的记录 · 清空筛选或换个关键词试试',
+    withPager = true,
   } = opts;
 
   const hasBar = filters.length > 0 || !!keyword;
 
-  // 搜索条：关键词框在前，筛选项在后；两者在 .searchrow 里共用一条基线
+  // 筛选条：关键词框在前，筛选项在后；两者在 .searchrow / .filterbar 里共用一条基线。
+  // role="search" 而不是 <form>：回车由输入框自己处理，不需要提交 / 重置的隐式语义。
   const bar = hasBar
-    ? `<div class="searchrow listbar">` +
+    ? `<div class="searchrow listbar filterbar" role="search" aria-label="筛选与检索">` +
       (keyword
         ? `<div class="sbox"><input type="search" data-kw autocomplete="off" placeholder="${esc(
             placeholder,
@@ -103,9 +111,9 @@ export function mountList(opts: ListOpts): void {
     columns
       .map(
         (c) =>
-          `<th class="${c.align === 'right' ? 'num' : ''}"${c.width ? ` style="width:${esc(c.width)}"` : ''}>${esc(
-            c.label,
-          )}</th>`,
+          `<th scope="col" class="${c.align === 'right' ? 'num' : ''}"${
+            c.width ? ` style="width:${esc(c.width)}"` : ''
+          }>${esc(c.label)}</th>`,
       )
       .join('') +
     `</tr>`;
@@ -114,12 +122,13 @@ export function mountList(opts: ListOpts): void {
     bar +
     `<div class="card listcard"><table class="listtbl"><thead>${thead}</thead><tbody data-rows></tbody></table></div>` +
     `<div class="empty listempty" hidden></div>` +
-    `<div class="pager"><span class="listrange"></span><span class="pgs">` +
-    `<button class="pg" data-go="first">首页</button>` +
-    `<button class="pg" data-go="prev">上一页</button>` +
+    `<div class="pager"><span class="listrange" aria-live="polite"></span>` +
+    `<span class="pgs" role="group" aria-label="翻页">` +
+    `<button class="pg" type="button" data-go="first">首页</button>` +
+    `<button class="pg" type="button" data-go="prev">上一页</button>` +
     `<span class="pgn">第 <b data-pn>1</b> / <b data-pt>1</b> 页</span>` +
-    `<button class="pg" data-go="next">下一页</button>` +
-    `<button class="pg" data-go="last">末页</button>` +
+    `<button class="pg" type="button" data-go="next">下一页</button>` +
+    `<button class="pg" type="button" data-go="last">末页</button>` +
     `</span></div>`;
 
   const tbody = root.querySelector<HTMLElement>('[data-rows]')!;
@@ -129,6 +138,7 @@ export function mountList(opts: ListOpts): void {
   const pnEl = root.querySelector<HTMLElement>('[data-pn]')!;
   const ptEl = root.querySelector<HTMLElement>('[data-pt]')!;
   const card = root.querySelector<HTMLElement>('.listcard')!;
+  const pagerEl = root.querySelector<HTMLElement>('.pager')!;
 
   // ── 状态 ───────────────────────────────────────────────────────────
   const state = {
@@ -141,6 +151,9 @@ export function mountList(opts: ListOpts): void {
   let kwSeq = 0; // 关键词检索序号：慢的旧结果不许覆盖新结果
   let hasData = false;
   let lastPages = 1;
+  let firstPaint = true; // 首屏不谈入（页面入场已经编排过一次）
+
+  const fmtNum = (n: number) => n.toLocaleString('zh-CN');
 
   // ── 深链还原：?p= / ?r= / ?c= / ?q=（键名由各页的 filters 决定）────────
   const sp = new URLSearchParams(location.search);
@@ -171,13 +184,17 @@ export function mountList(opts: ListOpts): void {
   }
 
   function showEmpty(msg: string): void {
-    emptyEl.innerHTML = `<b>没有结果</b>${esc(msg)}`;
+    // 纯文本而非模板：空态文案是界面口吻的整句，没有富文本，也免得别处传进来的
+    // 文案被当成 HTML（emptyText 是调用方可改的字段）。
+    emptyEl.textContent = msg;
     emptyEl.hidden = false;
     tbody.innerHTML = '';
+    card.hidden = true; // 空表不摆一个只剩表头的卡片
   }
 
   function showSkeleton(): void {
     emptyEl.hidden = true;
+    card.hidden = false;
     tbody.innerHTML = Array.from(
       { length: SKELETON_ROWS },
       () => `<tr class="skrow"><td colspan="${columns.length}"><i class="skbar"></i></td></tr>`,
@@ -210,21 +227,30 @@ export function mountList(opts: ListOpts): void {
       .join('');
   }
 
-  /** 换页 / 筛选后的重排淡入；骨架到真实行不加，免得和页面入场叠两层 */
+  /** 换页 / 筛选后整块淡入一次（.view-in，260ms）。
+   *  刻意不给每行加动画：200 行各自一个动画，滚动时是成百上千个合成层。
+   *  首屏也不加——.wrap > * 的页面入场已经编排过一次，叠两层会闪。 */
   function flashRows(): void {
-    tbody.classList.remove('swapped');
-    void tbody.offsetWidth;
-    tbody.classList.add('swapped');
+    if (firstPaint) {
+      firstPaint = false;
+      return;
+    }
+    card.classList.remove('view-in');
+    void card.offsetWidth; // 强制回流，否则移除 / 添加同一帧内不重启动画
+    card.classList.add('view-in');
   }
 
   function paintPager(offset: number, shown: number, total: number): void {
     const pages = Math.max(1, Math.ceil(total / pageSize));
     lastPages = pages;
-    rangeEl.textContent = total
-      ? `显示 ${offset + 1}–${offset + shown} / ${total} 条`
+    // 区间 / 总数：千分位 + 等宽数字，翻页时整条不左右抖
+    rangeEl.innerHTML = total
+      ? `显示 <b>${fmtNum(offset + 1)}–${fmtNum(offset + shown)}</b> / ${fmtNum(total)} 条`
       : '共 0 条';
-    pnEl.textContent = String(state.page);
-    ptEl.textContent = String(pages);
+    pnEl.textContent = fmtNum(state.page);
+    ptEl.textContent = fmtNum(pages);
+    // 一条结果都没有时，空态已经说明了情况：不摆一条只剩「共 0 条」的空框
+    pagerEl.hidden = !withPager || total === 0;
     // 只有一页时不摆一排永远灰着的按钮（首页 / 末页另有导航含义，不用它省事）
     pgsEl.hidden = pages <= 1;
     const atFirst = state.page <= 1;
@@ -257,8 +283,8 @@ export function mountList(opts: ListOpts): void {
     } catch {
       if (my !== seq) return;
       setStatus('');
-      emptyEl.innerHTML = `<b>数据未能加载</b>检查网络后刷新重试。`;
-      emptyEl.hidden = false;
+      card.hidden = true;
+      showEmpty('数据未能加载 · 检查网络后刷新重试');
       return;
     }
     if (my !== seq) return;
@@ -277,6 +303,7 @@ export function mountList(opts: ListOpts): void {
     paintRows(rows);
     paintPager((state.page - 1) * pageSize, rows.length, total);
     if (total === 0) showEmpty(emptyText);
+    else card.hidden = false;
     syncUrl();
   }
 

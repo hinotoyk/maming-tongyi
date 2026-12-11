@@ -105,16 +105,17 @@ export function initNames(): void {
       (r.e && r.e !== r.o ? `<span class="ten">${esc(r.e)}</span>` : '') +
       `</div></td>` +
       `<td class="kind">${esc(r.c)}${cc}</td>` +
-      `<td><input class="editin" data-f="hk" value="${esc(r.h)}" placeholder="未收录" /></td>` +
-      `<td><input class="editin" data-f="own" value="${esc(r.w)}" placeholder="待填" /></td>` +
-      `<td><input class="editin" data-f="alias" value="${esc(alias)}" placeholder="未录入" /></td>` +
-      `<td>${r.st === '已确定' ? '<span class="kk">已确定</span>' : `<span class="lv ${esc(r.cls)}">${esc(r.st)}</span>`}</td>` +
+      `<td><input class="editin" data-f="hk" value="${esc(r.h)}" placeholder="未收录" aria-label="港译" /></td>` +
+      `<td class="ro">${r.s ? esc(r.s) : '—'}</td>` + // 简体列：港译的派生结果，只读、不参与写回
+      `<td><input class="editin" data-f="own" value="${esc(r.w)}" placeholder="待填" aria-label="自译" /></td>` +
+      `<td><input class="editin" data-f="alias" value="${esc(alias)}" placeholder="未录入" aria-label="简称" /></td>` +
+      `<td class="ro">${r.st === '已确定' ? '<span class="kk">已确定</span>' : `<span class="lv ${esc(r.cls)}">${esc(r.st)}</span>`}</td>` +
       `</tr>`
     );
   }
 
   function notice(text: string) {
-    tbody.innerHTML = `<tr><td colspan="7" class="dim">${esc(text)}</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="8" class="dim">${esc(text)}</td></tr>`;
   }
 
   /**
@@ -357,6 +358,7 @@ export function initNames(): void {
       st = document.createElement('p');
       st.id = 'nSubmitMsg';
       st.className = 'srcnote';
+      st.setAttribute('role', 'status');
       panel.prepend(st);
     }
     st.textContent = r.msg;

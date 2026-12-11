@@ -10,33 +10,67 @@
     <link rel="stylesheet" href="/styles/global.css" />
   </head>
 
-  <body data-cap="{{CAP}}">
-    <div class="shell">
-      <aside class="sidebar">
+  <body data-cap="{{CAP}}" class="{{BODYCLASS}}">
+    <a class="skip" href="#main">跳到正文</a>
+
+    <!-- 窄屏顶栏：只在 ≤860px 出现，承载汉堡按钮与站名；桌面隐藏，不占高度。 -->
+    <header class="topbar">
+      <button
+        class="navtoggle"
+        id="navToggle"
+        type="button"
+        aria-label="打开导航"
+        aria-expanded="false"
+        aria-controls="sidebar"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <span class="topbar-name">{{SITE_NAME}}</span>
+      <span class="topbar-sub">{{SITE_TAGLINE}}</span>
+    </header>
+
+    <div class="shell" id="shell">
+      <aside class="sidebar" id="sidebar" data-open="false">
         <a class="brand" href="{{BASE}}">
           <span class="brand-logo" aria-hidden="true">译</span>
           <div class="brand-name">
             {{SITE_NAME}}<small class="brand-sub">{{SITE_TAGLINE}}</small>
           </div>
+          <button class="sidebar-close" id="navClose" type="button" aria-label="关闭导航">×</button>
         </a>
 
-        <nav class="nav">{{NAV}}</nav>
+        <nav class="nav" aria-label="站点导航">{{NAV}}</nav>
+
+        <!-- 站群导航挂载点：渲染 = front/shared/site-nav.ts，注册表 = config/friend-links.json。
+             data-site 与本站 site.id 相同者不渲染（漏改的表现是侧栏把自己也列出来）。
+             脚本缺失 / 注册表为空 = 分组整体不出现，不留空壳。 -->
+        <div class="sgnav" data-sitelinks data-site="maming-tongyi"></div>
 
         <div class="sidefoot">
-          P0 · 全量档案
+          <div class="sidefoot-k">全量档案</div>
           <div id="sidefoot-count">名称索引加载中…</div>
         </div>
       </aside>
 
-      <main class="content">
+      <!-- 抽屉遮罩（仅窄屏）：点它关抽屉 -->
+      <div class="backdrop" id="backdrop" data-show="false"></div>
+
+      <main class="content" id="main">
         <header class="page-title{{NARROW}}">{{TITLE}}</header>
         <div class="wrap{{NARROW}}">
 <!--CONTENT-->
-          <div class="foot">
-            非官方站点，与香港赛马会及各赛马机构无隶属关系 · 只陈列名称与事实字段，不转载原文
-            <br />
-            代码 MIT · 派生数据 CC BY-NC 4.0 · 数据取自香港赛马会赛事公告及 JBIS 血统档案，快照存于 Internet Archive
-          </div>
+          <footer class="foot">
+            <div class="foot-line foot-lead">
+              仅供个人学习、研究 · 赛马应援 · 非商业用途 · 请以官方发布为准
+            </div>
+            <div class="foot-line">
+              非官方站点，与香港赛马会及各赛马机构无隶属关系 · 只陈列名称与事实字段，不转载公告正文
+            </div>
+            <div class="foot-line foot-dim">
+              代码 MIT · 派生数据 CC BY-NC 4.0 · 数据取自香港赛马会赛事公告及 JBIS 血统档案，快照存于 Internet Archive
+            </div>
+            <div class="foot-line foot-by">powered by <b>ディープ求索</b></div>
+          </footer>
         </div>
       </main>
     </div>

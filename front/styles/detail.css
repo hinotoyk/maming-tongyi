@@ -1,0 +1,199 @@
+/* ============================================================
+ * 详情页（马匹 / 赛事 / 人物）版式微调
+ *
+ * 只被上述三个详情页 <link> 引入，底座仍是 styles/global.css。
+ * 这里只动「档案的层次」——主名与次级列的字号关系、栏目间距、
+ * 血统格的字重与 hover、骨架与入场动效；不重画版式语言，
+ * 也不改任何 class 命名（.names/.ncol/.ncol-big/.nsep/.info/.frow/
+ * .ped/.pgrid/.pcell 全部沿用 global.css 的骨架）。
+ * 颜色一律取 var(--color-*)，不写死 hex。
+ * ============================================================ */
+
+/* ── 面包屑：单行省略，不折行 ─────────────────────────────
+ * 为什么改成块级：flex 里的匿名文本节点（末级条目名）拿不到
+ * text-overflow，而它恰恰是最长、最该被省略的一段。块级 + nowrap
+ * 后整条路径一行到底，超出即省略号。 */
+.crumb {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 取代 flex 的 gap:6px —— 分隔斜线两侧各 3px */
+.crumb > * {
+  padding: 0 3px;
+}
+
+/* ── 名称栏：主名最大声，其余四栏降一档 ─────────────────
+ * 19px/600 的次级列与 30px/700 的港译由底座给，这里只把港译
+ * 换成主色（主名是这一页唯一该抢眼的字），并把列间距收一点：
+ * 五个名字并排时，24px 的缝会让斜线离两侧都太远。 */
+.names {
+  column-gap: 20px;
+  row-gap: 10px;
+}
+
+.ncol-big .ncol-v {
+  /* 港译是这一页唯一该抢眼的字。原来用 primary(#0aa7a0)，30px 粗体对白底
+   * 刚好卡在 3:1 的下限上；换成深一档的 accent-foreground(#0b6b64)，
+   * 观感还是同一支青绿，但正文可读性留出余量。 */
+  color: var(--color-accent-foreground);
+  letter-spacing: -0.3px;
+}
+
+.ncol-big .ncol-lbl {
+  letter-spacing: 1.8px;
+}
+
+/* 细斜线：比正文淡两档，只做分栏，不参与阅读 */
+.nsep {
+  margin-bottom: 3px;
+  font-size: 14px;
+  color: var(--color-muted-foreground);
+  opacity: 0.45;
+}
+
+/* 缺栏 = 数据红线：栏位照旧占着，只把值压成弱态的「—」。
+ * 不写「暂无数据」——一句话比一个破折号更响，会把缺栏变成事件。 */
+.ncol-empty .ncol-v {
+  color: var(--color-muted-foreground);
+  opacity: 0.55;
+}
+
+/* ── 档案行（.info / .frow）──────────────────────────────
+ * 标签 74px muted、值 13.5px/500、行 padding 9px 16px 全部沿用底座，
+ * 这里只保证右侧说明不被折成两行（它是「值的注解」，折行会抢主体）。 */
+.frow-r {
+  letter-spacing: 0.2px;
+}
+
+/* ── 表格：数字列右对齐，表头跟着走 ───────────────────────
+ * 底座只给了 td.num，赛事名单的磅重 / 评分 / 年龄表头仍是左对齐，
+ * 数字和表头会错开半格。 */
+thead th.num {
+  text-align: right;
+}
+
+td.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 出处表的外链（存档 / 原站）沿用底座的主色，只补下划线距离 */
+tbody td a[target="_blank"] {
+  text-underline-offset: 2px;
+}
+
+/* ── 血统图：只调格内字重与 hover ───────────────────────
+ * 五代网格算法（32 行 / 每代二分）原样不动，.ped 的横向滚动也保留。 */
+.pcell {
+  transition: box-shadow 0.12s ease;
+}
+
+/* hover：边线转主色，名字加粗——两个信号都指向「这一格有人」，
+ * 不加光晕、不加渐变描边。 */
+.pcell:hover {
+  box-shadow: inset 0 0 0 1.5px var(--color-primary);
+}
+
+.pcell:hover .pname {
+  font-weight: 800;
+}
+
+/* 四、五代替换马只有 10.5px：靠字重补对比，而不是把格子压得更小 */
+.pcell.g3 .pname,
+.pcell.g4 .pname,
+.pcell.g5 .pname {
+  font-weight: 700;
+}
+
+.pcell .pmeta {
+  font-weight: 500;
+}
+
+.pcell.self .pname {
+  font-weight: 800;
+}
+
+/* ── 骨架：保留高度，加 1.4s 轻微呼吸 ───────────────────
+ * 骨架的意义是「首屏有高度、不跳」，不是「转圈」：只让灰条
+ * 在 1–0.62 之间轻轻呼吸，不扫光、不渐变。 */
+@keyframes skBreath {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.62;
+  }
+}
+
+.skbar {
+  animation: skBreath 1.4s ease-in-out infinite;
+}
+
+/* ── 入场：只留一次 viewIn ──────────────────────────────
+ * 外壳的 .wrap > * 入场会让 #app（=整块骨架）先升一次，数据到了
+ * 挂 .view-in 再升一次——两层动画叠在一起。这里对「还没有 .view-in
+ * 的 #app」关掉底座那条，页脚不动；数据到齐后由 detail.ts:revealApp()
+ * 挂 .view-in，走 global.css 的 260ms 上浮淡入。 */
+.wrap > #app:not(.view-in) {
+  animation: none;
+}
+
+/* ── 窄屏 ─────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  /* 侧栏收成抽屉后内容区已是全宽，这里只把 1180 的上限摘掉 */
+  .wrap {
+    max-width: none;
+  }
+}
+
+@media (max-width: 780px) {
+  /* 名称栏：港译独占首行在最上，其余四栏 2×2 换行。
+   * 斜线在换行后会变成四散的噪点，这一档收掉（分栏靠间距）。 */
+  .names {
+    column-gap: 12px;
+    row-gap: 14px;
+  }
+
+  .ncol-big {
+    order: -1;
+    flex: 1 1 100%;
+  }
+
+  .ncol-big .ncol-v {
+    font-size: 28px;
+  }
+
+  .ncol:not(.ncol-big) {
+    flex: 1 1 calc(50% - 12px);
+  }
+
+  .ncol:not(.ncol-big) .ncol-v {
+    font-size: 17px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .nsep {
+    display: none;
+  }
+
+  /* 血统图：整卡横滚，格子维持 980px 网格，不把五代压成 8px 字 */
+  .ped {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}
+
+/* 动效一律可关：呼吸与入场都在 reduced-motion 下停掉，不做补偿 */
+@media (prefers-reduced-motion: reduce) {
+  .skbar {
+    animation: none;
+  }
+
+  .pcell {
+    transition: none;
+  }
+}

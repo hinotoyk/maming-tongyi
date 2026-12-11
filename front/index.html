@@ -1,35 +1,69 @@
-<!--mmt {"title":"首页","nav":"home","cap":"home"}-->
+<!--mmt {"title":"首页","nav":"home","cap":"home","hideTitle":true}-->
   <section class="hero">
     <div class="hero-k">全球赛马中文名典</div>
     <h1 class="hero-t">马名通译</h1>
     <p class="hero-sub">
-      原文（外文写法）、英文、港译、简体、自译逐栏对照。每条名称都带出处，缺哪一栏就空着——不猜、不补。
+      原文（外文写法）、英文、港译、简体、自译逐栏对照，每条名称都带出处；缺哪一栏就空着——不猜、不补。
     </p>
 
-    <div class="gsearch">
-      <div class="sbox">
-        <input
-          id="gq"
-          type="search"
-          autocomplete="off"
-          placeholder="查马匹 / 赛事 / 骑手 / 练马师 · 原文 / 港译 / 简体"
-          aria-label="全局搜索"
-          aria-autocomplete="list"
-          aria-controls="gsug"
-        />
-        <button type="button" id="gbtn">搜索</button>
-      </div>
-      <div class="gsug" id="gsug" role="listbox" hidden></div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <a class="btn" style="display:inline-flex;align-items:center" href="{{BASE}}horses/">浏览马匹 →</a>
+      <a class="btn-ghost" style="display:inline-flex;align-items:center" href="{{BASE}}races/">浏览赛事 →</a>
     </div>
   </section>
 
-  <div class="kpis stats">
-    <div class="kpi"><div class="kpi-k">马匹</div><div class="kpi-v hi" data-s="horses">—</div></div>
-    <div class="kpi"><div class="kpi-k">赛事</div><div class="kpi-v" data-s="races">—</div></div>
-    <div class="kpi"><div class="kpi-k">人物</div><div class="kpi-v" data-s="persons">—</div></div>
-    <div class="kpi"><div class="kpi-k">名称</div><div class="kpi-v" data-s="names">—</div></div>
-    <div class="kpi"><div class="kpi-k">已确定</div><div class="kpi-v" data-s="curated">—</div></div>
-    <div class="kpi"><div class="kpi-k">待确认</div><div class="kpi-v dim" data-s="pending">—</div></div>
+  <div class="ovgrid">
+    <div class="ovcard">
+      <div class="ov-k">马匹</div>
+      <div class="ov-num hi" data-s="horses">—</div>
+      <div class="ov-sub">含日本籍 <b data-s="curated">—</b> 匹已逐条核对</div>
+    </div>
+    <div class="ovcard">
+      <div class="ov-k">赛事</div>
+      <div class="ov-num" data-s="races">—</div>
+      <div class="ov-sub">HKJC 公告收录的场次，按日期倒序</div>
+    </div>
+    <div class="ovcard">
+      <div class="ov-k">人物</div>
+      <div class="ov-num" data-s="persons">—</div>
+      <div class="ov-sub">骑手与练马师分开建档</div>
+    </div>
+    <div class="ovcard">
+      <div class="ov-k">名称</div>
+      <div class="ov-num" data-s="names">—</div>
+      <div class="ov-sub">三类实体各一条名称行，缺栏留空</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:12px;padding:16px 18px">
+    <div class="ov-k">档案构成 · 已确定 / 待确认</div>
+    <div style="display:flex;flex-wrap:wrap;gap:4px 40px;margin-top:6px">
+      <div>
+        <div class="ov-num hi" data-s="curated">—</div>
+        <div class="ov-sub">已确定 · 日本籍逐条核对过</div>
+      </div>
+      <div>
+        <div class="ov-num dim" data-s="pending">—</div>
+        <div class="ov-sub">待确认 · 只留公告原名</div>
+      </div>
+    </div>
+    <div class="ovbar" aria-hidden="true">
+      <i data-seg="curated" style="width:0;background:var(--color-primary)"></i>
+      <i data-seg="pending" style="width:0;background:var(--color-border)"></i>
+    </div>
+    <div class="ov-sub">
+      已确定占全部马匹 <b data-s="ratio">—</b>，只覆盖日本籍；其余地区沿用公告港译与拉丁原文。
+    </div>
+  </div>
+
+  <div class="sec">
+    按地区 · <span class="en">REGIONS</span>
+  </div>
+  <div class="card" style="padding:16px 18px">
+    <div class="ov-sub" style="margin:0 0 2px">
+      条长按该地区公告数折成；灰条表示译名还没维护。
+    </div>
+    <div id="regions"><div class="ov-sub">载入中…</div></div>
   </div>
 
   <div class="sec">
@@ -38,15 +72,9 @@
   </div>
   <div id="recent-list"></div>
 
-  <div class="sec">
-    按地区 · <span class="en">REGIONS</span>
-    <span class="sec-right">公告数</span>
-  </div>
-  <div class="chips" id="regions"><span class="chip">载入中…</span></div>
-
   <p class="srcnote">
-    数据源：HKJC 赛事公告（全量抓取）+ JBIS 血统档案。译名只维护日本籍马，其余地区保留公告港译与拉丁原名。
-    列表与详情都在浏览器里按需取数，索引与档案文件缓存在 Cache Storage，跨页不重复下载。
+    数据源：HKJC 赛事公告（全量抓取）+ JBIS 血统档案，快照存于 Internet Archive。清单版本
+    <b data-s="updated">—</b>。首页只读清单与最近赛事索引，其余列表和详情在浏览器里按需取数，跨页复用 Cache Storage。
   </p>
 
   <script type="module" src="/pages/index.ts"></script>

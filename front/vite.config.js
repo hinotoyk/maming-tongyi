@@ -70,6 +70,8 @@ function shellPlugin() {
         const out = fill(shell, {
           BASE: base,
           CAP: meta.cap || capId,
+          // 页面自带主标题（.sec / hero）时不再重复外壳标题：写 "hideTitle": true
+          BODYCLASS: meta.hideTitle ? ' no-ptitle' : '',
           TITLE: title,
           NAV: nav,
           NARROW: meta.narrow ? ' narrow' : '',

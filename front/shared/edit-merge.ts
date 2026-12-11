@@ -97,8 +97,8 @@ export function initMerge(): void {
     const nm = m.names.length ? m.names.map(esc).join('<br>') : esc(m.name || '—');
     return (
       `<tr data-uid="${esc(m.uid)}">` +
-      `<td><input type="checkbox" class="cb" ${keep ? 'checked' : ''}></td>` +
-      `<td><input type="radio" name="c-${esc(g.key)}" class="rd" ${m.uid === canon ? 'checked' : ''}></td>` +
+      `<td><input type="checkbox" class="cb" ${keep ? 'checked' : ''} aria-label="保留这条写法"></td>` +
+      `<td><input type="radio" name="c-${esc(g.key)}" class="rd" ${m.uid === canon ? 'checked' : ''} aria-label="设为主名"></td>` +
       `<td class="nm">${nm}<div class="uid">${esc(m.uid)}</div></td>` +
       `<td>${esc(m.hk || '—')}</td>` +
       `<td>${m.races}</td>` +
@@ -277,6 +277,7 @@ export function initMerge(): void {
       st = document.createElement('p');
       st.id = 'mSubmitMsg';
       st.className = 'srcnote';
+      st.setAttribute('role', 'status');
       panel.prepend(st);
     }
     st.textContent = `entity-merges：${r1.msg} ／ person-splits：${r2.msg}`;
