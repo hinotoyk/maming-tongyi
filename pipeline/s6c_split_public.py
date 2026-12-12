@@ -93,11 +93,32 @@ def write_index_flat(kind: str, singular: str, cols: list[str], rows: list[list]
     C.write_json(OUT / "index" / f"{kind}.json", {"_meta": meta, "rows": rows}, indent=0)
 
 
-def build_manifest(man: dict, ent_counts: dict[str, int], prev: dict | None) -> dict:
+def count_roles(cols: list[str], rows: list[list]) -> dict[str, int]:
+    """人物索引按 `role` **原值**计数（`jockey` / `trainer`）。
+
+    首页要把骑手与练马师分开列，但它只读清单、不拉 1.3 MB 的人物索引（首页既有原则），
+    所以在这里顺手数一遍，作为派生字段随产物 manifest 下发。键保留 role 原始值，
+    前端映射成中文标签，口径变化时不必改管线。
+    """
+    if "role" not in cols:
+        return {}
+    i = cols.index("role")
+    n: dict[str, int] = {}
+    for row in rows:
+        v = row[i] if i < len(row) else None
+        if v:
+            n[str(v)] = n.get(str(v), 0) + 1
+    return dict(sorted(n.items()))
+
+
+def build_manifest(man: dict, ent_counts: dict[str, int], prev: dict | None,
+                   roles: dict[str, int] | None = None) -> dict:
     """真源 manifest → 产物 manifest。
 
     · 计数沿用 s5 的全部维度（names / aliases / pedigree），实体三项以真源磁盘为准；
     · carry 恒为 0（并集已上移到真源层，产物这一侧没有补录这个概念）；
+    · roles 是**产物侧的派生字段**（人物按角色计数），不是真源字段：拿到值才写，
+      所以它自然参与下面的 body 比较 —— 角色数变了才算内容变；
     · 与 s5 同一口径的时间戳抑制：内容一字未变就沿用上次的 generated_at / updated，
       否则「什么都没发生」也会让 manifest 每天变一次，工作流天天留一个空提交。
     """
@@ -115,6 +136,8 @@ def build_manifest(man: dict, ent_counts: dict[str, int], prev: dict | None) -> 
         "edit": "edit/names.json",
         "index_total": man.get("index_total"),
     }
+    if roles:
+        out["roles"] = dict(roles)
     if prev:
         body = {k: v for k, v in out.items() if k not in ("generated_at", "updated")}
         old = {k: v for k, v in prev.items() if k not in ("generated_at", "updated")}
@@ -180,6 +203,8 @@ def main(argv: list[str] | None = None) -> int:
 
     # 索引 / 检索 / 编辑台：真源里已经算好，原样重建（不再重算，避免两套口径）
     idx_meta = man.get("index") or {}
+    # 人物按角色计数：产物 manifest 的派生字段（首页分段列骑手 / 练马师用）
+    roles: dict[str, int] | None = None
     for kind, singular in KINDS:
         spec = idx_meta.get(kind) or {}
         cols = spec.get("cols")
@@ -192,6 +217,10 @@ def main(argv: list[str] | None = None) -> int:
             print(f"索引   马 {len(rows):,} 行 → {n} 个桶文件 → {OUT / 'index' / 'horses'}")
         else:
             write_index_flat(kind, singular, cols, rows)
+            if kind == "persons":
+                roles = count_roles(cols, rows)
+                print(f"索引   人 {len(rows):,} 行 → {OUT / 'index' / kind}.json（"
+                      + " / ".join(f"{k} {v:,}" for k, v in roles.items()) + "）")
     for rel in ("index/recent.json", "search/all.json", "edit/names.json"):
         src = ST.DATA / rel
         if not src.is_file():
@@ -202,7 +231,7 @@ def main(argv: list[str] | None = None) -> int:
         dst.write_bytes(src.read_bytes())
 
     C.write_json(OUT / "manifest.json",
-                 build_manifest(man, counts, prev_man))
+                 build_manifest(man, counts, prev_man, roles=roles))
 
     # 覆盖声明只在整份产物落盘之后写（与 s5 同一口径）
     S5.write_published(_announce_dates())

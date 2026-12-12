@@ -390,6 +390,12 @@ public/data/                   构建产物（.gitignore），由 s6c_split_publ
 - `formats` 不变（`index/v4` / `entity/v4`）；详情侧**增量**改动只用 `_meta.rev` 标识：
   `rev = 2` 才有 `hn/jn/tn` + `rn/ad` + `horse_names`（见下文「详情」一节）。
 - `buckets` 是前端**唯一**的分桶清单（静态站点不能列目录），三类都列，按 `p` 升序。
+- `roles`（2026-12，**产物侧派生字段**）：人物按 `role` 列（`jockey` / `trainer`）的计数，
+  供首页「人物」卡把骑手与练马师分开列。真源 `data/manifest.json` 里**没有**这个字段，
+  它由 `s6c_split_public.py` 数 persons 索引的 `role` 列后写进产物。数值当前与
+  `buckets.persons` 的 `j_` / `t_` 桶数相等，但**口径不同**（按角色 ≠ 按桶）：将来出现第三种
+  角色（如马主）时以 `roles` 为准，`buckets` 只回答「哪个桶有几个文件」。老产物缺该字段时
+  前端退化成只显示 `counts.persons` 合计。
 - `counts` / `curation` / `updated` / `generated_at` 保留；内容一字未变时仍沿用上次的
   `generated_at` / `updated`（否则每天都是一次「全站重写」的空提交）。
 
