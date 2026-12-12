@@ -94,6 +94,11 @@
     （`front/shared/edit-gate.ts` 的 `putMerged`：entries 按 uid 合并、pairs 去重并集，带 sha 乐观锁）。
   - 门禁（`front/shared/edit-gate.ts` 的 `gate()`）是**前台可见性**，不是安全边界：编辑页是公开静态文件，
     真正把守写权限的是 PAT 的 `contents:write`。`config/site.json` 的 `repo` 为空 = 编辑功能整体关闭（fail-closed）。
+  - **入口是暗门（2026-12-12）**：侧栏「编辑台」菜单项默认不给看（`global.css` 里
+    `.nitem[data-cap="editor"]` 是 `display:none`），唯一入口是 **1 秒内三击站名**（侧栏 `.brand` /
+    窄屏 `.topbar-name`）→ PAT 弹窗 → 验过写 `localStorage` 并置 `html[data-pat="1"]` → 菜单项才出现。
+    这个三击**不许加任何可见提示**（文案、图标、「点三下解锁」都不行）。运行期有钥匙 ≠ 构建期有页面：
+    `config/features.json` 的 `editor` 管「这页在不在」，两者别混，关 features 会让整页构建不出来。
   - PAT 只存本机 `localStorage`（键带站点前缀 `mmt.pat`），不入库、不上传、不写日志。
 
 ## 4. 工作流程

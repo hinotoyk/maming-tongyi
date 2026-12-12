@@ -220,20 +220,8 @@ html {
   color: var(--color-muted-foreground);
 }
 
-/* 数字行：比说明句再弱一档（yunji 侧栏底部也是「一句话 + 一行更小的数」） */
-.sidefoot-num {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 10px;
-  margin-top: 6px;
-  font-size: 11px;
-  line-height: 1.6;
-  font-variant-numeric: tabular-nums;
-}
-
-.sidefoot-num span {
-  white-space: nowrap;
-}
+/* 侧栏底只留一行口径（2026-12-11 撤掉计数行 .sidefoot-num：
+ * 那三行与首页总览卡重复，见 shell.html 注释） */
 
 .content {
   flex: 1;
@@ -314,17 +302,8 @@ html {
   white-space: nowrap;
 }
 
-.ncol-big .ncol-lbl {
-  color: var(--color-primary);
-}
-
-.ncol-big .ncol-v {
-  font-size: 30px;
-  font-weight: 700;
-  line-height: 1.2;
-  color: var(--color-foreground);
-}
-
+/* （原来的 .ncol-big 主名放大档已撤：港译不再比其余四栏大一号、也不再上色，
+ *   五栏同尺寸同色，只靠 ncol-empty 标记真缺栏。2026-12-12 由用户定。） */
 .ncol-empty .ncol-v {
   font-weight: 400;
   color: rgb(115 115 115 / 0.6);
@@ -336,6 +315,69 @@ html {
   font-weight: 300;
   color: rgb(115 115 115 / 0.45);
   user-select: none;
+}
+
+/* ── 名字格「点一下复制」：.ncp ──────────────────────────
+ * 只有**有真值**的格带 .ncp（见 shared/render/names.ts），缺栏仍是纯展示。
+ * 胶囊底色靠「负边距换内距」撑出来：padding 2px/6px 把可点区域放大，
+ * margin -2px/-6px 再抵消回去 —— 文本位置、列间距与字号一律不动，只是多了 hover 底。
+ * 反馈胶囊是 inline 的 .ncp-ok（脚本 append 到 .ncol-v 尾部），不复用底部浮条 .copytip。 */
+.ncp {
+  margin: -2px -6px;
+  padding: 2px 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.12s linear;
+}
+
+.ncp:hover,
+.ncp:focus-visible {
+  background: var(--color-muted);
+}
+
+/* 键盘走到这一格时给一圈明确的焦点环（div 默认没有 outline） */
+.ncp:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 1px;
+}
+
+.ncp-ok {
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: var(--color-primary);
+  background: var(--color-accent);
+  animation: ncp-ok-in 0.12s linear;
+}
+
+@keyframes ncp-ok-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ncp-ok {
+    animation: none;
+  }
+}
+
+/* 780 以下是「五栏 2×2 换行」档（.ncol 用百分比 flex-basis，见 detail.css）：
+ * 横向 padding 会被算进 border-box 把内容挤窄，长名会提前折行 —— 这一档只收横向内距，
+ * 纵向的 2px 由 -2px 边距抵消、不影响行高，留给触屏一个稍大一点的点击面。 */
+@media (max-width: 780px) {
+  .ncp {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
 }
 
 /* ── 栏目标题（4px 竖条 + 大写英文小标）──────────────── */
@@ -2627,10 +2669,11 @@ a.ncell-main:hover {
   border: 1px solid #f2c0b8;
 }
 
-/* 6 列 × 32 行；1px gap 用底色画成网格线 */
+/* 5 列 × 32 行（**不含本体列**：2026-12-12 起最左就是第 1 代）；
+ * 1px gap 用底色画成网格线 */
 .pgrid {
   display: grid;
-  grid-template-columns: 1.06fr repeat(5, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   grid-template-rows: repeat(32, 25px);
   gap: 1px;
   background: #e5e5e5;
@@ -2764,18 +2807,7 @@ a.ncell-main:hover {
   flex: 0 1 auto;
 }
 
-.pcell.self .pin {
-  text-align: left;
-}
-
-.self-name {
-  display: block;
-  font-size: 13px;
-}
-
-.pcell.self .pmeta {
-  margin-top: 2px;
-}
+/* （`.pcell.self` / `.self-name` 三条规则已删：血统图不再画本体列，2026-12-12） */
 
 /* ============================================================
  * 站群导航（侧栏底部）—— 渲染 = front/shared/site-nav.ts
@@ -3190,4 +3222,135 @@ a.ncell-main:hover {
   .no-ptitle .wrap {
     padding-top: 16px;
   }
+}
+
+/* ── 编辑台入口：默认不给看，有 PAT 才显回 ──────────────────────
+ * 两层可见性别混：config/features.json 的 editor 是构建期的「这页/这条导航在不在」；
+ * 这里管运行期的「这位访客有没有钥匙」，开关就是 html[data-pat]（由 scripts/shell.ts 置位）。
+ * 用 CSS 默认隐藏 + 有钥匙时显回，而不是 JS 先把节点渲染出来再删——后者会闪一下。
+ * .nitem 本身是 flex（见上面的 .nitem 规则），显回时要还原成 flex，不能只写 display:block。 */
+.nitem[data-cap="editor"] {
+  display: none;
+}
+
+html[data-pat="1"] .nitem[data-cap="editor"] {
+  display: flex;
+}
+
+/* 「编辑」组眼下只有编辑台一个条目：无钥匙时条目藏了，分组标题不能留在侧栏上当空壳
+ * （一个标题下面什么都没有，比多一条假入口更显眼）。
+ * 判定 = 这个标题后面除了编辑条目之外没有任何导航项 → 整组只有编辑台 → 标题一起藏。
+ * 将来组里加了第二个条目，这条自动失效，不需要手动加例外。 */
+html:not([data-pat="1"]) .nlabel:not(:has(~ .nitem:not([data-cap="editor"]))) {
+  display: none;
+}
+
+/* ── 编辑台解锁弹窗（三击站名触发） ────────────────────────────
+ * DOM 在 shell.html（静态、默认 hidden），行为在 scripts/shell.ts。
+ * 遮罩与投影的透明度对齐上面抽屉的 .backdrop / .sidebar，视觉上同一套。 */
+.patdlg {
+  position: fixed;
+  inset: 0;
+  z-index: 210; /* 高于抽屉遮罩(40)与侧栏(50)，弹窗永远在最上 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.patdlg[hidden] {
+  display: none;
+}
+
+.patdlg-back {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.34);
+}
+
+.patdlg-panel {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 20px 22px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-card);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.18);
+}
+
+.patdlg-title {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--color-foreground);
+}
+
+.patdlg-desc {
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--color-muted-foreground);
+}
+
+.patdlg-desc code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--color-muted);
+  color: var(--color-secondary-foreground);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+
+.patdlg-desc b {
+  color: var(--color-foreground);
+}
+
+.patdlg-input {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--color-input);
+  border-radius: 8px;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+}
+
+.patdlg-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgb(10 167 160 / 0.16);
+}
+
+.patdlg-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.patdlg .btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.patdlg-msg {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--color-muted-foreground);
+}
+
+.patdlg-msg:empty {
+  display: none;
+}
+
+.patdlg-msg[data-state="err"] {
+  color: var(--color-destructive);
+}
+
+.patdlg-msg[data-state="ok"] {
+  color: var(--color-primary);
 }

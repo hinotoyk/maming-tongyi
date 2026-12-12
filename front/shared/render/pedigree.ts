@@ -6,9 +6,10 @@
  * （17–32 行），每代向下二分，5 代正好 1 行。改成「算百分比」之类会立刻
  * 出现 16.5 行这种被浏览器整条丢弃的 grid 值。
  *
- * 与组件的差别只有两处：
+ * 与组件的差别：
  *   1. 返回字符串而不是 JSX（Astro 组件不跑在浏览器里）；
- *   2. 所有文本走 esc()——原来的 JSX 由 Astro 自动转义，字符串模板没有这层保护。
+ *   2. 所有文本走 esc()——原来的 JSX 由 Astro 自动转义，字符串模板没有这层保护；
+ *   3. **不再画本体列**（2026-12-12，见 renderPedigree 的注释）。
  * 结构与 class 名逐字一致（.ped / .ped-hd / .ped-key / .km / .kf / .pgrid /
  * .pin / .pr1 / .pname / .pmeta / .pctry / .pyr / .pcell / .x），
  * 对应样式已进 global.css（组件作用域样式会随组件一起下架）。
@@ -30,7 +31,7 @@ function cells(ped: Pedigree, side: '父' | '母'): Cell[] {
     const row = rows[g - 1] ?? [];
     for (let i = 0; i < 2 ** (g - 1); i++) {
       const start = 1 + offset + i * span;
-      out.push({ col: 1 + g, row: `${start} / ${start + span}`, node: row[i] ?? null, g });
+      out.push({ col: g, row: `${start} / ${start + span}`, node: row[i] ?? null, g });
     }
   }
   return out;
@@ -45,20 +46,17 @@ function split(name: string): [string, string] {
   return m ? [m[1], m[2]] : [name, ''];
 }
 
-export type PedigreeSelf = {
-  /** 本体名字（原文优先） */
-  name: string;
-  /** M / F / G，决定本体格子的蓝 / 粉 */
-  sex: string | null;
-  birthYear: number | null;
-  color: string | null;
-};
-
 const sides: ('父' | '母')[] = ['父', '母'];
 
-export function renderPedigree(ped: Pedigree, self: PedigreeSelf): string {
-  const selfF = self.sex === 'F';
-
+/**
+ * 血统图（传统 5 代表，**不含本体列**）。
+ *
+ * 本体不画（2026-12-12 定）：标题那一行已经写着这匹马的名字，最左再摆一格 32 行高的
+ * 自己，只是把同一行字放大一遍，还白占掉 1/6 的横向宽度。图从左往右就是 1–5 代，
+ * 父系占上半（1–16 行）、母系占下半（17–32 行），每代向下二分。
+ * 样式里 `.pgrid` 因此是 `repeat(5, 1fr)`；col = g（不再是 1 + g）。
+ */
+export function renderPedigree(ped: Pedigree): string {
   // 拍平：父系在上半、母系在下半，名字先拆成「本体 + 产地」，后面不再做分支
   const all = sides.flatMap((side) =>
     cells(ped, side).map((c) => {
@@ -72,15 +70,6 @@ export function renderPedigree(ped: Pedigree, self: PedigreeSelf): string {
   if (ped.fno) head.push(`<span><b>FNo</b> ${esc(ped.fno)}</span>`);
   if (ped.cross) head.push(`<span><b>クロス</b> ${esc(ped.cross)}</span>`);
   head.push('<span class="ped-key"><i class="km"></i>牡<i class="kf"></i>牝</span>');
-
-  // 本体：跨满 32 行，纵向居中；毛色与生年拼成一行小字
-  const selfMeta = [self.birthYear ? `${self.birthYear} 年` : '', self.color ?? ''].filter(Boolean).join(' · ');
-  const selfCell =
-    `<div class="pcell self ${selfF ? 'f' : 'm'}" style="grid-column:1;grid-row:1 / span ${ROWS}">` +
-    `<div class="pin">` +
-    `<span class="pname self-name">${esc(self.name)}</span>` +
-    `<span class="pmeta">${esc(selfMeta)}</span>` +
-    `</div></div>`;
 
   const grid = all
     .map(({ col, row, node, g, nm, ctry }) => {
@@ -111,7 +100,7 @@ export function renderPedigree(ped: Pedigree, self: PedigreeSelf): string {
   return (
     `<div class="ped">` +
     `<div class="ped-hd">${head.join('')}</div>` +
-    `<div class="pgrid">${selfCell}${grid}</div>` +
+    `<div class="pgrid">${grid}</div>` +
     `</div>`
   );
 }

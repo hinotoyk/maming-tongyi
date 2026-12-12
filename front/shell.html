@@ -46,11 +46,11 @@
              脚本缺失 / 注册表为空 = 分组整体不出现，不留空壳。 -->
         <div class="sgnav" data-sitelinks data-site="maming-tongyi"></div>
 
-        <!-- 侧栏底部：与 yunji 的版权块同款（发丝线 + px 16 / py 12 + 12px 灰字），
-             内容换成本站口径——数字由 scripts/shell.ts 从 manifest 回填。 -->
+        <!-- 侧栏底部：与 yunji 的版权块同款（发丝线 + px 16 / py 12 + 12px 灰字）。
+             只留一行口径，不再挂计数行——马匹 / 赛事 / 人物有多少，首页的总览卡已经说了，
+             侧栏底再报一遍是同一句话说两次（2026-12-11 定）。 -->
         <div class="sidefoot">
           <div>{{SITE_NAME}} · 数据仅供分享交流</div>
-          <div id="sidefoot-count" class="sidefoot-num">名称索引加载中…</div>
         </div>
       </aside>
 
@@ -65,9 +65,6 @@
             <div class="foot-line foot-lead">
               仅供个人学习、研究 · 赛马应援 · 非商业用途 · 请以官方发布为准
             </div>
-            <div class="foot-line">
-              非官方站点，与香港赛马会及各赛马机构无隶属关系 · 只陈列名称与事实字段，不转载公告正文
-            </div>
             <div class="foot-line foot-dim">
               代码 MIT · 派生数据 CC BY-NC 4.0 · 数据取自香港赛马会赛事公告及 JBIS 血统档案，快照存于 Internet Archive
             </div>
@@ -75,6 +72,42 @@
           </footer>
         </div>
       </main>
+    </div>
+
+    <!-- 编辑台解锁弹窗：静态 DOM、默认 hidden，样式在 styles/global.css 的 .patdlg-*，
+         行为在 scripts/shell.ts。触发方式是暗门（1 秒内三击站名：侧栏 .brand / 窄屏 .topbar-name），
+         所以这里没有任何可见入口文案。仓库地址由 shell.ts 从 config/site.json 读出来填进 [data-pat-repo]，
+         模板里不写死。 -->
+    <div
+      class="patdlg"
+      id="patDialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="patTitle"
+      hidden
+    >
+      <div class="patdlg-back" data-pat-close></div>
+      <form class="patdlg-panel" id="patForm" novalidate>
+        <h2 class="patdlg-title" id="patTitle">编辑台解锁</h2>
+        <p class="patdlg-desc">
+          写入目标是 <code data-pat-repo>仓库</code> 的 <code>main</code> 分支。填一个对该仓有
+          <b>contents:write</b> 权限的 PAT，只存本机 localStorage，不上传服务器。
+        </p>
+        <input
+          class="patdlg-input"
+          id="patInput"
+          type="password"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="ghp_… 或 github_pat_…"
+          aria-label="Personal Access Token"
+        />
+        <div class="patdlg-actions">
+          <button class="btn" id="patGo" type="submit">验证并解锁</button>
+          <button class="btn-ghost" id="patCancel" type="button">取消</button>
+        </div>
+        <p class="patdlg-msg" id="patMsg" aria-live="polite"></p>
+      </form>
     </div>
 
     <script type="module" src="/scripts/shell.ts"></script>

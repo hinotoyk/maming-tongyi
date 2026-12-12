@@ -2,9 +2,9 @@
  * 详情页（马匹 / 赛事 / 人物）版式微调
  *
  * 只被上述三个详情页 <link> 引入，底座仍是 styles/global.css。
- * 这里只动「档案的层次」——主名与次级列的字号关系、栏目间距、
+ * 这里只动「档案的层次」——名称栏五栏同档后的栏间距、栏目间距、
  * 血统格的字重与 hover、骨架与入场动效；不重画版式语言，
- * 也不改任何 class 命名（.names/.ncol/.ncol-big/.nsep/.info/.frow/
+ * 也不改任何 class 命名（.names/.ncol/.nsep/.info/.frow/
  * .ped/.pgrid/.pcell 全部沿用 global.css 的骨架）。
  * 颜色一律取 var(--color-*)，不写死 hex。
  * ============================================================ */
@@ -25,25 +25,14 @@
   padding: 0 3px;
 }
 
-/* ── 名称栏：主名最大声，其余四栏降一档 ─────────────────
- * 19px/600 的次级列与 30px/700 的港译由底座给，这里只把港译
- * 换成主色（主名是这一页唯一该抢眼的字），并把列间距收一点：
- * 五个名字并排时，24px 的缝会让斜线离两侧都太远。 */
+/* ── 名称栏：五栏平铺，同尺寸同色 ───────────────────────
+ * 港译曾经用 accent-foreground(#0b6b64) 单独上色 + 30px/700 的字号，是这一页
+ * 唯一抢眼的字。先是取消上色，2026-12-12 再取消放大：五个名字都是「这个实体的
+ * 一种写法」，谁也不比谁高一等——字号、字重、颜色全部回到其余四栏那一档。
+ * 这里只保留栏间距。 */
 .names {
   column-gap: 20px;
   row-gap: 10px;
-}
-
-.ncol-big .ncol-v {
-  /* 港译是这一页唯一该抢眼的字。原来用 primary(#0aa7a0)，30px 粗体对白底
-   * 刚好卡在 3:1 的下限上；换成深一档的 accent-foreground(#0b6b64)，
-   * 观感还是同一支青绿，但正文可读性留出余量。 */
-  color: var(--color-accent-foreground);
-  letter-spacing: -0.3px;
-}
-
-.ncol-big .ncol-lbl {
-  letter-spacing: 1.8px;
 }
 
 /* 细斜线：比正文淡两档，只做分栏，不参与阅读 */
@@ -111,8 +100,44 @@ tbody td a[target="_blank"] {
   font-weight: 500;
 }
 
-.pcell.self .pname {
-  font-weight: 800;
+/* ── 区块标题右侧的外链小链接（血统区的 JBIS 用） ─────────────
+ * 形制照抄 yunji 档案页的外链芯片：自托管 favicon 14px + 站名 12px/500 + 弱化 ↗，
+ * 静止态只有字色，hover 才转主色——不加底、不加框，它是一行「可以点的字」，
+ * 不是一个按钮（区块标题的右侧本来就没地方放按钮）。 */
+.seclink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  color: var(--color-secondary-foreground);
+  text-decoration: none;
+  transition: color 0.12s linear;
+}
+
+.seclink:hover {
+  color: var(--color-primary);
+}
+
+.seclink:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* 图标：与文字同高一行，圆角收掉 favicon 的方角，不被 flex 压扁 */
+.seclink-ico {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border-radius: 3px;
+}
+
+/* 箭头比正文再弱一档：它只是「外链」的符号，不参与读名字 */
+.seclink-ar {
+  font-size: 10px;
+  opacity: 0.6;
 }
 
 /* ── 骨架：保留高度，加 1.4s 轻微呼吸 ───────────────────
@@ -150,27 +175,18 @@ tbody td a[target="_blank"] {
 }
 
 @media (max-width: 780px) {
-  /* 名称栏：港译独占首行在最上，其余四栏 2×2 换行。
+  /* 名称栏：五栏统一 2×2 换行（第五栏独占末行），没有「独占首行」的栏了。
    * 斜线在换行后会变成四散的噪点，这一档收掉（分栏靠间距）。 */
   .names {
     column-gap: 12px;
     row-gap: 14px;
   }
 
-  .ncol-big {
-    order: -1;
-    flex: 1 1 100%;
-  }
-
-  .ncol-big .ncol-v {
-    font-size: 28px;
-  }
-
-  .ncol:not(.ncol-big) {
+  .ncol {
     flex: 1 1 calc(50% - 12px);
   }
 
-  .ncol:not(.ncol-big) .ncol-v {
+  .ncol .ncol-v {
     font-size: 17px;
     white-space: normal;
     overflow-wrap: anywhere;

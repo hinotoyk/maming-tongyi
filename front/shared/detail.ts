@@ -6,6 +6,7 @@
  * 抽成一个通用渲染器只会变成一堆 if (kind === ...)。
  */
 import { baseUrl } from './data-client';
+import { bindNameCopy } from '../lib/copy';
 import { esc, primaryName } from '../lib/format';
 import type { Names } from '../lib/types';
 
@@ -87,8 +88,16 @@ export function setNav(key: 'horses' | 'races' | 'jockeys' | 'trainers'): void {
  * 为什么由脚本挂而不是直接写在 HTML 上：骨架在首屏就存在，若 #app 一开局
  * 就带 .view-in，用户看到的是骨架自己在淡入；数据到了再挂，才是「内容入场」。
  * 骨架那条 riseIn 已在 detail.css 里对 `#app:not(.view-in)` 关掉，不双动画叠加。
+ *
+ * 为什么「名字格点击复制」也挂在这里（2026-12-12）：三个详情页各写各的渲染，
+ * 但**数据到齐之后必然走到 revealApp()**（成功/占位/加载失败三条路都调，见各页 mount），
+ * 这是三兄弟唯一逐字相同的运行期交汇点。而且它是 document 级委托（front/lib/copy.ts
+ * 里的 `bound` 幂等），挂一次就管后续所有 innerHTML 重绘——所以不要挪到三个页面脚本里
+ * 各绑一遍，也别改成绑在具体格子上（重绘即失效）。绑定放在 `#app` 判断之前：
+ * 万一壳缺了 #app，复制能力也不该跟着没了。
  */
 export function revealApp(): void {
+  bindNameCopy();
   const el = document.getElementById('app');
   if (!el) return;
   el.classList.remove('view-in');

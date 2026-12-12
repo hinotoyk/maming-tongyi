@@ -173,6 +173,12 @@ export type ManifestV4 = {
   search?: { all: string };
   /** 名称档案的总行数（三类索引行数之和） */
   index_total?: number;
+  /**
+   * 人物按角色的派生计数（骑手 / 练马师）。
+   * **产物侧字段**：由 pipeline/s6c_split_public.py 数 persons 索引的 role 列写进产物 manifest，
+   * 真源 data/manifest.json 里没有它。缺省 = 老产物，前端退化成只显示 persons 合计。
+   */
+  roles?: { jockey?: number; trainer?: number };
 };
 
 /** 与 ManifestV4 同义，保留常见叫法，免得调用方多写一个 V4 */

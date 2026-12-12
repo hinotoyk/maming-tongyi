@@ -44,7 +44,7 @@ export type Source = {
 export type FilterDef = {
   key: string;
   label: string;
-  /** 选项懒加载：首次聚焦下拉时才执行（马匹的地区要读 30 个桶） */
+  /** 选项懒加载：首次展开下拉时才执行（马匹的地区要读 30 个桶） */
   options: () => Promise<{ v: string; t: string }[]>;
 };
 
@@ -98,9 +98,20 @@ export function mountList(opts: ListOpts): void {
       filters
         .map(
           (f) =>
-            `<label class="flt"><span>${esc(f.label)}</span><select data-f="${esc(f.key)}" aria-label="${esc(
-              f.label,
-            )}"><option value="">全部</option></select></label>`,
+            // 自绘 listbox：原生 <select> 的弹出菜单由系统画，字体 / 高亮 / 宽度都跳出
+            // 按钮那一套视觉。展开态与闭合态共用这里的一套 DOM（见 styles/list.css）。
+            // 按钮与菜单外面那层 .flt-sel 是菜单的定位基准 —— 没有它，绝对定位就会
+            // 相对整条 .flt（左端还带着「地区」这个标签）来计算，菜单会横到标签底下去。
+            `<div class="flt" data-f="${esc(f.key)}">` +
+            `<span class="flt-k" id="flt-k-${esc(f.key)}">${esc(f.label)}</span>` +
+            `<div class="flt-sel">` +
+            `<button type="button" class="flt-btn" data-fbtn aria-haspopup="listbox" aria-expanded="false"` +
+            ` aria-labelledby="flt-k-${esc(f.key)} flt-cur-${esc(f.key)}">` +
+            `<span class="flt-cur" data-fcur id="flt-cur-${esc(f.key)}">全部</span>` +
+            `<i class="flt-ar" aria-hidden="true"></i></button>` +
+            `<div class="flt-menu" role="listbox" data-fmenu aria-label="${esc(f.label)}" hidden>` +
+            `<button type="button" class="flt-opt" role="option" data-v="" aria-selected="true">全部</button>` +
+            `</div></div></div>`,
         )
         .join('') +
       `</div>`
@@ -375,46 +386,220 @@ export function mountList(opts: ListOpts): void {
   }
   root.querySelector('[data-kwgo]')?.addEventListener('click', () => void applyKeyword());
 
-  // 筛选项：选项懒加载（首次聚焦才去读数据），变更即回第 1 页
-  for (const f of filters) {
-    const sel = root.querySelector<HTMLSelectElement>(`[data-f="${f.key}"]`);
-    if (!sel) continue;
+  // 筛选项：自绘 listbox。
+  //   · 选项仍然懒加载：首次**展开**才去读数据（原来靠 pointerdown/focus，现在没有原生
+  //     下拉可等，改成开菜单时拉）；深链带值时页面一进来就拉，这条不变。
+  //   · 一个页面只允许一个菜单开着：activeBox 记着当前那个，开新的先关旧的。
+  //   · 外面点一下关、Esc 关并把焦点还给按钮 —— 原生 <select> 的这些行为要自己补。
+  let activeBox: { box: HTMLElement; close: (focusBack?: boolean) => void } | null = null;
 
-    const restore = () => {
-      const want = state.filters[f.key];
-      if (want) sel.value = want;
+  for (const f of filters) {
+    const box = root.querySelector<HTMLElement>(`.flt[data-f="${f.key}"]`);
+    if (!box) continue;
+    const btn = box.querySelector<HTMLButtonElement>('[data-fbtn]')!;
+    const cur = box.querySelector<HTMLElement>('[data-fcur]')!;
+    const menu = box.querySelector<HTMLElement>('[data-fmenu]')!;
+
+    const opts = (): HTMLButtonElement[] =>
+      Array.from(menu.querySelectorAll<HTMLButtonElement>('.flt-opt'));
+
+    /** 把「当前选中」标到 aria-selected + 按钮文案上（值只认 data-v） */
+    const paint = (hit: HTMLButtonElement | undefined): void => {
+      for (const o of opts()) o.setAttribute('aria-selected', o === hit ? 'true' : 'false');
+      if (hit) cur.textContent = hit.textContent || '全部';
+    };
+
+    /**
+     * 深链还原：把 state 里的值映射回某一行。
+     * 深链的值可能比选项先到（选项还在路上），所以选项就位后必须再对一次；
+     * 值不在列表里（数据变过）就退回「全部」，而不是留一个空按钮。
+     */
+    const restore = (): void => {
+      const want = state.filters[f.key] || '';
+      const list = opts();
+      if (!list.length) return;
+      paint(list.find((o) => (o.dataset.v || '') === want) || list[0]);
+    };
+
+    const close = (focusBack = false): void => {
+      if (menu.hidden) return;
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      if (activeBox?.box === box) activeBox = null;
+      if (focusBack) btn.focus();
     };
 
     const loadOptions = async (): Promise<void> => {
-      if (sel.dataset.st === 'loading' || sel.dataset.st === 'ready') return;
-      sel.dataset.st = 'loading';
+      const st = menu.dataset.st;
+      if (st === 'loading' || st === 'ready') return;
+      // 重建菜单内容会删掉焦点所在的那个节点（按钮 / 「重试」行）：先记下焦点在不在
+      // 这一组里，载入完成后据此决定要不要扶回来 —— Tab 走了就别抢回来。
+      const hadFocus = box.contains(document.activeElement);
+      menu.dataset.st = 'loading';
+      menu.innerHTML = '<div class="flt-loading">载入中…</div>';
       try {
         const items = await f.options();
-        for (const it of items) {
-          const o = document.createElement('option');
-          o.value = it.v;
-          o.textContent = it.t;
-          sel.appendChild(o);
-        }
-        sel.dataset.st = 'ready';
+        menu.innerHTML =
+          `<button type="button" class="flt-opt" role="option" data-v="" aria-selected="true">全部</button>` +
+          items
+            .map(
+              (it) =>
+                // title：菜单宽度是**定宽**（见 styles/list.css 的 --flt-w），极端长的选项
+                // 会被省略号收掉，hover 时至少还能看到全文
+                `<button type="button" class="flt-opt" role="option" data-v="${esc(
+                  it.v,
+                )}" aria-selected="false" title="${esc(it.t)}">${esc(it.t)}</button>`,
+            )
+            .join('');
+        menu.dataset.st = 'ready';
       } catch {
-        sel.dataset.st = ''; // 下次聚焦还能重试
+        // 清掉状态：下次展开 / 点「重试」都还能再来一次（原来清 dataset.st 的语义）
+        menu.dataset.st = '';
+        menu.innerHTML =
+          `<button type="button" class="flt-opt flt-retry" data-fretry>载入失败，重试</button>`;
       }
-      // 深链的值可能比选项先到：选项就位后再对一次
+      // 选项就位后再对一次深链值（失败时 opts() 为空，restore 自己会退出）
       restore();
+      // 菜单开着、焦点是自己弄丢的（掉回 body）→ 扶回选中项（失败时扶到「重试」那行）
+      const active = document.activeElement;
+      if (menu.hidden || !hadFocus || (active && active !== document.body)) return;
+      const back =
+        opts().find((o) => o.getAttribute('aria-selected') === 'true') ||
+        menu.querySelector<HTMLButtonElement>('[data-fretry]');
+      back?.focus();
     };
 
-    // pointerdown 比 focus 早一步，等于「按下就开始拉」，展开时通常已经有选项
-    sel.addEventListener('pointerdown', () => void loadOptions());
-    sel.addEventListener('focus', () => void loadOptions());
-    sel.addEventListener('change', () => {
-      state.filters[f.key] = sel.value;
+    /** 按序号聚焦某一项：首尾循环 */
+    const focusAt = (i: number): void => {
+      const list = opts();
+      if (!list.length) return;
+      list[(i + list.length) % list.length].focus();
+    };
+
+    const open = (): void => {
+      if (!menu.hidden) return;
+      if (activeBox && activeBox.box !== box) activeBox.close(); // 只留一个
+      menu.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+      activeBox = { box, close };
+      void loadOptions(); // 首次展开才真去读数据；已就绪时是空转
+    };
+
+    // 选中即筛选：与原来的 change 事件逐条等价（回第 1 页 + 整块重画）
+    const pick = (opt: HTMLButtonElement): void => {
+      paint(opt);
+      state.filters[f.key] = opt.dataset.v || '';
       state.page = 1;
+      close(true); // 焦点回按钮，读屏接着念新的当前值
       void render();
+    };
+
+    btn.addEventListener('click', () => {
+      if (menu.hidden) open();
+      else close();
+    });
+
+    menu.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      if (t.closest('[data-fretry]')) {
+        void loadOptions(); // 失败后重试
+        return;
+      }
+      const o = t.closest<HTMLButtonElement>('.flt-opt');
+      if (o) pick(o);
+    });
+
+    // 键盘：方向键在选项间走（首尾循环），Home/End 到首尾，Enter/Space 选中
+    menu.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        close(true);
+        return;
+      }
+      if (e.key === 'Tab') {
+        close(); // 焦点自然往下走
+        return;
+      }
+      const list = opts();
+      const i = list.indexOf(document.activeElement as HTMLButtonElement);
+      if (i < 0) return; // 焦点不在某一项上（「载入中…」「重试」），别抢键
+      switch (e.key) {
+        case 'ArrowDown':
+          e.preventDefault();
+          focusAt(i + 1);
+          break;
+        case 'ArrowUp':
+          e.preventDefault();
+          focusAt(i - 1);
+          break;
+        case 'Home':
+          e.preventDefault();
+          focusAt(0);
+          break;
+        case 'End':
+          e.preventDefault();
+          focusAt(list.length - 1);
+          break;
+        case 'Enter':
+        case ' ':
+          e.preventDefault(); // 别让按钮自己再触发一次 click
+          pick(list[i]);
+          break;
+      }
+    });
+
+    // 按钮上的方向键：开菜单并落在当前选中项（键盘用户的第一跳）
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!menu.hidden) {
+          e.preventDefault();
+          close();
+        }
+        return;
+      }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Home' || e.key === 'End') {
+        e.preventDefault();
+        open();
+        const list = opts();
+        if (!list.length) return;
+        if (e.key === 'Home') focusAt(0);
+        else if (e.key === 'End') focusAt(list.length - 1);
+        else {
+          const si = list.findIndex((o) => o.getAttribute('aria-selected') === 'true');
+          focusAt(si < 0 ? 0 : si);
+        }
+      }
+    });
+
+    // 焦点离开这一组（Tab 走 / 点到别处）就收起菜单。
+    // 延后一帧再判断：菜单内容重建（载入完成 / 点「重试」）会让焦点短暂掉回 body，
+    // 上面紧接着会把焦点扶回菜单里 —— 那种情况不该被当成「用户走了」。
+    box.addEventListener('focusout', (e) => {
+      const to = (e as FocusEvent).relatedTarget as Node | null;
+      if (to && box.contains(to)) return;
+      requestAnimationFrame(() => {
+        if (menu.hidden || box.contains(document.activeElement)) return;
+        close();
+      });
     });
 
     // 深链带着筛选值时，页面一进来就去拉选项（不等用户点开）
     if (state.filters[f.key]) void loadOptions();
+  }
+
+  // 点菜单外的任何地方都收起（pointerdown 比 click 早，拖拽选择也不会漏）
+  if (filters.length) {
+    document.addEventListener(
+      'pointerdown',
+      (e) => {
+        const a = activeBox;
+        if (!a) return;
+        const t = e.target as Node | null;
+        if (t && a.box.contains(t)) return;
+        a.close();
+      },
+      true,
+    );
   }
 
   // 首屏：有关键词深链时先求交集再画，否则直接画第 1 页

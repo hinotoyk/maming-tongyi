@@ -139,8 +139,9 @@ async function regionOptions(): Promise<{ v: string; t: string }[]> {
 const dim = '<span class="dim">—</span>';
 
 /** 四栏名称并列：原名 → 英文名 → 港译 → 简体。
- *  英文名与原名同值（拉丁马名）转灰，简体与港译同形（本来就写简体字）也转灰——
- *  两栏同值不是两条信息（SCHEMA §2.5），但列不能删，删了各家行就对不齐。 */
+ *  四栏一律正文黑：同值（原文 = 英文、简体 = 港译）是常态而非缺数据，
+ *  转灰会让整列发白，看着像那一栏没抓到。列不删，删了各家行就对不齐；
+ *  只有**真的没有**这一栏时才给破折号（`.dim`）。 */
 const columns: Column[] = [
   {
     key: 'orig',
@@ -150,11 +151,7 @@ const columns: Column[] = [
   {
     key: 'en',
     label: '英文名',
-    render: (r) => {
-      if (!r.en) return dim;
-      const same = r.en === r.orig;
-      return `<span class="${same ? 'ten dim' : 'ten'}">${esc(r.en as string)}</span>`;
-    },
+    render: (r) => (r.en ? `<span class="ten">${esc(r.en as string)}</span>` : dim),
   },
   {
     key: 'hk',
@@ -164,11 +161,7 @@ const columns: Column[] = [
   {
     key: 'sc',
     label: '简体',
-    render: (r) => {
-      if (!r.sc) return dim;
-      const same = r.sc === r.hk;
-      return `<span class="${same ? 'tzh dim' : 'tzh'}">${esc(r.sc as string)}</span>`;
-    },
+    render: (r) => (r.sc ? `<span class="tzh">${esc(r.sc as string)}</span>` : dim),
   },
   { key: 'region', label: '地区', width: '90px' },
   { key: 'sex', label: '性别', width: '60px' },

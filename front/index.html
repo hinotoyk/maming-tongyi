@@ -26,6 +26,16 @@
     <div class="ovcard">
       <div class="ov-k">人物</div>
       <div class="ov-num" data-s="persons">—</div>
+      <div id="persons-split" style="display:none;flex-wrap:wrap;gap:4px 22px;margin-top:8px">
+        <div>
+          <div class="ov-num" style="margin-top:0;font-size:24px" data-s="jockeys">—</div>
+          <div class="ov-sub" style="margin-top:2px">骑手</div>
+        </div>
+        <div>
+          <div class="ov-num" style="margin-top:0;font-size:24px" data-s="trainers">—</div>
+          <div class="ov-sub" style="margin-top:2px">练马师</div>
+        </div>
+      </div>
       <div class="ov-sub">骑手与练马师分开建档</div>
     </div>
     <div class="ovcard">
@@ -35,46 +45,10 @@
     </div>
   </div>
 
-  <div class="card" style="margin-top:12px;padding:16px 18px">
-    <div class="ov-k">档案构成 · 已确定 / 待确认</div>
-    <div style="display:flex;flex-wrap:wrap;gap:4px 40px;margin-top:6px">
-      <div>
-        <div class="ov-num hi" data-s="curated">—</div>
-        <div class="ov-sub">已确定 · 日本籍逐条核对过</div>
-      </div>
-      <div>
-        <div class="ov-num dim" data-s="pending">—</div>
-        <div class="ov-sub">待确认 · 只留公告原名</div>
-      </div>
-    </div>
-    <div class="ovbar" aria-hidden="true">
-      <i data-seg="curated" style="width:0;background:var(--color-primary)"></i>
-      <i data-seg="pending" style="width:0;background:var(--color-border)"></i>
-    </div>
-    <div class="ov-sub">
-      已确定占全部马匹 <b data-s="ratio">—</b>，只覆盖日本籍；其余地区沿用公告港译与拉丁原文。
-    </div>
-  </div>
-
-  <div class="sec">
-    按地区 · <span class="en">REGIONS</span>
-  </div>
-  <div class="card" style="padding:16px 18px">
-    <div class="ov-sub" style="margin:0 0 2px">
-      条长按该地区公告数折成；灰条表示译名还没维护。
-    </div>
-    <div id="regions"><div class="ov-sub">载入中…</div></div>
-  </div>
-
   <div class="sec">
     最近赛事 · <span class="en">RECENT</span>
     <span class="sec-right"><a href="{{BASE}}races/">全部赛事 →</a></span>
   </div>
   <div id="recent-list"></div>
-
-  <p class="srcnote">
-    数据源：HKJC 赛事公告（全量抓取）+ JBIS 血统档案，快照存于 Internet Archive。清单版本
-    <b data-s="updated">—</b>。首页只读清单与最近赛事索引，其余列表和详情在浏览器里按需取数，跨页复用 Cache Storage。
-  </p>
 
   <script type="module" src="/pages/index.ts"></script>

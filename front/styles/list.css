@@ -85,6 +85,11 @@
 /* 结构 = .searchrow.searchbar（global 负责 flex / 基线）+ .filterbar（这里的一层浅灰底）。
  * 只做一层薄背景而不是再套一张白卡：筛选项不该和结果表抢同等的卡片重量。 */
 .filterbar {
+  /* 下拉按钮的定宽，按钮与菜单共用这一个值（见下方 .flt-btn / .flt-menu）。
+   * 200px：现有最长标签是「沙特阿拉伯（27）」≈116px，加上选项行的内距（左 9 + 右 26 留给对勾）
+   * 与菜单内距后仍有富余；计数涨到五位数（爱尔兰 4988 → 14988）也还在框里。
+   * 列表页容器是 1180px，三个 200 加上搜索框不会换行。 */
+  --flt-w: 200px;
   gap: 10px 12px;
   margin-bottom: 10px;
   padding: 10px 12px;
@@ -97,19 +102,186 @@
   min-width: 260px;
 }
 
+/* ── 筛选项：自绘 listbox（标签 + 按钮 + 菜单） ────────── */
+/* 原生 <select> 的弹出层由系统画：系统字体、系统高亮、宽度还会随内容跳变，
+ * 跟按钮态不是一套视觉。所以这里把「闭合态 = 按钮、展开态 = 按钮正下方的一张菜单」
+ * 都自己做，两端共用同一套尺寸 / 边框 / 字色。 */
+
+/* position:relative 是菜单的定位基准（菜单贴在这组下面） */
 .filterbar .flt {
+  position: relative;
   gap: 7px;
 }
 
-.filterbar .flt span {
+/* 菜单真正的定位基准 = 按钮外面这层。菜单若挂在 .flt 上，绝对定位的 left/right
+ * 会连同左边的「地区」标签一起算进去，菜单位置就往左偏一个标签的宽度。
+ * 这一层只有按钮那么宽，菜单的 min-width:100% 才等于按钮宽度。 */
+.filterbar .flt-sel {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+/* 标签：11.5px 灰（原 `.flt span` 的口径）。只认 .flt-k —— 按钮里还有个 .flt-cur，
+ * 被 span 选择器扫到就会变成小一号的灰字。 */
+.filterbar .flt-k {
   font-size: 11.5px;
   letter-spacing: 0.5px;
   color: var(--color-muted-foreground);
 }
 
-/* 下拉与搜索框同高（global 已给 40px），这里只把宽度收住，免得长地区名把行顶开 */
-.filterbar .flt select {
-  max-width: 200px;
+/* 闭合态按钮：与搜索框同高同边（照 global.css 的 .searchrow select 那几个刻度）。
+ * **定宽**（--flt-w，定义在 .filterbar 上）：宽度一次定死，点开菜单也不会变。
+ * 曾经按「最长选项」量宽再写 min-width——那得等选项加载完才知道，表现就是
+ * 「点一下就突然变宽」。现在三个筛选一样宽、从首屏到展开都一个数。 */
+.filterbar .flt-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  width: var(--flt-w);
+  flex: none;
+  padding: 0 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-card);
+  font-family: inherit;
+  font-size: 13px;
+  color: #52525b;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.18s;
+}
+
+.filterbar .flt-btn:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 45%, var(--color-border));
+}
+
+/* 展开中 / 键盘聚焦都换成主色边，和搜索框的聚焦口径一致 */
+.filterbar .flt-btn[aria-expanded='true'],
+.filterbar .flt-btn:focus-visible {
+  border-color: var(--color-primary);
+}
+
+.filterbar .flt-btn:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+/* 长地区名（如「中东（杜拜/沙特）」）在按钮里截断，别把整行顶开 */
+.flt-cur {
+  min-width: 0;
+  flex: 0 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 箭头：5×5 的两条边转 45°，展开时再翻 180°（纯 CSS，不引图标字体 / SVG） */
+.flt-ar {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  margin: -3px 2px 0 auto;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  opacity: 0.6;
+  transform: rotate(45deg);
+  transition: transform 0.15s;
+}
+
+.filterbar .flt-btn[aria-expanded='true'] .flt-ar {
+  transform: rotate(225deg);
+}
+
+/* 展开态：贴在按钮正下方的一张白卡，**宽度与按钮完全相等**（width:100%）。
+ * 按钮是定宽（--flt-w），所以菜单也是定宽，两边从首屏到展开永远对得齐。
+ * 曾经写过 min-width:200px + max-content：菜单比按钮宽，边缘对不齐，被否决。 */
+.filterbar .flt-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 30; /* 高于吸顶表头（2），低于外壳抽屉遮罩（40） */
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  max-height: 280px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-card);
+  box-shadow: 0 12px 28px -16px color-mix(in srgb, var(--color-secondary-foreground) 45%, transparent);
+  overscroll-behavior: contain;
+}
+
+/* 菜单本身是 flex/grid 之外的元素，但 hidden 属性仍要显式收掉（同 .pager[hidden]） */
+.filterbar .flt-menu[hidden] {
+  display: none;
+}
+
+.filterbar .flt-opt {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 32px;
+  padding: 0 26px 0 9px; /* 右侧留给对勾 */
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 32px;
+  color: #52525b;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.filterbar .flt-opt:hover,
+.filterbar .flt-opt:focus-visible {
+  background: var(--color-muted);
+  color: var(--color-secondary-foreground);
+  outline: none;
+}
+
+/* 选中项：底色加深一档 + 权重加粗 + 右侧对勾（纯文字，不用图片） */
+.filterbar .flt-opt[aria-selected='true'] {
+  background: color-mix(in srgb, var(--color-primary) 9%, var(--color-card));
+  color: var(--color-secondary-foreground);
+  font-weight: 600;
+}
+
+.filterbar .flt-opt[aria-selected='true']::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  right: 9px;
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: var(--color-primary);
+}
+
+/* 载入中 / 载入失败重试：和菜单项同一行高，失败那行可点 */
+.flt-loading,
+.filterbar .flt-retry {
+  height: 32px;
+  padding: 0 9px;
+  font-size: 12.5px;
+  line-height: 32px;
+  color: var(--color-muted-foreground);
+}
+
+.filterbar .flt-retry {
+  border-radius: 7px;
+}
+
+.filterbar .flt-retry:hover {
+  color: var(--color-secondary-foreground);
 }
 
 /* ── 分页条 ─────────────────────────────────────────── */
@@ -192,10 +364,22 @@
     justify-content: space-between;
   }
 
-  .filterbar .flt select {
+  /* 按钮吃掉剩余宽度：这一行只剩「标签 + 下拉」，点按区别被挤成半行 */
+  .filterbar .flt-sel {
     flex: 1;
+    min-width: 0;
+  }
+
+  /* 按钮吃掉剩余宽度：这一行只剩「标签 + 下拉」，点按区别被挤成半行。
+   * width:auto 必须写：底座那条是定宽（--flt-w），不放开的话窄屏会留一截空白。 */
+  .filterbar .flt-btn {
+    flex: 1;
+    width: auto;
     max-width: none;
   }
+
+  /* 窄屏下菜单不用再单独定宽：底座那条 width:100% 相对 .flt-sel，按钮此时已撑满
+   * 这一行，两者本来就是同一个宽度（这条注释保留，免得后人再补一遍重复规则）。 */
 
   /* 表格保留横向滚动，不卡片化重建：列与行的对应关系是这张表唯一的信息结构 */
   .listcard {
@@ -222,5 +406,14 @@
     flex: 1 1 100%;
     order: -1;
     text-align: center;
+  }
+}
+
+/* ── 减动效 ─────────────────────────────────────────── */
+/* 菜单开合 / 箭头翻转都是装饰：跟随系统的减少动效偏好直接关掉 */
+@media (prefers-reduced-motion: reduce) {
+  .filterbar .flt-btn,
+  .flt-ar {
+    transition: none;
   }
 }

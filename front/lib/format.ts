@@ -15,19 +15,19 @@ export function primaryName(n: Names): string {
 }
 
 /**
- * 名称栏 → 名称表格的六列。两处「同形转灰」：英文与原文相同、简体与港译相同
- * （只是字形没变，不算新信息）。
+ * 名称栏 → 名称表格的五列。
  *
- * 与 data.ts:nameCols 原样一致——页面渲染六栏要用。
+ * 五栏一律同尺寸、同颜色：原始名、英文、港译、简体、自译都只是「这个实体的
+ * 一种写法」，谁也不比谁高一等，所以港译不再放大，也不再有任何「同形转灰」——
+ * 同值（原文 = 英文、简体 = 港译）是常态，不是缺数据。
+ * 只有**真的没有**这一栏时才走 `empty`（破折号 + 弱态）。
  */
 export function nameCols(n: Names) {
-  const enDup = !!n.original && n.original === n.en;
-  const scDup = !!n.hk && n.hk === n.sc;
   return [
     { lbl: '原文', v: n.original || '—', empty: !n.original },
-    { lbl: '英文', v: n.en || '—', empty: !n.en || enDup },
-    { lbl: '港译', v: n.hk || '—', big: true, empty: !n.hk },
-    { lbl: '简体', v: n.sc || '—', empty: !n.sc || scDup },
+    { lbl: '英文', v: n.en || '—', empty: !n.en },
+    { lbl: '港译', v: n.hk || '—', empty: !n.hk },
+    { lbl: '简体', v: n.sc || '—', empty: !n.sc },
     { lbl: '自译', v: n.own || '—', empty: !n.own },
   ];
 }

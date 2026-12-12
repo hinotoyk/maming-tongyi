@@ -11,7 +11,6 @@ export { renderInfo } from './info';
 export type { InfoRow } from './info';
 export { renderAliases } from './aliases';
 export { renderPedigree } from './pedigree';
-export type { PedigreeSelf } from './pedigree';
 export type {
   Entry,
   Horse,

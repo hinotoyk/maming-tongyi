@@ -274,10 +274,16 @@ export async function gate(): Promise<boolean> {
     const r = await verifyPat(pat);
     if (r.ok) {
       unlocked = true;
+      // 侧栏「编辑台」入口认的是 html[data-pat]（global.css 里默认隐藏）：从编辑台直连解锁
+      // 也要把菜单显回来，否则用户在别的页面还是看不到入口，以为没解锁成功。
+      document.documentElement.dataset.pat = '1';
       renderWho(r.msg);
       return true;
     }
     patClear();
+    // PAT 已失效：侧栏入口跟着收回去（否则菜单一直在，点进来才发现是坏的）。
+    // 键删掉即可，dataset 里留个空串会让 html[data-pat="1"] 依然匹配不上，但显式删更干净。
+    delete document.documentElement.dataset.pat;
   }
   renderLock({
     title: '编辑台需要解锁',
@@ -325,6 +331,7 @@ function renderLock(opts: { title: string; body: string; form: boolean }): void 
     if (r.ok) {
       patSet(input.value);
       unlocked = true;
+      document.documentElement.dataset.pat = '1'; // 同上：解锁后侧栏入口立刻显回
       location.reload();
     }
   };

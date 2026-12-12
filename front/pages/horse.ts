@@ -48,35 +48,24 @@ function renderHorse(h: HorseView): string {
     { k: '出生日期', v: birthText(h) },
   ];
 
-  const pedRight = ped ? (ped.fno ? `JBIS · ${esc(ped.fno)}` : 'JBIS') : '未接入';
+  // JBIS 直链挂在「档案」区块标题右侧，形制照抄 yunji 的档案外链小链接：
+  // 自托管官方 favicon（front/public/favicons/jbis.png → 构建后位于站点根）+「JBIS」+ 弱化 ↗。
+  // **不显示编号**：jbis_id（0001321488）是内部主键，读者要的是「去 JBIS 看这匹马」，
+  // 10 位数字只让这一行变重；FNo（A13）另有去处——血统图上方那行小字。
+  const jbisChip = ped?.jbis_id
+    ? `<a class="seclink" href="https://www.jbis.or.jp/horse/${esc(ped.jbis_id)}/" target="_blank" rel="noopener" title="在新标签打开 JBIS 档案页">` +
+      `<img class="seclink-ico" src="${base}favicons/jbis.png" alt="" width="14" height="14" loading="lazy" onerror="this.style.display='none'">` +
+      `JBIS<span class="seclink-ar" aria-hidden="true">↗</span></a>`
+    : '';
+  // 血统区块右侧只在「这匹马没有血统档案」时说话；有档案时图上方的 FNo / クロス 已经够了
+  const pedRight = ped ? '' : '未接入';
 
   let pedBlock: string;
   if (ped && ped.tree) {
-    pedBlock =
-      renderInfo([
-        { k: '父', v: esc(ped.sire || '—') },
-        { k: '母', v: esc(ped.dam || '—') },
-        { k: '父父', v: esc(ped.siresire || '—') },
-        { k: '母父', v: esc(ped.damsire || '—') },
-        {
-          k: 'JBIS',
-          v: ped.jbis_id
-            ? `<a href="https://www.jbis.or.jp/horse/${esc(ped.jbis_id)}/" target="_blank" rel="noopener">${esc(ped.jbis_id)}</a>`
-            : '—',
-          r: ped.fetched_at ? `${esc(ped.fetched_at)} 抓取` : '',
-        },
-      ]) +
-      renderPedigree(ped, {
-        name: h.names.original || primaryName(h.names),
-        sex: h.sex,
-        birthYear: ped.birth_year ?? h.birth_year,
-        color: h.color,
-      }) +
-      `<div class="srcnote">` +
-      `血统图按传统 5 代表画：本体在最左、父系占上半、母系占下半，每代五分向下切；牡浅蓝、牝浅粉，` +
-      `空位画斜纹。1–3 代带毛色与 JBIS 直链，四、五代替换马不在本站建条目，点开即 JBIS 原页；` +
-      `名字保持 JBIS 原样，不转写、不按罗马字反推假名。` +
-      `</div>`;
+    // 血统区只留一张图。原来前面还有一张 父/母/父父/母父/JBIS 的 renderInfo 小表，
+    // 2026-12-12 删掉：这四项就是图里第 1、2 代的头两格，表格等于把同一份数据再抄一遍。
+    // JBIS 的行号与直链改由区块标题右侧的 .seclink 承担（见 pedRight）。
+    pedBlock = renderPedigree(ped);
   } else {
     pedBlock =
       `<div class="empty">` +
@@ -89,7 +78,17 @@ function renderHorse(h: HorseView): string {
       `</div>`;
   }
 
-  const rows = h.entries
+  // 公告日升序（最早→最晚）。数据里的顺序是「按赛事 uid」来的——同一个赛事日的几份公告
+  // 挨在一起，日期却是跳的（2020.11.26 排在 2020.10.24 前面）。这一列既叫「出处记录」，
+  // 读者就是按时间线回看这匹马出现在哪几场，所以按 ad 排，缺日期的排最后。
+  const rows = [...h.entries]
+    .sort((a, b) => {
+      const x = a.ad ?? '';
+      const y = b.ad ?? '';
+      if (!x) return y ? 1 : 0;
+      if (!y) return -1;
+      return x.localeCompare(y);
+    })
     .map((e) => {
       // 原件列：有存档指回放，没存档给该场公告的**原站**地址并标「未存档」。
       // 两者都没有（极少：公告页已下线）才写死一句话，不渲染成错误。
@@ -120,8 +119,8 @@ function renderHorse(h: HorseView): string {
     `</div>` +
     (pending
       ? `<div class="warn"><span class="warn-i">!</span><div>` +
-        `<b>本区译名未纳入维护。</b>` +
-        `${esc(h.country)}马只保留公告里的港译与拉丁原名，不生成自译、不接血统；事实字段与出处照常记录。` +
+        `<b>本区译名未纳入血统验证。</b>` +
+        `${esc(h.country)}马只保留公告里的港译与拉丁原名` +
         `</div></div>`
       : '') +
     `<div class="sec">名称 · <span class="en">NAMES</span>` +
@@ -129,10 +128,13 @@ function renderHorse(h: HorseView): string {
     `</div>` +
     renderNames(cols) +
     renderAliases(h.names) +
-    `<div class="sec">档案 · <span class="en">PROFILE</span></div>` +
+    // JBIS 紧跟标题（不推到最右）：它是给「档案」这一节配的出口，与标题同一口气读完；
+    // 推到行尾会变成左右两个焦点，读者先看到远处的图标才回头找它属于哪一节。
+    `<div class="sec">档案 · <span class="en">PROFILE</span>${jbisChip}</div>` +
     renderInfo(facts) +
     `<div class="sec">血统 · <span class="en">PEDIGREE</span>` +
-    `<span class="sec-right">${pedRight}</span></div>` +
+    (pedRight ? `<span class="sec-right">${pedRight}</span>` : '') +
+    `</div>` +
     pedBlock +
     `<div class="sec">出处记录 · <span class="en">SOURCES</span>` +
     `<span class="sec-right">${h.entries.length} 场公告</span></div>` +
@@ -142,10 +144,7 @@ function renderHorse(h: HorseView): string {
     `<th style="width:120px">出现形式</th><th style="width:132px">原件</th>` +
     `</tr></thead>` +
     `<tbody>${rows || '<tr><td colspan="4" class="nores">暂无公告记录。</td></tr>'}</tbody>` +
-    `</table></div>` +
-    `<div class="srcnote">` +
-    `这里只记「这匹马出现在哪份公告」，不做赛果、名次与生涯统计——战绩维护是后续阶段的事，现在留空比填占位数字更可信。` +
-    `</div>`
+    `</table></div>`
   );
 }
 
