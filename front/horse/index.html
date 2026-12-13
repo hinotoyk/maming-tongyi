@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="/styles/detail.css" />
 
   <div id="app">
+    <a class="backlink" href="{{BASE}}horses/"><i class="backlink-ar" aria-hidden="true">←</i>返回马匹</a>
     <div class="crumb">
       <a href="{{BASE}}">名称档案</a><span>/</span><a href="{{BASE}}horses/">马匹</a><span>/</span>
       <i class="skbar" style="display:inline-block;width:88px"></i>
@@ -67,7 +68,9 @@
     </div>
 
     <div class="sec">出处记录 · <span class="en">SOURCES</span></div>
-    <div class="card">
+    <!-- mbcards：与运行期渲染的表一致（窄屏一行一张卡，见 styles/mobile.css），
+         骨架在手机上也应该是 8 张卡，而不是一条两屏宽的横滚表 -->
+    <div class="card mbcards">
       <table>
         <tbody>
           <tr class="skrow"><td colspan="4"><i class="skbar"></i></td></tr>

@@ -1,5 +1,95 @@
 <!--mmt {"title":"编辑台","nav":"edit","cap":"editor"}-->
   <link rel="stylesheet" href="/styles/edit.css" />
+  <!-- 390px 一档：卡片化只差这几处「选择器打架」，留在本页，不进 styles/*.css。
+       mobile.css 已经能做卡片化（容器加 .mbcards + td 带 data-label），但压不住这三条：
+       1) #pane-names .card.scroll{overflow-x:auto} 与 #pane-names .card.scroll table{min-width:1040px}
+          （edit.css ≤860 段）是 ID 选择器，比 .card.mbcards 的 (0,2,0) 高一级；
+       2) .edittbl tbody td{height:35px;padding:3px 12px} 与 .mbcards table td 特异性同为 (0,1,2)，
+          但 edit.css 在本文件里、晚于 mobile.css 加载，桌面重表的行高会回弹；
+       3) .seg{overflow:hidden}（global + edit.css）在 390 会把第 5 个筛选按钮裁掉半个。
+       本段所有规则都在 @media (max-width:780px) 内，≥781px 一行都不生效。 -->
+  <style>
+    @media (max-width: 780px) {
+      /* 1. 卡片化后表格不再是滚动口，宽度交给容器 */
+      #pane-names .card.scroll {
+        overflow: visible;
+      }
+      #pane-names .card.scroll table {
+        min-width: 0;
+      }
+
+      /* 2. 一行 = 一张卡：撤掉桌面重表的行高与内距，实体名整段可读 */
+      #pane-names .mbcards .edittbl tbody td,
+      #pane-merge .mbcards table.mem td {
+        height: auto;
+        padding: 0;
+        border-bottom: 0;
+      }
+      #pane-names .mbcards .edittbl tbody td:nth-child(2) {
+        overflow: visible;
+      }
+      /* 占位行（colspan 的「正在加载编辑索引…」）也通栏，不挤在左半格 */
+      #pane-names .mbcards tbody td[colspan] {
+        grid-column: 1 / -1;
+      }
+      #pane-names .mbcards .edittbl .tname .tzh,
+      #pane-names .mbcards .edittbl .tname .ten {
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+      }
+      /* 只读格（简体 / 状态）落到卡片最后一行并排：类型 / 国籍成对，三个输入框通栏 */
+      #pane-names .mbcards .edittbl td.ro {
+        order: 1;
+      }
+      /* 只读底色是桌面「哪格能改」的提示，卡片里由列名标签表达 */
+      #pane-names .mbcards .edittbl td.kind,
+      #pane-names .mbcards .edittbl td.ro {
+        background: transparent;
+      }
+      /* 改过的行：主色竖线挪到卡片左沿，而不是那格「类型」 */
+      #pane-names .mbcards table tbody tr.dirty {
+        box-shadow: inset 2px 0 0 var(--color-primary);
+      }
+      #pane-names .mbcards table tbody tr.dirty td:first-child {
+        box-shadow: none;
+      }
+
+      /* 3. 通栏的输入框给足触控高度（桌面 28–30px） */
+      #pane-names .editin {
+        height: 32px;
+        font-size: 13px;
+      }
+
+      /* 4. 分段筛选 390 放不下 5 个按钮：换行，而不是被 overflow:hidden 裁掉
+            （换行后容器高度跟着长，hidden 只用来收圆角，不再裁内容） */
+      #pane-names .seg,
+      #pane-merge .seg {
+        display: flex;
+        width: 100%;
+        flex-wrap: wrap;
+        overflow: hidden;
+      }
+      #pane-names .seg button,
+      #pane-merge .seg button {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      /* 5. 翻页按钮 26px 在触屏上点不准 */
+      #pane-names .pager .pg {
+        height: 32px;
+      }
+
+      /* 6. 复核行的勾选：13px 复选框点不中，放大到 20px（连同列名行 ≥32px） */
+      #pane-merge .mem .cb,
+      #pane-merge .mem .rd {
+        width: 20px;
+        height: 20px;
+        margin: 2px 0;
+      }
+    }
+  </style>
   <!-- 页头：外壳已经在 .page-title 里写了「编辑台」，这里换一个不重复的分区标题，
        右侧仍是解锁状态（#edit-who，由 edit-gate 写入） -->
   <div class="sec">
@@ -65,8 +155,10 @@
     </div>
 
     <!-- 列宽写在 edit.css 里（.edittbl 是 fixed 布局，宽度按表头第一行算），
-         模板只留列名，宽度不散落在行内样式上 -->
-    <div class="card scroll">
+         模板只留列名，宽度不散落在行内样式上。
+         mbcards：≤780px 时 mobile.css 把每行摊成一张卡（td 的 data-label 由
+         pages/edit.ts 在渲染后按表头补，行的 DOM 属 shared/edit-names.ts） -->
+    <div class="card scroll mbcards">
       <table class="edittbl">
         <thead>
           <tr>

@@ -5,7 +5,7 @@
  */
 import { baseUrl, loadEntity } from '../shared/data-client';
 import { esc, nameCols, primaryName } from '../lib/format';
-import { queryUid, renderLoadError, renderPlaceholder, revealApp, setDocTitle, setNav } from '../shared/detail';
+import { queryUid, renderBack, renderLoadError, renderPlaceholder, revealApp, setDocTitle, setNav } from '../shared/detail';
 import { renderAliases } from '../shared/render/aliases';
 import { renderInfo } from '../shared/render/info';
 import { renderNames } from '../shared/render/names';
@@ -15,9 +15,10 @@ const root = document.getElementById('app');
 const base = baseUrl();
 const listHref = `${base}jockeys/`;
 
-/** 超过 100 条才分页，每页 50：50 条以内在手机上还是一屏能滚完的量 */
-const PAGE = 50;
-const PAGER_MIN = 100;
+/** 每页 20 条：窄屏卡片化后一页就是十几屏，再长翻页条反而够不着 */
+const PAGE = 20;
+/** 不超过一页时不摆翻页条（= 页面条数 ≤ 1） */
+const PAGER_MIN = PAGE;
 
 let person: PersonView | null = null;
 let page = 1;
@@ -34,10 +35,12 @@ function horseRows(): string {
     .slice(from, from + PAGE)
     .map((uid, i) => {
       const name = person?.horse_names?.[from + i] ?? null;
+      // 窄屏卡片（.mbcards）里：马名当标题（td.mb-title），序号留作标题下的
+      // 一档弱值（data-label 取表头「#」），一张卡两行读完，不横滚。
       return (
         `<tr>` +
-        `<td class="num" style="width:56px;color:#a1a1aa">${from + i + 1}</td>` +
-        `<td><a href="${base}horse/?uid=${encodeURIComponent(uid)}">${esc(name || uid)}</a></td>` +
+        `<td class="num" data-label="#" style="width:56px;color:var(--color-muted-foreground)">${from + i + 1}</td>` +
+        `<td class="mb-title" data-label="马名"><a href="${base}horse/?uid=${encodeURIComponent(uid)}">${esc(name || uid)}</a></td>` +
         `</tr>`
       );
     })
@@ -111,7 +114,7 @@ function renderPerson(p: PersonView): string {
   const facts = [
     { k: '身份', v: esc(p.role_cn), r: p.role === 'jockey' ? 'Jockey' : 'Trainer' },
     { k: '国籍', v: esc(p.nationality_cn || '—'), r: p.nationality ? esc(p.nationality) : '' },
-    { k: '关联马匹', v: `${total} 匹`, r: '公告名单内出现' },
+    { k: '关联马匹', v: `${total} 匹` },
   ];
 
   const variantBlock =
@@ -123,14 +126,18 @@ function renderPerson(p: PersonView): string {
 
   const otherBlock =
     others.length > 0
-      ? `<p class="srcnote">同名跨角色：` +
+      ? `<p class="srcnote">` +
         others
           .map((uid) => `<a href="${base}person/?uid=${encodeURIComponent(uid)}">同人另一身份 →</a>`)
           .join(' · ') +
-        `。同一个人在两个角色下各有一份档案，赛事与译名分别维护。</p>`
+        `</p>`
       : '';
 
+  // 回列表：骑手回 /jockeys/，练马师回 /trainers/（同一份档案，两个入口）
+  const backHref = `${base}${p.role === 'trainer' ? 'trainers/' : 'jockeys/'}`;
+
   return (
+    renderBack(backHref, `返回${p.role_cn}`) +
     `<div class="crumb">` +
     `<a href="${esc(base)}">名称档案</a><span>/</span>` +
     `<a href="${esc(base)}${p.role === 'trainer' ? 'trainers/' : 'jockeys/'}">${esc(p.role_cn)}</a>` +
@@ -146,19 +153,13 @@ function renderPerson(p: PersonView): string {
     renderInfo(facts) +
     `<div class="sec">关联马匹 · <span class="en">HORSES</span>` +
     `<span class="sec-right">${total} 匹${paginated ? ` · 每页 ${PAGE} 条` : ''}</span></div>` +
-    `<div class="card"><table>` +
+    `<div class="card mbcards"><table>` +
     `<thead><tr><th style="width:56px" class="num">#</th><th>马名</th></tr></thead>` +
-    `<tbody data-hrows>${horseRows() || '<tr><td colspan="2" class="nores">暂无关联马匹。</td></tr>'}</tbody>` +
+    `<tbody data-hrows>${horseRows() || '<tr><td colspan="2" class="mb-full nores">暂无关联马匹。</td></tr>'}</tbody>` +
     `</table></div>` +
     `<div data-hpager>${pagerHtml()}</div>` +
-    `<div class="srcnote">` +
-    `关联马匹 = 名字出现在同一份公告名单里的马，不是全部管理马或全部坐骑；` +
-    `排名、胜场、所属厩舍需要 JBIS / netkeiba 人物页，属后续阶段。` +
-    `</div>` +
     `<div class="sec">参与赛事 · <span class="en">RACES</span></div>` +
     `<div class="srcnote">` +
-    `人物档案里不存赛事列表——赛事侧只记「这场有哪些马、谁骑谁练」，不记「这位还跑过哪些场」，` +
-    `所以这里不做反查，也不摆一个倒推出来的「出场 N 场」。按名字去赛事列表里筛：` +
     `<a href="${esc(base)}races/?q=${encodeURIComponent(main)}">在赛事列表中检索「${esc(main)}」→</a>` +
     `</div>`
   );

@@ -72,22 +72,14 @@ function distinct(rows: Row[], pick: (r: Row) => string | null, sortDesc = false
   return list.map(([v, n]) => ({ v, t: `${v}（${n}）` }));
 }
 
-const GRADE_CLASS: Record<string, string> = {
-  G1: 'grade-g1',
-  G2: 'grade-g2',
-  G3: 'grade-g3',
-  Listed: 'grade-listed',
-  Handicap: 'grade-open',
-};
-
-const columns = raceColumns;
-
 const root = document.getElementById('races-list');
 if (root) {
   mountList({
     root,
-    columns,
+    columns: raceColumns,
     source,
+    // 与页头「每页 20 条」对齐：窄屏卡片化后一页 20 已是几十屏的滚动极限
+    pageSize: 20,
     filters: [
       { key: 'y', label: '年份', options: async () => distinct(await loadAll(), (r) => (r.date || '').slice(0, 4), true) },
       { key: 'r', label: '地区', options: async () => distinct(await loadAll(), (r) => r.region) },

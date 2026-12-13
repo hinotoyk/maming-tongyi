@@ -9,6 +9,35 @@
  * 颜色一律取 var(--color-*)，不写死 hex。
  * ============================================================ */
 
+/* ── 返回列表：面包屑之上的一颗小胶囊 ───────────────────
+ * 与 .btn-ghost 同一档观感（白底、1px 边、圆角），但更矮更淡：
+ * 它是导航不是动作，不该和页面里的按钮抢同一个重量。 */
+.backlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 2px 0 10px;
+  padding: 4px 11px 4px 9px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-card);
+  font-size: 12.5px;
+  color: var(--color-muted-foreground);
+  text-decoration: none;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.backlink:hover {
+  color: var(--color-foreground);
+  border-color: #d8d8d8;
+}
+
+.backlink-ar {
+  font-style: normal;
+  font-size: 13px;
+  line-height: 1;
+}
+
 /* ── 面包屑：单行省略，不折行 ─────────────────────────────
  * 为什么改成块级：flex 里的匿名文本节点（末级条目名）拿不到
  * text-overflow，而它恰恰是最长、最该被省略的一段。块级 + nowrap
@@ -175,11 +204,22 @@ tbody td a[target="_blank"] {
 }
 
 @media (max-width: 780px) {
+  /* 返回键：手指点得着的 32px 高，别做成桌面那个 26px 的小胶囊 */
+  .backlink {
+    min-height: 32px;
+    margin-bottom: 12px;
+    padding: 0 13px 0 11px;
+    font-size: 13px;
+  }
+
   /* 名称栏：五栏统一 2×2 换行（第五栏独占末行），没有「独占首行」的栏了。
    * 斜线在换行后会变成四散的噪点，这一档收掉（分栏靠间距）。 */
   .names {
     column-gap: 12px;
     row-gap: 14px;
+    /* 底座是 flex-end：某一栏的名字折成两行时，同排邻栏的标签会被顶下去半格，
+     * 2×2 就散成两行了。窄屏统一顶对齐，各栏标签始终在同一条线上。 */
+    align-items: flex-start;
   }
 
   .ncol {

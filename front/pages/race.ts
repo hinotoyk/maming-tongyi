@@ -5,7 +5,7 @@
  */
 import { baseUrl, loadEntity } from '../shared/data-client';
 import { esc, fmtDate, nameCols, primaryName } from '../lib/format';
-import { queryUid, renderLoadError, renderPlaceholder, revealApp, setDocTitle } from '../shared/detail';
+import { queryUid, renderBack, renderLoadError, renderPlaceholder, revealApp, setDocTitle } from '../shared/detail';
 import { renderAliases } from '../shared/render/aliases';
 import { renderInfo } from '../shared/render/info';
 import { renderNames } from '../shared/render/names';
@@ -59,17 +59,20 @@ function renderRace(r: RaceView): string {
         typeof e.claim === 'number'
           ? `<span class="orig">(${e.claim > 0 ? '+' : ''}${e.claim})</span>`
           : '';
+      // data-label = 窄屏卡片的列名（styles/mobile.css 的 .mbcards 只认这个属性）；
+      // 马名当卡片标题（mb-title 通栏、无列名、order:-2 排到最前）。DOM 顺序不动：
+      // 号|排位、骑师|练马师、磅重|评分、性别|年龄 正好落进两列栅格的两两成对。
       return (
         `<tr>` +
-        `<td class="num" style="font-weight:600">${e.no ?? '—'}</td>` +
-        `<td class="num">${e.draw ?? '—'}</td>` +
-        `<td>${horse}</td>` +
-        `<td>${jockey}</td>` +
-        `<td style="color:#52525b">${trainer}</td>` +
-        `<td class="num">${e.lb ?? '—'}${claim}</td>` +
-        `<td class="num">${e.rating ?? '—'}</td>` +
-        `<td>${sexCell(e.sex)}</td>` +
-        `<td class="num">${e.age ?? '—'}</td>` +
+        `<td class="num" data-label="号" style="font-weight:600">${e.no ?? '—'}</td>` +
+        `<td class="num" data-label="排位">${e.draw ?? '—'}</td>` +
+        `<td class="mb-title" data-label="马名">${horse}</td>` +
+        `<td data-label="骑师">${jockey}</td>` +
+        `<td data-label="练马师" style="color:var(--color-muted-foreground)">${trainer}</td>` +
+        `<td class="num" data-label="磅重">${e.lb ?? '—'}${claim}</td>` +
+        `<td class="num" data-label="评分">${e.rating ?? '—'}</td>` +
+        `<td data-label="性别">${sexCell(e.sex)}</td>` +
+        `<td class="num" data-label="年龄">${e.age ?? '—'}</td>` +
         `</tr>`
       );
     })
@@ -81,32 +84,33 @@ function renderRace(r: RaceView): string {
   const art = r.source?.article;
   const att = r.source?.attachment;
   const fileName = att?.url ? att.url.split('/').pop() ?? '' : '';
-  const hostOf = (u: string): string => {
-    try {
-      return new URL(u).hostname.replace(/^www\./, '');
-    } catch {
-      return '';
-    }
-  };
   const srcLink = (url: string, label: string): string =>
-    `<a href="${esc(url)}" target="_blank" rel="noopener">${label} ↗</a>`;
-  /** 一行的「值 + 右侧说明」：存档优先，其次原站，两者都没有才说没出处。 */
+    `<a href="${esc(url)}" title="${esc(url)}" target="_blank" rel="noopener">${label} ↗</a>`;
+  /** 一行的「值 + 右侧说明」：存档优先，其次原站，两者都没有才说没出处。
+   *  说明只留短标注——390px 下一行要同时放「行名 · 值 · 出处」，长句会把箭头挤到第二行。 */
   const srcCell = (url: string, archived: string, label: string, missing: string) => {
-    if (archived) return { v: srcLink(archived, label), r: 'Internet Archive · 回放' };
-    if (url) return { v: srcLink(url, '原站链接'), r: `未存档 · ${hostOf(url)}` };
+    if (archived) return { v: srcLink(archived, label), r: 'Internet Archive' };
+    if (url) return { v: srcLink(url, '原站链接'), r: '未存档' };
     return { v: '<span class="lv lv-l3">无出处</span>', r: missing };
   };
   const sourceRows = [
-    { k: '公告原件', ...srcCell(art?.url ?? '', art?.archive_url ?? '', '公告原件', '这篇公告没有落地地址') },
+    { k: '公告原件', ...srcCell(art?.url ?? '', art?.archive_url ?? '', '公告原件', '无地址') },
   ];
   if (att?.url || att?.archive_url) {
-    const attCell = srcCell(att?.url ?? '', att?.archive_url ?? '', '名单附件', '这篇公告没有附件');
-    // 右侧说明换成文件名：附件本身不对外分发，只有公告页/存档页是可点的
-    sourceRows.push({ k: '名单附件', v: attCell.v, r: fileName ? esc(fileName) : attCell.r });
+    const attCell = srcCell(att?.url ?? '', att?.archive_url ?? '', '名单附件', '无附件');
+    // 右侧说明换成文件名：附件本身不对外分发，只有公告页/存档页是可点的。
+    // 附件名最长 68 字符、且没有空格可断行 —— 390px 下只给前 19 个字符，全名进 title。
+    const shown = fileName.length > 20 ? `${fileName.slice(0, 19)}…` : fileName;
+    sourceRows.push({
+      k: '名单附件',
+      v: attCell.v,
+      r: shown ? `<span title="${esc(fileName)}">${esc(shown)}</span>` : attCell.r,
+    });
   }
-  sourceRows.push({ k: '本地校验', v: '<code>cache/</code> 保留原件并记 sha256，不入库', r: '已核' });
+  sourceRows.push({ k: '本地校验', v: '<code>cache/</code>', r: 'sha256 已核' });
 
   return (
+    renderBack(listHref, '返回赛事') +
     `<div class="crumb">` +
     `<a href="${esc(base)}">名称档案</a><span>/</span>` +
     `<a href="${esc(listHref)}">赛事</a><span>/</span>${esc(primaryName(r.names))}` +
@@ -121,27 +125,22 @@ function renderRace(r: RaceView): string {
     `<span class="sep">·</span><span>${r.entries.length} 匹名单</span></div>` +
     `<div class="sec">比赛页记录 · <span class="en">RACE SHEET</span></div>` +
     renderInfo(facts) +
-    `<div class="srcnote">` +
-    `只记录抓取到的这一页公告本身：赛期、马场、途程、名单、出处全部来自公告表头与附件，` +
-    `没有一项是推断的。赛果、名次、跑道状态不在此维护。` +
-    `</div>` +
     `<div class="sec">公告名单 · <span class="en">DECLARED</span>` +
     `<span class="sec-right">原样抓取 · ${r.entries.length} 匹</span></div>` +
-    `<div class="card"><table>` +
+    // mbcards：≤780px 整表转卡片（styles/mobile.css），一匹马一张
+    `<div class="card mbcards"><table>` +
     `<thead><tr>` +
-    `<th style="width:64px">号</th><th style="width:64px">排位</th><th>马名</th>` +
+    `<th style="width:64px" class="num">号</th><th style="width:64px" class="num">排位</th><th>马名</th>` +
     `<th style="width:132px">骑师</th><th style="width:140px">练马师</th>` +
     `<th style="width:76px" class="num">磅重</th><th style="width:62px" class="num">评分</th>` +
     `<th style="width:56px">性别</th><th style="width:56px" class="num">年龄</th>` +
     `</tr></thead>` +
-    `<tbody>${rows || '<tr><td colspan="9" class="nores">公告里没有名单行。</td></tr>'}</tbody>` +
+    `<tbody>${
+      rows || '<tr><td colspan="9" class="nores mb-full">公告里没有名单行。</td></tr>'
+    }</tbody>` +
     `</table></div>` +
     `<div class="sec">来源与存档 · <span class="en">ARCHIVE</span></div>` +
-    renderInfo(sourceRows) +
-    `<div class="srcnote">` +
-    `站内不转载公告正文：有 Internet Archive 快照就指回放地址，没有快照就给<b>原站链接</b>并标「未存档」——` +
-    `出处始终可查，即使当年没赶上存档。` +
-    `</div>`
+    renderInfo(sourceRows)
   );
 }
 

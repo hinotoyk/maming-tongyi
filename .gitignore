@@ -1,6 +1,8 @@
 # 依赖与构建产物
 node_modules/
 dist/
+# 构建时把上一版 dist 挪到这里的残留（沙箱里的 safe-delete shim 不真删）
+dist.old/
 .astro/
 *.tsbuildinfo
 .env

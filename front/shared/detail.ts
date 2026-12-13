@@ -55,8 +55,23 @@ export function renderPlaceholder(opts: { kindCn: string; listHref: string; uid:
   );
 }
 
-/** 网络/解析失败（不是 404）：给刷新入口，不假装「条目不存在」 */
-export function renderLoadError(): string {
+/**
+ * 详情页顶部那颗「回列表」。固定在 #app 最前面、面包屑之上。
+ *
+ * 为什么是指向列表页的固定链接，而不是 history.back()：详情页是分享单元，
+ * 深链打开时没有上一页，back() 会把人送到站外或原地不动。固定链接任何入口
+ * 都对得上（侧栏菜单、搜索结果、外部分享），代价是丢掉列表页的筛选与页码——
+ * 那两者都在列表页的 URL 上，用户回退浏览器历史仍然拿得回来。
+ */
+export function renderBack(href: string, label: string): string {
+  return (
+    `<a class="backlink" href="${esc(href)}">` +
+    `<i class="backlink-ar" aria-hidden="true">←</i>${esc(label)}` +
+    `</a>`
+  );
+}
+
+/** 网络/解析失败（不是 404）：给刷新入口，不假装「条目不存在」 */export function renderLoadError(): string {
   return (
     `<div class="sec">档案 · <span class="en">ERROR</span></div>` +
     `<div class="empty"><b>数据未能加载</b>` +

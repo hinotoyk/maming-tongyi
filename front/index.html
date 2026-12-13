@@ -1,4 +1,31 @@
 <!--mmt {"title":"首页","nav":"home","cap":"home","hideTitle":true}-->
+  <style>
+    /* 首页移动端（≤780px）：只调本页自己的三块——hero 副标题、统计四格、最近赛事卡。
+     * 共用层（global.css / mobile.css / list.css）一行不动：那三份列表页与详情页也在用，
+     * 首页的特殊性写在本页里，不外溢。桌面档（>780px）不受影响，规则全关在媒体查询内。
+     * 选择器多带一层祖先（.hero / .wrap）而不是靠书写顺序取胜：这里的样式在构建后
+     * 会独立成一个页面 CSS，插到 global.css 之前还是之后不由本文件决定，靠特异性才稳。 */
+    @media (max-width: 780px) {
+      /* hero 副标题：手机上首屏只有四五行字的空间，行高从桌面的 1.9 收到 1.7，
+       * 一句说明读成一段，不占掉半个首屏（max-width:640 在窄屏本就不成约束） */
+      .hero .hero-sub {
+        margin-bottom: 14px;
+        line-height: 1.7;
+      }
+
+      /* 统计四格：2×2（两列由 mobile.css 在 ≤780 定，这里只收一点格间距——
+       * 390px 下每格 176px，26px 数字含千分位仍有余量，不必再压字号）。
+       * nowrap 兜住唯一一种难看：数字被窄格挤成两行。 */
+      .wrap > .ovgrid {
+        gap: 10px;
+      }
+
+      .wrap > .ovgrid .ov-num {
+        white-space: nowrap;
+      }
+    }
+  </style>
+
   <section class="hero">
     <div class="hero-k">全球赛马中文名典</div>
     <h1 class="hero-t">马名通译</h1>
@@ -16,32 +43,18 @@
     <div class="ovcard">
       <div class="ov-k">马匹</div>
       <div class="ov-num hi" data-s="horses">—</div>
-      <div class="ov-sub">含日本籍 <b data-s="curated">—</b> 匹已逐条核对</div>
     </div>
     <div class="ovcard">
       <div class="ov-k">赛事</div>
       <div class="ov-num" data-s="races">—</div>
-      <div class="ov-sub">HKJC 公告收录的场次，按日期倒序</div>
     </div>
     <div class="ovcard">
-      <div class="ov-k">人物</div>
-      <div class="ov-num" data-s="persons">—</div>
-      <div id="persons-split" style="display:none;flex-wrap:wrap;gap:4px 22px;margin-top:8px">
-        <div>
-          <div class="ov-num" style="margin-top:0;font-size:24px" data-s="jockeys">—</div>
-          <div class="ov-sub" style="margin-top:2px">骑手</div>
-        </div>
-        <div>
-          <div class="ov-num" style="margin-top:0;font-size:24px" data-s="trainers">—</div>
-          <div class="ov-sub" style="margin-top:2px">练马师</div>
-        </div>
-      </div>
-      <div class="ov-sub">骑手与练马师分开建档</div>
+      <div class="ov-k">骑手</div>
+      <div class="ov-num" data-s="jockeys">—</div>
     </div>
     <div class="ovcard">
-      <div class="ov-k">名称</div>
-      <div class="ov-num" data-s="names">—</div>
-      <div class="ov-sub">三类实体各一条名称行，缺栏留空</div>
+      <div class="ov-k">练马师</div>
+      <div class="ov-num" data-s="trainers">—</div>
     </div>
   </div>
 

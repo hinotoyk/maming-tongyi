@@ -5,7 +5,7 @@
  */
 import { baseUrl, getManifest, loadEntity } from '../shared/data-client';
 import { esc, fmtDate, nameCols, primaryName } from '../lib/format';
-import { queryUid, renderLoadError, renderPlaceholder, revealApp, setDocTitle } from '../shared/detail';
+import { queryUid, renderBack, renderLoadError, renderPlaceholder, revealApp, setDocTitle } from '../shared/detail';
 import { renderAliases } from '../shared/render/aliases';
 import { renderInfo } from '../shared/render/info';
 import { renderNames } from '../shared/render/names';
@@ -101,18 +101,22 @@ function renderHorse(h: HorseView): string {
       const raceCell = e.rn
         ? `<a href="${base}race/?uid=${encodeURIComponent(e.race_uid)}">${esc(e.rn)}</a>`
         : '—';
+      // 窄屏卡片（mobile.css 的 .mbcards）：一行 = 一张卡。赛事名当标题（它才是这一行
+      // 的可点主体，与列表页「首列 = 标题」同一口径）；公告日 / 出现形式 两项并排；
+      // 原件（外链 + 「未存档」标注）通栏，长链接不许被挤进半格。
       return (
         `<tr>` +
-        `<td>${fmtDate(e.ad ?? null)}</td>` +
-        `<td>${raceCell}</td>` +
-        `<td class="kind">公告名单 · ${e.no ?? '—'} 号</td>` +
-        `<td>${src}</td>` +
+        `<td data-label="公告日">${fmtDate(e.ad ?? null)}</td>` +
+        `<td class="mb-title">${raceCell}</td>` +
+        `<td class="kind" data-label="出现形式">公告名单 · ${e.no ?? '—'} 号</td>` +
+        `<td class="mb-full" data-label="原件">${src}</td>` +
         `</tr>`
       );
     })
     .join('');
 
   return (
+    renderBack(listHref, '返回马匹') +
     `<div class="crumb">` +
     `<a href="${esc(base)}">名称档案</a><span>/</span>` +
     `<a href="${esc(listHref)}">马匹</a><span>/</span>${esc(primaryName(h.names))}` +
@@ -138,12 +142,13 @@ function renderHorse(h: HorseView): string {
     pedBlock +
     `<div class="sec">出处记录 · <span class="en">SOURCES</span>` +
     `<span class="sec-right">${h.entries.length} 场公告</span></div>` +
-    `<div class="card"><table>` +
+    // mbcards = 窄屏一行一卡的开关（styles/mobile.css 只认这个 class，桌面无任何规则）
+    `<div class="card mbcards"><table>` +
     `<thead><tr>` +
     `<th style="width:112px">公告日</th><th>赛事</th>` +
     `<th style="width:120px">出现形式</th><th style="width:132px">原件</th>` +
     `</tr></thead>` +
-    `<tbody>${rows || '<tr><td colspan="4" class="nores">暂无公告记录。</td></tr>'}</tbody>` +
+    `<tbody>${rows || '<tr><td colspan="4" class="nores mb-full">暂无公告记录。</td></tr>'}</tbody>` +
     `</table></div>`
   );
 }

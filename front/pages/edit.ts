@@ -13,6 +13,60 @@ type Tab = 'names' | 'merge';
 
 const ORDER: Tab[] = ['names', 'merge'];
 
+/* ── 窄屏卡片化的标记层（≤780px 由 styles/mobile.css 接管） ────────────────
+ * 两个面板的行都是 shared/edit-names.ts / shared/edit-merge.ts 用 innerHTML 拼的，
+ * 那边不认移动端。这里只在**渲染之后**补三样 mobile.css 认的东西：
+ *   data-label（列名，卡片里显示成「列名 + 值」）、mb-title（卡片标题）、mb-full（通栏）。
+ * 之所以放在页面入口而不是那两个模块：它们同时服务桌面重表，不该为窄屏分叉；
+ * 也之所以不用 CSS 补：mb-title/mb-full 是标记契约，样式层已经写好了。
+ * 观察器只盯 childList，改 class/dataset 不会自我触发。 */
+
+/** 表头文字下放到每个 td：列数与文字都取自 thead，不在这里再抄一份八列名单 */
+function labelCells(table: HTMLTableElement): void {
+  const heads = Array.from(table.querySelectorAll('thead th')).map((th) => (th.textContent || '').trim());
+  for (const tr of Array.from(table.querySelectorAll('tbody tr'))) {
+    Array.from(tr.children).forEach((cell, i) => {
+      const td = cell as HTMLTableCellElement;
+      // colspan 的占位行（「正在加载编辑索引…」）没有对应列，跳过
+      if (td.tagName !== 'TD' || td.colSpan > 1 || !heads[i]) return;
+      td.dataset.label = heads[i];
+    });
+  }
+}
+
+/** 改名表：实体列当标题，三个可编辑格通栏（否则手机上 input 只剩半格宽） */
+function decorateNames(): void {
+  const table = document.querySelector<HTMLTableElement>('#pane-names table.edittbl');
+  if (!table) return;
+  labelCells(table);
+  for (const td of Array.from(table.querySelectorAll<HTMLTableCellElement>('tbody td'))) {
+    if (td.colSpan > 1) continue;
+    if (td.querySelector('.tname')) td.classList.add('mb-title');
+    if (td.querySelector('input.editin')) td.classList.add('mb-full');
+  }
+}
+
+/** 复核卡片：.grp 本身就是一张卡，成员表在窄屏再摊成子卡 */
+function decorateMerge(): void {
+  for (const grp of Array.from(document.querySelectorAll<HTMLElement>('#mList .grp'))) {
+    grp.classList.add('mbcards'); // mobile.css 的卡片规则只认 .mbcards 的后代
+    const table = grp.querySelector<HTMLTableElement>('table.mem');
+    if (!table) continue;
+    labelCells(table);
+    for (const td of Array.from(table.querySelectorAll<HTMLTableCellElement>('tbody td'))) {
+      if (td.classList.contains('nm')) td.classList.add('mb-title'); // 拉丁写法
+      if (td === td.parentElement?.lastElementChild) td.classList.add('mb-full'); // 示例赛事
+    }
+  }
+}
+
+/** 面板一旦重绘（翻页 / 筛选 / 判定）就重新标注；首帧也跑一次 */
+function watch(target: HTMLElement | null, paint: () => void): void {
+  if (!target) return;
+  new MutationObserver(paint).observe(target, { childList: true, subtree: true });
+  paint();
+}
+
 async function boot(): Promise<void> {
   if (!(await gate())) return;
 
@@ -23,6 +77,10 @@ async function boot(): Promise<void> {
   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.tabs .tab'));
   /** 已经初始化过的 tab：没人看的 tab 不预加载（改名要 7 MB，复核要读候选文件） */
   const started = new Set<Tab>();
+
+  // 卡片化标记：两个面板的行随时重绘，挂一次观察器即可
+  watch(document.getElementById('nRows'), decorateNames);
+  watch(document.getElementById('mList'), decorateMerge);
 
   function activate(tab: Tab, focus = false) {
     for (const t of tabs) {

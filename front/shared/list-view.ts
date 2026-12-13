@@ -24,6 +24,13 @@ export type Column = {
   align?: 'left' | 'right';
   /** 单元格 HTML（**必须**自己 esc）；缺省按列名取原始值 */
   render?: (row: Record<string, unknown>) => string;
+  /** 窄屏卡片里当标题：不带列名、通栏、排版到最前（见 styles/mobile.css） */
+  mbTitle?: boolean;
+  /** 窄屏卡片里通栏（长文本 / 链接列表） */
+  mbFull?: boolean;
+  /** 窄屏卡片里不占格：值已经在标题或别的格子里说清了。可传谓词——同一列逐行决定
+   *  （例如英文名与原名逐字同值的行是多数，同值就藏、不同值才露）。 */
+  mbHide?: boolean | ((row: Record<string, unknown>) => boolean);
 };
 
 /** 一次取数的上下文：筛选值、关键词命中的 uid 集合都在这里，source 只读它 */
@@ -74,7 +81,9 @@ export function mountList(opts: ListOpts): void {
     root,
     columns,
     source,
-    pageSize = 200,
+    // 每页条数：一页 20 —— 窄屏卡片化后 200 条一页是几十屏的滚动，
+    // 且翻页条在手机上要每页都能点到。桌面同样 20：一页的长度是一致的。
+    pageSize = 20,
     filters = [],
     keyword,
     rowHref,
@@ -131,7 +140,8 @@ export function mountList(opts: ListOpts): void {
 
   root.innerHTML =
     bar +
-    `<div class="card listcard"><table class="listtbl"><thead>${thead}</thead><tbody data-rows></tbody></table></div>` +
+    // listcard = 桌面宽表；mbcards = 窄屏卡片化的开关（styles/mobile.css 只认这个 class）
+    `<div class="card listcard mbcards"><table class="listtbl"><thead>${thead}</thead><tbody data-rows></tbody></table></div>` +
     `<div class="empty listempty" hidden></div>` +
     `<div class="pager"><span class="listrange" aria-live="polite"></span>` +
     `<span class="pgs" role="group" aria-label="翻页">` +
@@ -229,7 +239,18 @@ export function mountList(opts: ListOpts): void {
                 : esc(String(row[c.key]));
             const inner =
               ci === 0 && firstColLink && href ? `<a class="cellgo" href="${esc(href)}">${raw}</a>` : raw;
-            return `<td class="${c.align === 'right' ? 'num' : ''}">${inner}</td>`;
+            // data-label：窄屏卡片上的字段名（桌面表里被 display:none 的 thead 替掉了）
+            const hide =
+              typeof c.mbHide === 'function' ? c.mbHide(row) : (c.mbHide as boolean | undefined);
+            const cls = [
+              c.align === 'right' ? 'num' : '',
+              c.mbTitle || (ci === 0 && !columns.some((x) => x.mbTitle)) ? 'mb-title' : '',
+              c.mbFull ? 'mb-full' : '',
+              hide ? 'mb-hide' : '',
+            ]
+              .filter(Boolean)
+              .join(' ');
+            return `<td class="${cls}" data-label="${esc(c.label)}">${inner}</td>`;
           })
           .join('');
         // 行本身也可点（委托在 tbody 上）：点名字以外的空白同样能进详情

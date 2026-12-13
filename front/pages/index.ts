@@ -10,6 +10,7 @@ import { raceColumns } from '../shared/race-columns';
 import { baseUrl, getManifest, loadRecent, rowsAsObjects } from '../shared/data-client';
 
 // ── 最近赛事：与赛事列表同列（共用 race-columns），只放 12 行 ──
+// 窄屏卡片的排法（赛事名当标题、其余五列两栏落格）也在这份列定义里，首页不另抄一套。
 {
   const root = document.getElementById('recent-list');
   if (root) {
@@ -34,6 +35,8 @@ import { baseUrl, getManifest, loadRecent, rowsAsObjects } from '../shared/data-
 }
 
 // ── 计数 ──────────────────────────────────────────────────────────
+// 四格：马匹 / 赛事 / 骑手 / 练马师。每格只有一个数字，不挂副标题。
+// 骑手与练马师的计数来自产物侧 manifest 的 roles（s6c 派生），真源 manifest 没有这个字段。
 getManifest()
   .then((m) => {
     const n = (v: number) => v.toLocaleString('zh-CN');
@@ -45,25 +48,8 @@ getManifest()
 
     set('horses', n(m.counts.horses));
     set('races', n(m.counts.races));
-    set('names', n(m.counts.names));
-    // data-s="curated" 只剩马匹卡副标题那一处（「含日本籍 N 匹已逐条核对」）
-    set('curated', n(m.curation.curated));
-
-    // 人物：清单里带了按角色的派生计数（roles 是产物侧字段，真源 manifest 没有）就分开列，
-    // 否则退化成只显示合计 —— 绝不摆两个「—」。
-    const jockeys = m.roles?.jockey;
-    const trainers = m.roles?.trainer;
-    const split = document.getElementById('persons-split');
-    if (split && typeof jockeys === 'number' && typeof trainers === 'number') {
-      set('jockeys', n(jockeys));
-      set('trainers', n(trainers));
-      split.style.display = 'flex';
-      document.querySelectorAll<HTMLElement>('[data-s="persons"]').forEach((el) => {
-        el.style.display = 'none';
-      });
-    } else {
-      set('persons', n(m.counts.persons));
-    }
+    if (typeof m.roles?.jockey === 'number') set('jockeys', n(m.roles.jockey));
+    if (typeof m.roles?.trainer === 'number') set('trainers', n(m.roles.trainer));
   })
   .catch(() => {
     // 清单拿不到就保持「—」，不整页白屏

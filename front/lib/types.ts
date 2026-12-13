@@ -176,7 +176,7 @@ export type ManifestV4 = {
   /**
    * 人物按角色的派生计数（骑手 / 练马师）。
    * **产物侧字段**：由 pipeline/s6c_split_public.py 数 persons 索引的 role 列写进产物 manifest，
-   * 真源 data/manifest.json 里没有它。缺省 = 老产物，前端退化成只显示 persons 合计。
+   * 真源 data/manifest.json 里没有它。缺省 = 老产物，首页骑手 / 练马师两格停在「—」。
    */
   roles?: { jockey?: number; trainer?: number };
 };

@@ -1,0 +1,200 @@
+/* ============================================================
+ * 移动端（≤780px）：表格 → 卡片
+ *
+ * 为什么单独一个文件：卡片化要同时作用于「列表页（list-view 的 .listtbl）」
+ * 与「详情页手写表格」，这两类页面各自引 list.css / detail.css，谁都不适合
+ * 塞进对方的文件。规则只此一处，任何页面加 class="mbcards" 即自动卡片化。
+ *
+ * 用法（零 JS 分支，全靠标记）：
+ *   <div class="card mbcards"><table>…</table></div>
+ *   每个 <td> 带 data-label="列名" → 卡片里显示成「列名 + 值」一行；
+ *   td.mb-title  → 当卡片标题（字号大一档、不显示列名、排到最前、通栏）；
+ *   td.mb-full   → 通栏（长文本、链接列表）；
+ *   td.mb-hide   → 卡片里不占格（值已在标题里体现过）。
+ *
+ * 加载顺序：本文件在 shell.html 里紧跟 global.css，早于页面级 list.css /
+ * detail.css，所以选择器一律多带一层 .mbcards 或 table，靠特异性压过后加载的
+ * 页面规则（.listtbl tbody td 的 padding 就是这么被干掉的）。
+ * ============================================================ */
+
+@media (max-width: 780px) {
+  /* 卡片不必再当横向滚动容器：这一档要的是「不出横向滚动条」 */
+  .card.mbcards,
+  .card.listcard.mbcards {
+    overflow: visible;
+    border: 0;
+    background: none;
+  }
+
+  .card.mbcards table {
+    display: block;
+    width: 100%;
+    /* global.css 在 ≤640px 给 .card:not(.names) table 压了 min-width:620px（桌面横滚兜底）；
+     * 卡片化必须把它归零，否则卡片被撑到 620px、整页横溢出。 */
+    min-width: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .mbcards thead {
+    display: none;
+  }
+
+  .mbcards tbody {
+    display: block;
+  }
+
+  /* 一行 = 一张卡：两列栅格，短字段左右并排，长字段（标题 / mb-full）通栏 */
+  .card.mbcards table tbody tr,
+  .card.mbcards table.listtbl tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 2px 14px;
+    margin-bottom: 8px;
+    padding: 11px 13px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-card);
+  }
+
+  .card.mbcards table tbody tr:last-child {
+    margin-bottom: 0;
+  }
+
+  /* 单元格：去掉底座的表格外观（下边框 / 内距 / nowrap），值该折行就折行 */
+  .card.mbcards table td,
+  .card.mbcards table.listtbl td {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    border-bottom: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+  }
+
+  /* 底座给首列加了 600 字重（桌面表的阅读起点）；卡片里由 .mb-title 统一负责 */
+  .card.mbcards table tbody td:first-child {
+    font-weight: 400;
+    color: inherit;
+  }
+
+  /* 列名：行内灰字 + 值跟在同一行（「排位 1」而不是两行）。
+   * 手机上竖排标签会让一张卡长出一倍，横排后 8 个字段 4 行就读完。 */
+  .card.mbcards table td[data-label]::before {
+    content: attr(data-label);
+    display: inline;
+    margin-right: 5px;
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    line-height: 1.55;
+    color: var(--color-muted-foreground);
+  }
+
+  /* 标题格：卡片第一行，通栏，不带列名 */
+  .card.mbcards table td.mb-title {
+    order: -2;
+    grid-column: 1 / -1;
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .card.mbcards table td.mb-title::before {
+    display: none;
+  }
+
+  /* 标题格里包着的名称 span（.tzh 13.5px / .ten）跟着标题走，否则标题比别的字段还小一档 */
+  .card.mbcards table td.mb-title :is(.tzh, .ten) {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  /* 长文本 / 链接列表：通栏，别在右半格被挤成一条竖排字 */
+  .card.mbcards table td.mb-full {
+    grid-column: 1 / -1;
+  }
+
+  .card.mbcards table td.mb-hide {
+    display: none;
+  }
+
+  /* 骨架：卡片模式下每个 skrow 也应该是「一张卡」的形状，不是一条通栏灰条 */
+  .card.mbcards table tr.skrow {
+    padding: 14px 13px;
+  }
+
+  .card.mbcards table tr.skrow td {
+    display: block;
+    grid-column: 1 / -1;
+  }
+
+  /* 数字列：卡片里右对齐没有意义（标签在左、值在右半格），一律左对齐 */
+  .card.mbcards table td.num,
+  .card.mbcards table.listtbl td.num {
+    text-align: left;
+  }
+
+  /* 首列整格链接（.cellgo）在桌面是 display:block（整格可点）；卡片里那会让
+   * 「列名 值」拆成两行——日期值掉到下一行，与其他字段的读法不一致。 */
+  .card.mbcards table .cellgo {
+    display: inline;
+  }
+
+  /* 联合写法 / 别名用 .chip（默认 nowrap）：一条 230px 以上的署名在 390 屏上
+   * 直接横向溢出，卡片里必须允许折行 */
+  .card.mbcards table td .chips .chip {
+    white-space: normal;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ── 首页统计四格：窄屏两列（已在 global 的 640 档定义，这里只兜 640–780） ── */
+@media (max-width: 780px) {
+  .ovgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ── 档案行（.info / .frow）：值与右侧说明不许并排挤 ──────────
+ * 桌面上「值 13.5px + 右标 12px 灰」同行很省地方；390px 下右标是长句
+ * （未存档 · host、Internet Archive · 回放、公告表头），同行会把值压成一条，
+ * 再被 .info 的 overflow:hidden 裁掉。窄屏右标独占一行。 */
+@media (max-width: 780px) {
+  .info {
+    overflow: visible;
+  }
+
+  .frow {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    row-gap: 2px;
+  }
+
+  .frow-r {
+    flex: 1 1 100%;
+    margin-top: 1px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ── 只在某一档出现的碎片 ─────────────────────────────────
+ * 用例：卡片标题在「原名 / 英文名」都缺时兜底港译（263 行为日文原名为空的名驹）。
+ * 桌面表里那一格有自己的列，不需要这段兜底文本。 */
+.mb-only {
+  display: none;
+}
+
+@media (max-width: 780px) {
+  .mb-only {
+    display: inline;
+  }
+
+  .pc-only {
+    display: none;
+  }
+}

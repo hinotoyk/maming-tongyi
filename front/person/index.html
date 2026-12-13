@@ -5,10 +5,12 @@
     骑师与练马师共用这一个壳：两者字段同形（role / role_cn 定身份），
     只有侧栏高亮要按角色挪一次（壳里先写 jockeys，数据到了再切）。
     下面的骨架是把源码里的循环逐条展开后的静态标记（名称栏 5 列、档案 3 行、关联马匹 10 行）。
+    关联马匹的表壳带 mbcards：≤780px 由 styles/mobile.css 整表转成卡片，桌面版式不受影响。
   -->
   <link rel="stylesheet" href="/styles/detail.css" />
 
   <div id="app">
+    <a class="backlink" href="{{BASE}}jockeys/"><i class="backlink-ar" aria-hidden="true">←</i>返回骑手</a>
     <div class="crumb">
       <a href="{{BASE}}">名称档案</a><span>/</span><a href="{{BASE}}jockeys/">骑师</a><span>/</span>
       <i class="skbar" style="display:inline-block;width:88px"></i>
@@ -59,19 +61,19 @@
     </div>
 
     <div class="sec">关联马匹 · <span class="en">HORSES</span></div>
-    <div class="card">
+    <div class="card mbcards">
       <table>
         <tbody>
-          <tr class="skrow"><td colspan="2"><i class="skbar"></i></td></tr>
-          <tr class="skrow"><td colspan="2"><i class="skbar"></i></td></tr>
-          <tr class="skrow"><td colspan="2"><i class="skbar"></i></td></tr>
-          <tr class="skrow"><td colspan="2"><i class="skbar"></i></td></tr>
-          <tr class="skrow"><td colspan="2"><i class="skbar"></i></td></tr>
-          <tr class="skrow"><td colspan="2"><i class="skbar"></i></td></tr>
-          <tr class="skrow"><td colspan="2"><i class="skbar"></i></td></tr>
-          <tr class="skrow"><td colspan="2"><i class="skbar"></i></td></tr>
-          <tr class="skrow"><td colspan="2"><i class="skbar"></i></td></tr>
-          <tr class="skrow"><td colspan="2"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="2" class="mb-full"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="2" class="mb-full"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="2" class="mb-full"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="2" class="mb-full"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="2" class="mb-full"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="2" class="mb-full"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="2" class="mb-full"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="2" class="mb-full"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="2" class="mb-full"><i class="skbar"></i></td></tr>
+          <tr class="skrow"><td colspan="2" class="mb-full"><i class="skbar"></i></td></tr>
         </tbody>
       </table>
     </div>
