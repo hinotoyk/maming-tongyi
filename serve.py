@@ -5,7 +5,7 @@
     python serve.py             # 起服务并打开首页
     python serve.py --no-open   # 只起服务，不弹浏览器（自动化/无头验证用）
 
-为什么不用 `astro preview`：
+为什么不用 `vite preview`：
   1. **不带 no-cache**：`npm run build` 之后 preview 不重新拾取新产物，新 JSON 直接 404，
      每次构建都得手动重启（2026-12 连踩两次）；
   2. **不带 CORS**：兄弟站（yunji / racing-calendar）跨站 fetch 本站产物会被浏览器拦；
@@ -15,7 +15,7 @@
 端口是约定不是偏好（yunji 9090 / kzn 9091 / jbis 9092 / racing-calendar 9093 / 本站 9094），
 占用即报错退出，**不自动顺延**——顺延会让跨站引用静默失配。
 
-子路径（base）的唯一出处 = config/site.json 的 base，与 astro.config / 前端 BASE_URL 同源。
+子路径（base）的唯一出处 = config/site.json 的 base，与 front/vite.config.js 的 base / 前端 BASE_URL 同源。
 """
 import argparse
 import json
@@ -56,7 +56,7 @@ def load_json(path, what):
 def site_base():
     """站点子路径：config/site.json 的 base，规范成 /x/ 形式（根站返回 '/'）。"""
     try:
-        raw = (load_json(SITE_PATH, "站点身份，与 astro.config 同源").get("base") or "/")
+        raw = (load_json(SITE_PATH, "站点身份，与前端 vite.config.js 同源").get("base") or "/")
     except SystemExit:
         raise
     raw = str(raw).strip()

@@ -46,7 +46,7 @@ jobs:
       - name: 拆部署产物（data/ → public/data/）
         run: python pipeline/s6c_split_public.py
 
-      # 站点是 Vite 构建（package.json 的 build），不在这里跑 astro build。
+      # 站点是 Vite 构建（package.json 的 build）。
       - name: 构建站点
         run: npm run build
 

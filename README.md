@@ -41,8 +41,9 @@ db/              历史关系模型存档（schema.sql，v3；只用来查 cache
 public/data/     部署产物（构建产物，.gitignore）：由 s6c_split_public 从 data/ 拆出
                  manifest.json / index/（列表索引）/ {horses,races,persons}/（一实体一文件）
                  / search/all.json / edit/names.json
-src/pages/       9 个入口页（列表 + 详情外壳），实体详情在浏览器里按 ?uid= 渲染
-src/scripts/     运行期数据层（data-client.ts）与各页渲染脚本
+front/           前端源（Vite 根）：{horses,races,jockeys,trainers,horse,race,person,edit}/index.html
+                 9 个入口页（列表 + 详情外壳），实体详情在浏览器里按 ?uid= 渲染
+                 运行期数据层与各页渲染脚本在 front/scripts/、front/lib/、front/shared/
 ```
 
 ## 路由（静态 9 页）

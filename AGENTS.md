@@ -44,7 +44,7 @@
 
 - 站点：**Vite 多页（MPA）+ Tailwind CSS v4 + TypeScript**，静态输出。禁止引入运行时框架（React/Vue）做纯展示页。
   （2026-12 从 Astro 迁到 Vite：Astro 的组件化在本站只用到 1 个 layout，`getStaticPaths` 早已禁用，
-  迁走不损失能力；`src/` 保留一版作回退参考，**新代码一律写 `front/`**。）
+  迁走不损失能力；旧 `src/` 与 `astro.config.mjs` 已于 2026-12-15 删除，**代码一律写 `front/`**。）
 - **目录约定**：`front/` 是前端根（`vite.config.js` 的 `root`），页面按 URL 形态放
   `front/{horses,races,jockeys,trainers,horse,race,person,edit}/index.html`，首页是 `front/index.html` ——
   **目录结构 = URL 结构**，产物天然是 `/horses/` 而不是 `/horses.html`。页面文件只写正文 + 一行
@@ -70,13 +70,13 @@
   页面能力开关 = `config/features.json`（只写要关的，缺字段 = 启用），能力表
   `front/scripts/features.mjs` 的 `CAPS` 是唯一出处，Vite 入口由目录派生（删页面不会让 build 报错）。
   页面里禁止写死站名与 `/` 前缀：站内链接用 `{{BASE}}xxx`（HTML）或 `import.meta.env.BASE_URL`（TS）。
-- 样式走 Tailwind utility；站点色 token 在 `src/styles/global.css` 的 `@theme` 里定义，页面里不写死 hex。
+- 样式走 Tailwind utility；站点色 token 在 `front/styles/global.css` 的 `@theme` 里定义，页面里不写死 hex。
 - 站内链接一律 `import.meta.env.BASE_URL` 拼接，**禁止写死 `/`**（项目页部署在子路径下）。
 - 本地预览端口固定 **9094**，**唯一出处 = `serve.config.json`**（`python serve.py`）。端口是约定不是偏好：
   四兄弟站 yunji `9090` / kzn `9091` / jbis-sire-rank-history `9092` / racing-calendar `9093`，本站排在其后。
   端口被占用时**直接报错退出，不要自动顺延**（跨站引用会静默失配）。
   **预览入口只有 `python serve.py`**：带 no-cache + CORS + 子路径映射（前缀外 404，漏拼 BASE 当场暴露）。
-  `astro preview` / `vite preview` 都不带 no-cache —— build 完不重启就会吃到旧产物、新 JSON 404，
+  `vite preview` 不带 no-cache —— build 完不重启就会吃到旧产物、新 JSON 404，
   这是 2026-12 连踩两次的坑，别再退回它们。
 - 数据读取统一走 `front/shared/data-client.ts` 的封装，不在页面脚本里裸 `fetch`
   （列表读 `data/index/*`、详情读 `data/{horses,races,persons}/{p}/{uid}.json`、检索读 `data/search/all.json`）。

@@ -9,7 +9,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..');
 
 /**
- * base 的唯一出处 = config/site.json（与 astro.config、serve.py 同源）。
+ * base 的唯一出处 = config/site.json（与 serve.py 同源）。
  * 线上是 /maming-tongyi/ 子路径，**必须是绝对 base**：页面 URL 形如 /horse/?uid=x
  * （末尾不是目录），相对 base 会把 ./data 解析成 /horse/data ✗。
  */
@@ -19,7 +19,7 @@ const base = process.env.SITE_BASE || site.base || '/';
  * 外壳插件：把 front/*.html 的正文包进 shell.html。
  *
  * 为什么不用「每页复制一遍侧栏」：9 页重复外壳，改导航要改 9 处；
- * Astro 的 Base.astro 就是干这个的，迁移后要把这份能力补回来，而不是退化成复制粘贴。
+ * 这份外壳能力由本插件承担（Astro 时代的 Base.astro 已随迁移删除），而不是退化成复制粘贴。
  *
  * 页面文件只写正文 + 一行元信息注释：
  *   <!--mmt {"title":"骑手","nav":"jockeys","cap":"jockeys"}-->
