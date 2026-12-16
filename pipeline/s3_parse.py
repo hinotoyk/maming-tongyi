@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import json
 import re
 import shutil
 import subprocess
@@ -274,6 +275,369 @@ def table_score(info: str, recs: list[dict], want: str, index: int) -> tuple:
     return (grade, overlap, -index, len(recs))
 
 
+# ── 獲選馬匹名單（香港本地大赛：香港国际赛事 / 冠军赛马日）──────────────────
+# 与「出賽馬匹名單」不同：一篇公告按赛事分多张表（香港瓶 / 香港短途錦標 / 一哩 / 盃），
+# 表头是「國際評分 / 獲選馬匹 / 馬齡 / 性別 / 負磅 / 練馬師」（没有骑师），
+# 行里马名、馬練都是「英文一格 + 中文一格」；更新版只重发有变动的赛事。
+# 口径：一场赛事 = 一个 race_uid（hkjc-{year}-{赛事名}），跨公告取**最新一版**（不取并集：
+# 更新版里被替换/退出的马不该留在名单里）。历史公告只有年份与赛事名，赛期等事实照原文，
+# 抓不到就是 NULL（不猜）。
+
+_AWARDS_SEX = {"g", "h", "c", "f", "m"}
+
+
+def _plain(text: str) -> str:
+    """去标签、去 vc 短代码、去所有空白，便于用正则识别中文表头信息。"""
+    t = re.sub(r"\[/?[a-zA-Z][^\]]*\]", " ", text or "")
+    t = re.sub(r"<[^>]+>", " ", t)
+    return re.sub(r"[\s\u00a0]+", "", t)
+
+
+def _clean_awards_name(head: str) -> str | None:
+    """从表前文字（截到级别之前的那些字）里取出赛事名。
+
+    真实页面里表前文字混着导航/标题/时间/上一张表的脚注（「…16:51浪琴香港盃」「…雌馬浪琴香港瓶」），
+    但赛事名总是紧贴在级别词之前的那段连续汉字，所以取末尾的连续汉字串再剥噪声前缀。
+    """
+    t = head.rstrip("（( 　")
+    if "獲選馬匹名單" in t:
+        t = t.rsplit("獲選馬匹名單", 1)[-1]
+    m = re.search(r"([\u3400-\u9fff]{2,24})$", t)
+    if not m:
+        return None
+    name = m.group(1)
+    name = re.sub(r"^(?:更多|雌馬|雄馬|閹馬|馬匹|獲選馬匹|曾勝出一級賽的馬匹)+", "", name)
+    for noise in ("參賽國地區", "馬齡", "性別", "負磅", "練馬師"):
+        if name.startswith(noise):
+            name = name[len(noise):]
+    if not (2 <= len(name) <= 24):
+        return None
+    if not re.search(r"錦標|盃|獎|瓶|大賽|賽|碟", name):
+        return None
+    return name
+
+
+def parse_selected_header(ctx: str, meta: dict) -> dict:
+    """获选名单表前的文字 → 赛事名 / 级别 / 途程 / 赛期 / 场地（认不出的留空）。"""
+    full = _plain(ctx)
+    # 表前文字可能混着上一张表的脚注或说明句（「…曾勝出一級賽的馬匹…」「…於11月29日日本盃
+    # 舉行後再作決定。浪琴香港瓶…」）：只取最后一个句号之后的赛事信息段，避免把说明句里的
+    # 日期/级别当成赛事事实。
+    compact = full.rsplit("。", 1)[-1] if "。" in full else full
+    out: dict = {}
+    # 脚注也含「一級賽」，取**最后一个**级别词（真正的赛事级别在赛事名与途程之间）。
+    ms = list(re.finditer(r"(?:國際)?(一級賽|二級賽|三級賽|四級賽|五級賽|表列賽|讓賽)", compact))
+    m = ms[-1] if ms else None
+    head = compact[: m.start()] if m else ""
+    if m:
+        out["grade_cn"] = m.group(1)
+        out["grade"] = C.GRADE_MAP.get(m.group(1), m.group(1))
+
+    name = _clean_awards_name(head)
+    if not name:
+        # 单场公告（2019–2021 冠军赛马日的「主席短途獎(國際一級賽) – 獲選馬匹名單」）
+        # 赛事名只在标题里，表前文字只有日期途程。
+        title = C.race_title_zh(meta.get("title", "")) or ""
+        title = re.sub(r"[（(][^（()）]*(?:級賽)[^（()）]*[)）]", "", title)
+        title = re.sub(r"[（(][^（()）]*截至[^（()）]*[)）]", "", title)
+        title = title.strip("（）() –—-" + "　 ")
+        # 只接受单场公告的「赛事名」标题（主席短途獎…）；赛马日/整届赛事的标题不是赛事名
+        if (title and re.search(r"錦標|盃|獎|瓶|大賽|碟", title)
+                and not re.search(r"賽馬日|國際賽事|冠軍賽馬日", title)):
+            name = title
+    out["name"] = name
+
+    h = C.parse_header(compact)
+    # 获选名单的「截至二○二二年十二月二日」「04/12/2026 16:18」会被 parse_header 当成日期，
+    # 但那是公告日/截稿日，不是赛期（赛期只会晚于公告日）。宁缺勿错：不能确认就留空。
+    ann = (meta.get("announce_date") or "").strip()
+    rd = (h.get("race_date") or "").strip()
+    if rd and ann and rd <= ann:
+        h.pop("race_date", None)
+    for k in ("race_date", "distance", "surface", "grade", "grade_cn"):
+        if h.get(k) and not out.get(k):
+            out[k] = h[k]
+    if not out.get("distance"):
+        dm = re.search(rf"([{C._DIGITS}\d]{{3,4}})米", compact)
+        if dm:
+            v = dm.group(1)
+            out["distance"] = f"{(C.cn_num(v) if v[0] in C._NUM else int(v))} 米"
+    if not out.get("grade") and m:
+        out["grade"], out["grade_cn"] = C.GRADE_MAP.get(m.group(1), m.group(1)), m.group(1)
+    vm = re.search(r"(沙田|跑馬地)", compact)
+    if vm:
+        out.setdefault("venue", vm.group(1) + "馬場")
+        out.setdefault("venue_country", "中国香港")
+    sm = re.search(r"(草地|泥地|全天候|膠沙地)", compact[m.end():] if m else compact)
+    if sm and not out.get("surface"):
+        out["surface"] = sm.group(1)
+    return out
+
+
+def parse_selected_rows(table: list[list[str]]) -> list[dict]:
+    """获选名单表 → 行字典（不按固定列下标：按「马龄 + 性别 + 负磅」的相邻形态定位）。"""
+    def cell(s: str) -> str:
+        return re.sub(r"[\s\u00a0]+", " ", s or "").strip()
+
+    rows: list[list[str]] = [[cell(c) for c in row] for row in table]
+    out: list[dict] = []
+    for cells in rows:
+        k = None
+        for j in range(2, len(cells) - 2):
+            if (re.fullmatch(r"\d{1,2}", cells[j] or "")
+                    and (cells[j + 1] or "").lower() in _AWARDS_SEX
+                    and re.fullmatch(r"\d{2,3}(?:\.\d+)?", cells[j + 2] or "")):
+                k = j
+                break
+        if k is None or k < 3:
+            continue
+        age, sex, lb = cells[k], cells[k + 1], cells[k + 2]
+        a, b = cells[k - 2], cells[k - 1]
+        latin = lambda s: bool(re.search(r"[A-Za-z]{2,}", s)) and not C.has_cjk(s)
+        if C.has_cjk(a) and latin(b):
+            horse_zh, horse_en = a, b
+        elif latin(a) and C.has_cjk(b):
+            horse_en, horse_zh = a, b
+        elif latin(a) or latin(b):
+            horse_en, horse_zh = (a if latin(a) else b), ""
+        else:
+            continue
+        if len(horse_en) < 2:
+            continue
+        rating = None
+        for j in range(k - 3, -1, -1):
+            if re.fullmatch(r"\d{2,3}", cells[j] or ""):
+                rating = cells[j]
+                break
+        tail = [c for c in cells[k + 3:] if c]
+        t_en = next((c for c in tail if latin(c)), "")
+        t_zh = next((c for c in tail if C.has_cjk(c)), "")
+        out.append({
+            "horse_en": horse_en, "horse_zh": horse_zh,
+            "age": age, "sex": sex, "lb": lb, "rating": rating or "",
+            "trainer_en": t_en, "trainer_zh": t_zh,
+        })
+    return out
+
+
+def _awards_rows_from_cells(cells: list[str]) -> list[dict]:
+    """doc 单元格流（已按 \\x07 切好、去空）→ 获选名单行字典。"""
+    latin = lambda s: bool(re.search(r"[A-Za-z]{2,}", s)) and not C.has_cjk(s)
+    out: list[dict] = []
+    for i in range(2, len(cells) - 2):
+        if not (re.fullmatch(r"\d{1,2}", cells[i] or "")
+                and (cells[i + 1] or "").lower() in _AWARDS_SEX
+                and re.fullmatch(r"\d{2,3}(?:\.\d+)?", cells[i + 2] or "")):
+            continue
+        a, b = cells[i - 2], cells[i - 1]
+        if C.has_cjk(a) and latin(b):
+            horse_zh, horse_en = a, b
+        elif latin(a) and C.has_cjk(b):
+            horse_en, horse_zh = a, b
+        elif latin(a) or latin(b):
+            horse_en, horse_zh = (a if latin(a) else b), ""
+        else:
+            continue
+        rating = ""
+        for j in range(i - 3, max(-1, i - 6), -1):
+            if re.fullmatch(r"\d{2,3}", cells[j] or ""):
+                rating = cells[j]
+                break
+        tail = cells[i + 3: i + 6]
+        t_en = next((c for c in tail if latin(c)), "")
+        t_zh = next((c for c in tail if C.has_cjk(c)), "")
+        out.append({
+            "horse_en": horse_en, "horse_zh": horse_zh,
+            "age": cells[i], "sex": cells[i + 1], "lb": cells[i + 2],
+            "rating": rating, "trainer_en": t_en, "trainer_zh": t_zh,
+        })
+    return out
+
+
+def parse_selected_doc_text(raw: str, meta: dict) -> list[dict]:
+    """Word 97 获选名单（从 \\x07 单元格流）→ 每场赛事一组 {facts, rows}。
+
+    文档结构（实测 2017–2024 一致）：每个赛事以「獲選馬匹名單」领起 → 赛事名/级别/途程
+    → 内联名单表（单元格以 \\x07 分隔）→ 后备/退出/落款。取到「後備馬匹」/「退出馬匹」/
+    「賽馬產品部主管」为止，后备与退出不算正选名单。
+    """
+    def clean_tok(t: str) -> str:
+        return re.sub(r"[\s\u00a0\u3000]+", " ", (t or "").replace("\r", " ")).strip()
+
+    out: list[dict] = []
+    for chunk in (raw or "").split("獲選馬匹名單")[1:]:
+        hi = chunk.find("參賽國")
+        if hi < 0:
+            continue
+        header = _plain(chunk[:hi])
+        rest = chunk[hi:]
+        cut = len(rest)
+        for mark in ("後備馬匹", "退出馬匹", "賽馬產品部主管", "退出："):
+            k = rest.find(mark)
+            if k >= 0:
+                cut = min(cut, k)
+        rest = rest[:cut]
+        cells = [clean_tok(t) for t in rest.split("\x07")]
+        cells = [c for c in cells if c]
+        rows = _awards_rows_from_cells(cells)
+        if not rows:
+            continue
+        facts = parse_selected_header(header, meta)
+        out.append({"facts": facts, "rows": rows})
+    return out
+
+
+def parse_selected_doc(uid: str, meta: dict, verbose: bool = False) -> tuple[list[dict], list[dict], list[str]]:
+    """一篇「獲選馬匹名單」公告 → 每个赛事一场。
+
+    正文内联表（2025 起 / 冠军赛马日 2019 起）与 .doc 附件（香港国际赛事 2017–2024）
+    都归到同一套行解析：按「马龄 + 性别 + 负磅」相邻形态定位，不依赖固定列下标。
+    """
+    d = C.DOCS / uid
+    article = d / "article.html"
+    html = article.read_text(encoding="utf-8", errors="ignore") if article.exists() else ""
+    problems: list[str] = []
+    region = meta.get("region") or "香港"
+    announce_date = meta.get("announce_date") or ""
+    year = announce_date[:4] or "0000"
+
+    groups: list[tuple[dict, list[dict], str, str]] = []   # (facts, rows, source_kind, scraped_from)
+    for ctx, table in C.html_tables_with_ctx(html):
+        compact = _plain(ctx)
+        first_row = "".join(_plain(c) for c in table[0]) if table else ""
+        if compact.endswith("後備馬匹：") or compact.endswith("後備馬匹:") or "退出" in first_row:
+            continue
+        rows = parse_selected_rows(table)
+        if not rows:
+            continue
+        groups.append((parse_selected_header(ctx, meta), rows, "inline", "hkjc_table"))
+
+    # 老公告：doc / docx 附件（可能一篇挂多份，每份一场；也可能一份含四场）
+    extra = {}
+    mj = d / "meta.json"
+    if mj.exists():
+        try:
+            extra = json.loads(mj.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            extra = {}
+    atts = extra.get("attachments") or []
+    if not atts:
+        for f in ("attach.doc", "attach.docx"):
+            if (d / f).exists():
+                atts = [{"file": f, "url": meta.get("attach_url", ""), "kind": f.rsplit(".", 1)[-1]}]
+                break
+    for att in atts:
+        fp = d / (att.get("file") or "")
+        if not fp.exists():
+            continue
+        try:
+            raw = DT.strip_fields(DT.doc_text(fp.read_bytes())) if fp.suffix.lower() == ".doc" else ""
+        except (OSError, ValueError):
+            raw = ""
+        if raw:
+            for item in parse_selected_doc_text(raw, meta):
+                groups.append((item["facts"], item["rows"],
+                               att.get("kind") or "doc", "hkjc_doc"))
+            continue
+        # .docx（或转出的 docx）走表格块，语义同内联表
+        b_kind = "docx"
+        for ctx, table in C.docx_tables_with_ctx(fp):
+            rows = parse_selected_rows(table)
+            if rows:
+                groups.append((parse_selected_header(ctx, meta), rows, b_kind, "hkjc_docx"))
+
+    races: list[dict] = []
+    entries: list[dict] = []
+    seen: set[str] = set()
+    race_tables = 0
+    for facts, rows, src_kind, scraped in groups:
+        race_tables += 1
+        name = facts.get("name")
+        if not name:
+            problems.append("no-race-name")
+            continue
+        rid = f"{C.region_prefix(region)}-{year}-{C.cjk_slug(name)}"
+        if rid in seen:
+            continue
+        seen.add(rid)
+        race = {
+            "race_uid": rid,
+            "uid_suffixed": False,
+            "announce_date": announce_date,
+            "region": region,
+            "title": name,
+            "article_url": meta.get("article_url", ""),
+            "source_kind": src_kind,
+            "table_count": race_tables,
+            "table_index": race_tables - 1,
+            "sheet_name": None,
+            "race_date": facts.get("race_date"),
+            "race_time": facts.get("race_time"),
+            "session": facts.get("session"),
+            "grade": facts.get("grade"),
+            "grade_cn": facts.get("grade_cn"),
+            "venue": facts.get("venue"),
+            "venue_country": facts.get("venue_country"),
+            "course": facts.get("course"),
+            "distance": facts.get("distance"),
+            "surface": facts.get("surface"),
+            "entries_count": 0,
+            "parsed_at": C.now_iso(),
+            "_selected": True,
+            "_src_doc": uid,
+        }
+        ents = rows_to_entries(rows, rid, scraped, meta.get("article_url", ""))
+        for e in ents:
+            e["_src_doc"] = uid
+        race["entries_count"] = len(ents)
+        races.append(race)
+        entries.extend(ents)
+        if not ents:
+            problems.append(f"zero-entries({rid})")
+        if not race["distance"]:
+            problems.append(f"no-distance({rid})")
+    if not races:
+        problems.append(f"no-selected-table(groups={len(groups)})")
+    if verbose:
+        print(f"  {uid}: 獲選名單 → {len(races)} 场 / {len(entries)} 匹")
+    return races, entries, problems
+
+
+def merge_selected_races(races: list[dict], entries: list[dict],
+                         report: dict[str, dict]) -> tuple[list[dict], list[dict]]:
+    """同一届获选名单的更新版：**按赛事取最新公告**（整份替换，不取并集）。
+
+    旧版里被替换/退出的马不能留下来；所以与 dedupe_same_race（双公告取并集）不同。
+    每行都带 `_src_doc`（抓取批次 uid）用来区分同 race_uid 的不同公告版本。
+    """
+    groups: dict[str, list[dict]] = {}
+    for r in races:
+        if r.get("_selected"):
+            groups.setdefault(r["race_uid"], []).append(r)
+    if not any(len(g) > 1 for g in groups.values()):
+        return races, entries
+
+    loser_ids: set[int] = set()
+    best_doc: dict[str, str] = {}
+    for uid, grp in groups.items():
+        best = max(grp, key=lambda r: (r.get("announce_date") or "", r.get("entries_count") or 0))
+        best_doc[uid] = best.get("_src_doc") or ""
+        for r in grp:
+            if r is not best:
+                loser_ids.add(id(r))
+                rep = report.get(uid)
+                if rep is not None:
+                    msg = f"superseded:{r.get('announce_date')}"
+                    rep["problems"] = ";".join(filter(None, [rep.get("problems", ""), msg]))
+
+    kept_races = [r for r in races if id(r) not in loser_ids]
+    kept_entries = [
+        e for e in entries
+        if not (e["race_uid"] in best_doc and e.get("_src_doc") != best_doc[e["race_uid"]])
+    ]
+    return kept_races, kept_entries
+
+
 def parse_doc(uid: str, meta: dict, soffice: str | None, verbose: bool = False,
               used: set[str] | None = None, doc_mode: str = "auto") -> tuple[list[dict], list[dict], list[str]]:
     """一份公告 → (race 行列表, entry 行, 问题列表)。
@@ -289,6 +653,8 @@ def parse_doc(uid: str, meta: dict, soffice: str | None, verbose: bool = False,
     """
     d = C.DOCS / uid
     problems: list[str] = []
+    if C.is_selected_list(meta.get("title", "")):
+        return parse_selected_doc(uid, meta, verbose)
     kind = meta.get("source_kind") or ""
     article = d / "article.html"
     html = article.read_text(encoding="utf-8", errors="ignore") if article.exists() else ""
@@ -553,7 +919,8 @@ def fill_facts_from_siblings(races: list[dict], entries: list[dict],
         if en:
             names.setdefault(e["race_uid"], set()).add(en)
 
-    donors = [r for r in races if r.get("race_date") and r.get("distance")]
+    donors = [r for r in races if r.get("race_date") and r.get("distance")
+              and not r.get("_selected")]
     if not donors:
         return races, entries
 
@@ -561,6 +928,8 @@ def fill_facts_from_siblings(races: list[dict], entries: list[dict],
             "course", "distance", "surface")
     filled = 0
     for r in races:
+        if r.get("_selected"):
+            continue
         if r.get("race_date") and r.get("distance"):
             continue
         mine = names.get(r["race_uid"]) or set()
@@ -639,6 +1008,7 @@ def main(argv: list[str] | None = None) -> int:
         if n % 100 == 0:
             print(f"  … 已解析 {n}/{len(manifest)} 篇（{len(races)} 场）", flush=True)
 
+    races, entries = merge_selected_races(races, entries, race_report)
     races, entries = fill_facts_from_siblings(races, entries, race_report)
     races, entries = dedupe_same_race(races, entries, race_report)
 

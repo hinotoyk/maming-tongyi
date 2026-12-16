@@ -2,7 +2,7 @@
 "_meta": {
 "schema": "search/v3",
 "updated": "2026-12-16",
-"count": 74958,
+"count": 75242,
 "fields": [
 "o",
 "e",
@@ -1114,10 +1114,27 @@
 "m": 3
 }
 ],
-"lacityblanche(arg)": [
+"當年情": [
 {
 "kind": "horse",
 "uid": "arg-la-city-blanche",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-4a3f7099",
+"m": 12
+}
+],
+"当年情": [
+{
+"kind": "horse",
+"uid": "arg-la-city-blanche",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-4a3f7099",
 "m": 12
 }
 ],
@@ -2551,6 +2568,25 @@
 {
 "kind": "horse",
 "uid": "au-aethera",
+"m": 12
+}
+],
+"aethero": [
+{
+"kind": "horse",
+"uid": "au-aethero",
+"m": 3
+}
+],
+"忠心勇士": [
+{
+"kind": "horse",
+"uid": "au-aethero",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-ed5b2531",
 "m": 12
 }
 ],
@@ -7779,6 +7815,37 @@
 "m": 12
 }
 ],
+"beattheclock": [
+{
+"kind": "horse",
+"uid": "au-beat-the-clock",
+"m": 3
+}
+],
+"爭分奪秒": [
+{
+"kind": "horse",
+"uid": "au-beat-the-clock",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-ea91dff2",
+"m": 12
+}
+],
+"争分夺秒": [
+{
+"kind": "horse",
+"uid": "au-beat-the-clock",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-ea91dff2",
+"m": 12
+}
+],
 "beatthelight": [
 {
 "kind": "horse",
@@ -7874,6 +7941,89 @@
 {
 "kind": "horse",
 "uid": "au-beauty",
+"m": 12
+}
+],
+"beautyapplause": [
+{
+"kind": "horse",
+"uid": "au-beauty-applause",
+"m": 3
+}
+],
+"美麗掌聲": [
+{
+"kind": "horse",
+"uid": "au-beauty-applause",
+"m": 12
+}
+],
+"美丽掌声": [
+{
+"kind": "horse",
+"uid": "au-beauty-applause",
+"m": 12
+}
+],
+"beautyeternal": [
+{
+"kind": "horse",
+"uid": "au-beauty-eternal",
+"m": 3
+}
+],
+"永遠美麗": [
+{
+"kind": "horse",
+"uid": "au-beauty-eternal",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-bc1e23ad",
+"m": 12
+}
+],
+"永远美丽": [
+{
+"kind": "horse",
+"uid": "au-beauty-eternal",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-bc1e23ad",
+"m": 12
+}
+],
+"beautyjoy": [
+{
+"kind": "horse",
+"uid": "au-beauty-joy",
+"m": 3
+}
+],
+"美麗同享": [
+{
+"kind": "horse",
+"uid": "au-beauty-joy",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-deac6337",
+"m": 12
+}
+],
+"美丽同享": [
+{
+"kind": "horse",
+"uid": "au-beauty-joy",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-deac6337",
 "m": 12
 }
 ],
@@ -8719,6 +8869,20 @@
 {
 "kind": "horse",
 "uid": "au-big-night-out",
+"m": 12
+}
+],
+"bigparty": [
+{
+"kind": "horse",
+"uid": "au-big-party",
+"m": 3
+}
+],
+"日日精彩": [
+{
+"kind": "horse",
+"uid": "au-big-party",
 "m": 12
 }
 ],
@@ -11099,6 +11263,37 @@
 "m": 12
 }
 ],
+"bundleaward": [
+{
+"kind": "horse",
+"uid": "au-bundle-award",
+"m": 3
+}
+],
+"有目共賞": [
+{
+"kind": "horse",
+"uid": "au-bundle-award",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-11c18b2c",
+"m": 12
+}
+],
+"有目共赏": [
+{
+"kind": "horse",
+"uid": "au-bundle-award",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-11c18b2c",
+"m": 12
+}
+],
 "burmastar": [
 {
 "kind": "horse",
@@ -12023,17 +12218,27 @@
 "m": 3
 }
 ],
-"富麗海角": [
+"百賀飛駒": [
 {
 "kind": "horse",
 "uid": "au-cap-ferrat",
 "m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-d7d5712a",
+"m": 12
 }
 ],
-"富丽海角": [
+"百贺飞驹": [
 {
 "kind": "horse",
 "uid": "au-cap-ferrat",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-d7d5712a",
 "m": 12
 }
 ],
@@ -15595,6 +15800,20 @@
 "m": 12
 }
 ],
+"conte": [
+{
+"kind": "horse",
+"uid": "au-conte",
+"m": 3
+}
+],
+"以奇用兵": [
+{
+"kind": "horse",
+"uid": "au-conte",
+"m": 12
+}
+],
 "contentednhappy": [
 {
 "kind": "horse",
@@ -15606,6 +15825,27 @@
 {
 "kind": "horse",
 "uid": "au-contented-n-happy",
+"m": 12
+}
+],
+"contentment": [
+{
+"kind": "horse",
+"uid": "au-contentment",
+"m": 3
+}
+],
+"詠彩繽紛": [
+{
+"kind": "horse",
+"uid": "au-contentment",
+"m": 12
+}
+],
+"咏彩缤纷": [
+{
+"kind": "horse",
+"uid": "au-contentment",
 "m": 12
 }
 ],
@@ -15756,6 +15996,27 @@
 "m": 12
 }
 ],
+"copartnerprance": [
+{
+"kind": "horse",
+"uid": "au-copartner-prance",
+"m": 3
+}
+],
+"合夥奔馳": [
+{
+"kind": "horse",
+"uid": "au-copartner-prance",
+"m": 12
+}
+],
+"合伙奔驰": [
+{
+"kind": "horse",
+"uid": "au-copartner-prance",
+"m": 12
+}
+],
 "cordilla": [
 {
 "kind": "horse",
@@ -15767,6 +16028,37 @@
 {
 "kind": "horse",
 "uid": "au-cordilla",
+"m": 12
+}
+],
+"cordycepssix": [
+{
+"kind": "horse",
+"uid": "au-cordyceps-six",
+"m": 3
+}
+],
+"蟲草成名": [
+{
+"kind": "horse",
+"uid": "au-cordyceps-six",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-dae7ce81",
+"m": 12
+}
+],
+"虫草成名": [
+{
+"kind": "horse",
+"uid": "au-cordyceps-six",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-dae7ce81",
 "m": 12
 }
 ],
@@ -16241,6 +16533,37 @@
 {
 "kind": "horse",
 "uid": "au-crestani",
+"m": 12
+}
+],
+"crimsonflash": [
+{
+"kind": "horse",
+"uid": "au-crimson-flash",
+"m": 3
+}
+],
+"翠紅": [
+{
+"kind": "horse",
+"uid": "au-crimson-flash",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-64b1acc2",
+"m": 12
+}
+],
+"翠红": [
+{
+"kind": "horse",
+"uid": "au-crimson-flash",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-64b1acc2",
 "m": 12
 }
 ],
@@ -17219,6 +17542,37 @@
 {
 "kind": "horse",
 "uid": "au-daphne-jean",
+"m": 12
+}
+],
+"darkdream": [
+{
+"kind": "horse",
+"uid": "au-dark-dream",
+"m": 3
+}
+],
+"達龍駒": [
+{
+"kind": "horse",
+"uid": "au-dark-dream",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-cd0df98c",
+"m": 12
+}
+],
+"达龙驹": [
+{
+"kind": "horse",
+"uid": "au-dark-dream",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-cd0df98c",
 "m": 12
 }
 ],
@@ -18450,10 +18804,27 @@
 "m": 3
 }
 ],
-"divano(aus)": [
+"開心寶寶": [
 {
 "kind": "horse",
 "uid": "au-divano",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-8ee9cc52",
+"m": 12
+}
+],
+"开心宝宝": [
+{
+"kind": "horse",
+"uid": "au-divano",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-8ee9cc52",
 "m": 12
 }
 ],
@@ -19393,6 +19764,32 @@
 "m": 12
 }
 ],
+"eagleway": [
+{
+"kind": "horse",
+"uid": "au-eagle-way",
+"m": 3
+},
+{
+"kind": "horse",
+"uid": "fr-eagleway",
+"m": 3
+}
+],
+"鷹雄": [
+{
+"kind": "horse",
+"uid": "au-eagle-way",
+"m": 12
+}
+],
+"鹰雄": [
+{
+"kind": "horse",
+"uid": "au-eagle-way",
+"m": 12
+}
+],
 "earthangel": [
 {
 "kind": "horse",
@@ -20066,6 +20463,27 @@
 {
 "kind": "horse",
 "uid": "au-elphinstone",
+"m": 12
+}
+],
+"elusivestate": [
+{
+"kind": "horse",
+"uid": "au-elusive-state",
+"m": 3
+}
+],
+"烽煙四喜": [
+{
+"kind": "horse",
+"uid": "au-elusive-state",
+"m": 12
+}
+],
+"烽烟四喜": [
+{
+"kind": "horse",
+"uid": "au-elusive-state",
 "m": 12
 }
 ],
@@ -21241,6 +21659,37 @@
 "m": 12
 }
 ],
+"excellentproposal": [
+{
+"kind": "horse",
+"uid": "au-excellent-proposal",
+"m": 3
+}
+],
+"勁搏": [
+{
+"kind": "horse",
+"uid": "au-excellent-proposal",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-eec9db7d",
+"m": 12
+}
+],
+"劲搏": [
+{
+"kind": "horse",
+"uid": "au-excellent-proposal",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-eec9db7d",
+"m": 12
+}
+],
 "excelling": [
 {
 "kind": "horse",
@@ -22162,6 +22611,27 @@
 {
 "kind": "horse",
 "uid": "au-fat-cat",
+"m": 12
+}
+],
+"fatturtle": [
+{
+"kind": "horse",
+"uid": "au-fat-turtle",
+"m": 3
+}
+],
+"載譽歸來": [
+{
+"kind": "horse",
+"uid": "au-fat-turtle",
+"m": 12
+}
+],
+"载誉归来": [
+{
+"kind": "horse",
+"uid": "au-fat-turtle",
 "m": 12
 }
 ],
@@ -24452,6 +24922,37 @@
 "m": 12
 }
 ],
+"fullofbeauty": [
+{
+"kind": "horse",
+"uid": "au-full-of-beauty",
+"m": 3
+}
+],
+"美麗滿載": [
+{
+"kind": "horse",
+"uid": "au-full-of-beauty",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-86fc2efb",
+"m": 12
+}
+],
+"美丽满载": [
+{
+"kind": "horse",
+"uid": "au-full-of-beauty",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-86fc2efb",
+"m": 12
+}
+],
 "fumiko": [
 {
 "kind": "horse",
@@ -24611,6 +25112,49 @@
 "kind": "horse",
 "uid": "au-gala-queen",
 "m": 12
+}
+],
+"galaxypatch": [
+{
+"kind": "horse",
+"uid": "au-galaxy-patch",
+"m": 3
+}
+],
+"錶之銀河": [
+{
+"kind": "horse",
+"uid": "au-galaxy-patch",
+"m": 4
+},
+{
+"kind": "horse",
+"uid": "unk-2df172e4",
+"m": 4
+}
+],
+"表之银河": [
+{
+"kind": "horse",
+"uid": "au-galaxy-patch",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-2df172e4",
+"m": 12
+}
+],
+"表之銀河": [
+{
+"kind": "horse",
+"uid": "au-galaxy-patch",
+"m": 8
+},
+{
+"kind": "horse",
+"uid": "unk-2df172e4",
+"m": 8
 }
 ],
 "galaxyraider": [
@@ -25245,6 +25789,27 @@
 {
 "kind": "horse",
 "uid": "au-gentle-steel",
+"m": 12
+}
+],
+"gentlemenlegacy": [
+{
+"kind": "horse",
+"uid": "au-gentlemen-legacy",
+"m": 3
+}
+],
+"君子傳承": [
+{
+"kind": "horse",
+"uid": "au-gentlemen-legacy",
+"m": 12
+}
+],
+"君子传承": [
+{
+"kind": "horse",
+"uid": "au-gentlemen-legacy",
 "m": 12
 }
 ],
@@ -26132,6 +26697,49 @@
 "kind": "horse",
 "uid": "au-golden-monkey",
 "m": 12
+}
+],
+"goldensixty": [
+{
+"kind": "horse",
+"uid": "au-golden-sixty",
+"m": 3
+}
+],
+"金鎗六十": [
+{
+"kind": "horse",
+"uid": "au-golden-sixty",
+"m": 4
+},
+{
+"kind": "horse",
+"uid": "unk-db6e15de",
+"m": 4
+}
+],
+"金枪六十": [
+{
+"kind": "horse",
+"uid": "au-golden-sixty",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-db6e15de",
+"m": 12
+}
+],
+"金槍六十": [
+{
+"kind": "horse",
+"uid": "au-golden-sixty",
+"m": 8
+},
+{
+"kind": "horse",
+"uid": "unk-db6e15de",
+"m": 8
 }
 ],
 "goldenstraand": [
@@ -27880,6 +28488,25 @@
 "m": 12
 }
 ],
+"healthyhappy": [
+{
+"kind": "horse",
+"uid": "au-healthy-happy",
+"m": 3
+}
+],
+"健康愉快": [
+{
+"kind": "horse",
+"uid": "au-healthy-happy",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-f31d8cba",
+"m": 12
+}
+],
 "hearcomesthestar": [
 {
 "kind": "horse",
@@ -28118,6 +28745,37 @@
 {
 "kind": "horse",
 "uid": "unk-88612f60",
+"m": 12
+}
+],
+"heliosexpress": [
+{
+"kind": "horse",
+"uid": "au-helios-express",
+"m": 3
+}
+],
+"驕陽明駒": [
+{
+"kind": "horse",
+"uid": "au-helios-express",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-e6355ae6",
+"m": 12
+}
+],
+"骄阳明驹": [
+{
+"kind": "horse",
+"uid": "au-helios-express",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-e6355ae6",
 "m": 12
 }
 ],
@@ -29099,6 +29757,37 @@
 {
 "kind": "horse",
 "uid": "au-hot-digity-boom",
+"m": 12
+}
+],
+"hotkingprawn": [
+{
+"kind": "horse",
+"uid": "au-hot-king-prawn",
+"m": 3
+}
+],
+"旺蝦王": [
+{
+"kind": "horse",
+"uid": "au-hot-king-prawn",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-4fd1e65a",
+"m": 12
+}
+],
+"旺虾王": [
+{
+"kind": "horse",
+"uid": "au-hot-king-prawn",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-4fd1e65a",
 "m": 12
 }
 ],
@@ -30894,6 +31583,37 @@
 "m": 12
 }
 ],
+"invincibleibis": [
+{
+"kind": "horse",
+"uid": "au-invincible-ibis",
+"m": 3
+}
+],
+"白鷺金剛": [
+{
+"kind": "horse",
+"uid": "au-invincible-ibis",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-8257762d",
+"m": 12
+}
+],
+"白鹭金刚": [
+{
+"kind": "horse",
+"uid": "au-invincible-ibis",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-8257762d",
+"m": 12
+}
+],
 "invinciblepapa": [
 {
 "kind": "horse",
@@ -30912,6 +31632,27 @@
 {
 "kind": "horse",
 "uid": "au-invincible-papa",
+"m": 12
+}
+],
+"invinciblesage": [
+{
+"kind": "horse",
+"uid": "au-invincible-sage",
+"m": 3
+}
+],
+"賢者無敵": [
+{
+"kind": "horse",
+"uid": "au-invincible-sage",
+"m": 12
+}
+],
+"贤者无敌": [
+{
+"kind": "horse",
+"uid": "au-invincible-sage",
 "m": 12
 }
 ],
@@ -31359,6 +32100,49 @@
 "kind": "horse",
 "uid": "au-ivan-s-hero",
 "m": 12
+}
+],
+"ivictory": [
+{
+"kind": "horse",
+"uid": "au-ivictory",
+"m": 3
+}
+],
+"天下為攻": [
+{
+"kind": "horse",
+"uid": "au-ivictory",
+"m": 4
+},
+{
+"kind": "horse",
+"uid": "unk-9ecca5e4",
+"m": 4
+}
+],
+"天下为攻": [
+{
+"kind": "horse",
+"uid": "au-ivictory",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-9ecca5e4",
+"m": 12
+}
+],
+"天下爲攻": [
+{
+"kind": "horse",
+"uid": "au-ivictory",
+"m": 8
+},
+{
+"kind": "horse",
+"uid": "unk-9ecca5e4",
+"m": 8
 }
 ],
 "jacaranda": [
@@ -32110,6 +32894,27 @@
 {
 "kind": "horse",
 "uid": "au-joliestar",
+"m": 12
+}
+],
+"jollybanner": [
+{
+"kind": "horse",
+"uid": "au-jolly-banner",
+"m": 3
+}
+],
+"旌暉": [
+{
+"kind": "horse",
+"uid": "au-jolly-banner",
+"m": 12
+}
+],
+"旌晖": [
+{
+"kind": "horse",
+"uid": "au-jolly-banner",
 "m": 12
 }
 ],
@@ -35952,6 +36757,20 @@
 "m": 12
 }
 ],
+"lightyearscharm": [
+{
+"kind": "horse",
+"uid": "au-light-years-charm",
+"m": 3
+}
+],
+"光年魅力": [
+{
+"kind": "horse",
+"uid": "au-light-years-charm",
+"m": 12
+}
+],
 "lightningglory": [
 {
 "kind": "horse",
@@ -36523,6 +37342,20 @@
 "m": 12
 }
 ],
+"littlebrose": [
+{
+"kind": "horse",
+"uid": "au-little-brose",
+"m": 3
+}
+],
+"禾道小子": [
+{
+"kind": "horse",
+"uid": "au-little-brose",
+"m": 12
+}
+],
 "littleiris": [
 {
 "kind": "horse",
@@ -36562,6 +37395,37 @@
 {
 "kind": "horse",
 "uid": "au-little-mix",
+"m": 12
+}
+],
+"littleparadise": [
+{
+"kind": "horse",
+"uid": "au-little-paradise",
+"m": 3
+}
+],
+"小鳥天堂": [
+{
+"kind": "horse",
+"uid": "au-little-paradise",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-399af986",
+"m": 12
+}
+],
+"小鸟天堂": [
+{
+"kind": "horse",
+"uid": "au-little-paradise",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-399af986",
 "m": 12
 }
 ],
@@ -37310,6 +38174,37 @@
 "m": 12
 }
 ],
+"luckyexpress": [
+{
+"kind": "horse",
+"uid": "au-lucky-express",
+"m": 3
+}
+],
+"幸運快車": [
+{
+"kind": "horse",
+"uid": "au-lucky-express",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-a3901f2c",
+"m": 12
+}
+],
+"幸运快车": [
+{
+"kind": "horse",
+"uid": "au-lucky-express",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-a3901f2c",
+"m": 12
+}
+],
 "luckyhero": [
 {
 "kind": "horse",
@@ -37443,10 +38338,27 @@
 "m": 3
 }
 ],
-"luckywithyou(aus)": [
+"幸運有您": [
 {
 "kind": "horse",
 "uid": "au-lucky-with-you",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-005e7d76",
+"m": 12
+}
+],
+"幸运有您": [
+{
+"kind": "horse",
+"uid": "au-lucky-with-you",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-005e7d76",
 "m": 12
 }
 ],
@@ -37982,6 +38894,27 @@
 {
 "kind": "horse",
 "uid": "au-magic-carpet",
+"m": 12
+}
+],
+"magiccontrol": [
+{
+"kind": "horse",
+"uid": "au-magic-control",
+"m": 3
+}
+],
+"魔術控制": [
+{
+"kind": "horse",
+"uid": "au-magic-control",
+"m": 12
+}
+],
+"魔术控制": [
+{
+"kind": "horse",
+"uid": "au-magic-control",
 "m": 12
 }
 ],
@@ -39046,6 +39979,37 @@
 {
 "kind": "horse",
 "uid": "au-masked-crusader",
+"m": 12
+}
+],
+"mastereight": [
+{
+"kind": "horse",
+"uid": "au-master-eight",
+"m": 3
+}
+],
+"八仟師": [
+{
+"kind": "horse",
+"uid": "au-master-eight",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-f4757a2d",
+"m": 12
+}
+],
+"八仟师": [
+{
+"kind": "horse",
+"uid": "au-master-eight",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-f4757a2d",
 "m": 12
 }
 ],
@@ -42293,6 +43257,37 @@
 "m": 12
 }
 ],
+"mrstunning": [
+{
+"kind": "horse",
+"uid": "au-mr-stunning",
+"m": 3
+}
+],
+"紅衣醒神": [
+{
+"kind": "horse",
+"uid": "au-mr-stunning",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-46ec7552",
+"m": 12
+}
+],
+"红衣醒神": [
+{
+"kind": "horse",
+"uid": "au-mr-stunning",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-46ec7552",
+"m": 12
+}
+],
 "mrworthington": [
 {
 "kind": "horse",
@@ -42709,10 +43704,27 @@
 "m": 3
 }
 ],
-"mywish(aus)": [
+"祝願": [
 {
 "kind": "horse",
 "uid": "au-my-wish",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-43bec5a3",
+"m": 12
+}
+],
+"祝愿": [
+{
+"kind": "horse",
+"uid": "au-my-wish",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-43bec5a3",
 "m": 12
 }
 ],
@@ -42853,6 +43865,20 @@
 {
 "kind": "horse",
 "uid": "au-naafer",
+"m": 12
+}
+],
+"nabooattack": [
+{
+"kind": "horse",
+"uid": "au-naboo-attack",
+"m": 3
+}
+],
+"肥仔叻叻": [
+{
+"kind": "horse",
+"uid": "au-naboo-attack",
 "m": 12
 }
 ],
@@ -44208,6 +45234,27 @@
 "m": 12
 }
 ],
+"notlistenin'tome": [
+{
+"kind": "horse",
+"uid": "au-not-listenin-tome",
+"m": 3
+}
+],
+"新力風": [
+{
+"kind": "horse",
+"uid": "au-not-listenin-tome",
+"m": 12
+}
+],
+"新力风": [
+{
+"kind": "horse",
+"uid": "au-not-listenin-tome",
+"m": 12
+}
+],
 "notusualprince": [
 {
 "kind": "horse",
@@ -44254,6 +45301,37 @@
 {
 "kind": "horse",
 "uid": "au-nothing-too-hard",
+"m": 12
+}
+],
+"nothingilikemore": [
+{
+"kind": "horse",
+"uid": "au-nothingilikemore",
+"m": 3
+}
+],
+"當家精選": [
+{
+"kind": "horse",
+"uid": "au-nothingilikemore",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-j-size",
+"m": 12
+}
+],
+"当家精选": [
+{
+"kind": "horse",
+"uid": "au-nothingilikemore",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-j-size",
 "m": 12
 }
 ],
@@ -46759,6 +47837,34 @@
 "m": 12
 }
 ],
+"patchoftheta": [
+{
+"kind": "horse",
+"uid": "au-patch-of-theta",
+"m": 3
+}
+],
+"手機錶霸": [
+{
+"kind": "horse",
+"uid": "au-patch-of-theta",
+"m": 4
+}
+],
+"手机表霸": [
+{
+"kind": "horse",
+"uid": "au-patch-of-theta",
+"m": 12
+}
+],
+"手機表霸": [
+{
+"kind": "horse",
+"uid": "au-patch-of-theta",
+"m": 8
+}
+],
 "paul'sregret": [
 {
 "kind": "horse",
@@ -48769,7 +49875,7 @@
 "m": 3
 }
 ],
-"prayformir(aus)": [
+"和平波": [
 {
 "kind": "horse",
 "uid": "au-pray-for-mir",
@@ -53344,10 +54450,15 @@
 "m": 3
 }
 ],
-"rubylot(aus)": [
+"球星": [
 {
 "kind": "horse",
 "uid": "au-rubylot",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-dc53d89a",
 "m": 12
 }
 ],
@@ -53659,6 +54770,37 @@
 {
 "kind": "horse",
 "uid": "au-rustic-steel",
+"m": 12
+}
+],
+"ruthven": [
+{
+"kind": "horse",
+"uid": "au-ruthven",
+"m": 3
+}
+],
+"佳騰駒": [
+{
+"kind": "horse",
+"uid": "au-ruthven",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-j-moore",
+"m": 12
+}
+],
+"佳腾驹": [
+{
+"kind": "horse",
+"uid": "au-ruthven",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-j-moore",
 "m": 12
 }
 ],
@@ -55092,6 +56234,20 @@
 {
 "kind": "horse",
 "uid": "au-searchin-times",
+"m": 12
+}
+],
+"seasonsbloom": [
+{
+"kind": "horse",
+"uid": "au-seasons-bloom",
+"m": 3
+}
+],
+"四季旺": [
+{
+"kind": "horse",
+"uid": "au-seasons-bloom",
 "m": 12
 }
 ],
@@ -57034,6 +58190,27 @@
 "m": 12
 }
 ],
+"sichuandar": [
+{
+"kind": "horse",
+"uid": "au-sichuan-dar",
+"m": 3
+}
+],
+"川河寶駒": [
+{
+"kind": "horse",
+"uid": "au-sichuan-dar",
+"m": 12
+}
+],
+"川河宝驹": [
+{
+"kind": "horse",
+"uid": "au-sichuan-dar",
+"m": 12
+}
+],
 "siegeofquebec": [
 {
 "kind": "horse",
@@ -57382,6 +58559,37 @@
 {
 "kind": "horse",
 "uid": "au-silvera",
+"m": 12
+}
+],
+"silverybreeze": [
+{
+"kind": "horse",
+"uid": "au-silvery-breeze",
+"m": 3
+}
+],
+"銀亮奔騰": [
+{
+"kind": "horse",
+"uid": "au-silvery-breeze",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-1104588b",
+"m": 12
+}
+],
+"银亮奔腾": [
+{
+"kind": "horse",
+"uid": "au-silvery-breeze",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-1104588b",
 "m": 12
 }
 ],
@@ -58045,6 +59253,37 @@
 {
 "kind": "horse",
 "uid": "au-sky-command",
+"m": 12
+}
+],
+"skyfield": [
+{
+"kind": "horse",
+"uid": "au-sky-field",
+"m": 3
+}
+],
+"顯心星": [
+{
+"kind": "horse",
+"uid": "au-sky-field",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-5b8961fe",
+"m": 12
+}
+],
+"显心星": [
+{
+"kind": "horse",
+"uid": "au-sky-field",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-5b8961fe",
 "m": 12
 }
 ],
@@ -60992,6 +62231,37 @@
 "m": 12
 }
 ],
+"stormygrove": [
+{
+"kind": "horse",
+"uid": "au-stormy-grove",
+"m": 3
+}
+],
+"紫荊盛勢": [
+{
+"kind": "horse",
+"uid": "au-stormy-grove",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-944fff2a",
+"m": 12
+}
+],
+"紫荆盛势": [
+{
+"kind": "horse",
+"uid": "au-stormy-grove",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-944fff2a",
+"m": 12
+}
+],
 "stormymarco": [
 {
 "kind": "horse",
@@ -61468,6 +62738,37 @@
 {
 "kind": "horse",
 "uid": "au-strong-white",
+"m": 12
+}
+],
+"stronger": [
+{
+"kind": "horse",
+"uid": "au-stronger",
+"m": 3
+}
+],
+"當家猴王": [
+{
+"kind": "horse",
+"uid": "au-stronger",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-7acfd630",
+"m": 12
+}
+],
+"当家猴王": [
+{
+"kind": "horse",
+"uid": "au-stronger",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-7acfd630",
 "m": 12
 }
 ],
@@ -62017,6 +63318,37 @@
 "m": 12
 }
 ],
+"sunlightpower": [
+{
+"kind": "horse",
+"uid": "au-sunlight-power",
+"m": 3
+}
+],
+"陽光勇士": [
+{
+"kind": "horse",
+"uid": "au-sunlight-power",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-3e10993f",
+"m": 12
+}
+],
+"阳光勇士": [
+{
+"kind": "horse",
+"uid": "au-sunlight-power",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-3e10993f",
+"m": 12
+}
+],
 "sunlitserenade": [
 {
 "kind": "horse",
@@ -62430,6 +63762,25 @@
 {
 "kind": "horse",
 "uid": "au-super-too",
+"m": 12
+}
+],
+"superwealthy": [
+{
+"kind": "horse",
+"uid": "au-super-wealthy",
+"m": 3
+}
+],
+"聚才": [
+{
+"kind": "horse",
+"uid": "au-super-wealthy",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-25368ba4",
 "m": 12
 }
 ],
@@ -64204,6 +65555,30 @@
 "m": 12
 }
 ],
+"thanksforever": [
+{
+"kind": "horse",
+"uid": "au-thanks-forever",
+"m": 3
+},
+{
+"kind": "horse",
+"uid": "ire-thanks-forever",
+"m": 3
+}
+],
+"常感恩": [
+{
+"kind": "horse",
+"uid": "au-thanks-forever",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-23b69894",
+"m": 12
+}
+],
 "thanksgorgeous": [
 {
 "kind": "horse",
@@ -65154,6 +66529,20 @@
 "m": 12
 }
 ],
+"thewizardofoz": [
+{
+"kind": "horse",
+"uid": "au-thewizardofoz",
+"m": 3
+}
+],
+"澳斯卡": [
+{
+"kind": "horse",
+"uid": "au-thewizardofoz",
+"m": 12
+}
+],
 "thinkaboutit": [
 {
 "kind": "horse",
@@ -65186,6 +66575,27 @@
 {
 "kind": "horse",
 "uid": "au-think-it-over",
+"m": 12
+}
+],
+"thinkin'big": [
+{
+"kind": "horse",
+"uid": "au-thinkin-big",
+"m": 3
+}
+],
+"創意天才": [
+{
+"kind": "horse",
+"uid": "au-thinkin-big",
+"m": 12
+}
+],
+"创意天才": [
+{
+"kind": "horse",
+"uid": "au-thinkin-big",
 "m": 12
 }
 ],
@@ -65791,6 +67201,20 @@
 "m": 12
 }
 ],
+"tomodachikokoroe": [
+{
+"kind": "horse",
+"uid": "au-tomodachi-kokoroe",
+"m": 3
+}
+],
+"好友心得": [
+{
+"kind": "horse",
+"uid": "au-tomodachi-kokoroe",
+"m": 12
+}
+],
 "tonkin": [
 {
 "kind": "horse",
@@ -66010,6 +67434,37 @@
 {
 "kind": "horse",
 "uid": "au-totoka",
+"m": 12
+}
+],
+"tourbillondiamond": [
+{
+"kind": "horse",
+"uid": "au-tourbillon-diamond",
+"m": 3
+}
+],
+"飛輪閃耀": [
+{
+"kind": "horse",
+"uid": "au-tourbillon-diamond",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-c3dbd500",
+"m": 12
+}
+],
+"飞轮闪耀": [
+{
+"kind": "horse",
+"uid": "au-tourbillon-diamond",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-c3dbd500",
 "m": 12
 }
 ],
@@ -68399,6 +69854,27 @@
 "m": 12
 }
 ],
+"voyagewarrior": [
+{
+"kind": "horse",
+"uid": "au-voyage-warrior",
+"m": 3
+}
+],
+"遨遊戰士": [
+{
+"kind": "horse",
+"uid": "au-voyage-warrior",
+"m": 12
+}
+],
+"遨游战士": [
+{
+"kind": "horse",
+"uid": "au-voyage-warrior",
+"m": 12
+}
+],
 "voynichese": [
 {
 "kind": "horse",
@@ -69409,6 +70885,20 @@
 "m": 12
 }
 ],
+"whatelsebutyou": [
+{
+"kind": "horse",
+"uid": "au-what-else-but-you",
+"m": 3
+}
+],
+"魅力知友": [
+{
+"kind": "horse",
+"uid": "au-what-else-but-you",
+"m": 12
+}
+],
 "whatyoulike": [
 {
 "kind": "horse",
@@ -70031,6 +71521,27 @@
 "m": 12
 }
 ],
+"winner'sway": [
+{
+"kind": "horse",
+"uid": "au-winner-s-way",
+"m": 3
+}
+],
+"勝得威": [
+{
+"kind": "horse",
+"uid": "au-winner-s-way",
+"m": 12
+}
+],
+"胜得威": [
+{
+"kind": "horse",
+"uid": "au-winner-s-way",
+"m": 12
+}
+],
 "winninglegend": [
 {
 "kind": "horse",
@@ -70510,6 +72021,27 @@
 {
 "kind": "horse",
 "uid": "au-written-empire",
+"m": 12
+}
+],
+"wunderbar": [
+{
+"kind": "horse",
+"uid": "au-wunderbar",
+"m": 3
+}
+],
+"氣勢": [
+{
+"kind": "horse",
+"uid": "au-wunderbar",
+"m": 12
+}
+],
+"气势": [
+{
+"kind": "horse",
+"uid": "au-wunderbar",
 "m": 12
 }
 ],
@@ -72224,6 +73756,27 @@
 "m": 12
 }
 ],
+"butterfield": [
+{
+"kind": "horse",
+"uid": "brz-butterfield",
+"m": 3
+}
+],
+"勇猛神駒(巴西)": [
+{
+"kind": "horse",
+"uid": "brz-butterfield",
+"m": 12
+}
+],
+"勇猛神驹(巴西)": [
+{
+"kind": "horse",
+"uid": "brz-butterfield",
+"m": 12
+}
+],
 "callejero": [
 {
 "kind": "horse",
@@ -72403,6 +73956,27 @@
 {
 "kind": "horse",
 "uid": "brz-gracie",
+"m": 12
+}
+],
+"harmonyvictory": [
+{
+"kind": "horse",
+"uid": "brz-harmony-victory",
+"m": 3
+}
+],
+"協霸神駒(巴西)": [
+{
+"kind": "horse",
+"uid": "brz-harmony-victory",
+"m": 12
+}
+],
+"协霸神驹(巴西)": [
+{
+"kind": "horse",
+"uid": "brz-harmony-victory",
 "m": 12
 }
 ],
@@ -73349,6 +74923,37 @@
 "m": 12
 }
 ],
+"momentsintime": [
+{
+"kind": "horse",
+"uid": "chi-moments-in-time",
+"m": 3
+}
+],
+"智取神駒": [
+{
+"kind": "horse",
+"uid": "chi-moments-in-time",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-0132e5b4",
+"m": 12
+}
+],
+"智取神驹": [
+{
+"kind": "horse",
+"uid": "chi-moments-in-time",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-0132e5b4",
+"m": 12
+}
+],
 "mufasa": [
 {
 "kind": "horse",
@@ -73386,6 +74991,37 @@
 {
 "kind": "horse",
 "uid": "chi-my-way",
+"m": 12
+}
+],
+"panfield": [
+{
+"kind": "horse",
+"uid": "chi-panfield",
+"m": 3
+}
+],
+"勇戰神駒": [
+{
+"kind": "horse",
+"uid": "chi-panfield",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-7cd53fbd",
+"m": 12
+}
+],
+"勇战神驹": [
+{
+"kind": "horse",
+"uid": "chi-panfield",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-7cd53fbd",
 "m": 12
 }
 ],
@@ -75827,6 +77463,20 @@
 {
 "kind": "horse",
 "uid": "fr-ashutor",
+"m": 12
+}
+],
+"aspetar": [
+{
+"kind": "horse",
+"uid": "fr-aspetar",
+"m": 3
+}
+],
+"望穿秋水": [
+{
+"kind": "horse",
+"uid": "fr-aspetar",
 "m": 12
 }
 ],
@@ -82644,13 +84294,6 @@
 "m": 12
 }
 ],
-"eagleway": [
-{
-"kind": "horse",
-"uid": "fr-eagleway",
-"m": 3
-}
-],
 "疾鷹勝道": [
 {
 "kind": "horse",
@@ -85536,6 +87179,27 @@
 "m": 12
 }
 ],
+"garlingari": [
+{
+"kind": "horse",
+"uid": "fr-garlingari",
+"m": 3
+}
+],
+"更凌駕": [
+{
+"kind": "horse",
+"uid": "fr-garlingari",
+"m": 12
+}
+],
+"更凌驾": [
+{
+"kind": "horse",
+"uid": "fr-garlingari",
+"m": 12
+}
+],
 "garodejuilley": [
 {
 "kind": "horse",
@@ -87499,6 +89163,48 @@
 {
 "kind": "horse",
 "uid": "fr-heartbeat",
+"m": 12
+}
+],
+"helenecharisma": [
+{
+"kind": "horse",
+"uid": "fr-helene-charisma",
+"m": 3
+}
+],
+"喜蓮彩星": [
+{
+"kind": "horse",
+"uid": "fr-helene-charisma",
+"m": 12
+}
+],
+"喜莲彩星": [
+{
+"kind": "horse",
+"uid": "fr-helene-charisma",
+"m": 12
+}
+],
+"heleneparagon": [
+{
+"kind": "horse",
+"uid": "fr-helene-paragon",
+"m": 3
+}
+],
+"喜蓮獎星": [
+{
+"kind": "horse",
+"uid": "fr-helene-paragon",
+"m": 12
+}
+],
+"喜莲奖星": [
+{
+"kind": "horse",
+"uid": "fr-helene-paragon",
 "m": 12
 }
 ],
@@ -100638,6 +102344,20 @@
 "m": 12
 }
 ],
+"risehigh": [
+{
+"kind": "horse",
+"uid": "fr-rise-high",
+"m": 3
+}
+],
+"跳出香港": [
+{
+"kind": "horse",
+"uid": "fr-rise-high",
+"m": 12
+}
+],
 "riskichope": [
 {
 "kind": "horse",
@@ -102299,6 +104019,37 @@
 {
 "kind": "horse",
 "uid": "fr-sauterne",
+"m": 12
+}
+],
+"savvynine": [
+{
+"kind": "horse",
+"uid": "fr-savvy-nine",
+"m": 3
+}
+],
+"玖寶": [
+{
+"kind": "horse",
+"uid": "fr-savvy-nine",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-c3b2018b",
+"m": 12
+}
+],
+"玖宝": [
+{
+"kind": "horse",
+"uid": "fr-savvy-nine",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-c3b2018b",
 "m": 12
 }
 ],
@@ -117462,7 +119213,7 @@
 "m": 3
 }
 ],
-"berlintango(gb)": [
+"柏林探戈": [
 {
 "kind": "horse",
 "uid": "gb-berlin-tango",
@@ -126048,6 +127799,37 @@
 "m": 8
 }
 ],
+"decrypt": [
+{
+"kind": "horse",
+"uid": "gb-decrypt",
+"m": 3
+}
+],
+"駿龍駒": [
+{
+"kind": "horse",
+"uid": "gb-decrypt",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-1d1af20b",
+"m": 12
+}
+],
+"骏龙驹": [
+{
+"kind": "horse",
+"uid": "gb-decrypt",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-1d1af20b",
+"m": 12
+}
+],
 "deeexbee": [
 {
 "kind": "horse",
@@ -134340,6 +136122,27 @@
 "m": 12
 }
 ],
+"gloriousforever": [
+{
+"kind": "horse",
+"uid": "gb-glorious-forever",
+"m": 3
+}
+],
+"歡樂之光": [
+{
+"kind": "horse",
+"uid": "gb-glorious-forever",
+"m": 12
+}
+],
+"欢乐之光": [
+{
+"kind": "horse",
+"uid": "gb-glorious-forever",
+"m": 12
+}
+],
 "gloriousgame": [
 {
 "kind": "horse",
@@ -141226,6 +143029,37 @@
 {
 "kind": "horse",
 "uid": "gb-k-sarra",
+"m": 12
+}
+],
+"kayingstar": [
+{
+"kind": "horse",
+"uid": "gb-ka-ying-star",
+"m": 3
+}
+],
+"嘉應之星": [
+{
+"kind": "horse",
+"uid": "gb-ka-ying-star",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-5cbb7292",
+"m": 12
+}
+],
+"嘉应之星": [
+{
+"kind": "horse",
+"uid": "gb-ka-ying-star",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-5cbb7292",
 "m": 12
 }
 ],
@@ -150923,6 +152757,25 @@
 {
 "kind": "horse",
 "uid": "gb-moqtarreb",
+"m": 12
+}
+],
+"morethanthis": [
+{
+"kind": "horse",
+"uid": "gb-more-than-this",
+"m": 3
+}
+],
+"幸福笑容": [
+{
+"kind": "horse",
+"uid": "gb-more-than-this",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-34957e4a",
 "m": 12
 }
 ],
@@ -163978,6 +165831,20 @@
 "m": 12
 }
 ],
+"secretweapon": [
+{
+"kind": "horse",
+"uid": "gb-secret-weapon",
+"m": 3
+}
+],
+"天才": [
+{
+"kind": "horse",
+"uid": "gb-secret-weapon",
+"m": 12
+}
+],
 "seethefire": [
 {
 "kind": "horse",
@@ -165494,6 +167361,20 @@
 {
 "kind": "horse",
 "uid": "gb-simmering",
+"m": 12
+}
+],
+"simplybrilliant": [
+{
+"kind": "horse",
+"uid": "gb-simply-brilliant",
+"m": 3
+}
+],
+"精明才子": [
+{
+"kind": "horse",
+"uid": "gb-simply-brilliant",
 "m": 12
 }
 ],
@@ -172413,6 +174294,27 @@
 {
 "kind": "horse",
 "uid": "gb-time-to-turn",
+"m": 12
+}
+],
+"timewarp": [
+{
+"kind": "horse",
+"uid": "gb-time-warp",
+"m": 3
+}
+],
+"馬克羅斯": [
+{
+"kind": "horse",
+"uid": "gb-time-warp",
+"m": 12
+}
+],
+"马克罗斯": [
+{
+"kind": "horse",
+"uid": "gb-time-warp",
 "m": 12
 }
 ],
@@ -184708,6 +186610,25 @@
 {
 "kind": "horse",
 "uid": "ger-padchen",
+"m": 12
+}
+],
+"pakistanstar": [
+{
+"kind": "horse",
+"uid": "ger-pakistan-star",
+"m": 3
+}
+],
+"巴基之星": [
+{
+"kind": "horse",
+"uid": "ger-pakistan-star",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-8028c655",
 "m": 12
 }
 ],
@@ -197857,6 +199778,27 @@
 "m": 12
 }
 ],
+"beautyonly": [
+{
+"kind": "horse",
+"uid": "ire-beauty-only",
+"m": 3
+}
+],
+"美麗大師": [
+{
+"kind": "horse",
+"uid": "ire-beauty-only",
+"m": 12
+}
+],
+"美丽大师": [
+{
+"kind": "horse",
+"uid": "ire-beauty-only",
+"m": 12
+}
+],
 "beautywaves": [
 {
 "kind": "horse",
@@ -199152,6 +201094,20 @@
 "m": 12
 }
 ],
+"bigtimebaby": [
+{
+"kind": "horse",
+"uid": "ire-big-time-baby",
+"m": 3
+}
+],
+"仁者荃心": [
+{
+"kind": "horse",
+"uid": "ire-big-time-baby",
+"m": 12
+}
+],
 "bilhayl": [
 {
 "kind": "horse",
@@ -199779,6 +201735,27 @@
 {
 "kind": "horse",
 "uid": "ire-blinky",
+"m": 12
+}
+],
+"blondme": [
+{
+"kind": "horse",
+"uid": "ire-blond-me",
+"m": 3
+}
+],
+"金髮俏馬": [
+{
+"kind": "horse",
+"uid": "ire-blond-me",
+"m": 12
+}
+],
+"金发俏马": [
+{
+"kind": "horse",
+"uid": "ire-blond-me",
 "m": 12
 }
 ],
@@ -204784,6 +206761,37 @@
 "m": 12
 }
 ],
+"championdragon": [
+{
+"kind": "horse",
+"uid": "ire-champion-dragon",
+"m": 3
+}
+],
+"龍船狀元": [
+{
+"kind": "horse",
+"uid": "ire-champion-dragon",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-5a5a0c35",
+"m": 12
+}
+],
+"龙船状元": [
+{
+"kind": "horse",
+"uid": "ire-champion-dragon",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-5a5a0c35",
+"m": 12
+}
+],
 "championisland": [
 {
 "kind": "horse",
@@ -205311,6 +207319,27 @@
 {
 "kind": "horse",
 "uid": "ire-chelsea-green",
+"m": 12
+}
+],
+"chemicalcharge": [
+{
+"kind": "horse",
+"uid": "ire-chemical-charge",
+"m": 3
+}
+],
+"化學能量": [
+{
+"kind": "horse",
+"uid": "ire-chemical-charge",
+"m": 12
+}
+],
+"化学能量": [
+{
+"kind": "horse",
+"uid": "ire-chemical-charge",
 "m": 12
 }
 ],
@@ -205951,6 +207980,27 @@
 {
 "kind": "horse",
 "uid": "ire-cisterna",
+"m": 12
+}
+],
+"citronspirit": [
+{
+"kind": "horse",
+"uid": "ire-citron-spirit",
+"m": 3
+}
+],
+"龍船鼓響": [
+{
+"kind": "horse",
+"uid": "ire-citron-spirit",
+"m": 12
+}
+],
+"龙船鼓响": [
+{
+"kind": "horse",
+"uid": "ire-citron-spirit",
 "m": 12
 }
 ],
@@ -211753,6 +213803,27 @@
 "m": 12
 }
 ],
+"dinozzo": [
+{
+"kind": "horse",
+"uid": "ire-dinozzo",
+"m": 3
+}
+],
+"達羅素": [
+{
+"kind": "horse",
+"uid": "ire-dinozzo",
+"m": 12
+}
+],
+"达罗素": [
+{
+"kind": "horse",
+"uid": "ire-dinozzo",
+"m": 12
+}
+],
 "diocletian": [
 {
 "kind": "horse",
@@ -212049,6 +214120,20 @@
 {
 "kind": "horse",
 "uid": "ire-do-or-do-not",
+"m": 12
+}
+],
+"doctorgeoff": [
+{
+"kind": "horse",
+"uid": "ire-doctor-geoff",
+"m": 3
+}
+],
+"幸福分享": [
+{
+"kind": "horse",
+"uid": "ire-doctor-geoff",
 "m": 12
 }
 ],
@@ -215541,6 +217626,25 @@
 "m": 12
 }
 ],
+"encountered": [
+{
+"kind": "horse",
+"uid": "ire-encountered",
+"m": 3
+}
+],
+"安遇": [
+{
+"kind": "horse",
+"uid": "ire-encountered",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-6bd85468",
+"m": 12
+}
+],
 "encourageable": [
 {
 "kind": "horse",
@@ -216899,6 +219003,49 @@
 "m": 12
 }
 ],
+"exultant": [
+{
+"kind": "horse",
+"uid": "ire-exultant",
+"m": 3
+}
+],
+"時時精綵": [
+{
+"kind": "horse",
+"uid": "ire-exultant",
+"m": 4
+},
+{
+"kind": "horse",
+"uid": "unk-a-s-cruz",
+"m": 4
+}
+],
+"时时精彩": [
+{
+"kind": "horse",
+"uid": "ire-exultant",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-a-s-cruz",
+"m": 12
+}
+],
+"時時精彩": [
+{
+"kind": "horse",
+"uid": "ire-exultant",
+"m": 8
+},
+{
+"kind": "horse",
+"uid": "unk-a-s-cruz",
+"m": 8
+}
+],
 "eydon": [
 {
 "kind": "horse",
@@ -216938,6 +219085,27 @@
 {
 "kind": "horse",
 "uid": "ire-eygalieres",
+"m": 12
+}
+],
+"eziyra": [
+{
+"kind": "horse",
+"uid": "ire-eziyra",
+"m": 3
+}
+],
+"伊士華": [
+{
+"kind": "horse",
+"uid": "ire-eziyra",
+"m": 12
+}
+],
+"伊士华": [
+{
+"kind": "horse",
+"uid": "ire-eziyra",
 "m": 12
 }
 ],
@@ -218703,7 +220871,14 @@
 "m": 3
 }
 ],
-"fivegpatch(ire)": [
+"錶之五知": [
+{
+"kind": "horse",
+"uid": "ire-five-g-patch",
+"m": 4
+}
+],
+"表之五知": [
 {
 "kind": "horse",
 "uid": "ire-five-g-patch",
@@ -225375,6 +227550,37 @@
 {
 "kind": "horse",
 "uid": "ire-happy-romance",
+"m": 12
+}
+],
+"happytogether": [
+{
+"kind": "horse",
+"uid": "ire-happy-together",
+"m": 3
+}
+],
+"越駿歡欣": [
+{
+"kind": "horse",
+"uid": "ire-happy-together",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-2461b62e",
+"m": 12
+}
+],
+"越骏欢欣": [
+{
+"kind": "horse",
+"uid": "ire-happy-together",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-2461b62e",
 "m": 12
 }
 ],
@@ -232363,6 +234569,37 @@
 {
 "kind": "horse",
 "uid": "ire-juwelier",
+"m": 12
+}
+],
+"kayinggeneration": [
+{
+"kind": "horse",
+"uid": "ire-ka-ying-generation",
+"m": 3
+}
+],
+"嘉應傳承": [
+{
+"kind": "horse",
+"uid": "ire-ka-ying-generation",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-aa8d22a1",
+"m": 12
+}
+],
+"嘉应传承": [
+{
+"kind": "horse",
+"uid": "ire-ka-ying-generation",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-aa8d22a1",
 "m": 12
 }
 ],
@@ -242216,6 +244453,25 @@
 "m": 12
 }
 ],
+"massivesovereign": [
+{
+"kind": "horse",
+"uid": "ire-massive-sovereign",
+"m": 3
+}
+],
+"大至尊": [
+{
+"kind": "horse",
+"uid": "ire-massive-sovereign",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-eeda5e7e",
+"m": 12
+}
+],
 "mastercarpenter": [
 {
 "kind": "horse",
@@ -246224,6 +248480,34 @@
 {
 "kind": "horse",
 "uid": "ire-motu-proprio",
+"m": 12
+}
+],
+"mounteverest": [
+{
+"kind": "horse",
+"uid": "ire-mount-everest",
+"m": 3
+}
+],
+"額菲爾峰": [
+{
+"kind": "horse",
+"uid": "ire-mount-everest",
+"m": 4
+}
+],
+"额菲尔峰": [
+{
+"kind": "horse",
+"uid": "ire-mount-everest",
+"m": 12
+}
+],
+"額菲爾峯": [
+{
+"kind": "horse",
+"uid": "ire-mount-everest",
 "m": 12
 }
 ],
@@ -253733,6 +256017,27 @@
 "m": 12
 }
 ],
+"peniaphobia": [
+{
+"kind": "horse",
+"uid": "ire-peniaphobia",
+"m": 3
+}
+],
+"幸福指數": [
+{
+"kind": "horse",
+"uid": "ire-peniaphobia",
+"m": 12
+}
+],
+"幸福指数": [
+{
+"kind": "horse",
+"uid": "ire-peniaphobia",
+"m": 12
+}
+],
 "peninsulapower": [
 {
 "kind": "horse",
@@ -255084,6 +257389,37 @@
 {
 "kind": "horse",
 "uid": "ire-platinumcard",
+"m": 12
+}
+],
+"playadelpuente": [
+{
+"kind": "horse",
+"uid": "ire-playa-del-puente",
+"m": 3
+}
+],
+"幸福掌聲": [
+{
+"kind": "horse",
+"uid": "ire-playa-del-puente",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-858b6d09",
+"m": 12
+}
+],
+"幸福掌声": [
+{
+"kind": "horse",
+"uid": "ire-playa-del-puente",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-858b6d09",
 "m": 12
 }
 ],
@@ -259173,6 +261509,37 @@
 {
 "kind": "horse",
 "uid": "ire-red-flyer",
+"m": 12
+}
+],
+"redlion": [
+{
+"kind": "horse",
+"uid": "ire-red-lion",
+"m": 3
+}
+],
+"紅運帝王": [
+{
+"kind": "horse",
+"uid": "ire-red-lion",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-a0ef7755",
+"m": 12
+}
+],
+"红运帝王": [
+{
+"kind": "horse",
+"uid": "ire-red-lion",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-a0ef7755",
 "m": 12
 }
 ],
@@ -273823,6 +276190,27 @@
 "m": 12
 }
 ],
+"tajdragon": [
+{
+"kind": "horse",
+"uid": "ire-taj-dragon",
+"m": 3
+}
+],
+"神虎龍駒": [
+{
+"kind": "horse",
+"uid": "ire-taj-dragon",
+"m": 12
+}
+],
+"神虎龙驹": [
+{
+"kind": "horse",
+"uid": "ire-taj-dragon",
+"m": 12
+}
+],
 "tajmahal": [
 {
 "kind": "horse",
@@ -275198,13 +277586,6 @@
 "kind": "horse",
 "uid": "ire-thanks-angel",
 "m": 12
-}
-],
-"thanksforever": [
-{
-"kind": "horse",
-"uid": "ire-thanks-forever",
-"m": 3
 }
 ],
 "永感激": [
@@ -281841,6 +284222,25 @@
 {
 "kind": "horse",
 "uid": "ire-wahiba-sands",
+"m": 12
+}
+],
+"waikuku": [
+{
+"kind": "horse",
+"uid": "ire-waikuku",
+"m": 3
+}
+],
+"夏威夷": [
+{
+"kind": "horse",
+"uid": "ire-waikuku",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-1bdf7740",
 "m": 12
 }
 ],
@@ -346382,6 +348782,34 @@
 "m": 12
 }
 ],
+"サトノアラジン": [
+{
+"kind": "horse",
+"uid": "jp-satono-aladdin",
+"m": 1
+}
+],
+"satonoaladdin": [
+{
+"kind": "horse",
+"uid": "jp-satono-aladdin",
+"m": 2
+}
+],
+"神燈光照": [
+{
+"kind": "horse",
+"uid": "jp-satono-aladdin",
+"m": 12
+}
+],
+"神灯光照": [
+{
+"kind": "horse",
+"uid": "jp-satono-aladdin",
+"m": 12
+}
+],
 "サトノアポロン": [
 {
 "kind": "horse",
@@ -354873,6 +357301,27 @@
 {
 "kind": "horse",
 "uid": "jp-sunrise-kalama",
+"m": 12
+}
+],
+"サンライズロナウド": [
+{
+"kind": "horse",
+"uid": "jp-sunrise-ronaldo",
+"m": 1
+}
+],
+"sunriseronaldo": [
+{
+"kind": "horse",
+"uid": "jp-sunrise-ronaldo",
+"m": 2
+}
+],
+"旭日朗途": [
+{
+"kind": "horse",
+"uid": "jp-sunrise-ronaldo",
 "m": 12
 }
 ],
@@ -366515,6 +368964,34 @@
 "m": 12
 }
 ],
+"ゼッフィーロ": [
+{
+"kind": "horse",
+"uid": "jp-zeffiro",
+"m": 1
+}
+],
+"zeffiro": [
+{
+"kind": "horse",
+"uid": "jp-zeffiro",
+"m": 2
+}
+],
+"輕風飛": [
+{
+"kind": "horse",
+"uid": "jp-zeffiro",
+"m": 12
+}
+],
+"轻风飞": [
+{
+"kind": "horse",
+"uid": "jp-zeffiro",
+"m": 12
+}
+],
 "ゼンダンハヤブサ": [
 {
 "kind": "horse",
@@ -368342,6 +370819,48 @@
 "m": 12
 }
 ],
+"amazingkids": [
+{
+"kind": "horse",
+"uid": "nz-amazing-kids",
+"m": 3
+}
+],
+"華恩庭": [
+{
+"kind": "horse",
+"uid": "nz-amazing-kids",
+"m": 12
+}
+],
+"华恩庭": [
+{
+"kind": "horse",
+"uid": "nz-amazing-kids",
+"m": 12
+}
+],
+"amazingstar": [
+{
+"kind": "horse",
+"uid": "nz-amazing-star",
+"m": 3
+}
+],
+"君達星": [
+{
+"kind": "horse",
+"uid": "nz-amazing-star",
+"m": 12
+}
+],
+"君达星": [
+{
+"kind": "horse",
+"uid": "nz-amazing-star",
+"m": 12
+}
+],
 "amazonia": [
 {
 "kind": "horse",
@@ -369313,6 +371832,27 @@
 {
 "kind": "horse",
 "uid": "nz-beautiful-you",
+"m": 12
+}
+],
+"beautygeneration": [
+{
+"kind": "horse",
+"uid": "nz-beauty-generation",
+"m": 3
+}
+],
+"美麗傳承": [
+{
+"kind": "horse",
+"uid": "nz-beauty-generation",
+"m": 12
+}
+],
+"美丽传承": [
+{
+"kind": "horse",
+"uid": "nz-beauty-generation",
 "m": 12
 }
 ],
@@ -371115,6 +373655,47 @@
 "m": 12
 }
 ],
+"columbuscounty": [
+{
+"kind": "horse",
+"uid": "nz-columbus-county",
+"m": 3
+}
+],
+"時時有餘": [
+{
+"kind": "horse",
+"uid": "nz-columbus-county",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "nz-sword-in-stone",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-e630747e",
+"m": 12
+}
+],
+"时时有余": [
+{
+"kind": "horse",
+"uid": "nz-columbus-county",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "nz-sword-in-stone",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-e630747e",
+"m": 12
+}
+],
 "commanderharry": [
 {
 "kind": "horse",
@@ -371395,6 +373976,37 @@
 "m": 12
 }
 ],
+"courierwonder": [
+{
+"kind": "horse",
+"uid": "nz-courier-wonder",
+"m": 3
+}
+],
+"速遞奇兵": [
+{
+"kind": "horse",
+"uid": "nz-courier-wonder",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-1dde2ed9",
+"m": 12
+}
+],
+"速递奇兵": [
+{
+"kind": "horse",
+"uid": "nz-courier-wonder",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-1dde2ed9",
+"m": 12
+}
+],
 "crackmeup": [
 {
 "kind": "horse",
@@ -371556,6 +374168,25 @@
 "m": 12
 }
 ],
+"dbpin": [
+{
+"kind": "horse",
+"uid": "nz-d-b-pin",
+"m": 3
+}
+],
+"翩翩": [
+{
+"kind": "horse",
+"uid": "nz-d-b-pin",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-cf3f0add",
+"m": 12
+}
+],
 "dadanddave": [
 {
 "kind": "horse",
@@ -371644,6 +374275,27 @@
 {
 "kind": "horse",
 "uid": "nz-dance-with-destiny",
+"m": 12
+}
+],
+"danceswithdragon": [
+{
+"kind": "horse",
+"uid": "nz-dances-with-dragon",
+"m": 3
+}
+],
+"與龍共舞": [
+{
+"kind": "horse",
+"uid": "nz-dances-with-dragon",
+"m": 12
+}
+],
+"与龙共舞": [
+{
+"kind": "horse",
+"uid": "nz-dances-with-dragon",
 "m": 12
 }
 ],
@@ -373337,6 +375989,20 @@
 "m": 12
 }
 ],
+"fiftyfifty": [
+{
+"kind": "horse",
+"uid": "nz-fifty-fifty",
+"m": 3
+}
+],
+"五十五十": [
+{
+"kind": "horse",
+"uid": "nz-fifty-fifty",
+"m": 12
+}
+],
 "fiftyflags": [
 {
 "kind": "horse",
@@ -373460,6 +376126,27 @@
 {
 "kind": "horse",
 "uid": "nz-flash-of-dallas",
+"m": 12
+}
+],
+"flyingace": [
+{
+"kind": "horse",
+"uid": "nz-flying-ace",
+"m": 3
+}
+],
+"威力奔騰": [
+{
+"kind": "horse",
+"uid": "nz-flying-ace",
+"m": 12
+}
+],
+"威力奔腾": [
+{
+"kind": "horse",
+"uid": "nz-flying-ace",
 "m": 12
 }
 ],
@@ -373708,25 +376395,28 @@
 "m": 3
 }
 ],
-"哄動中外": [
-{
-"kind": "horse",
-"uid": "nz-furore",
-"m": 4
-}
-],
-"哄动中外": [
+"添滿意": [
 {
 "kind": "horse",
 "uid": "nz-furore",
 "m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-cee19276",
+"m": 12
 }
 ],
-"鬨動中外": [
+"添满意": [
 {
 "kind": "horse",
 "uid": "nz-furore",
-"m": 8
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-cee19276",
+"m": 12
 }
 ],
 "fusionpower": [
@@ -375151,6 +377841,37 @@
 "kind": "horse",
 "uid": "nz-hit-the-road-jack",
 "m": 8
+}
+],
+"hohokhan": [
+{
+"kind": "horse",
+"uid": "nz-ho-ho-khan",
+"m": 3
+}
+],
+"好好瑪": [
+{
+"kind": "horse",
+"uid": "nz-ho-ho-khan",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-da5d232c",
+"m": 12
+}
+],
+"好好玛": [
+{
+"kind": "horse",
+"uid": "nz-ho-ho-khan",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-da5d232c",
+"m": 12
 }
 ],
 "hollywoodhero": [
@@ -377516,6 +380237,25 @@
 "m": 12
 }
 ],
+"littlegiant": [
+{
+"kind": "horse",
+"uid": "nz-little-giant",
+"m": 3
+}
+],
+"小巨人": [
+{
+"kind": "horse",
+"uid": "nz-little-giant",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-a13a3f19",
+"m": 12
+}
+],
 "lollapalooza": [
 {
 "kind": "horse",
@@ -377776,6 +380516,49 @@
 "kind": "horse",
 "uid": "nz-lucky-lincoln",
 "m": 12
+}
+],
+"luckypatch": [
+{
+"kind": "horse",
+"uid": "nz-lucky-patch",
+"m": 3
+}
+],
+"錶之未來": [
+{
+"kind": "horse",
+"uid": "nz-lucky-patch",
+"m": 4
+},
+{
+"kind": "horse",
+"uid": "unk-a67c0f14",
+"m": 4
+}
+],
+"表之未来": [
+{
+"kind": "horse",
+"uid": "nz-lucky-patch",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-a67c0f14",
+"m": 12
+}
+],
+"表之未來": [
+{
+"kind": "horse",
+"uid": "nz-lucky-patch",
+"m": 8
+},
+{
+"kind": "horse",
+"uid": "unk-a67c0f14",
+"m": 8
 }
 ],
 "luckysweynesse": [
@@ -378482,6 +381265,20 @@
 "m": 12
 }
 ],
+"mightygiant": [
+{
+"kind": "horse",
+"uid": "nz-mighty-giant",
+"m": 3
+}
+],
+"高大威猛": [
+{
+"kind": "horse",
+"uid": "nz-mighty-giant",
+"m": 12
+}
+],
 "妙富": [
 {
 "kind": "horse",
@@ -378703,6 +381500,37 @@
 {
 "kind": "horse",
 "uid": "nz-molly-bloom",
+"m": 12
+}
+],
+"moneycatcher": [
+{
+"kind": "horse",
+"uid": "nz-money-catcher",
+"m": 3
+}
+],
+"發財先鋒": [
+{
+"kind": "horse",
+"uid": "nz-money-catcher",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-d80daea6",
+"m": 12
+}
+],
+"发财先锋": [
+{
+"kind": "horse",
+"uid": "nz-money-catcher",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-d80daea6",
 "m": 12
 }
 ],
@@ -379568,6 +382396,61 @@
 "m": 12
 }
 ],
+"nimblenimbus": [
+{
+"kind": "horse",
+"uid": "nz-nimble-nimbus",
+"m": 3
+}
+],
+"觔斗雲": [
+{
+"kind": "horse",
+"uid": "nz-nimble-nimbus",
+"m": 4
+},
+{
+"kind": "horse",
+"uid": "unk-145c6791",
+"m": 4
+}
+],
+"斤斗云": [
+{
+"kind": "horse",
+"uid": "nz-nimble-nimbus",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-145c6791",
+"m": 12
+}
+],
+"觔鬥雲": [
+{
+"kind": "horse",
+"uid": "nz-nimble-nimbus",
+"m": 4
+},
+{
+"kind": "horse",
+"uid": "unk-145c6791",
+"m": 4
+}
+],
+"斤鬥雲": [
+{
+"kind": "horse",
+"uid": "nz-nimble-nimbus",
+"m": 8
+},
+{
+"kind": "horse",
+"uid": "unk-145c6791",
+"m": 8
+}
+],
 "nocompromise": [
 {
 "kind": "horse",
@@ -379768,6 +382651,37 @@
 {
 "kind": "horse",
 "uid": "nz-nowyousee",
+"m": 12
+}
+],
+"numbers": [
+{
+"kind": "horse",
+"uid": "nz-numbers",
+"m": 3
+}
+],
+"數字天文": [
+{
+"kind": "horse",
+"uid": "nz-numbers",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-0409842f",
+"m": 12
+}
+],
+"数字天文": [
+{
+"kind": "horse",
+"uid": "nz-numbers",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-0409842f",
 "m": 12
 }
 ],
@@ -380843,6 +383757,25 @@
 "m": 12
 }
 ],
+"pingwuspark": [
+{
+"kind": "horse",
+"uid": "nz-pingwu-spark",
+"m": 3
+}
+],
+"平湖之星": [
+{
+"kind": "horse",
+"uid": "nz-pingwu-spark",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-13483107",
+"m": 12
+}
+],
 "pinkivory": [
 {
 "kind": "horse",
@@ -381478,6 +384411,20 @@
 "m": 12
 }
 ],
+"ragingblizzard": [
+{
+"kind": "horse",
+"uid": "nz-raging-blizzard",
+"m": 3
+}
+],
+"精算暴雪": [
+{
+"kind": "horse",
+"uid": "nz-raging-blizzard",
+"m": 12
+}
+],
 "rainbowthief": [
 {
 "kind": "horse",
@@ -381552,6 +384499,27 @@
 {
 "kind": "horse",
 "uid": "nz-rapid-cheval",
+"m": 12
+}
+],
+"rattan": [
+{
+"kind": "horse",
+"uid": "nz-rattan",
+"m": 3
+}
+],
+"大籐王": [
+{
+"kind": "horse",
+"uid": "nz-rattan",
+"m": 4
+}
+],
+"大藤王": [
+{
+"kind": "horse",
+"uid": "nz-rattan",
 "m": 12
 }
 ],
@@ -381704,6 +384672,44 @@
 {
 "kind": "horse",
 "uid": "nz-regal-lion",
+"m": 12
+}
+],
+"regencylegend": [
+{
+"kind": "horse",
+"uid": "nz-regency-legend",
+"m": 3
+}
+],
+"帝豪福星": [
+{
+"kind": "horse",
+"uid": "nz-regency-legend",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-17f21a7e",
+"m": 12
+}
+],
+"reliableteam": [
+{
+"kind": "horse",
+"uid": "nz-reliable-team",
+"m": 3
+}
+],
+"精神威": [
+{
+"kind": "horse",
+"uid": "nz-reliable-team",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-c2913afb",
 "m": 12
 }
 ],
@@ -383619,6 +386625,37 @@
 "m": 12
 }
 ],
+"skydarci": [
+{
+"kind": "horse",
+"uid": "nz-sky-darci",
+"m": 3
+}
+],
+"達心星": [
+{
+"kind": "horse",
+"uid": "nz-sky-darci",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-38c6772f",
+"m": 12
+}
+],
+"达心星": [
+{
+"kind": "horse",
+"uid": "nz-sky-darci",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "unk-38c6772f",
+"m": 12
+}
+],
 "skyeye": [
 {
 "kind": "horse",
@@ -384825,30 +387862,6 @@
 "kind": "horse",
 "uid": "nz-sword-in-stone",
 "m": 3
-}
-],
-"時時有餘": [
-{
-"kind": "horse",
-"uid": "nz-sword-in-stone",
-"m": 12
-},
-{
-"kind": "horse",
-"uid": "unk-e630747e",
-"m": 12
-}
-],
-"时时有余": [
-{
-"kind": "horse",
-"uid": "nz-sword-in-stone",
-"m": 12
-},
-{
-"kind": "horse",
-"uid": "unk-e630747e",
-"m": 12
 }
 ],
 "tangmere": [
@@ -386560,6 +389573,27 @@
 "m": 12
 }
 ],
+"werther": [
+{
+"kind": "horse",
+"uid": "nz-werther",
+"m": 3
+}
+],
+"明月千里": [
+{
+"kind": "horse",
+"uid": "nz-werther",
+"m": 12
+}
+],
+"明月千裏": [
+{
+"kind": "horse",
+"uid": "nz-werther",
+"m": 12
+}
+],
 "westindies": [
 {
 "kind": "horse",
@@ -386795,6 +389829,27 @@
 {
 "kind": "horse",
 "uid": "nz-winning-stride",
+"m": 12
+}
+],
+"winningwing": [
+{
+"kind": "horse",
+"uid": "nz-winning-wing",
+"m": 3
+}
+],
+"天將龍駒": [
+{
+"kind": "horse",
+"uid": "nz-winning-wing",
+"m": 12
+}
+],
+"天将龙驹": [
+{
+"kind": "horse",
+"uid": "nz-winning-wing",
 "m": 12
 }
 ],
@@ -391880,6 +394935,20 @@
 {
 "kind": "horse",
 "uid": "saf-chattertons-keeper",
+"m": 12
+}
+],
+"chefano": [
+{
+"kind": "horse",
+"uid": "saf-chefano",
+"m": 3
+}
+],
+"任我行(非)": [
+{
+"kind": "horse",
+"uid": "saf-chefano",
 "m": 12
 }
 ],
@@ -404129,6 +407198,27 @@
 "m": 12
 }
 ],
+"nassa": [
+{
+"kind": "horse",
+"uid": "saf-nassa",
+"m": 3
+}
+],
+"創世紀(非)": [
+{
+"kind": "horse",
+"uid": "saf-nassa",
+"m": 12
+}
+],
+"创世纪(非)": [
+{
+"kind": "horse",
+"uid": "saf-nassa",
+"m": 12
+}
+],
 "nativeruler": [
 {
 "kind": "horse",
@@ -404291,6 +407381,11 @@
 },
 {
 "kind": "person",
+"uid": "t-fawzi-abdulla-nass",
+"m": 12
+},
+{
+"kind": "person",
 "uid": "t-fawzi-nass",
 "m": 12
 }
@@ -404299,6 +407394,11 @@
 {
 "kind": "horse",
 "uid": "saf-nexus",
+"m": 12
+},
+{
+"kind": "person",
+"uid": "t-fawzi-abdulla-nass",
 "m": 12
 },
 {
@@ -404591,6 +407691,27 @@
 {
 "kind": "horse",
 "uid": "saf-northern-song",
+"m": 12
+}
+],
+"northernsuperstar": [
+{
+"kind": "horse",
+"uid": "saf-northern-superstar",
+"m": 3
+}
+],
+"雪霸神駒(非)": [
+{
+"kind": "horse",
+"uid": "saf-northern-superstar",
+"m": 12
+}
+],
+"雪霸神驹(非)": [
+{
+"kind": "horse",
+"uid": "saf-northern-superstar",
 "m": 12
 }
 ],
@@ -410761,15 +413882,10 @@
 "m": 3
 }
 ],
-"星洲司令": [
+"星洲司令(非)": [
 {
 "kind": "horse",
 "uid": "saf-singapore-sling",
-"m": 12
-},
-{
-"kind": "horse",
-"uid": "unk-a-t-millard",
 "m": 12
 }
 ],
@@ -410868,6 +413984,27 @@
 {
 "kind": "horse",
 "uid": "saf-slinky-mapimpi",
+"m": 12
+}
+],
+"smartcall": [
+{
+"kind": "horse",
+"uid": "saf-smart-call",
+"m": 3
+}
+],
+"來電管家(非)": [
+{
+"kind": "horse",
+"uid": "saf-smart-call",
+"m": 12
+}
+],
+"来电管家(非)": [
+{
+"kind": "horse",
+"uid": "saf-smart-call",
 "m": 12
 }
 ],
@@ -417246,20 +420383,6 @@
 "m": 12
 }
 ],
-"幸運有您": [
-{
-"kind": "horse",
-"uid": "unk-005e7d76",
-"m": 12
-}
-],
-"幸运有您": [
-{
-"kind": "horse",
-"uid": "unk-005e7d76",
-"m": 12
-}
-],
 "贏得精綵": [
 {
 "kind": "horse",
@@ -417281,20 +420404,6 @@
 "m": 8
 }
 ],
-"智取神駒": [
-{
-"kind": "horse",
-"uid": "unk-0132e5b4",
-"m": 12
-}
-],
-"智取神驹": [
-{
-"kind": "horse",
-"uid": "unk-0132e5b4",
-"m": 12
-}
-],
 "皇仁歡星": [
 {
 "kind": "horse",
@@ -417306,20 +420415,6 @@
 {
 "kind": "horse",
 "uid": "unk-03d229c1",
-"m": 12
-}
-],
-"數字天文": [
-{
-"kind": "horse",
-"uid": "unk-0409842f",
-"m": 12
-}
-],
-"数字天文": [
-{
-"kind": "horse",
-"uid": "unk-0409842f",
 "m": 12
 }
 ],
@@ -417400,34 +420495,6 @@
 "m": 12
 }
 ],
-"銀亮奔騰": [
-{
-"kind": "horse",
-"uid": "unk-1104588b",
-"m": 12
-}
-],
-"银亮奔腾": [
-{
-"kind": "horse",
-"uid": "unk-1104588b",
-"m": 12
-}
-],
-"有目共賞": [
-{
-"kind": "horse",
-"uid": "unk-11c18b2c",
-"m": 12
-}
-],
-"有目共赏": [
-{
-"kind": "horse",
-"uid": "unk-11c18b2c",
-"m": 12
-}
-],
 "妙算達人": [
 {
 "kind": "horse",
@@ -417453,48 +420520,6 @@
 {
 "kind": "horse",
 "uid": "unk-12d21c04",
-"m": 12
-}
-],
-"平湖之星": [
-{
-"kind": "horse",
-"uid": "unk-13483107",
-"m": 12
-}
-],
-"觔斗雲": [
-{
-"kind": "horse",
-"uid": "unk-145c6791",
-"m": 4
-}
-],
-"斤斗云": [
-{
-"kind": "horse",
-"uid": "unk-145c6791",
-"m": 12
-}
-],
-"觔鬥雲": [
-{
-"kind": "horse",
-"uid": "unk-145c6791",
-"m": 4
-}
-],
-"斤鬥雲": [
-{
-"kind": "horse",
-"uid": "unk-145c6791",
-"m": 8
-}
-],
-"帝豪福星": [
-{
-"kind": "horse",
-"uid": "unk-17f21a7e",
 "m": 12
 }
 ],
@@ -417547,13 +420572,6 @@
 "m": 12
 }
 ],
-"夏威夷": [
-{
-"kind": "horse",
-"uid": "unk-1bdf7740",
-"m": 12
-}
-],
 "三江飛輪": [
 {
 "kind": "horse",
@@ -417565,34 +420583,6 @@
 {
 "kind": "horse",
 "uid": "unk-1cd84bfd",
-"m": 12
-}
-],
-"駿龍駒": [
-{
-"kind": "horse",
-"uid": "unk-1d1af20b",
-"m": 12
-}
-],
-"骏龙驹": [
-{
-"kind": "horse",
-"uid": "unk-1d1af20b",
-"m": 12
-}
-],
-"速遞奇兵": [
-{
-"kind": "horse",
-"uid": "unk-1dde2ed9",
-"m": 12
-}
-],
-"速递奇兵": [
-{
-"kind": "horse",
-"uid": "unk-1dde2ed9",
 "m": 12
 }
 ],
@@ -417638,13 +420628,6 @@
 "m": 12
 }
 ],
-"常感恩": [
-{
-"kind": "horse",
-"uid": "unk-23b69894",
-"m": 12
-}
-],
 "包裝智威": [
 {
 "kind": "horse",
@@ -417656,27 +420639,6 @@
 {
 "kind": "horse",
 "uid": "unk-242c2a32",
-"m": 12
-}
-],
-"越駿歡欣": [
-{
-"kind": "horse",
-"uid": "unk-2461b62e",
-"m": 12
-}
-],
-"越骏欢欣": [
-{
-"kind": "horse",
-"uid": "unk-2461b62e",
-"m": 12
-}
-],
-"聚才": [
-{
-"kind": "horse",
-"uid": "unk-25368ba4",
 "m": 12
 }
 ],
@@ -417734,27 +420696,6 @@
 "kind": "horse",
 "uid": "unk-2d1c50bf",
 "m": 12
-}
-],
-"錶之銀河": [
-{
-"kind": "horse",
-"uid": "unk-2df172e4",
-"m": 4
-}
-],
-"表之银河": [
-{
-"kind": "horse",
-"uid": "unk-2df172e4",
-"m": 12
-}
-],
-"表之銀河": [
-{
-"kind": "horse",
-"uid": "unk-2df172e4",
-"m": 8
 }
 ],
 "爆熱": [
@@ -417818,12 +420759,22 @@
 "kind": "horse",
 "uid": "unk-31913a4e",
 "m": 12
+},
+{
+"kind": "horse",
+"uid": "us-ensued",
+"m": 12
 }
 ],
 "安骋": [
 {
 "kind": "horse",
 "uid": "unk-31913a4e",
+"m": 12
+},
+{
+"kind": "horse",
+"uid": "us-ensued",
 "m": 12
 }
 ],
@@ -417838,41 +420789,6 @@
 {
 "kind": "horse",
 "uid": "unk-3471c74b",
-"m": 12
-}
-],
-"幸福笑容": [
-{
-"kind": "horse",
-"uid": "unk-34957e4a",
-"m": 12
-}
-],
-"達心星": [
-{
-"kind": "horse",
-"uid": "unk-38c6772f",
-"m": 12
-}
-],
-"达心星": [
-{
-"kind": "horse",
-"uid": "unk-38c6772f",
-"m": 12
-}
-],
-"小鳥天堂": [
-{
-"kind": "horse",
-"uid": "unk-399af986",
-"m": 12
-}
-],
-"小鸟天堂": [
-{
-"kind": "horse",
-"uid": "unk-399af986",
 "m": 12
 }
 ],
@@ -417918,20 +420834,6 @@
 "m": 12
 }
 ],
-"陽光勇士": [
-{
-"kind": "horse",
-"uid": "unk-3e10993f",
-"m": 12
-}
-],
-"阳光勇士": [
-{
-"kind": "horse",
-"uid": "unk-3e10993f",
-"m": 12
-}
-],
 "喜蓮勇感*": [
 {
 "kind": "horse",
@@ -417964,20 +420866,6 @@
 {
 "kind": "horse",
 "uid": "unk-42b3ce3b",
-"m": 12
-}
-],
-"祝願": [
-{
-"kind": "horse",
-"uid": "unk-43bec5a3",
-"m": 12
-}
-],
-"祝愿": [
-{
-"kind": "horse",
-"uid": "unk-43bec5a3",
 "m": 12
 }
 ],
@@ -418016,34 +420904,6 @@
 "m": 12
 }
 ],
-"紅衣醒神": [
-{
-"kind": "horse",
-"uid": "unk-46ec7552",
-"m": 12
-}
-],
-"红衣醒神": [
-{
-"kind": "horse",
-"uid": "unk-46ec7552",
-"m": 12
-}
-],
-"當年情": [
-{
-"kind": "horse",
-"uid": "unk-4a3f7099",
-"m": 12
-}
-],
-"当年情": [
-{
-"kind": "horse",
-"uid": "unk-4a3f7099",
-"m": 12
-}
-],
 "信心星": [
 {
 "kind": "horse",
@@ -418062,20 +420922,6 @@
 {
 "kind": "horse",
 "uid": "unk-4e32cc0f",
-"m": 12
-}
-],
-"旺蝦王": [
-{
-"kind": "horse",
-"uid": "unk-4fd1e65a",
-"m": 12
-}
-],
-"旺虾王": [
-{
-"kind": "horse",
-"uid": "unk-4fd1e65a",
 "m": 12
 }
 ],
@@ -418163,38 +421009,10 @@
 "m": 12
 }
 ],
-"龍船狀元": [
-{
-"kind": "horse",
-"uid": "unk-5a5a0c35",
-"m": 12
-}
-],
-"龙船状元": [
-{
-"kind": "horse",
-"uid": "unk-5a5a0c35",
-"m": 12
-}
-],
 "新力高升": [
 {
 "kind": "horse",
 "uid": "unk-5b02c691",
-"m": 12
-}
-],
-"顯心星": [
-{
-"kind": "horse",
-"uid": "unk-5b8961fe",
-"m": 12
-}
-],
-"显心星": [
-{
-"kind": "horse",
-"uid": "unk-5b8961fe",
 "m": 12
 }
 ],
@@ -418209,20 +421027,6 @@
 {
 "kind": "horse",
 "uid": "unk-5cac828b",
-"m": 12
-}
-],
-"嘉應之星": [
-{
-"kind": "horse",
-"uid": "unk-5cbb7292",
-"m": 12
-}
-],
-"嘉应之星": [
-{
-"kind": "horse",
-"uid": "unk-5cbb7292",
 "m": 12
 }
 ],
@@ -418289,20 +421093,6 @@
 "m": 12
 }
 ],
-"翠紅": [
-{
-"kind": "horse",
-"uid": "unk-64b1acc2",
-"m": 12
-}
-],
-"翠红": [
-{
-"kind": "horse",
-"uid": "unk-64b1acc2",
-"m": 12
-}
-],
 "一起美麗": [
 {
 "kind": "horse",
@@ -418342,13 +421132,6 @@
 {
 "kind": "horse",
 "uid": "unk-6b620ca4",
-"m": 12
-}
-],
-"安遇": [
-{
-"kind": "horse",
-"uid": "unk-6bd85468",
 "m": 12
 }
 ],
@@ -418464,34 +421247,6 @@
 "m": 12
 }
 ],
-"當家猴王": [
-{
-"kind": "horse",
-"uid": "unk-7acfd630",
-"m": 12
-}
-],
-"当家猴王": [
-{
-"kind": "horse",
-"uid": "unk-7acfd630",
-"m": 12
-}
-],
-"勇戰神駒": [
-{
-"kind": "horse",
-"uid": "unk-7cd53fbd",
-"m": 12
-}
-],
-"勇战神驹": [
-{
-"kind": "horse",
-"uid": "unk-7cd53fbd",
-"m": 12
-}
-],
 "知道必勝": [
 {
 "kind": "horse",
@@ -418503,13 +421258,6 @@
 {
 "kind": "horse",
 "uid": "unk-7fda0061",
-"m": 12
-}
-],
-"巴基之星": [
-{
-"kind": "horse",
-"uid": "unk-8028c655",
 "m": 12
 }
 ],
@@ -418548,20 +421296,6 @@
 "m": 12
 }
 ],
-"白鷺金剛": [
-{
-"kind": "horse",
-"uid": "unk-8257762d",
-"m": 12
-}
-],
-"白鹭金刚": [
-{
-"kind": "horse",
-"uid": "unk-8257762d",
-"m": 12
-}
-],
 "錶之宇宙": [
 {
 "kind": "horse",
@@ -418597,20 +421331,6 @@
 "m": 12
 }
 ],
-"幸福掌聲": [
-{
-"kind": "horse",
-"uid": "unk-858b6d09",
-"m": 12
-}
-],
-"幸福掌声": [
-{
-"kind": "horse",
-"uid": "unk-858b6d09",
-"m": 12
-}
-],
 "倬躍錦標": [
 {
 "kind": "horse",
@@ -418625,20 +421345,6 @@
 "m": 12
 }
 ],
-"美麗滿載": [
-{
-"kind": "horse",
-"uid": "unk-86fc2efb",
-"m": 12
-}
-],
-"美丽满载": [
-{
-"kind": "horse",
-"uid": "unk-86fc2efb",
-"m": 12
-}
-],
 "天池怪俠": [
 {
 "kind": "horse",
@@ -418650,20 +421356,6 @@
 {
 "kind": "horse",
 "uid": "unk-89f0f564",
-"m": 12
-}
-],
-"開心寶寶": [
-{
-"kind": "horse",
-"uid": "unk-8ee9cc52",
-"m": 12
-}
-],
-"开心宝宝": [
-{
-"kind": "horse",
-"uid": "unk-8ee9cc52",
 "m": 12
 }
 ],
@@ -418700,20 +421392,6 @@
 "kind": "horse",
 "uid": "unk-91b4074f",
 "m": 8
-}
-],
-"紫荊盛勢": [
-{
-"kind": "horse",
-"uid": "unk-944fff2a",
-"m": 12
-}
-],
-"紫荆盛势": [
-{
-"kind": "horse",
-"uid": "unk-944fff2a",
-"m": 12
 }
 ],
 "劍飛天": [
@@ -418828,27 +421506,6 @@
 "m": 12
 }
 ],
-"天下為攻": [
-{
-"kind": "horse",
-"uid": "unk-9ecca5e4",
-"m": 4
-}
-],
-"天下为攻": [
-{
-"kind": "horse",
-"uid": "unk-9ecca5e4",
-"m": 12
-}
-],
-"天下爲攻": [
-{
-"kind": "horse",
-"uid": "unk-9ecca5e4",
-"m": 8
-}
-],
 "ascruz": [
 {
 "kind": "horse",
@@ -418861,27 +421518,6 @@
 "m": 2
 }
 ],
-"時時精綵": [
-{
-"kind": "horse",
-"uid": "unk-a-s-cruz",
-"m": 4
-}
-],
-"时时精彩": [
-{
-"kind": "horse",
-"uid": "unk-a-s-cruz",
-"m": 12
-}
-],
-"時時精彩": [
-{
-"kind": "horse",
-"uid": "unk-a-s-cruz",
-"m": 8
-}
-],
 "atmillard": [
 {
 "kind": "horse",
@@ -418889,17 +421525,10 @@
 "m": 3
 }
 ],
-"紅運帝王": [
+"星洲司令": [
 {
 "kind": "horse",
-"uid": "unk-a0ef7755",
-"m": 12
-}
-],
-"红运帝王": [
-{
-"kind": "horse",
-"uid": "unk-a0ef7755",
+"uid": "unk-a-t-millard",
 "m": 12
 }
 ],
@@ -418914,13 +421543,6 @@
 {
 "kind": "horse",
 "uid": "unk-a1384fa7",
-"m": 12
-}
-],
-"小巨人": [
-{
-"kind": "horse",
-"uid": "unk-a13a3f19",
 "m": 12
 }
 ],
@@ -418949,20 +421571,6 @@
 {
 "kind": "horse",
 "uid": "unk-a2f8a1d0",
-"m": 12
-}
-],
-"幸運快車": [
-{
-"kind": "horse",
-"uid": "unk-a3901f2c",
-"m": 12
-}
-],
-"幸运快车": [
-{
-"kind": "horse",
-"uid": "unk-a3901f2c",
 "m": 12
 }
 ],
@@ -419022,27 +421630,6 @@
 "m": 12
 }
 ],
-"錶之未來": [
-{
-"kind": "horse",
-"uid": "unk-a67c0f14",
-"m": 4
-}
-],
-"表之未来": [
-{
-"kind": "horse",
-"uid": "unk-a67c0f14",
-"m": 12
-}
-],
-"表之未來": [
-{
-"kind": "horse",
-"uid": "unk-a67c0f14",
-"m": 8
-}
-],
 "友好日子": [
 {
 "kind": "horse",
@@ -419061,20 +421648,6 @@
 {
 "kind": "horse",
 "uid": "unk-aa10d78a",
-"m": 12
-}
-],
-"嘉應傳承": [
-{
-"kind": "horse",
-"uid": "unk-aa8d22a1",
-"m": 12
-}
-],
-"嘉应传承": [
-{
-"kind": "horse",
-"uid": "unk-aa8d22a1",
 "m": 12
 }
 ],
@@ -419190,20 +421763,6 @@
 "m": 12
 }
 ],
-"永遠美麗": [
-{
-"kind": "horse",
-"uid": "unk-bc1e23ad",
-"m": 12
-}
-],
-"永远美丽": [
-{
-"kind": "horse",
-"uid": "unk-bc1e23ad",
-"m": 12
-}
-],
 "浪漫組合": [
 {
 "kind": "horse",
@@ -419314,13 +421873,6 @@
 "m": 12
 }
 ],
-"精神威": [
-{
-"kind": "horse",
-"uid": "unk-c2913afb",
-"m": 12
-}
-],
 "協霸神駒": [
 {
 "kind": "horse",
@@ -419374,34 +421926,6 @@
 {
 "kind": "horse",
 "uid": "unk-c384b5f5",
-"m": 12
-}
-],
-"玖寶": [
-{
-"kind": "horse",
-"uid": "unk-c3b2018b",
-"m": 12
-}
-],
-"玖宝": [
-{
-"kind": "horse",
-"uid": "unk-c3b2018b",
-"m": 12
-}
-],
-"飛輪閃耀": [
-{
-"kind": "horse",
-"uid": "unk-c3dbd500",
-"m": 12
-}
-],
-"飞轮闪耀": [
-{
-"kind": "horse",
-"uid": "unk-c3dbd500",
 "m": 12
 }
 ],
@@ -419517,20 +422041,6 @@
 "m": 12
 }
 ],
-"達龍駒": [
-{
-"kind": "horse",
-"uid": "unk-cd0df98c",
-"m": 12
-}
-],
-"达龙驹": [
-{
-"kind": "horse",
-"uid": "unk-cd0df98c",
-"m": 12
-}
-],
 "極速奇兵": [
 {
 "kind": "horse",
@@ -419542,27 +422052,6 @@
 {
 "kind": "horse",
 "uid": "unk-ce795bca",
-"m": 12
-}
-],
-"添滿意": [
-{
-"kind": "horse",
-"uid": "unk-cee19276",
-"m": 12
-}
-],
-"添满意": [
-{
-"kind": "horse",
-"uid": "unk-cee19276",
-"m": 12
-}
-],
-"翩翩": [
-{
-"kind": "horse",
-"uid": "unk-cf3f0add",
 "m": 12
 }
 ],
@@ -419762,34 +422251,6 @@
 "m": 12
 }
 ],
-"百賀飛駒": [
-{
-"kind": "horse",
-"uid": "unk-d7d5712a",
-"m": 12
-}
-],
-"百贺飞驹": [
-{
-"kind": "horse",
-"uid": "unk-d7d5712a",
-"m": 12
-}
-],
-"發財先鋒": [
-{
-"kind": "horse",
-"uid": "unk-d80daea6",
-"m": 12
-}
-],
-"发财先锋": [
-{
-"kind": "horse",
-"uid": "unk-d80daea6",
-"m": 12
-}
-],
 "小金鳳花": [
 {
 "kind": "horse",
@@ -419811,20 +422272,6 @@
 "m": 12
 }
 ],
-"好好瑪": [
-{
-"kind": "horse",
-"uid": "unk-da5d232c",
-"m": 12
-}
-],
-"好好玛": [
-{
-"kind": "horse",
-"uid": "unk-da5d232c",
-"m": 12
-}
-],
 "金哥兒": [
 {
 "kind": "horse",
@@ -419836,20 +422283,6 @@
 {
 "kind": "horse",
 "uid": "unk-dae5238b",
-"m": 12
-}
-],
-"蟲草成名": [
-{
-"kind": "horse",
-"uid": "unk-dae7ce81",
-"m": 12
-}
-],
-"虫草成名": [
-{
-"kind": "horse",
-"uid": "unk-dae7ce81",
 "m": 12
 }
 ],
@@ -419885,34 +422318,6 @@
 {
 "kind": "horse",
 "uid": "unk-darshini",
-"m": 12
-}
-],
-"金鎗六十": [
-{
-"kind": "horse",
-"uid": "unk-db6e15de",
-"m": 4
-}
-],
-"金枪六十": [
-{
-"kind": "horse",
-"uid": "unk-db6e15de",
-"m": 12
-}
-],
-"金槍六十": [
-{
-"kind": "horse",
-"uid": "unk-db6e15de",
-"m": 8
-}
-],
-"球星": [
-{
-"kind": "horse",
-"uid": "unk-dc53d89a",
 "m": 12
 }
 ],
@@ -419965,20 +422370,6 @@
 {
 "kind": "horse",
 "uid": "unk-de96d716",
-"m": 12
-}
-],
-"美麗同享": [
-{
-"kind": "horse",
-"uid": "unk-deac6337",
-"m": 12
-}
-],
-"美丽同享": [
-{
-"kind": "horse",
-"uid": "unk-deac6337",
 "m": 12
 }
 ],
@@ -420076,20 +422467,6 @@
 "m": 12
 }
 ],
-"驕陽明駒": [
-{
-"kind": "horse",
-"uid": "unk-e6355ae6",
-"m": 12
-}
-],
-"骄阳明驹": [
-{
-"kind": "horse",
-"uid": "unk-e6355ae6",
-"m": 12
-}
-],
 "至尊瑰寶": [
 {
 "kind": "horse",
@@ -420115,20 +422492,6 @@
 {
 "kind": "horse",
 "uid": "unk-e985dd8b",
-"m": 12
-}
-],
-"爭分奪秒": [
-{
-"kind": "horse",
-"uid": "unk-ea91dff2",
-"m": 12
-}
-],
-"争分夺秒": [
-{
-"kind": "horse",
-"uid": "unk-ea91dff2",
 "m": 12
 }
 ],
@@ -420192,34 +422555,6 @@
 {
 "kind": "horse",
 "uid": "unk-ed053d82",
-"m": 12
-}
-],
-"忠心勇士": [
-{
-"kind": "horse",
-"uid": "unk-ed5b2531",
-"m": 12
-}
-],
-"勁搏": [
-{
-"kind": "horse",
-"uid": "unk-eec9db7d",
-"m": 12
-}
-],
-"劲搏": [
-{
-"kind": "horse",
-"uid": "unk-eec9db7d",
-"m": 12
-}
-],
-"大至尊": [
-{
-"kind": "horse",
-"uid": "unk-eeda5e7e",
 "m": 12
 }
 ],
@@ -420308,13 +422643,6 @@
 "m": 12
 }
 ],
-"健康愉快": [
-{
-"kind": "horse",
-"uid": "unk-f31d8cba",
-"m": 12
-}
-],
 "都靈太陽": [
 {
 "kind": "horse",
@@ -420326,20 +422654,6 @@
 {
 "kind": "horse",
 "uid": "unk-f3e4a72d",
-"m": 12
-}
-],
-"八仟師": [
-{
-"kind": "horse",
-"uid": "unk-f4757a2d",
-"m": 12
-}
-],
-"八仟师": [
-{
-"kind": "horse",
-"uid": "unk-f4757a2d",
 "m": 12
 }
 ],
@@ -420698,20 +423012,6 @@
 "m": 3
 }
 ],
-"佳騰駒": [
-{
-"kind": "horse",
-"uid": "unk-j-moore",
-"m": 12
-}
-],
-"佳腾驹": [
-{
-"kind": "horse",
-"uid": "unk-j-moore",
-"m": 12
-}
-],
 "jsize": [
 {
 "kind": "horse",
@@ -420722,20 +423022,6 @@
 "kind": "person",
 "uid": "t-john-size",
 "m": 2
-}
-],
-"當家精選": [
-{
-"kind": "horse",
-"uid": "unk-j-size",
-"m": 12
-}
-],
-"当家精选": [
-{
-"kind": "horse",
-"uid": "unk-j-size",
-"m": 12
 }
 ],
 "j050": [
@@ -426896,6 +429182,13 @@
 "kind": "horse",
 "uid": "us-englishman",
 "m": 12
+}
+],
+"ensued": [
+{
+"kind": "horse",
+"uid": "us-ensued",
+"m": 3
 }
 ],
 "eomaeoma": [
@@ -433835,6 +436128,27 @@
 "m": 12
 }
 ],
+"nobals": [
+{
+"kind": "horse",
+"uid": "us-nobals",
+"m": 3
+}
+],
+"貴氣派": [
+{
+"kind": "horse",
+"uid": "us-nobals",
+"m": 12
+}
+],
+"贵气派": [
+{
+"kind": "horse",
+"uid": "us-nobals",
+"m": 12
+}
+],
 "nobelium": [
 {
 "kind": "horse",
@@ -435949,6 +438263,27 @@
 "m": 12
 }
 ],
+"rolypoly": [
+{
+"kind": "horse",
+"uid": "us-roly-poly",
+"m": 3
+}
+],
+"果占卷": [
+{
+"kind": "horse",
+"uid": "us-roly-poly",
+"m": 12
+}
+],
+"果佔卷": [
+{
+"kind": "horse",
+"uid": "us-roly-poly",
+"m": 12
+}
+],
 "romanticthor": [
 {
 "kind": "horse",
@@ -435956,7 +438291,14 @@
 "m": 3
 }
 ],
-"romanticthor(usa)": [
+"浪漫戰神": [
+{
+"kind": "horse",
+"uid": "us-romantic-thor",
+"m": 12
+}
+],
+"浪漫战神": [
 {
 "kind": "horse",
 "uid": "us-romantic-thor",
@@ -465541,6 +467883,265 @@
 "m": 12
 }
 ],
+"主席短途獎": [
+{
+"kind": "race",
+"uid": "hkjc-2025-主席短途獎",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2024-主席短途獎",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2023-主席短途獎",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2021-主席短途獎",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2020-主席短途獎",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2019-主席短途獎",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2026-主席短途獎",
+"m": 12
+}
+],
+"主席短途奖": [
+{
+"kind": "race",
+"uid": "hkjc-2025-主席短途獎",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2024-主席短途獎",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2023-主席短途獎",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2021-主席短途獎",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2020-主席短途獎",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2019-主席短途獎",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2026-主席短途獎",
+"m": 12
+}
+],
+"富衛保險冠軍一哩賽": [
+{
+"kind": "race",
+"uid": "hkjc-2025-富衛保險冠軍一哩賽",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2024-富衛保險冠軍一哩賽",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2023-富衛保險冠軍一哩賽",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2021-富衛保險冠軍一哩賽",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2020-富衛保險冠軍一哩賽",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2019-富衛保險冠軍一哩賽",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2026-富衛保險冠軍一哩賽",
+"m": 12
+}
+],
+"富卫保险冠军一哩赛": [
+{
+"kind": "race",
+"uid": "hkjc-2025-富衛保險冠軍一哩賽",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2024-富衛保險冠軍一哩賽",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2023-富衛保險冠軍一哩賽",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2021-富衛保險冠軍一哩賽",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2020-富衛保險冠軍一哩賽",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2019-富衛保險冠軍一哩賽",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2026-富衛保險冠軍一哩賽",
+"m": 12
+}
+],
+"富衛保險女皇盃": [
+{
+"kind": "race",
+"uid": "hkjc-2025-富衛保險女皇盃",
+"m": 4
+},
+{
+"kind": "race",
+"uid": "hkjc-2024-富衛保險女皇盃",
+"m": 4
+},
+{
+"kind": "race",
+"uid": "hkjc-2023-富衛保險女皇盃",
+"m": 4
+},
+{
+"kind": "race",
+"uid": "hkjc-2021-富衛保險女皇盃",
+"m": 4
+},
+{
+"kind": "race",
+"uid": "hkjc-2020-富衛保險女皇盃",
+"m": 4
+},
+{
+"kind": "race",
+"uid": "hkjc-2019-富衛保險女皇盃",
+"m": 4
+},
+{
+"kind": "race",
+"uid": "hkjc-2026-富衛保險女皇盃",
+"m": 4
+}
+],
+"富卫保险女皇杯": [
+{
+"kind": "race",
+"uid": "hkjc-2025-富衛保險女皇盃",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2024-富衛保險女皇盃",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2023-富衛保險女皇盃",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2021-富衛保險女皇盃",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2020-富衛保險女皇盃",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2019-富衛保險女皇盃",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2026-富衛保險女皇盃",
+"m": 12
+}
+],
+"富衛保險女皇杯": [
+{
+"kind": "race",
+"uid": "hkjc-2025-富衛保險女皇盃",
+"m": 8
+},
+{
+"kind": "race",
+"uid": "hkjc-2024-富衛保險女皇盃",
+"m": 8
+},
+{
+"kind": "race",
+"uid": "hkjc-2023-富衛保險女皇盃",
+"m": 8
+},
+{
+"kind": "race",
+"uid": "hkjc-2021-富衛保險女皇盃",
+"m": 8
+},
+{
+"kind": "race",
+"uid": "hkjc-2020-富衛保險女皇盃",
+"m": 8
+},
+{
+"kind": "race",
+"uid": "hkjc-2019-富衛保險女皇盃",
+"m": 8
+},
+{
+"kind": "race",
+"uid": "hkjc-2026-富衛保險女皇盃",
+"m": 8
+}
+],
 "何士達讓賽(表列賽)": [
 {
 "kind": "race",
@@ -472862,6 +475463,195 @@
 "m": 12
 }
 ],
+"浪琴表香港一哩錦標": [
+{
+"kind": "race",
+"uid": "hkjc-2017-浪琴表香港一哩錦標",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2018-浪琴表香港一哩錦標",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2019-浪琴表香港一哩錦標",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2020-浪琴表香港一哩錦標",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2021-浪琴表香港一哩錦標",
+"m": 12
+}
+],
+"浪琴表香港一哩锦标": [
+{
+"kind": "race",
+"uid": "hkjc-2017-浪琴表香港一哩錦標",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2018-浪琴表香港一哩錦標",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2019-浪琴表香港一哩錦標",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2020-浪琴表香港一哩錦標",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2021-浪琴表香港一哩錦標",
+"m": 12
+}
+],
+"浪琴表香港瓶": [
+{
+"kind": "race",
+"uid": "hkjc-2017-浪琴表香港瓶",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2018-浪琴表香港瓶",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2019-浪琴表香港瓶",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2020-浪琴表香港瓶",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2021-浪琴表香港瓶",
+"m": 12
+}
+],
+"浪琴表香港盃": [
+{
+"kind": "race",
+"uid": "hkjc-2017-浪琴表香港盃",
+"m": 4
+},
+{
+"kind": "race",
+"uid": "hkjc-2018-浪琴表香港盃",
+"m": 4
+},
+{
+"kind": "race",
+"uid": "hkjc-2019-浪琴表香港盃",
+"m": 4
+},
+{
+"kind": "race",
+"uid": "hkjc-2020-浪琴表香港盃",
+"m": 4
+},
+{
+"kind": "race",
+"uid": "hkjc-2021-浪琴表香港盃",
+"m": 4
+}
+],
+"浪琴表香港杯": [
+{
+"kind": "race",
+"uid": "hkjc-2017-浪琴表香港盃",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2018-浪琴表香港盃",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2019-浪琴表香港盃",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2020-浪琴表香港盃",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2021-浪琴表香港盃",
+"m": 12
+}
+],
+"浪琴表香港短途錦標": [
+{
+"kind": "race",
+"uid": "hkjc-2017-浪琴表香港短途錦標",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2018-浪琴表香港短途錦標",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2019-浪琴表香港短途錦標",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2020-浪琴表香港短途錦標",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2021-浪琴表香港短途錦標",
+"m": 12
+}
+],
+"浪琴表香港短途锦标": [
+{
+"kind": "race",
+"uid": "hkjc-2017-浪琴表香港短途錦標",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2018-浪琴表香港短途錦標",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2019-浪琴表香港短途錦標",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2020-浪琴表香港短途錦標",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2021-浪琴表香港短途錦標",
+"m": 12
+}
+],
 "香港經典一哩賽優先": [
 {
 "kind": "race",
@@ -473117,6 +475907,195 @@
 {
 "kind": "race",
 "uid": "hkjc-2022-寶馬香港打吡大賽2022",
+"m": 12
+}
+],
+"浪琴香港一哩錦標": [
+{
+"kind": "race",
+"uid": "hkjc-2022-浪琴香港一哩錦標",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2023-浪琴香港一哩錦標",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2024-浪琴香港一哩錦標",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2025-浪琴香港一哩錦標",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2026-浪琴香港一哩錦標",
+"m": 12
+}
+],
+"浪琴香港一哩锦标": [
+{
+"kind": "race",
+"uid": "hkjc-2022-浪琴香港一哩錦標",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2023-浪琴香港一哩錦標",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2024-浪琴香港一哩錦標",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2025-浪琴香港一哩錦標",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2026-浪琴香港一哩錦標",
+"m": 12
+}
+],
+"浪琴香港瓶": [
+{
+"kind": "race",
+"uid": "hkjc-2022-浪琴香港瓶",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2023-浪琴香港瓶",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2024-浪琴香港瓶",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2025-浪琴香港瓶",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2026-浪琴香港瓶",
+"m": 12
+}
+],
+"浪琴香港盃": [
+{
+"kind": "race",
+"uid": "hkjc-2022-浪琴香港盃",
+"m": 4
+},
+{
+"kind": "race",
+"uid": "hkjc-2023-浪琴香港盃",
+"m": 4
+},
+{
+"kind": "race",
+"uid": "hkjc-2024-浪琴香港盃",
+"m": 4
+},
+{
+"kind": "race",
+"uid": "hkjc-2025-浪琴香港盃",
+"m": 4
+},
+{
+"kind": "race",
+"uid": "hkjc-2026-浪琴香港盃",
+"m": 4
+}
+],
+"浪琴香港杯": [
+{
+"kind": "race",
+"uid": "hkjc-2022-浪琴香港盃",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2023-浪琴香港盃",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2024-浪琴香港盃",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2025-浪琴香港盃",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2026-浪琴香港盃",
+"m": 12
+}
+],
+"浪琴香港短途錦標": [
+{
+"kind": "race",
+"uid": "hkjc-2022-浪琴香港短途錦標",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2023-浪琴香港短途錦標",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2024-浪琴香港短途錦標",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2025-浪琴香港短途錦標",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2026-浪琴香港短途錦標",
+"m": 12
+}
+],
+"浪琴香港短途锦标": [
+{
+"kind": "race",
+"uid": "hkjc-2022-浪琴香港短途錦標",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2023-浪琴香港短途錦標",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2024-浪琴香港短途錦標",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2025-浪琴香港短途錦標",
+"m": 12
+},
+{
+"kind": "race",
+"uid": "hkjc-2026-浪琴香港短途錦標",
 "m": 12
 }
 ],
@@ -500720,6 +503699,20 @@
 "m": 2
 }
 ],
+"alainderoyerdupré": [
+{
+"kind": "person",
+"uid": "t-a-de-royer-dupre",
+"m": 2
+}
+],
+"alainderoyer-dupré": [
+{
+"kind": "person",
+"uid": "t-a-de-royer-dupre",
+"m": 2
+}
+],
 "a&gbotti": [
 {
 "kind": "person",
@@ -502759,6 +505752,13 @@
 "m": 12
 }
 ],
+"andréfabre": [
+{
+"kind": "person",
+"uid": "t-andre-fabre",
+"m": 2
+}
+],
 "afabre": [
 {
 "kind": "person",
@@ -504576,6 +507576,27 @@
 {
 "kind": "person",
 "uid": "t-benjamin-smith",
+"m": 12
+}
+],
+"bennoyung": [
+{
+"kind": "person",
+"uid": "t-benno-yung",
+"m": 3
+}
+],
+"容天鵬": [
+{
+"kind": "person",
+"uid": "t-benno-yung",
+"m": 12
+}
+],
+"容天鹏": [
+{
+"kind": "person",
+"uid": "t-benno-yung",
 "m": 12
 }
 ],
@@ -508450,6 +511471,47 @@
 "m": 12
 }
 ],
+"dmeagher": [
+{
+"kind": "person",
+"uid": "t-d-meagher",
+"m": 3
+}
+],
+"馬定賢": [
+{
+"kind": "person",
+"uid": "t-d-meagher",
+"m": 12
+},
+{
+"kind": "person",
+"uid": "t-dan-meagher",
+"m": 12
+},
+{
+"kind": "person",
+"uid": "t-daniel-meagher",
+"m": 12
+}
+],
+"马定贤": [
+{
+"kind": "person",
+"uid": "t-d-meagher",
+"m": 12
+},
+{
+"kind": "person",
+"uid": "t-dan-meagher",
+"m": 12
+},
+{
+"kind": "person",
+"uid": "t-daniel-meagher",
+"m": 12
+}
+],
 "dpcoakley": [
 {
 "kind": "person",
@@ -508835,6 +511897,13 @@
 "m": 12
 }
 ],
+"danmeagher": [
+{
+"kind": "person",
+"uid": "t-dan-meagher",
+"m": 3
+}
+],
 "dano'sullivan": [
 {
 "kind": "person",
@@ -508959,27 +512028,6 @@
 "kind": "person",
 "uid": "t-daniel-meagher",
 "m": 3
-}
-],
-"馬定賢": [
-{
-"kind": "person",
-"uid": "t-daniel-meagher",
-"m": 12
-}
-],
-"马定贤": [
-{
-"kind": "person",
-"uid": "t-daniel-meagher",
-"m": 12
-}
-],
-"dmeagher": [
-{
-"kind": "person",
-"uid": "t-daniel-meagher",
-"m": 2
 }
 ],
 "danielmorton": [
@@ -511409,12 +514457,22 @@
 "kind": "person",
 "uid": "t-ed-dunlop",
 "m": 12
+},
+{
+"kind": "person",
+"uid": "t-edward-dunlop",
+"m": 12
 }
 ],
 "邓乐普": [
 {
 "kind": "person",
 "uid": "t-ed-dunlop",
+"m": 12
+},
+{
+"kind": "person",
+"uid": "t-edward-dunlop",
 "m": 12
 }
 ],
@@ -511640,6 +514698,13 @@
 "kind": "person",
 "uid": "t-edward-de-giles",
 "m": 2
+}
+],
+"edwarddunlop": [
+{
+"kind": "person",
+"uid": "t-edward-dunlop",
+"m": 3
 }
 ],
 "edwardfpower": [
@@ -512769,6 +515834,13 @@
 "m": 12
 }
 ],
+"fawziabdullanass": [
+{
+"kind": "person",
+"uid": "t-fawzi-abdulla-nass",
+"m": 3
+}
+],
 "fawzinass": [
 {
 "kind": "person",
@@ -513028,6 +516100,13 @@
 "m": 2
 }
 ],
+"f-hgraffard": [
+{
+"kind": "person",
+"uid": "t-francis-henri-graffard",
+"m": 2
+}
+],
 "francislui": [
 {
 "kind": "person",
@@ -513204,6 +516283,13 @@
 }
 ],
 "francoisrohaut": [
+{
+"kind": "person",
+"uid": "t-francoise-rohaut",
+"m": 2
+}
+],
+"françoisrohaut": [
 {
 "kind": "person",
 "uid": "t-francoise-rohaut",
@@ -515777,12 +518863,22 @@
 "kind": "person",
 "uid": "t-haider-ebrahim",
 "m": 12
+},
+{
+"kind": "person",
+"uid": "t-haider-ebrahim-shaheen",
+"m": 12
 }
 ],
 "伊比轩": [
 {
 "kind": "person",
 "uid": "t-haider-ebrahim",
+"m": 12
+},
+{
+"kind": "person",
+"uid": "t-haider-ebrahim-shaheen",
 "m": 12
 }
 ],
@@ -515791,6 +518887,13 @@
 "kind": "person",
 "uid": "t-haider-ebrahim",
 "m": 2
+}
+],
+"haiderebrahimshaheen": [
+{
+"kind": "person",
+"uid": "t-haider-ebrahim-shaheen",
+"m": 3
 }
 ],
 "hamadaljehani": [
@@ -521013,6 +524116,27 @@
 "m": 12
 }
 ],
+"johnmoore": [
+{
+"kind": "person",
+"uid": "t-john-moore",
+"m": 3
+}
+],
+"約翰摩亞": [
+{
+"kind": "person",
+"uid": "t-john-moore",
+"m": 12
+}
+],
+"约翰摩亚": [
+{
+"kind": "person",
+"uid": "t-john-moore",
+"m": 12
+}
+],
 "johnmurphy": [
 {
 "kind": "person",
@@ -525358,6 +528482,27 @@
 "kind": "person",
 "uid": "t-larissa-kneip",
 "m": 2
+}
+],
+"larryrivelli": [
+{
+"kind": "person",
+"uid": "t-larry-rivelli",
+"m": 3
+}
+],
+"李華利": [
+{
+"kind": "person",
+"uid": "t-larry-rivelli",
+"m": 12
+}
+],
+"李华利": [
+{
+"kind": "person",
+"uid": "t-larry-rivelli",
+"m": 12
 }
 ],
 "lauragiesgen": [
@@ -534964,6 +538109,27 @@
 "m": 12
 }
 ],
+"paulo'sullivan": [
+{
+"kind": "person",
+"uid": "t-paul-o-sullivan",
+"m": 3
+}
+],
+"蘇保羅": [
+{
+"kind": "person",
+"uid": "t-paul-o-sullivan",
+"m": 12
+}
+],
+"苏保罗": [
+{
+"kind": "person",
+"uid": "t-paul-o-sullivan",
+"m": 12
+}
+],
 "paul&olivercole": [
 {
 "kind": "person",
@@ -540662,6 +543828,37 @@
 "m": 12
 }
 ],
+"simonandedcrisford": [
+{
+"kind": "person",
+"uid": "t-simon-and-ed-crisford",
+"m": 3
+}
+],
+"紀斯福及紀兆豐": [
+{
+"kind": "person",
+"uid": "t-simon-and-ed-crisford",
+"m": 12
+},
+{
+"kind": "person",
+"uid": "t-simon-ed-crisford",
+"m": 12
+}
+],
+"纪斯福及纪兆丰": [
+{
+"kind": "person",
+"uid": "t-simon-and-ed-crisford",
+"m": 12
+},
+{
+"kind": "person",
+"uid": "t-simon-ed-crisford",
+"m": 12
+}
+],
 "simoncrisford": [
 {
 "kind": "person",
@@ -540709,20 +543906,6 @@
 "kind": "person",
 "uid": "t-simon-ed-crisford",
 "m": 3
-}
-],
-"紀斯福及紀兆豐": [
-{
-"kind": "person",
-"uid": "t-simon-ed-crisford",
-"m": 12
-}
-],
-"纪斯福及纪兆丰": [
-{
-"kind": "person",
-"uid": "t-simon-ed-crisford",
-"m": 12
 }
 ],
 "simonfoster": [

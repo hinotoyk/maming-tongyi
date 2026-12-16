@@ -144,6 +144,13 @@ def build_plan(rows: list[dict]) -> tuple[list[dict], list[dict]]:
     dups: list[dict] = []
     for r in sorted(rows, key=lambda x: x.get("date", ""), reverse=True):
         uid = C.race_uid_of(r["date"], r["region"], r["title"])
+        if C.is_selected_list(r["title"]):
+            # 「獲選馬匹名單」的（更新）版只重发有变动的赛事，早版仍有别的赛事的完整名单：
+            # 不能按 uid 去重只留最新一篇，否则会丢赛事。每篇给独立 uid（同一 URL 多次出现
+            # 仍按 hash 合并），S3 再按「同一赛事取最新公告」合并。
+            uid = f"{uid}-u{C.short_hash(r['url'], 6)}"
+            if uid in plan:
+                continue
         if uid in plan:
             dups.append({
                 "race_uid": uid,
@@ -210,16 +217,17 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     plan, dups = build_plan(rows)
+    # 整份计划里的 uid（地区过滤与切片之前）：清单只保留这些，把改名前的旧 uid 清出去。
+    # 改了地区 → uid 前缀变（misc- → saf-），旧条目会一直留在 manifest 里，
+    # s3 于是同一场公告解析两遍，产出一对重复赛事。
+    # 注意：必须先于 --region 过滤计算，否则只跑一个地区会把其它地区的清单条目删掉。
+    plan_uids = {p["race_uid"] for p in plan}
     if a.region:
         plan = [p for p in plan if p["region"] == a.region]
     # 队列顺序：优先地区在前，同地区内公告日期倒序（地区只决定顺序，不决定抓不抓）
     plan.sort(key=lambda p: p["announce_date"], reverse=True)
     if a.region_priority:
         plan.sort(key=lambda p: p["region"] != a.region_priority)
-    # 整份计划里的 uid（切片之前）：清单只保留这些，把改名前的旧 uid 清出去。
-    # 改了地区 → uid 前缀变（misc- → saf-），旧条目会一直留在 manifest 里，
-    # s3 于是同一场公告解析两遍，产出一对重复赛事。
-    plan_uids = {p["race_uid"] for p in plan}
     plan = plan[a.start:a.end]
 
     old = {} if a.no_skip else load_manifest()
@@ -292,20 +300,48 @@ def main(argv: list[str] | None = None) -> int:
                     f"{s['reason']}@{urlsplit(s['url']).netloc}" for s in skipped_atts[:3])
 
             kind = ""
-            for att in atts[: a.max_attach]:
-                dest = d / f"attach.{att['ext']}"
-                dr = g.download(att["url"], dest)
-                meta["attach_url"] = att["url"]
-                meta["attach_status"] = dr.outcome
-                meta["attach_http"] = dr.status
-                if dr.ok:
-                    meta["attach_kind"] = att["ext"]
-                    meta["attach_bytes"] = int(dr.headers.get("bytes") or dest.stat().st_size)
-                    meta["attach_sha256"] = dr.headers.get("sha256", "")
-                    root = C.sniff_attach_kind(dest.read_bytes()[:8])
-                    kind = root or att["ext"]
-                    break
-                meta["error"] = f"attach:{dr.outcome}/{dr.signal or dr.status}"
+            if C.is_selected_list(p["title"]):
+                # 香港国际赛事的获选名单：一份公告可能挂 1–4 份 doc（每场一份），
+                # 也可能一份 doc 含四场。全部取回（上限 6 份），附件清单记进 meta.json 供 S3 读。
+                records: list[dict] = []
+                for idx, att in enumerate(atts[:6]):
+                    fname = f"attach.{att['ext']}" if idx == 0 else f"attach{idx + 1}.{att['ext']}"
+                    dest = d / fname
+                    dr = g.download(att["url"], dest)
+                    rec = {"url": att["url"], "file": fname, "status": dr.outcome, "http": dr.status}
+                    if dr.ok:
+                        root = C.sniff_attach_kind(dest.read_bytes()[:8]) or att["ext"]
+                        rec["kind"] = root
+                        rec["bytes"] = int(dr.headers.get("bytes") or dest.stat().st_size)
+                        rec["sha256"] = dr.headers.get("sha256", "")
+                        if not kind and root in ("doc", "docx"):
+                            kind = root
+                            meta["attach_url"] = att["url"]
+                            meta["attach_kind"] = att["ext"]
+                            meta["attach_status"] = dr.outcome
+                            meta["attach_http"] = dr.status
+                            meta["attach_bytes"] = rec["bytes"]
+                            meta["attach_sha256"] = rec["sha256"]
+                    else:
+                        rec["error"] = f"{dr.outcome}/{dr.signal or dr.status}"
+                        meta["error"] = meta.get("error") or f"attach:{dr.outcome}/{dr.signal or dr.status}"
+                    records.append(rec)
+                meta["attachments"] = records
+            else:
+                for att in atts[: a.max_attach]:
+                    dest = d / f"attach.{att['ext']}"
+                    dr = g.download(att["url"], dest)
+                    meta["attach_url"] = att["url"]
+                    meta["attach_status"] = dr.outcome
+                    meta["attach_http"] = dr.status
+                    if dr.ok:
+                        meta["attach_kind"] = att["ext"]
+                        meta["attach_bytes"] = int(dr.headers.get("bytes") or dest.stat().st_size)
+                        meta["attach_sha256"] = dr.headers.get("sha256", "")
+                        root = C.sniff_attach_kind(dest.read_bytes()[:8])
+                        kind = root or att["ext"]
+                        break
+                    meta["error"] = f"attach:{dr.outcome}/{dr.signal or dr.status}"
 
             if kind in ("docx", "doc"):
                 meta["source_kind"] = kind

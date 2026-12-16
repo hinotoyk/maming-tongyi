@@ -25,7 +25,10 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC = ROOT / "cache" / "all_titles.json"
 DST = ROOT / "data-src" / "hkjc_entries_index.csv"
 
-KEYWORD = "出賽馬匹名單"
+# 标题口径：两种出赛名单。前者是越洋赛马日的「宣佈出賽馬匹名單」，
+# 后者是香港本地大赛的「獲選馬匹名單」（香港国际赛事 / 冠军赛马日，多场分表、有更新版）。
+KEYWORDS = ("出賽馬匹名單", "獲選馬匹名單")
+KEYWORD = KEYWORDS[0]      # 兼容旧引用
 
 # 顺序敏感：先判具体地区，再判宽泛词（如「日本盃」要在「香港」之前）
 RULES: list[tuple[str, list[str]]] = [
@@ -62,7 +65,15 @@ RULES: list[tuple[str, list[str]]] = [
             "冬盡錦標",
         ],
     ),
-    ("香港", ["香港", "沙田", "跑馬地", "主席錦標", "馬會短途錦標", "中銀香港"]),
+    (
+        "香港",
+        # 「獲選馬匹名單」系列（香港国际赛事 / 冠军赛马日 / 单场大赛）标题常不带「香港」，
+        # 按赛事名兜到香港；顺序必须排在宽泛词前面，避免被日本/英国词表抢走。
+        [
+            "香港", "沙田", "跑馬地", "主席錦標", "馬會短途錦標", "中銀香港",
+            "冠軍賽馬日", "主席短途獎", "冠軍一哩賽", "女皇盃",
+        ],
+    ),
     ("中国内地", ["從化"]),
     ("美国/加拿大", ["育馬者", "加州冠冕", "肯塔基", "Del Mar"]),
     (
@@ -129,7 +140,7 @@ def main() -> int:
     picked: list[dict] = []
     for r in rows:
         title = clean(r["title"]["rendered"])
-        if KEYWORD not in title:
+        if not any(k in title for k in KEYWORDS):
             continue
         link = r["link"].replace("http://", "https://")
         if link in seen:          # 历史数据里出现过同一 URL 重复

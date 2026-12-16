@@ -1,7 +1,7 @@
 {
  "_meta": {
   "schema": "entity-merges/v1",
-  "updated": "2026-12-10",
+  "updated": "2026-12-16",
   "note": "人工确认的人物合并（唯一入口，进 git）。键 = 主 uid，merge = 被并进来的 uid。由 /edit/merge/ 复核页生成，脚本只读不写。合并只改 uid，不改名字：被并掉的写法会作为 name 的非主名行保留，各自带出处。　2026-12-10 清理：删掉一条悬空记录（键 t-graeme-deborah-rogerson，该 uid 从未生成；真实存在的写法是 t-g-d-rogerson，无需合并）。"
  },
  "entries": {
@@ -1013,6 +1013,13 @@
    ],
    "note": "复核页默认接受：必拿（trainer）",
    "decided_at": "2026-11-27"
+  },
+  "t-a-de-royer-dupre": {
+   "merge": [
+    "t-alain-de-royer-dupre"
+   ],
+   "note": "复核页默认接受：羅迪普（trainer，Alain de Royer-Dupré）；沿用已发布主 uid，避免香港国际赛名单接入后主 uid 漂移把同一人拆成两条",
+   "decided_at": "2026-12-16"
   }
  }
 }

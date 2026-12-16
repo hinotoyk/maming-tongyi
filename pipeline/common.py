@@ -273,6 +273,16 @@ _TITLE_MARK = re.compile(r"[（(]\s*(?:更新|修訂|更正)\s*[)）]")
 _TITLE_MOD_TAIL = re.compile(r"\s*(?:[–—\-]\s*)?(?:暫定|最後|確定|排位表?|名單)\s*$")
 
 
+# 「獲選馬匹名單」是香港本地大赛（香港国际赛事 / 冠军赛马日）的获选名单口径：
+# 一篇公告里按赛事分表（香港瓶 / 香港盃…），更新版（「（更新）」）只重发有变动的赛事。
+# 这类公告同样算「出赛名单」，S1 要收；但它的表头与多赛结构由 S3 的 selected 分支处理。
+SELECTED_KEYWORD = "獲選馬匹名單"
+
+
+def is_selected_list(title: str) -> bool:
+    return SELECTED_KEYWORD in (title or "")
+
+
 def race_title_zh(title: str) -> str | None:
     """公告标题 → 赛事中文名（去掉「– 最後宣佈出賽馬匹名單及排位」这类尾巴）。
 
@@ -660,7 +670,7 @@ def classify_header(cell: str) -> str | None:
         return "gear"
     if re.search(r"horse\s*name", c):
         return "horse_en"
-    if re.search(r"馬名|马名", c):
+    if re.search(r"馬名|马名|獲選馬匹|获选马匹", c):
         return "horse_zh"
     if re.search(r"draw|排位|檔位|档位", c):
         return "draw"

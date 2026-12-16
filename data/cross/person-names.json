@@ -2,10 +2,10 @@
 "_meta": {
 "schema": "cross/person-names/v1",
 "updated": "2026-12-16",
-"count": 3676,
+"count": 3686,
 "roles": {
 "jockey": 1360,
-"trainer": 2316
+"trainer": 2326
 },
 "fold": "NFKC + lower + 去空白 / . / ・ / · / •",
 "source": "maming-tongyi data/persons（names.original/en/hk/sc + variants）",
@@ -17412,6 +17412,8 @@
 "羅迪普",
 "罗迪普",
 "Alain de Royer Dupre",
+"Alain de Royer Dupré",
+"Alain de Royer-Dupré",
 "A de Royer Dupre"
 ]
 },
@@ -17995,8 +17997,8 @@
 "Ahmad bin Harmash",
 "夏馬殊",
 "夏马殊",
-"Ahmad Harmash",
-"Ahmad Bin Harmash"
+"Ahmad Bin Harmash",
+"Ahmad Harmash"
 ]
 },
 {
@@ -18693,6 +18695,7 @@
 "Andre Fabre",
 "費伯華",
 "费伯华",
+"André Fabre",
 "A Fabre"
 ]
 },
@@ -19871,6 +19874,19 @@
 "Benjamin Smith",
 "施萬福",
 "施万福"
+]
+},
+{
+"uid": "t-benno-yung",
+"role": "trainer",
+"hk": "容天鵬",
+"sc": "容天鹏",
+"en": "Benno Yung",
+"original": "Benno Yung",
+"aliases": [
+"Benno Yung",
+"容天鵬",
+"容天鹏"
 ]
 },
 {
@@ -22290,6 +22306,19 @@
 ]
 },
 {
+"uid": "t-d-meagher",
+"role": "trainer",
+"hk": "馬定賢",
+"sc": "马定贤",
+"en": "D Meagher",
+"original": "D Meagher",
+"aliases": [
+"D Meagher",
+"馬定賢",
+"马定贤"
+]
+},
+{
 "uid": "t-d-p-coakley",
 "role": "trainer",
 "hk": "郭權禮",
@@ -22523,6 +22552,19 @@
 ]
 },
 {
+"uid": "t-dan-meagher",
+"role": "trainer",
+"hk": "馬定賢",
+"sc": "马定贤",
+"en": "Dan Meagher",
+"original": "Dan Meagher",
+"aliases": [
+"Dan Meagher",
+"馬定賢",
+"马定贤"
+]
+},
+{
 "uid": "t-dan-o-sullivan",
 "role": "trainer",
 "hk": "蘇禮華",
@@ -22609,8 +22651,7 @@
 "aliases": [
 "Daniel Meagher",
 "馬定賢",
-"马定贤",
-"D Meagher"
+"马定贤"
 ]
 },
 {
@@ -24282,6 +24323,19 @@
 ]
 },
 {
+"uid": "t-edward-dunlop",
+"role": "trainer",
+"hk": "鄧樂普",
+"sc": "邓乐普",
+"en": "Edward Dunlop",
+"original": "Edward Dunlop",
+"aliases": [
+"Edward Dunlop",
+"鄧樂普",
+"邓乐普"
+]
+},
+{
 "uid": "t-edward-f-power",
 "role": "trainer",
 "hk": "包煥林",
@@ -24991,6 +25045,19 @@
 ]
 },
 {
+"uid": "t-fawzi-abdulla-nass",
+"role": "trainer",
+"hk": "納斯",
+"sc": "纳斯",
+"en": "Fawzi Abdulla Nass",
+"original": "Fawzi Abdulla Nass",
+"aliases": [
+"Fawzi Abdulla Nass",
+"納斯",
+"纳斯"
+]
+},
+{
 "uid": "t-fawzi-nass",
 "role": "trainer",
 "hk": "納斯",
@@ -25145,7 +25212,8 @@
 "aliases": [
 "Francis-Henri Graffard",
 "葛威法",
-"F H Graffard"
+"F H Graffard",
+"F-H Graffard"
 ]
 },
 {
@@ -25241,7 +25309,8 @@
 "盧漢德",
 "卢汉德",
 "F Rohaut",
-"Francois Rohaut"
+"Francois Rohaut",
+"François Rohaut"
 ]
 },
 {
@@ -26852,6 +26921,19 @@
 "伊比軒",
 "伊比轩",
 "Haider Shaheen"
+]
+},
+{
+"uid": "t-haider-ebrahim-shaheen",
+"role": "trainer",
+"hk": "伊比軒",
+"sc": "伊比轩",
+"en": "Haider Ebrahim Shaheen",
+"original": "Haider Ebrahim Shaheen",
+"aliases": [
+"Haider Ebrahim Shaheen",
+"伊比軒",
+"伊比轩"
 ]
 },
 {
@@ -30178,6 +30260,19 @@
 ]
 },
 {
+"uid": "t-john-moore",
+"role": "trainer",
+"hk": "約翰摩亞",
+"sc": "约翰摩亚",
+"en": "John Moore",
+"original": "John Moore",
+"aliases": [
+"John Moore",
+"約翰摩亞",
+"约翰摩亚"
+]
+},
+{
 "uid": "t-john-murphy",
 "role": "trainer",
 "hk": "莫頌賢",
@@ -33055,6 +33150,19 @@
 "Larissa Kneip",
 "祁依萍",
 "L Kneip"
+]
+},
+{
+"uid": "t-larry-rivelli",
+"role": "trainer",
+"hk": "李華利",
+"sc": "李华利",
+"en": "Larry Rivelli",
+"original": "Larry Rivelli",
+"aliases": [
+"Larry Rivelli",
+"李華利",
+"李华利"
 ]
 },
 {
@@ -39277,6 +39385,19 @@
 ]
 },
 {
+"uid": "t-paul-o-sullivan",
+"role": "trainer",
+"hk": "蘇保羅",
+"sc": "苏保罗",
+"en": "Paul O’Sullivan",
+"original": "Paul O’Sullivan",
+"aliases": [
+"Paul O’Sullivan",
+"蘇保羅",
+"苏保罗"
+]
+},
+{
 "uid": "t-paul-oliver-cole",
 "role": "trainer",
 "hk": "高義理及高耀仁",
@@ -42965,6 +43086,19 @@
 "aliases": [
 "Siboniso Ngcobo",
 "科博"
+]
+},
+{
+"uid": "t-simon-and-ed-crisford",
+"role": "trainer",
+"hk": "紀斯福及紀兆豐",
+"sc": "纪斯福及纪兆丰",
+"en": "Simon and Ed Crisford",
+"original": "Simon and Ed Crisford",
+"aliases": [
+"Simon and Ed Crisford",
+"紀斯福及紀兆豐",
+"纪斯福及纪兆丰"
 ]
 },
 {
