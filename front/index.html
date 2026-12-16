@@ -1,18 +1,60 @@
 <!--mmt {"title":"首页","nav":"home","cap":"home","hideTitle":true}-->
   <style>
+    /* 首页一屏：桌面档（≥781px）不出现竖向滚动条 —— 这里的压缩只作用于首页，
+     * 不动共用层；最近赛事的行数在 pages/index.ts 里收到 8 行。
+     * 选择器带 body[data-cap='home'] 前缀提高特异性，避免受页面 CSS 注入顺序影响。 */
+    @media (min-width: 781px) {
+      body[data-cap='home'] .wrap {
+        padding-top: 16px;
+        padding-bottom: 18px;
+      }
+
+      body[data-cap='home'] .hero {
+        padding: 2px 0 10px;
+      }
+
+      body[data-cap='home'] .hero-t {
+        margin: 4px 0 10px;
+      }
+
+      /* 统计四格：桌面档也收一档内距，四张卡不抢 hero 与最近赛事的空间 */
+      body[data-cap='home'] .ovcard {
+        padding: 12px 16px 11px;
+      }
+
+      body[data-cap='home'] .ov-num {
+        margin-top: 4px;
+        font-size: 28px;
+      }
+
+      body[data-cap='home'] .sec {
+        margin: 18px 0 8px;
+      }
+
+      /* 最近赛事：首页专用紧凑刻度（列表页是 7/13，这里桌面上 4/13） */
+      body[data-cap='home'] #recent-list thead th {
+        padding-top: 6px;
+        padding-bottom: 6px;
+      }
+
+      body[data-cap='home'] #recent-list tbody td {
+        padding-top: 4px;
+        padding-bottom: 4px;
+      }
+
+      body[data-cap='home'] .foot {
+        margin-top: 20px;
+        padding-top: 12px;
+        padding-bottom: 6px;
+      }
+    }
+
     /* 首页移动端（≤780px）：只调本页自己的三块——hero 副标题、统计四格、最近赛事卡。
      * 共用层（global.css / mobile.css / list.css）一行不动：那三份列表页与详情页也在用，
      * 首页的特殊性写在本页里，不外溢。桌面档（>780px）不受影响，规则全关在媒体查询内。
      * 选择器多带一层祖先（.hero / .wrap）而不是靠书写顺序取胜：这里的样式在构建后
      * 会独立成一个页面 CSS，插到 global.css 之前还是之后不由本文件决定，靠特异性才稳。 */
     @media (max-width: 780px) {
-      /* hero 副标题：手机上首屏只有四五行字的空间，行高从桌面的 1.9 收到 1.7，
-       * 一句说明读成一段，不占掉半个首屏（max-width:640 在窄屏本就不成约束） */
-      .hero .hero-sub {
-        margin-bottom: 14px;
-        line-height: 1.7;
-      }
-
       /* 统计四格：2×2（两列由 mobile.css 在 ≤780 定，这里只收一点格间距——
        * 390px 下每格 176px，26px 数字含千分位仍有余量，不必再压字号）。
        * nowrap 兜住唯一一种难看：数字被窄格挤成两行。 */
@@ -27,11 +69,8 @@
   </style>
 
   <section class="hero">
-    <div class="hero-k">全球赛马中文名典</div>
+    <div class="hero-k">通用赛马中译档案</div>
     <h1 class="hero-t">马名通译</h1>
-    <p class="hero-sub">
-      原文（外文写法）、英文、港译、简体、自译逐栏对照，每条名称都带出处；缺哪一栏就空着——不猜、不补。
-    </p>
 
     <div style="display:flex;flex-wrap:wrap;gap:10px">
       <a class="btn" style="display:inline-flex;align-items:center" href="{{BASE}}horses/">浏览马匹 →</a>

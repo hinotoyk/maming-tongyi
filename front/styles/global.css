@@ -1723,9 +1723,12 @@ thead th {
 }
 
 /* 页面入场：只编排 .wrap 的直接子元素，最多 7 段、总时长 < 300ms。
- * 用 both 而不是 forwards，避免有 delay 的元素先闪一下。 */
+ * 用 backwards 而不是 both：backwards 在 delay 期间也先应用 from 帧（不闪），
+ * 但动画结束后不保留任何动画值 —— both 会让每个子元素长期停在动画态、各自
+ * 成为层叠上下文，后面的兄弟（页脚）就会压住前面子元素里溢出的浮层
+ * （列表页筛选下拉被页脚文字盖住就是这么来的，2026-12-16 修）。 */
 .wrap > * {
-  animation: riseIn 0.34s var(--ease-out) both;
+  animation: riseIn 0.34s var(--ease-out) backwards;
 }
 
 /* 页头已经说明了「这是什么页」，紧跟的栏目标题不再重复 36px 留白 */
@@ -1744,7 +1747,7 @@ thead th {
 /* 换页 / 筛选后的重排：脚本给 tbody 挂 .swapped 才有动画，
  * 首屏 SSR 的行不参与，免得和页面入场叠两层。 */
 tbody.swapped tr {
-  animation: rowIn 0.2s var(--ease-out) both;
+  animation: rowIn 0.2s var(--ease-out) backwards;
 }
 
 tbody.swapped tr:nth-child(1) { animation-delay: 0s; }
@@ -2560,6 +2563,12 @@ a.ncell-main:hover {
   display: none;
 }
 
+/* 首页（无 list.css）也走 mountList：withPager:false 时 pager 带 hidden，
+ * 而 .pager 的 display:flex 会盖掉 UA 的 [hidden]，得在这里显式收掉（列表页 list.css 也有一条） */
+.pager[hidden] {
+  display: none;
+}
+
 /* 地区 chip 可点：hover 换成主色描边，和 .chip 的静态形态只差一个信号 */
 .chip-link {
   transition: border-color 0.15s, color 0.15s, background 0.15s;
@@ -2593,13 +2602,7 @@ a.ncell-main:hover {
   color: var(--color-foreground);
 }
 
-.hero-sub {
-  max-width: 640px;
-  margin: 0 0 18px;
-  font-size: 13.5px;
-  line-height: 1.9;
-  color: #52525b;
-}
+/* .hero-sub 已随首页文案一起撤掉（2026-12-16），这里只留按钮组与 hero-t 的间距 */
 
 @media (max-width: 640px) {
   .hero-t {

@@ -9,7 +9,8 @@ import { mountList } from '../shared/list-view';
 import { raceColumns } from '../shared/race-columns';
 import { baseUrl, getManifest, loadRecent, rowsAsObjects } from '../shared/data-client';
 
-// ── 最近赛事：与赛事列表同列（共用 race-columns），只放 12 行 ──
+// ── 最近赛事：与赛事列表同列（共用 race-columns），只放 8 行 ──
+// 8 行 + 页内紧凑刻度（index.html 的首页样式）让桌面首页收在一屏内，不出现竖向滚动条；
 // 窄屏卡片的排法（赛事名当标题、其余五列两栏落格）也在这份列定义里，首页不另抄一套。
 {
   const root = document.getElementById('recent-list');
@@ -18,7 +19,7 @@ import { baseUrl, getManifest, loadRecent, rowsAsObjects } from '../shared/data-
     mountList({
       root,
       columns: raceColumns,
-      pageSize: 12,
+      pageSize: 8,
       source: {
         total: () => rows?.length ?? 0,
         async page(offset, limit) {

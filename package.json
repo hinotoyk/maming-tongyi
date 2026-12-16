@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "马名通译 · 全球赛马中文名典 — 港译/民间通译/机器译名的对照与溯源",
+  "description": "马名通译 · 通用赛马中译档案 — 港译/民间通译/机器译名的对照与溯源",
   "scripts": {
     "dev": "vite --config front/vite.config.js",
     "build": "vite build --config front/vite.config.js",
