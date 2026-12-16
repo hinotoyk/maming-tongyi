@@ -39,6 +39,8 @@
     - **实体层**（`A P O'Brien` = `Aidan O'Brien`）只允许发生在 `pipeline/s3b_identity.py`：分桶用「角色 + 港译」，判定用「拉丁姓氏 + 名字首字母」，判不了的一律进 `/edit/?tab=merge` 复核页（原 `/edit/merge/`，2026-12 并入编辑台 tab），**不许在别处写启发式合并**。
     - 人工结论只落 `data-src/entity-merges.json`（确认合并）与 `data-src/person-splits.json`（确认不合并），脚本只读不写；否决优先于任何自动规则。
     - 合并只改 uid：被并掉的写法必须作为 `name` 的非主名行保留（带出处、可检索），不许丢名；跨角色同人（既骑且练）不合并，两页互链。
+11. **人物「其他写法」= `data-src/person-name-variants.csv`（2026-12-16）**：日文名（`ja`，如 `Ｃ．ルメール`、`川田将雅`）与英文异写（`en`，如 `Vincent Ho`）只在此人工种子文件维护，逐行带 `source_url` / `decided_at`；`s4_names.py` 只落非主名行（`is_primary=0`），进人物页 / 列表页「其他写法」与检索（`m` 位 `j`），不争主名、不进分级。`ja` 不占 `names` 顶层主名栏，只存在 `names.variants`；缺出处直接跳过并记 problem。禁止手改 `data/` 或 `cache/names.csv`。
+12. **跨站译名字典 = `data/cross/person-names.json`（2026-12-16）**：由 `pipeline/s5c_cross.py` 从人物真源导出（`aliases` 含全部写法，值取 `sc`），`s6c` 原样复制进 `public/data/cross/`；供 yunji / kzn 展示层按 `_meta.fold` 归一查询、未命中回退原文（**不改两站数据原值**）。`s5c` 在 `daily.py` 里排在 `s5_export` 之后、`s6c` 之前，只读真源，不写 `data/persons`。改字段/归一规则必须同步消费站 `front/public/person-names.js` 与 `docs/SCHEMA.md` §4.2.1。
 
 ## 3. 代码约定
 

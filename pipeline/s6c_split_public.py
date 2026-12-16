@@ -221,7 +221,7 @@ def main(argv: list[str] | None = None) -> int:
                 roles = count_roles(cols, rows)
                 print(f"索引   人 {len(rows):,} 行 → {OUT / 'index' / kind}.json（"
                       + " / ".join(f"{k} {v:,}" for k, v in roles.items()) + "）")
-    for rel in ("index/recent.json", "search/all.json", "edit/names.json"):
+    for rel in ("index/recent.json", "search/all.json", "edit/names.json", "cross/person-names.json"):
         src = ST.DATA / rel
         if not src.is_file():
             print(f"  · 警告：真源缺 {rel}（检索/编辑台/首页会退化）")

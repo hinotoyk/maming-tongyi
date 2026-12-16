@@ -207,6 +207,7 @@ def news_chain(fast: bool) -> None:
         return
     run("s4_names.py", "--jbis-limit", "60")
     run("s5_export.py")
+    run("s5c_cross.py")
     run("s6c_split_public.py")
 
 

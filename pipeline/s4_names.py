@@ -52,12 +52,21 @@ FOREIGN_PERSONS = {
     "j-joao-moreira": ("BRA", "巴西"),
     "j-alexis-pouchin": ("FRA", "法国"),
     "t-francis-henri-graffard": ("FRA", "法国"),
+    # 2026-12-16 核对（netkeiba 骑手档案 / 维基百科《騎師》）
+    "j-alexis-badel": ("FRA", "法国"),
+    "j-coralie-pacaut": ("FRA", "法国"),
+    "j-filip-minarik": ("CZE", "捷克"),
+    "j-marie-velon": ("FRA", "法国"),
+    "j-ryan-curatolo": ("FRA", "法国"),
+    "j-elione-chaves": ("BRA", "巴西"),
+    "j-c-y-ho": ("HKG", "中国香港"),
 }
 ISO3_TO_CN = {
     "JPN": "日本", "FRA": "法国", "ITA": "意大利", "BRA": "巴西", "GBR": "英国",
     "IRL": "爱尔兰", "USA": "美国", "AUS": "澳洲", "NZL": "新西兰", "GER": "德国",
     "CAN": "加拿大", "ZAF": "南非", "KOR": "韩国", "SGP": "新加坡", "HKG": "中国香港",
     "CHN": "中国内地", "ARG": "阿根廷", "CHI": "智利", "PER": "秘鲁", "URY": "乌拉圭",
+    "CZE": "捷克",
 }
 
 # ── JBIS 检索页（解析与限速都在 jbis.py / netguard.py，这里只调用）──────
@@ -282,6 +291,25 @@ def main(argv: list[str] | None = None) -> int:
         add_name(names, etype="person", uid=r["entity_uid"], field="en", lang="en",
                  value=r["value"], source_url=url, archive_url=archive_map.get(url),
                  decided_at=src.get("announce_date") or C.today(), primary=0)
+
+    # ── 3b. 其他写法（人工种子）：日文名 / 英文异写 → 非主名行（is_primary = 0）──
+    # 只进「其他写法」与检索：不争主名位、不参与分级、不改 hk / sc。
+    for r in C.read_csv(C.VARIANT_NAMES_CSV):
+        uid = (r.get("person_uid") or "").strip()
+        field = (r.get("field") or "").strip()
+        val = (r.get("value") or "").strip()
+        if not (uid and val and field in ("en", "hk", "ja")):
+            continue
+        if uid not in per_person:
+            problems.append(f"其他写法指向不存在的人物：{uid}")
+            continue
+        if not (r.get("source_url") or "").strip():
+            problems.append(f"其他写法缺出处：{uid} {val}")
+            continue
+        add_name(names, etype="person", uid=uid, field=field,
+                 lang=(r.get("lang") or field), value=val,
+                 source_url=r.get("source_url") or "", archive_url=None,
+                 decided_at=r.get("decided_at") or C.today(), primary=0)
 
     # ── 4. 覆盖层：hk / own 覆盖 → 重算 sc（校验长度）→ alias ─────────────
     # 主名索引：覆盖层按 (实体, 名栏) 替换主名。多写法（同一栏的多条）另存一张表，

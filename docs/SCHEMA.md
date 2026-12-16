@@ -80,9 +80,12 @@ review_queue 待人工确认：合并、译名、简称撞车
 | `sc` | 简体 | 港译**逐字**转简体，`f(hk)` | 派生，不入库 | ✗ 永不 | ✓ | 否（派生） |
 | `own` | 自译 | 本站 / 社区通译，人工拟名 | 人工 | **页面可改** | ✓ | L3 · 0.30 |
 | `alias[]` | 简称 | 稿中简写 / 缩写，多对一 | **人工，机器不生成** | **页面可改** | ✓ | 否（不是名称） |
+| `ja` | 日文名（其他写法） | 日本赛马表记：外来骑手/练马师的片假名（如 `Ｃ．ルメール`）或日本骑手/练马师的日文汉字字形（如 `川田将雅`） | `data-src/person-name-variants.csv`（人工种子，带 `source_url`/`decided_at`，来源 netkeiba 骑手/调教师档案） | ✗（人工种子文件） | ✓ | 否（只作其他写法） |
 
 页面上的「几栏名称」永远指前五栏里的四栏（原文/英文/港译/自译）+ 派生的简体；
-简称单独一行，不占名称栏位置。
+简称单独一行，不占名称栏位置。`ja` 只以非主名行存在（`is_primary = 0`），不占
+`names` 顶层栏、不争主名，仅在人物页与人物列表的「其他写法」及检索里出现；
+其他写法（`variants`）在人物上收 `en` / `hk` / `ja` 三栏。
 
 ### 2.1.1 同栏多写法（`is_primary = 0`）
 
@@ -449,7 +452,7 @@ persons 按 `role` 升序 + uid 升序；`index/`、`edit/names.json`、`search/
 | --- | --- | --- | --- |
 | `index/horses/{p}.json` | `uid,name,orig,en,hk,sc,region,sex,birth_year,runs,curation` | `name` = `primaryName()`（hk → original → en → `—`）；`orig`/`en`/`hk`/`sc` = `names` 同名列（`sc` 是派生值，不是另起的名字）；`region` = 马匹 `country`（中文国名）；`sex` = `sex_cn`；`runs` = `entries` 长度（列表不再显示，留着给将来排序） | **桶内 uid 升序** |
 | `index/races.json` | `uid,name,orig,date,venue,grade,region,runners` | `date` = `race_date`；`region` = `venue_country`（**按本场 `venue` 前缀派生**，不是公告的地区桶，见 §4.4）；`runners` = 名单人数 | `race_date` 倒序，同日 `uid` 升序 |
-| `index/persons.json` | `uid,name,orig,role,nationality,horses,variants` | `nationality` = `nationality_cn`；`horses` = 关联马匹 uid 列表（原值，不换成计数）；`variants` = 其他写法（`names.variants` 里 `en`/`hk` 两栏的值，只收 `fold_name` 折不动的异写，列表页「其他写法」列直接用） | `role` 升序，同角色 `uid` 升序 |
+| `index/persons.json` | `uid,name,orig,role,nationality,horses,variants` | `nationality` = `nationality_cn`；`horses` = 关联马匹 uid 列表（原值，不换成计数）；`variants` = 其他写法（`names.variants` 里 `en`/`hk`/`ja` 三栏的值，只收 `fold_name` 折不动的异写，列表页「其他写法」列直接用） | `role` 升序，同角色 `uid` 升序 |
 | `index/recent.json` | 同 `races.json` | `races.json` 的前 20 行 | 同上 |
 
 `name` 用主名规则（`hk \|\| original \|\| en \|\| '—'`）是**硬约束**：组装侧不复刻这条，
@@ -525,6 +528,36 @@ C 只对马匹成立：赛事索引按契约是 `race_date` 倒序（`aus-2026-1
 桶只是派生属性。所以这两类改查它们**声明的排序键**（赛事：日期倒序 + uid；人物：role + uid），
 不把 uid 升序硬套上去，也不改数据语义。
 
+### 4.2.1 跨站译名字典 `cross/person-names.json`（2026-12-16）
+
+**给兄弟站（yunji-web / kzn-web 等）消费的名称产物**：只读真源 `data/persons/*.jsonl`，
+由 `pipeline/s5c_cross.py` 生成，`s6c_split_public.py` 原样复制进 `public/data/cross/person-names.json`
+（随 Pages 发布，线上 `.../data/cross/person-names.json`，GitHub Pages 带 CORS `*`）。
+
+```json
+{
+  "_meta": {"schema": "cross/person-names/v1", "updated": "2026-12-16",
+            "count": 3676, "roles": {"jockey": 1360, "trainer": 2316},
+            "fold": "NFKC + lower + 去空白 / . / ・ / · / •"},
+  "persons": [
+    {"uid": "j-christophe-lemaire", "role": "jockey", "hk": "李慕華", "sc": "李慕华",
+     "en": "Christophe Lemaire", "original": "Christophe Lemaire",
+     "aliases": ["Christophe Lemaire", "李慕華", "李慕华", "Ｃ．ルメール"]}
+  ]
+}
+```
+
+- `aliases` = 该人物全部写法（`original` / `en` / `hk` / `sc` + `variants`，含 2026-12-16 新增的
+  日文名 `ja`）；消费端按 `_meta.fold` 归一化后建 `(role, folded) → sc` 索引，展示层只取简体 `sc`。
+- **只提供译名，不替代各站数据**：消费站不复制进本仓 `data/`、不改比赛/血统数据里的 `騎手` / `調教師`
+  原值（筛选内部值、URL、编辑台回写一律保持原值）；展示层只把外文表记姓名替换为中文，
+  查不到 / 未配置 / 加载失败一律**回退原文**。
+- 消费站配置在各自 `config/sire.json` 的 `site.cross_site.maming_tongyi`（空串 = 关闭，fail-closed），
+  构建期注入 `YJ_SITE.crossSite.mm`，前端由 `front/public/person-names.js` 经 `YJ.cache` 的
+  `personNames` 条目（12h）拉取。本地联调可用 `?mmdev=1` 指向本机 `http://127.0.0.1:9094/maming-tongyi/`。
+- 同名冲突（同一角色下同一写法指向不同译名，如个别英文拼写变体）由消费端标记歧义、回退原文；
+  仅「外文表记」（含拉丁字母或片假名）的姓名参与替换，日文汉字姓名保持原文。
+
 ### 4.3 检索
 
 - 演示期：行级 `data-q`（原文+英文+港译+简体+自译+简称+国籍，小写空格拼接），
@@ -568,7 +601,8 @@ C 只对马匹成立：赛事索引按契约是 `race_date` 倒序（`aus-2026-1
 | `review_queue` | 待人工确认 | 简称撞车、名称合并都进这里 |
 | `override_apply` | 人工层套用流水 | 覆盖本身不落库，落 `name-overrides.json` |
 
-`name.field` 有 `CHECK` 约束（`original` / `en` / `hk` / `own`）；加 `folk` 时要先改这里。
+`name.field` 的 v3 存档 `CHECK` 约束为 `original` / `en` / `hk` / `own`；v4 起新增 `ja`
+（只作非主名行的日文名，见 §2.1，不进主名位）。加 `folk` 时要先改这里。
 
 ---
 
@@ -685,6 +719,7 @@ C 只对马匹成立：赛事索引按契约是 `race_date` 倒序（`aus-2026-1
 
 | 版本 | 日期 | 变更 |
 | --- | --- | --- |
+| `cross/person-names/v1` | 2026-12-16 | 新增跨站译名字典 `data/cross/person-names.json`（`pipeline/s5c_cross.py`，`s6c` 复制到 `public/data/cross/`），供 yunji / kzn 展示层把 `騎手`/`調教師` 外文表记替换为简体中文名（回退原文） |
 | `store/v1` | 2026-12-10 | P4：真源迁到 `data/` 分桶 JSONL，删除 sqlite 与 build_db，新增 store/facts/s6c |
 | `names/v4` | 2026-12-09 | 站点改「9 个静态入口 + 运行期取分类 JSON」：产物从分片改为「列表索引 + 一实体一文件」，实体详情走 `?uid=` 运行期渲染；`/sources/` 与 `/edit/merge/` 下线 |
 | v3 | 2026-11-24 | 结构定稿：只剩名称档案 + 编辑；名称拆六栏（含派生简体、人工简称）；删除首页 / 赛果 / 生涯 / 对照 / 赛历 / 地区页；人物拆骑手与练马师 |

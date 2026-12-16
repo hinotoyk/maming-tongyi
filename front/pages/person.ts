@@ -106,8 +106,10 @@ function renderPerson(p: PersonView): string {
   const want = Number(new URLSearchParams(location.search).get('p') || '1');
   page = Number.isFinite(want) && want >= 1 ? Math.min(Math.floor(want), pages) : 1;
 
-  // 归一并进来的旧写法：只陈列，不当主名，不进分级
-  const variants = (p.names.variants ?? []).filter((v) => v.field === 'en' || v.field === 'hk');
+  // 归一并进来的旧写法 + 日文名（片假名/日文汉字）：只陈列，不当主名，不进分级
+  const variants = (p.names.variants ?? []).filter(
+    (v) => v.field === 'en' || v.field === 'hk' || v.field === 'ja',
+  );
   // 同名跨角色（既骑且练）：两条档案互链，不合并。api 里不给名字，用「同人另一身份」当链接文案。
   const others = p.counterpart ?? [];
 

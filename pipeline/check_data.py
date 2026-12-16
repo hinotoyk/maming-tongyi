@@ -333,13 +333,16 @@ def scan_names(colls: list[list[dict]]) -> dict:
                     continue
                 if want != sc and len(sc_val) < 3:
                     sc_val.append((uid, hk, sc, want))
-            # 归一留下的多写法只能进 variants，且不许与主名同值（折叠后相等也算同值）
+            # 归一留下的多写法只能进 variants，且不许与主名同值（折叠后相等也算同值）；
+            # ja（日文名）没有主名栏，按「不等于任一主名」校验。
             for v in nm.get("variants") or []:
                 if not isinstance(v, dict):
                     continue
                 f, val = v.get("field") or "", v.get("value") or ""
-                prim = nm.get(f)
-                if val and isinstance(prim, str) and prim and C.fold_name(val) == C.fold_name(prim):
+                prims = ([nm.get(k) for k in ("original", "en", "hk", "own")] if f == "ja"
+                         else [nm.get(f)])
+                if val and any(isinstance(prim, str) and prim and C.fold_name(val) == C.fold_name(prim)
+                               for prim in prims):
                     if len(var_bad) < 3:
                         var_bad.append((uid, f, val))
             for al in nm.get("alias") or []:

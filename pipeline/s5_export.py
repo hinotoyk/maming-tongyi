@@ -862,13 +862,13 @@ def main(argv: list[str] | None = None) -> int:
                                      "rows": race_rows[:RECENT_N]})
 
     # 其他写法：人物列表要按行看（「A P O'Brien」是「Aidan O'Brien」的另一写法），
-    # 带一份纯字符串列比逐条去详情页取省 200 次请求。只带 en / hk 两栏——
-    # original 与 en 在人物上恒同值，重复展示等于同一句话说两遍。
+    # 带一份纯字符串列比逐条去详情页取省 200 次请求。带 en / hk / ja 三栏——
+    # original 与 en 在人物上恒同值，重复展示等于同一句话说两遍；ja = 日文名（片假名/日文汉字）。
     PCOLS = ["uid", "name", "orig", "role", "nationality", "horses", "variants"]
     person_rows = [[p["uid"], primary_name(p["names"]), p["names"]["original"], p["role"],
                     p["nationality_cn"], p["horses"],
                     [v["value"] for v in (p["names"].get("variants") or [])
-                     if v["field"] in ("en", "hk")]] for p in persons]
+                     if v["field"] in ("en", "hk", "ja")]] for p in persons]
     ST.write_index_rows("persons", person_rows)
 
     # ── 编辑台扁平行（edit/names.json）───────────────────────────────────
@@ -939,12 +939,12 @@ def main(argv: list[str] | None = None) -> int:
 
     # 检索索引：键 = 归一化名称（小写去空白 + 繁简双向展开），值 = **列表** [{kind, uid, m}]
     # m 是「这个键命中哪些名栏」的位掩码：o 原文 1 / e 英文 2 / h 港译 4 / s 简体 8 /
-    # w 自译 16 / a 简称 32。页面上的「按字段检索」就是拿 m 做与运算，
+    # w 自译 16 / a 简称 32 / j 日文名 64。页面上的「按字段检索」就是拿 m 做与运算，
     # 这样同一个键既能整词命中，也能只命中某一个栏，不必为六个栏各存一份索引。
     #
     # 值必须是列表：同名不同实体是常态（同名赛事、不同年份的同名马、父子同名练马师）。
     # 旧版一个键只留一个实体，28586 个实体里有 2086 个因此完全搜不到。
-    MASK = {"o": 1, "e": 2, "h": 4, "s": 8, "w": 16, "a": 32}
+    MASK = {"o": 1, "e": 2, "h": 4, "s": 8, "w": 16, "a": 32, "j": 64}
     search: dict[str, list[dict]] = {}
     for kind, items in (("horse", horses), ("race", races), ("person", persons)):
         for it in items:
@@ -953,6 +953,7 @@ def main(argv: list[str] | None = None) -> int:
                      (("o", "original"), ("e", "en"), ("h", "hk"), ("s", "sc"), ("w", "own"))]
             pairs += [("e", v["value"]) for v in (n.get("variants") or []) if v["field"] == "en"]
             pairs += [("h", v["value"]) for v in (n.get("variants") or []) if v["field"] == "hk"]
+            pairs += [("j", v["value"]) for v in (n.get("variants") or []) if v["field"] == "ja"]
             pairs += [("a", a["text"]) for a in (n.get("alias") or [])]
             for field, t in pairs:
                 for key in C.norm_variants(t or ""):

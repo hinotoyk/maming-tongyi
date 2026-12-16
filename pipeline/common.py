@@ -34,6 +34,8 @@ DB_DIR = ROOT / "db"
 
 INDEX_CSV = DATA_SRC / "hkjc_entries_index.csv"
 OVERRIDES = DATA_SRC / "name-overrides.json"
+# 其他写法（日文名 / 英文异写）人工种子：只出非主名行，进「其他写法」与检索
+VARIANT_NAMES_CSV = DATA_SRC / "person-name-variants.csv"
 
 RACES_CSV = CACHE / "races.csv"
 ENTRIES_CSV = CACHE / "entries.csv"

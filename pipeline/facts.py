@@ -102,7 +102,13 @@ def build_names(name_rows: list[dict], alias_rows: list[dict]) -> dict[tuple[str
         key = (str(r.get("entity_type") or ""), str(r.get("entity_uid") or ""))
         field = as_text(r.get("field"))
         value = as_text(r.get("value"))
-        if field not in ("original", "en", "hk", "own") or not value:
+        if field not in ("original", "en", "hk", "own", "ja") or not value:
+            continue
+        if field == "ja":
+            # 日文名只作「其他写法」：不进主名位，不占 names 的顶层栏
+            if any(C.fold_name(v["value"]) == C.fold_name(value) for v in out[key]["variants"]):
+                continue
+            out[key]["variants"].append({"field": "ja", "value": value})
             continue
         if not out[key].get(field):
             out[key][field] = value
@@ -121,6 +127,11 @@ def build_names(name_rows: list[dict], alias_rows: list[dict]) -> dict[tuple[str
         key = (str(r.get("entity_type") or ""), str(r.get("entity_uid") or ""))
         out[key]["alias"].append({"text": as_text(r.get("text")), "note": as_text(r.get("note"))})
     for names in out.values():
+        # 主名（或另一主名栏）已有的写法不再重复列进「其他写法」
+        mains = {C.fold_name(names[k]) for k in ("original", "en", "hk", "own") if names.get(k)}
+        if mains:
+            names["variants"] = [v for v in names["variants"]
+                                 if C.fold_name(v["value"]) not in mains]
         names["sc"] = C.simplified(names["hk"])
     return out
 

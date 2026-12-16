@@ -7,6 +7,7 @@
 | `hkjc_entries_index.csv` | 956 条「出賽馬匹名單」公告索引（日期/地区/标题/URL），2017-07-07 ~ 2026-11-20 | `pipeline/s1_classify.py` 生成 |
 | `horse-name-seed.csv` | 63 匹日本马的中·日·英名称对照（含「前译名/民间」列） | 2026-11-02 人工整理 |
 | `jockey-name-match.csv` | 483 名骑手的中日英对照与匹配状态 | 2026-11-02 人工整理 |
+| `person-name-variants.csv` | 人物「其他写法」种子：骑手/练马师的日文名（`ja`）与英文异写（`en`），逐行带出处 | 2026-12-16 人工核对（netkeiba 骑手档案、维基百科《騎師》） |
 | `samples/20261120_MileChampionship_FinalDecl_C.docx` | 一哩冠军赛最终名单附件样本，用于验证解析器 | 香港赛马会公告附件 |
 
 ## 字段说明
@@ -48,3 +49,23 @@
 | `映射依据` | 匹配凭据 |
 
 > 这两张表是 L2（民间通译）层的起点，也是校验 L1（港译）覆盖率的基准集。
+
+**person-name-variants.csv**
+
+人物「其他写法」的人工种子：`s4_names.py` 读入后只生成**非主名行**（`is_primary = 0`），
+进人物页 / 列表页「其他写法」与检索（`m` 位 `j`），不争主名、不进分级、不改 `hk`/`sc`。
+
+| 列 | 说明 |
+| --- | --- |
+| `person_uid` | 人物 uid（`j-*` 骑手 / `t-*` 练马师），必须已存在 |
+| `field` | `ja` = 日文名（外来骑手片假名 / 日本骑手日文汉字）；`en` = 英文异写；`hk` = 港译异写 |
+| `lang` | 语言标记（`ja` / `en`） |
+| `value` | 写法本身（`ja` 必须与任一主名折叠后不同，否则不入库） |
+| `source_url` | 出处（netkeiba 骑手档案 `https://db.netkeiba.com/jockey/{id}/`、维基百科《騎師》等，必填） |
+| `decided_at` | 核对日期 `YYYY-MM-DD` |
+| `note` | 备注（不进管线逻辑） |
+
+> 只收人工核对过的写法：`jockey-name-match.csv` 里已对上的骑手取该表日文名（片假名 + 港译
+> 繁体字形不同的日文汉字），并经 netkeiba 骑手档案核对；`j-elione-chaves`（`Ｅ．シャベス`）、
+> `j-ryan-curatolo`（`Ｒ．クアトロ`）、`j-marie-velon`（`Ｍ．ヴェロン`）、`j-c-y-ho`（`Ｃ．ホー`）
+> 为 2026-12-16 新增。练马师待有经核对的日文名来源再补（本文件 `person_uid` 同样支持 `t-*`）。
