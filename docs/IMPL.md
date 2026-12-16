@@ -370,6 +370,11 @@ def split_name(raw) -> tuple[str, str | None]:
 - 赛事名/级别/途程取表前文字最后一个句号后的段（`_clean_awards_name`）；「截至…」「04/12/2026 16:18」
   这类日期是公告日/截稿日，不是赛期：`race_date` 只保留晚于 `announce_date` 的值，否则留空
   （香港国际赛事公告本身不含赛日；冠军赛马日多能从说明句取到真实赛日）。
+- **赛日/马场另由人工层 `data-src/race-facts.csv` 补**（2026-12-16 加）：61 场获选名单赛事逐行写明
+  官方赛马日与马场，出处是 HKJC 官方赛果页 `ResultsAll.aspx?RaceDate=YYYY/MM/DD`（已核实
+  2017–2026 香港国际赛事与 2019–2026 冠军赛马日共 17 个赛马日）。`apply_race_facts` 在
+  `merge_selected_races` 之后覆盖 `race_date / venue / venue_country`，未命中的行会打印提示。
+  没有这层时这批赛事 `race_date` 为空，会沉到赛事列表最后、年份筛选也筛不到。
 - 更新版是**整份替换**：`merge_selected_races` 按 race_uid 取 announce_date 最新的一篇（同日取行数多者），
   落选赛及其旧版 entries 全部剔除，不取并集（避免已退出/被替换的马残留）；`_selected` 赛事不参与
   `fill_facts_from_siblings` 的越洋孪生补事实，也不进 `dedupe_same_race`。

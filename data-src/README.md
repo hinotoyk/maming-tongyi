@@ -5,6 +5,7 @@
 | 文件 | 内容 | 来源 |
 | --- | --- | --- |
 | `hkjc_entries_index.csv` | 956 条「出賽馬匹名單」公告索引（日期/地区/标题/URL），2017-07-07 ~ 2026-11-20 | `pipeline/s1_classify.py` 生成 |
+| `race-facts.csv` | 61 场「獲選馬匹名單」赛事的官方赛日/马场（2017–2026 香港国际赛事 + 2019–2026 冠军赛马日），逐行带官方赛果页出处 | 2026-12-16 按 HKJC 官方赛果页核实 |
 | `horse-name-seed.csv` | 63 匹日本马的中·日·英名称对照（含「前译名/民间」列） | 2026-11-02 人工整理 |
 | `jockey-name-match.csv` | 483 名骑手的中日英对照与匹配状态 | 2026-11-02 人工整理 |
 | `person-name-variants.csv` | 人物「其他写法」种子：骑手/练马师的日文名（`ja`）与英文异写（`en`），逐行带出处 | 2026-12-16 人工核对（netkeiba 骑手档案、维基百科《騎師》） |
@@ -20,6 +21,23 @@
 | `region` | 赛事所属国家/地区（按标题关键词判定，非马匹产地） |
 | `title` | 原始繁体标题 |
 | `url` | 公告地址（已统一 https） |
+
+**race-facts.csv**
+
+人工核实的赛事事实（官方赛果页）。`s3_parse.py` 在获选名单合并之后读取，只对表里列出的
+`race_uid` 覆盖 `race_date / venue / venue_country`；未命中的行会打印提示（uid 改名要同步改表）。
+
+| 列 | 说明 |
+| --- | --- |
+| `race_uid` | 赛事 uid（与 `cache/races.csv` 一致） |
+| `race_date` | 官方赛马日（`YYYY-MM-DD`） |
+| `venue` / `venue_country` | 马场与所属地区（`沙田馬場` / `中国香港`） |
+| `source_url` | 出处：HKJC 官方赛果页 `https://racing.hkjc.com/racing/information/Chinese/Racing/ResultsAll.aspx?RaceDate=YYYY/MM/DD` |
+| `decided_at` | 核实日期 `YYYY-MM-DD` |
+| `note` | 备注（不进管线逻辑） |
+
+> 为何需要：HKJC「獲選馬匹名單」公告正文不含赛日，解析出的 `race_date` 会是空；
+> 没有赛日赛事会排在列表最后、年份筛选也筛不到，所以逐场用官方赛果页核实后写进这层。
 
 **horse-name-seed.csv**
 

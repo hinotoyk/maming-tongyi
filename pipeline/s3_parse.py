@@ -71,6 +71,9 @@ SOFFICE_CANDIDATES = [
     "C:/Program Files (x86)/LibreOffice/program/soffice.exe",
 ]
 
+# 人工核实的赛事事实层（官方赛果页）：獲選馬匹名單公告不含赛日，赛期/马场从这里补
+RACE_FACTS_CSV = C.DATA_SRC / "race-facts.csv"
+
 
 # ── 小工具 ──────────────────────────────────────────────────────────────
 def to_int(v) -> int | None:
@@ -964,6 +967,31 @@ def fill_facts_from_siblings(races: list[dict], entries: list[dict],
     return races, entries
 
 
+def apply_race_facts(races: list[dict]) -> int:
+    """人工核实的赛期/马场（data-src/race-facts.csv）→ 覆盖对应赛事字段。
+
+    獲選馬匹名單公告本身不含赛日，赛期用 HKJC 官方赛果页核实的赛马日补；
+    只覆盖文件里列出的 race_uid，未命中的条目会打印出来（uid 改名要同步改表）。
+    """
+    if not RACE_FACTS_CSV.exists():
+        return 0
+    facts = {r.get("race_uid"): r for r in C.read_csv(RACE_FACTS_CSV) if r.get("race_uid")}
+    seen: set[str] = set()
+    for r in races:
+        f = facts.get(r.get("race_uid"))
+        if not f:
+            continue
+        for k in ("race_date", "venue", "venue_country"):
+            v = (f.get(k) or "").strip()
+            if v:
+                r[k] = v
+        seen.add(r["race_uid"])
+    unused = sorted(set(facts) - seen)
+    if unused:
+        print(f"  ! race-facts 有 {len(unused)} 条未命中：{unused[:5]}")
+    return len(seen)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="S3 · 解析公告出赛事与名单")
     ap.add_argument("--uid", default=None, help="只解析这一场")
@@ -1009,6 +1037,9 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  … 已解析 {n}/{len(manifest)} 篇（{len(races)} 场）", flush=True)
 
     races, entries = merge_selected_races(races, entries, race_report)
+    n_facts = apply_race_facts(races)
+    if n_facts:
+        print(f"人工赛期（race-facts.csv）：套用 {n_facts} 场")
     races, entries = fill_facts_from_siblings(races, entries, race_report)
     races, entries = dedupe_same_race(races, entries, race_report)
 
