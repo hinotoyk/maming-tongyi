@@ -248,6 +248,8 @@ class Facts:
                 "rating": as_int(e.get("rating")),
                 "sex": as_text(e.get("sex")),
                 "age": as_int(e.get("age")),
+                # 这条名单出自哪一篇公告（多篇公告并成同一场时，各条仍记自己的那篇）
+                "doc_url": as_text(e.get("doc_url")),
             })
         # (race_uid, saddle_no) 升序；saddle_no 为空的排在后面（None 不能参与比较）
         entries.sort(key=lambda e: (e["race_uid"], e["no"] is None, e["no"] or 0))

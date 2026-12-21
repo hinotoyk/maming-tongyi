@@ -521,7 +521,8 @@ def link_counterparts(persons: list[dict]) -> None:
 
 def refresh_derived(races: list[dict], horses: list[dict], persons: list[dict],
                     archive_of: dict[str, str | None],
-                    article_of: dict[str, str | None] | None = None) -> None:
+                    article_of: dict[str, str | None] | None = None,
+                    archive_url: dict[str, str] | None = None) -> None:
     """并集之后，用合并好的三个列表**重建**所有显示用冗余字段。
 
     为什么必须重算：并集改动了 entries/horses，旧的 `rn/ad/a`（马匹侧）与 `hn/jn/tn`
@@ -560,11 +561,22 @@ def refresh_derived(races: list[dict], horses: list[dict], persons: list[dict],
 
     for h in horses:
         es = sorted(h.get("entries") or [], key=lambda e: str(e.get("race_uid") or ""))
-        h["entries"] = [dict(e, a=arch.get(e.get("race_uid")),
-                             rn=race_label.get(e.get("race_uid")) or "—",
-                             ad=race_announce.get(e.get("race_uid")),
-                             au=(article_of or {}).get(e.get("race_uid")) or e.get("au"))
-                        for e in es]
+        out = []
+        for e in es:
+            ru = e.get("race_uid")
+            # 每条名单的出处（ad 公告日 / au 原站 / a 存档）在 DB 组装时已按该条自己的
+            # doc_url 落好；并集带回来的旧行也带着上一版的出处。这里只补缺，不再拿
+            # 「该场主公告」整批覆盖 —— 覆盖会把只在 報名名單 里出现的马指到 最後宣佈
+            # 那篇（点原站查无此马，如 試金石 / BASANITE）。
+            au = e.get("au") or (article_of or {}).get(ru)
+            ad = e.get("ad") or race_announce.get(ru)
+            a = archive_url.get(au) if (archive_url and au) else None
+            if a is None and e.get("au") == au:
+                a = e.get("a")
+            out.append(dict(e, a=a,
+                            rn=race_label.get(ru) or "—",
+                            ad=ad, au=au))
+        h["entries"] = out
         # 首场字段 = entries[0]（按 race_uid 升序的第一条）。并集后 entries 变了，必须重取，
         # 否则会出现「entries 里有这场，首场字段却指着旧的」。
         first = h["entries"][0] if h["entries"] else {}
@@ -628,6 +640,18 @@ def main(argv: list[str] | None = None) -> int:
         race_archive[r["race_uid"]] = archive.get(url) or None
         race_article[r["race_uid"]] = url or None
 
+    # 每条名单出自哪一篇公告（entries.csv 的 doc_url → 该篇的公告日）。
+    # 同一场赛事被两篇公告覆盖时（報名馬匹名單 + 最後宣佈、獲選名單更新版等）会并成一场，
+    # 而 race.article_url 只留主记录那一篇。出处必须落回名单真正出现的那篇，否则马匹页
+    # 「原站」点过去找不到这匹马 —— 实测 11,356 条名单的 doc_url ≠ 该场 article_url
+    # （例：試金石 / BASANITE 只在 2017-10-30 報名名單，不在 2017-11-02 最後宣佈）。
+    doc_date: dict[str, str] = {}
+    for m in doc_meta.values():
+        u = (m.get("article_url") or "").strip()
+        if u and m.get("announce_date"):
+            doc_date.setdefault(u, str(m["announce_date"]))
+    entry_doc: dict[tuple[str, str], str] = {}
+
     # ── 显示用冗余（entity/v4 rev 2）──────────────────────────────────
     # 赛事页要显示每匹马的**马名**、骑师名、练马师名；马匹页要显示每场的赛事名与公告日。
     # 这些值的权威副本仍在 horses / races / persons 三个列表里，详情只是各带一份显示用副本，
@@ -663,6 +687,20 @@ def main(argv: list[str] | None = None) -> int:
         }
         entries_by_race[e["race_uid"]].append(row)
         entries_by_horse[e["horse_uid"]].append(row)
+        du = (e.get("doc_url") or "").strip()
+        if du:
+            entry_doc[(e["race_uid"], e["horse_uid"])] = du
+
+    def entry_source(race_uid: str, horse_uid: str) -> tuple[str | None, str | None, str | None]:
+        """(存档地址 a, 公告日 ad, 原站 au)：取自这条名单自己的那篇公告。
+
+        doc_url 缺了/不在目录里才退回该场主记录的 article_url / announce_date（旧行为）。
+        """
+        du = entry_doc.get((race_uid, horse_uid)) or ""
+        au = du or race_article.get(race_uid)
+        ad = (doc_date.get(du) if du else None) or race_announce.get(race_uid)
+        a = (archive.get(au) or None) if au else race_archive.get(race_uid)
+        return a, ad, au
 
     races = []
     for r in F.races:
@@ -746,13 +784,16 @@ def main(argv: list[str] | None = None) -> int:
         uid = h["horse_uid"]
         raw_es = sorted(entries_by_horse.get(uid, []), key=lambda e: e["race_uid"])
         first = raw_es[0] if raw_es else {}
-        # entries[*].a = 该场公告的存档地址（无则 null）；rev 2 再追加 rn = 该场赛事显示名、
-        # ad = 该场公告日（YYYY-MM-DD）。其余键名/顺序不变，新键只往末尾加。
-        es = [dict(e, a=race_archive.get(e["race_uid"]),
-                   rn=race_label.get(e["race_uid"]) or "—",
-                   ad=race_announce.get(e["race_uid"]),
-                   au=race_article.get(e["race_uid"]))
-              for e in raw_es]
+        # entries[*].a = 该条名单出处公告的存档地址（无则 null）；rev 2 再追加 rn = 该场赛事显示名、
+        # ad = 该篇公告日（YYYY-MM-DD）、au = 该篇公告原站地址。其余键名/顺序不变，新键只往末尾加。
+        # 出处按**每条名单自己的公告**（doc_url）取，不是按场取 —— 同一场并了两篇公告时，
+        # 只在早那篇（報名/補充報名）出现的马不能指到后那篇（最後宣佈）去。
+        es = []
+        for e in raw_es:
+            arc, ad, au = entry_source(e["race_uid"], uid)
+            es.append(dict(e, a=arc,
+                           rn=race_label.get(e["race_uid"]) or "—",
+                           ad=ad, au=au))
         ped = pedigree_of(h)
         horses.append({
             "uid": uid,
@@ -812,7 +853,7 @@ def main(argv: list[str] | None = None) -> int:
         if kept_arch:
             print(f"  沿用存档：{kept_arch} 条 archive_url（本次 archive.csv 没有、上一版有）")
         persons, carry["persons"] = merge_persons(persons, prev_ents["persons"])
-        refresh_derived(races, horses, persons, race_archive, race_article)
+        refresh_derived(races, horses, persons, race_archive, race_article, archive)
 
     # ── 落盘（真源）──────────────────────────────────────────────────────
     # 只有 manifest 与 search/all.json 带时间戳，其余文件的字节只取决于数据本身：

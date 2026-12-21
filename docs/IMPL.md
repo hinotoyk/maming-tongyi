@@ -410,6 +410,13 @@ def split_name(raw) -> tuple[str, str | None]:
     （`intl_grade=True`）剥「(國際X級賽)」。
 - **并集补录不再搬回被归一掉的人物**（`s5_export._merged_away_uids` 读 `cache/identity_map.csv` 的 old_uid）：
   否则旧真源里的旧写法会以独立人物回来，同港译两页、又进不了复核队列（check_data 报「同港译多实体未处理」）。
+- **名单出处按条各自落**（2026-12-21 修）：報名名單并进正式名单后，同一场 race 只有主记录那一篇
+  `article_url`/`announce_date`。只在报名名单出现的马（如試金石 / BASANITE 只在 2017-10-30 報名名單，
+  不在 2017-11-02 最後宣佈）若沿用 race 级出处，马匹页「原站」点过去查无此马（实测 11,356 条名单
+  `doc_url` ≠ 该场 `article_url`）。现在 `facts.py` 读入 `entries.csv.doc_url`，`s5_export.py` 的
+  `entry_source()` 按 `(race_uid, horse_uid)` 取该篇的 `announce_date` / `article_url` / 存档地址
+  （`doc_date` 由 `manifest.csv` 的 `article_url → announce_date` 建）；`refresh_derived` 不再拿
+  race 级值整批覆盖 `ad/au/a`，只补缺。`race.source` 仍指主记录那一篇。
 - 首轮回补结果：s1 索引 1033 → 1469 行（+436）；s2 抓 437 篇（ok 421+12+4，giveup 14 篇多为早期国际赛
   「補充報名」页面已无名单）；真源 赛事 2874 → 3094 场、名单 56763 行、人物 3878、马匹 25215；
   `check_data.py` 0 失败（`--partial` 口径；日本马血统 74.5% 仍待 JBIS 分批跑）。

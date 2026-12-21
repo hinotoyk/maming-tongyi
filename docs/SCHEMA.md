@@ -479,8 +479,8 @@ rev 2 新增的字段（一共 6 个，都是**显示用冗余，权威值仍在
 | `race.entity.entries[*]` | `jn` | 该骑师显示名，同主名规则 | 无 `jockey_uid` 或 person 里查不到 → `null` |
 | `race.entity.entries[*]` | `tn` | 该练马师显示名，同主名规则 | 无 `trainer_uid` 或查不到 → `null` |
 | `horse.entity.entries[*]` | `rn` | 该场赛事显示名 | 恒为字符串（查不到写 `—`） |
-| `horse.entity.entries[*]` | `ad` | 该场赛事 `announce_date`，`YYYY-MM-DD` | 恒为字符串 |
-| `horse.entity.entries[*]` | `au` | 该场公告的**原站**地址（`race.article_url`），无存档时页面指这个 | 无则 `null` |
+| `horse.entity.entries[*]` | `ad` | **该条名单出处公告**的 `announce_date`（`entries.csv.doc_url` 那篇；同一场并了多篇公告时按名单各算各的，不是 race 主记录那篇），`YYYY-MM-DD` | 恒为字符串（doc_url 缺失才退回该场 `announce_date`） |
+| `horse.entity.entries[*]` | `au` | **该条名单出处公告**的**原站**地址（`entries.csv.doc_url`，缺才退回 `race.article_url`），无存档时页面指这个 | 无则 `null` |
 | `person.entity` | `horse_names` | `string[]`，与 `horses` **等长、同序**，元素为该马显示名 | 查不到写 `—` |
 
 旧字段一个都没改：`race.entity.entries[*]` 原有的 `no/draw/gear/horse_uid/jockey_uid/
@@ -490,10 +490,17 @@ trainer_uid/lb/claim/rating/sex/age/race_uid` 顺序不变，三个新键追加�
 名字全部来自内存里的 `horses` / `races` / `persons`（组装期已读进内存，不再查库），映射按 uid 升序构建，
 不迭代无序 set —— 同一份数据连跑两次这些字段字节一致。
 
-原有的唯一形态差异：`horse.entity.entries[*].a` = **该场赛事公告的存档地址**，无存档写 `null`
+原有的唯一形态差异：`horse.entity.entries[*].a` = **该条名单出处公告的存档地址**（按 `doc_url` 查 `archive.csv`，缺才退回该场 `race.source.article.archive_url`），无存档写 `null`
 （空串一律写 `null`——空串会被前端当成「有地址」）。取值来自 `cache/archive.csv`
 （`article_url → snapshot_url`），与该场赛事 `source.article.archive_url` 同源。
 `race.entity` 的条目因此也不再「不加字段」（见上表 `hn/jn/tn`）。
+
+**同一场并多篇公告时，名单出处按条各自落**（2026-12-21 修）：`s3_parse.dedupe_same_race` 把
+報名名單 / 補充報名并进正式名单时，只在早那篇公告出现的马（如 `au-basanite` 試金石：只在
+2017-10-30「報名馬匹名單」，不在 2017-11-02「最後宣佈出賽馬匹名單及排位」）若沿用该场
+`article_url`，马匹页「原站」点过去查无此马。`entries.csv` 每行自带 `doc_url`，`facts.py`
+读入、`s5_export.py` 按 `(race_uid, horse_uid)` 的 `doc_url` 取该篇的 `announce_date` /
+`article_url` / 存档地址（`doc_date` 映射来自 `manifest.csv`）。`race.source` 仍是主记录那一篇。
 
 **出处是逐场落的，不是公告级**：`race.article_url` / `race.attach_url` 两列（S3 写 `article_url`，
 `facts.py` 组装时按 `article_url` 从 manifest 回填附件直链）。越洋「賽馬日」一篇公告拆出好几场，
