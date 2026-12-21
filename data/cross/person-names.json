@@ -2,10 +2,10 @@
 "_meta": {
 "schema": "cross/person-names/v1",
 "updated": "2026-12-21",
-"count": 3686,
+"count": 3875,
 "roles": {
 "jockey": 1360,
-"trainer": 2326
+"trainer": 2515
 },
 "fold": "NFKC + lower + 去空白 / . / ・ / · / •",
 "source": "maming-tongyi data/persons（names.original/en/hk/sc + variants）",
@@ -17375,6 +17375,110 @@
 ]
 },
 {
+"uid": "t-109",
+"role": "trainer",
+"hk": "115",
+"sc": "115",
+"en": "109",
+"original": "109",
+"aliases": [
+"109",
+"115"
+]
+},
+{
+"uid": "t-113",
+"role": "trainer",
+"hk": "119",
+"sc": "119",
+"en": "113",
+"original": "113",
+"aliases": [
+"113",
+"119"
+]
+},
+{
+"uid": "t-116",
+"role": "trainer",
+"hk": "120",
+"sc": "120",
+"en": "116",
+"original": "116",
+"aliases": [
+"116",
+"120"
+]
+},
+{
+"uid": "t-117",
+"role": "trainer",
+"hk": "123",
+"sc": "123",
+"en": "117",
+"original": "117",
+"aliases": [
+"117",
+"123"
+]
+},
+{
+"uid": "t-120",
+"role": "trainer",
+"hk": "124",
+"sc": "124",
+"en": "120",
+"original": "120",
+"aliases": [
+"120",
+"124"
+]
+},
+{
+"uid": "t-122",
+"role": "trainer",
+"hk": "122",
+"sc": "122",
+"en": "122",
+"original": "122",
+"aliases": [
+"122"
+]
+},
+{
+"uid": "t-124",
+"role": "trainer",
+"hk": "124",
+"sc": "124",
+"en": "124",
+"original": "124",
+"aliases": [
+"124"
+]
+},
+{
+"uid": "t-126",
+"role": "trainer",
+"hk": "126",
+"sc": "126",
+"en": "126",
+"original": "126",
+"aliases": [
+"126"
+]
+},
+{
+"uid": "t-128",
+"role": "trainer",
+"hk": "128",
+"sc": "128",
+"en": "128",
+"original": "128",
+"aliases": [
+"128"
+]
+},
+{
 "uid": "t-a-bain-n-taylor",
 "role": "trainer",
 "hk": "貝恩年及戴嵐朗",
@@ -17415,6 +17519,19 @@
 "Alain de Royer Dupré",
 "Alain de Royer-Dupré",
 "A de Royer Dupre"
+]
+},
+{
+"uid": "t-a-dunn",
+"role": "trainer",
+"hk": "鄧雅莉",
+"sc": "邓雅莉",
+"en": "A Dunn",
+"original": "A Dunn",
+"aliases": [
+"A Dunn",
+"鄧雅莉",
+"邓雅莉"
 ]
 },
 {
@@ -17469,6 +17586,19 @@
 ]
 },
 {
+"uid": "t-a-murphy",
+"role": "trainer",
+"hk": "莫鳳儀",
+"sc": "莫凤仪",
+"en": "A Murphy",
+"original": "A Murphy",
+"aliases": [
+"A Murphy",
+"莫鳳儀",
+"莫凤仪"
+]
+},
+{
 "uid": "t-a-neasham-r-archibald",
 "role": "trainer",
 "hk": "凌靄琛及艾基保",
@@ -17478,7 +17608,8 @@
 "aliases": [
 "A Neasham/R Archibald",
 "凌靄琛及艾基保",
-"凌霭琛及艾基保"
+"凌霭琛及艾基保",
+"Annabel Neasham & Rob Archibald"
 ]
 },
 {
@@ -17495,6 +17626,19 @@
 ]
 },
 {
+"uid": "t-a-t-millard",
+"role": "trainer",
+"hk": "苗禮德",
+"sc": "苗礼德",
+"en": "A T Millard",
+"original": "A T Millard",
+"aliases": [
+"A T Millard",
+"苗禮德",
+"苗礼德"
+]
+},
+{
 "uid": "t-a-tekos-jr",
 "role": "trainer",
 "hk": "鐵祈先",
@@ -17505,6 +17649,63 @@
 "A Tekos Jr",
 "鐵祈先",
 "铁祈先"
+]
+},
+{
+"uid": "t-a-wattel",
+"role": "trainer",
+"hk": "韋天娜",
+"sc": "韦天娜",
+"en": "A Wattel",
+"original": "A Wattel",
+"aliases": [
+"A Wattel",
+"韋天娜",
+"韦天娜"
+]
+},
+{
+"uid": "t-a039",
+"role": "trainer",
+"hk": "A039",
+"sc": "A039",
+"en": "A039",
+"original": "A039",
+"aliases": [
+"A039"
+]
+},
+{
+"uid": "t-a367",
+"role": "trainer",
+"hk": "A367",
+"sc": "A367",
+"en": "A367",
+"original": "A367",
+"aliases": [
+"A367"
+]
+},
+{
+"uid": "t-a402",
+"role": "trainer",
+"hk": "A402",
+"sc": "A402",
+"en": "A402",
+"original": "A402",
+"aliases": [
+"A402"
+]
+},
+{
+"uid": "t-a409",
+"role": "trainer",
+"hk": "A409",
+"sc": "A409",
+"en": "A409",
+"original": "A409",
+"aliases": [
+"A409"
 ]
 },
 {
@@ -17844,6 +18045,19 @@
 ]
 },
 {
+"uid": "t-adrian-brendan-joyce",
+"role": "trainer",
+"hk": "蔣譽深",
+"sc": "蒋誉深",
+"en": "Adrian Brendan Joyce",
+"original": "Adrian Brendan Joyce",
+"aliases": [
+"Adrian Brendan Joyce",
+"蔣譽深",
+"蒋誉深"
+]
+},
+{
 "uid": "t-adrian-joyce",
 "role": "trainer",
 "hk": "蔣譽深",
@@ -17922,6 +18136,18 @@
 ]
 },
 {
+"uid": "t-adrian-paul-keatley",
+"role": "trainer",
+"hk": "祁德利",
+"sc": "祁德利",
+"en": "Adrian Paul Keatley",
+"original": "Adrian Paul Keatley",
+"aliases": [
+"Adrian Paul Keatley",
+"祁德利"
+]
+},
+{
 "uid": "t-adrian-sexton",
 "role": "trainer",
 "hk": "石誠滔",
@@ -17932,6 +18158,19 @@
 "Adrian Sexton",
 "石誠滔",
 "石诚滔"
+]
+},
+{
+"uid": "t-adrian-wintle",
+"role": "trainer",
+"hk": "韋寧端",
+"sc": "韦宁端",
+"en": "Adrian Wintle",
+"original": "Adrian Wintle",
+"aliases": [
+"Adrian Wintle",
+"韋寧端",
+"韦宁端"
 ]
 },
 {
@@ -18041,6 +18280,18 @@
 ]
 },
 {
+"uid": "t-ahmed-kobeissi",
+"role": "trainer",
+"hk": "高比斯",
+"sc": "高比斯",
+"en": "Ahmed Kobeissi",
+"original": "Ahmed Kobeissi",
+"aliases": [
+"Ahmed Kobeissi",
+"高比斯"
+]
+},
+{
 "uid": "t-ahmed-mohamoud",
 "role": "trainer",
 "hk": "穆瀚謀",
@@ -18089,7 +18340,9 @@
 "aliases": [
 "Aidan O'Brien",
 "岳伯仁",
-"A P O’Brien"
+"A P O’Brien",
+"A O’brien",
+"A P O’Brien<"
 ]
 },
 {
@@ -18254,7 +18507,21 @@
 "aliases": [
 "Alban de Mieulle",
 "苗傲賢",
-"苗傲贤"
+"苗傲贤",
+"A De Mieulle"
+]
+},
+{
+"uid": "t-alduino-botti",
+"role": "trainer",
+"hk": "布達",
+"sc": "布达",
+"en": "Alduino Botti",
+"original": "Alduino Botti",
+"aliases": [
+"Alduino Botti",
+"布達",
+"布达"
 ]
 },
 {
@@ -18630,8 +18897,7 @@
 "aliases": [
 "Amy Murphy",
 "莫鳳儀",
-"莫凤仪",
-"A Murphy"
+"莫凤仪"
 ]
 },
 {
@@ -18680,8 +18946,7 @@
 "aliases": [
 "Anastasia Wattel",
 "韋天娜",
-"韦天娜",
-"A Wattel"
+"韦天娜"
 ]
 },
 {
@@ -18855,8 +19120,8 @@
 "Andrew Balding",
 "包義定",
 "包义定",
-"A Balding",
-"A M Balding"
+"A M Balding",
+"A Balding"
 ]
 },
 {
@@ -18953,12 +19218,13 @@
 "role": "trainer",
 "hk": "麥望隆",
 "sc": "麦望隆",
-"en": "Andrew McNamara",
-"original": "Andrew McNamara",
+"en": "A J McNamara",
+"original": "A J McNamara",
 "aliases": [
-"Andrew McNamara",
+"A J McNamara",
 "麥望隆",
-"麦望隆"
+"麦望隆",
+"Andrew McNamara"
 ]
 },
 {
@@ -18984,7 +19250,8 @@
 "aliases": [
 "Andrew Oliver",
 "岳勵華",
-"岳励华"
+"岳励华",
+"A Oliver"
 ]
 },
 {
@@ -19010,7 +19277,8 @@
 "aliases": [
 "Andrew Slattery",
 "冼禮尼",
-"冼礼尼"
+"冼礼尼",
+"A Slattery"
 ]
 },
 {
@@ -19225,11 +19493,12 @@
 "role": "trainer",
 "hk": "何力邦",
 "sc": "何力邦",
-"en": "Anthony Honeyball",
-"original": "Anthony Honeyball",
+"en": "A J Honeyball",
+"original": "A J Honeyball",
 "aliases": [
-"Anthony Honeyball",
-"何力邦"
+"A J Honeyball",
+"何力邦",
+"Anthony Honeyball"
 ]
 },
 {
@@ -19359,7 +19628,8 @@
 "Archie Watson",
 "屈亞騏",
 "屈亚骐",
-"A M B Watson"
+"A M B Watson",
+"A Watson"
 ]
 },
 {
@@ -19468,6 +19738,18 @@
 ]
 },
 {
+"uid": "t-b-crawford",
+"role": "trainer",
+"hk": "桂福特",
+"sc": "桂福特",
+"en": "B Crawford",
+"original": "B Crawford",
+"aliases": [
+"B Crawford",
+"桂福特"
+]
+},
+{
 "uid": "t-b-crawford-j-crawford",
 "role": "trainer",
 "hk": "克福特及克輝定",
@@ -19507,6 +19789,18 @@
 ]
 },
 {
+"uid": "t-b-j-llewellyn",
+"role": "trainer",
+"hk": "廖惠廉",
+"sc": "廖惠廉",
+"en": "B J Llewellyn",
+"original": "B J Llewellyn",
+"aliases": [
+"B J Llewellyn",
+"廖惠廉"
+]
+},
+{
 "uid": "t-b-joseph-p-m-jones",
 "role": "trainer",
 "hk": "巴巴拉約瑟、莊保羅及莊盟",
@@ -19530,6 +19824,19 @@
 "B Mohamed",
 "穆漢銘",
 "穆汉铭"
+]
+},
+{
+"uid": "t-b-r-millman",
+"role": "trainer",
+"hk": "繆文",
+"sc": "缪文",
+"en": "B R Millman",
+"original": "B R Millman",
+"aliases": [
+"B R Millman",
+"繆文",
+"缪文"
 ]
 },
 {
@@ -19582,6 +19889,228 @@
 "華萊士及谷士梨",
 "华莱士及谷士梨",
 "Bruce Wallace & Grant Cooksley"
+]
+},
+{
+"uid": "t-b087",
+"role": "trainer",
+"hk": "B087",
+"sc": "B087",
+"en": "B087",
+"original": "B087",
+"aliases": [
+"B087"
+]
+},
+{
+"uid": "t-b088",
+"role": "trainer",
+"hk": "B088",
+"sc": "B088",
+"en": "B088",
+"original": "B088",
+"aliases": [
+"B088"
+]
+},
+{
+"uid": "t-b101",
+"role": "trainer",
+"hk": "B101",
+"sc": "B101",
+"en": "B101",
+"original": "B101",
+"aliases": [
+"B101"
+]
+},
+{
+"uid": "t-b104",
+"role": "trainer",
+"hk": "B104",
+"sc": "B104",
+"en": "B104",
+"original": "B104",
+"aliases": [
+"B104"
+]
+},
+{
+"uid": "t-b105",
+"role": "trainer",
+"hk": "B105",
+"sc": "B105",
+"en": "B105",
+"original": "B105",
+"aliases": [
+"B105"
+]
+},
+{
+"uid": "t-b111",
+"role": "trainer",
+"hk": "B111",
+"sc": "B111",
+"en": "B111",
+"original": "B111",
+"aliases": [
+"B111"
+]
+},
+{
+"uid": "t-b112",
+"role": "trainer",
+"hk": "約翰摩亞",
+"sc": "约翰摩亚",
+"en": "B112",
+"original": "B112",
+"aliases": [
+"B112",
+"約翰摩亞",
+"约翰摩亚"
+]
+},
+{
+"uid": "t-b159",
+"role": "trainer",
+"hk": "B159",
+"sc": "B159",
+"en": "B159",
+"original": "B159",
+"aliases": [
+"B159"
+]
+},
+{
+"uid": "t-b160",
+"role": "trainer",
+"hk": "B160",
+"sc": "B160",
+"en": "B160",
+"original": "B160",
+"aliases": [
+"B160"
+]
+},
+{
+"uid": "t-b165",
+"role": "trainer",
+"hk": "B165",
+"sc": "B165",
+"en": "B165",
+"original": "B165",
+"aliases": [
+"B165"
+]
+},
+{
+"uid": "t-b212",
+"role": "trainer",
+"hk": "B212",
+"sc": "B212",
+"en": "B212",
+"original": "B212",
+"aliases": [
+"B212"
+]
+},
+{
+"uid": "t-b224",
+"role": "trainer",
+"hk": "羅富全",
+"sc": "罗富全",
+"en": "B224",
+"original": "B224",
+"aliases": [
+"B224",
+"羅富全",
+"罗富全"
+]
+},
+{
+"uid": "t-b257",
+"role": "trainer",
+"hk": "羅富全",
+"sc": "罗富全",
+"en": "B257",
+"original": "B257",
+"aliases": [
+"B257",
+"羅富全",
+"罗富全"
+]
+},
+{
+"uid": "t-b307",
+"role": "trainer",
+"hk": "約翰摩亞",
+"sc": "约翰摩亚",
+"en": "B307",
+"original": "B307",
+"aliases": [
+"B307",
+"約翰摩亞",
+"约翰摩亚"
+]
+},
+{
+"uid": "t-b393",
+"role": "trainer",
+"hk": "B393",
+"sc": "B393",
+"en": "B393",
+"original": "B393",
+"aliases": [
+"B393"
+]
+},
+{
+"uid": "t-b405",
+"role": "trainer",
+"hk": "沈集成",
+"sc": "沈集成",
+"en": "B405",
+"original": "B405",
+"aliases": [
+"B405",
+"沈集成"
+]
+},
+{
+"uid": "t-b412",
+"role": "trainer",
+"hk": "蔡約翰",
+"sc": "蔡约翰",
+"en": "B412",
+"original": "B412",
+"aliases": [
+"B412",
+"蔡約翰",
+"蔡约翰"
+]
+},
+{
+"uid": "t-b413",
+"role": "trainer",
+"hk": "方嘉柏",
+"sc": "方嘉柏",
+"en": "B413",
+"original": "B413",
+"aliases": [
+"B413",
+"方嘉柏"
+]
+},
+{
+"uid": "t-b478",
+"role": "trainer",
+"hk": "沈集成",
+"sc": "沈集成",
+"en": "B478",
+"original": "B478",
+"aliases": [
+"B478",
+"沈集成"
 ]
 },
 {
@@ -19757,7 +20286,8 @@
 "original": "Ben Brookhouse",
 "aliases": [
 "Ben Brookhouse",
-"拜豪斯"
+"拜豪斯",
+"B F Brookhouse"
 ]
 },
 {
@@ -20184,7 +20714,7 @@
 ]
 },
 {
-"uid": "t-brendan-duke",
+"uid": "t-brendan-w-duke",
 "role": "trainer",
 "hk": "董奇琰",
 "sc": "董奇琰",
@@ -20192,7 +20722,8 @@
 "original": "Brendan Duke",
 "aliases": [
 "Brendan Duke",
-"董奇琰"
+"董奇琰",
+"Brendan W Duke"
 ]
 },
 {
@@ -20318,7 +20849,8 @@
 "original": "Brian Barr",
 "aliases": [
 "Brian Barr",
-"巴秉因"
+"巴秉因",
+"B Barr"
 ]
 },
 {
@@ -20356,7 +20888,8 @@
 "original": "Brian Ellison",
 "aliases": [
 "Brian Ellison",
-"艾力信"
+"艾力信",
+"B Ellison"
 ]
 },
 {
@@ -20393,7 +20926,9 @@
 "original": "Brian Meehan",
 "aliases": [
 "Brian Meehan",
-"梅衡"
+"梅衡",
+"B J Meehan",
+"B Meehan"
 ]
 },
 {
@@ -20577,6 +21112,18 @@
 ]
 },
 {
+"uid": "t-c",
+"role": "trainer",
+"hk": "S Steinberg",
+"sc": "S Steinberg",
+"en": "c",
+"original": "c",
+"aliases": [
+"c",
+"S Steinberg"
+]
+},
+{
 "uid": "t-c-auvray",
 "role": "trainer",
 "hk": "奧馥馨",
@@ -20616,6 +21163,18 @@
 ]
 },
 {
+"uid": "t-c-fownes",
+"role": "trainer",
+"hk": "方嘉柏",
+"sc": "方嘉柏",
+"en": "C Fownes",
+"original": "C Fownes",
+"aliases": [
+"C Fownes",
+"方嘉柏"
+]
+},
+{
 "uid": "t-c-g-hue-taupin",
 "role": "trainer",
 "hk": "胡燕盈及唐浩本",
@@ -20638,6 +21197,20 @@
 "C J Burger/R van Reenen",
 "鮑嘉及利能",
 "鲍嘉及利能"
+]
+},
+{
+"uid": "t-c-laffon-parias",
+"role": "trainer",
+"hk": "柏利時",
+"sc": "柏利时",
+"en": "C Laffon-Parias",
+"original": "C Laffon-Parias",
+"aliases": [
+"C Laffon-Parias",
+"柏利時",
+"柏利时",
+"C Laffon-parias"
 ]
 },
 {
@@ -20675,6 +21248,237 @@
 "C W Choi",
 "蔡鎮威",
 "蔡镇威"
+]
+},
+{
+"uid": "t-c019",
+"role": "trainer",
+"hk": "C019",
+"sc": "C019",
+"en": "C019",
+"original": "C019",
+"aliases": [
+"C019"
+]
+},
+{
+"uid": "t-c049",
+"role": "trainer",
+"hk": "約翰摩亞",
+"sc": "约翰摩亚",
+"en": "C049",
+"original": "C049",
+"aliases": [
+"C049",
+"約翰摩亞",
+"约翰摩亚"
+]
+},
+{
+"uid": "t-c054",
+"role": "trainer",
+"hk": "羅富全",
+"sc": "罗富全",
+"en": "C054",
+"original": "C054",
+"aliases": [
+"C054",
+"羅富全",
+"罗富全"
+]
+},
+{
+"uid": "t-c061",
+"role": "trainer",
+"hk": "C061",
+"sc": "C061",
+"en": "C061",
+"original": "C061",
+"aliases": [
+"C061"
+]
+},
+{
+"uid": "t-c069",
+"role": "trainer",
+"hk": "告東尼",
+"sc": "告东尼",
+"en": "C069",
+"original": "C069",
+"aliases": [
+"C069",
+"告東尼",
+"告东尼"
+]
+},
+{
+"uid": "t-c071",
+"role": "trainer",
+"hk": "羅富全",
+"sc": "罗富全",
+"en": "C071",
+"original": "C071",
+"aliases": [
+"C071",
+"羅富全",
+"罗富全"
+]
+},
+{
+"uid": "t-c075",
+"role": "trainer",
+"hk": "羅富全",
+"sc": "罗富全",
+"en": "C075",
+"original": "C075",
+"aliases": [
+"C075",
+"羅富全",
+"罗富全"
+]
+},
+{
+"uid": "t-c079",
+"role": "trainer",
+"hk": "羅富全",
+"sc": "罗富全",
+"en": "C079",
+"original": "C079",
+"aliases": [
+"C079",
+"羅富全",
+"罗富全"
+]
+},
+{
+"uid": "t-c118",
+"role": "trainer",
+"hk": "方嘉柏",
+"sc": "方嘉柏",
+"en": "C118",
+"original": "C118",
+"aliases": [
+"C118",
+"方嘉柏"
+]
+},
+{
+"uid": "t-c139",
+"role": "trainer",
+"hk": "告東尼",
+"sc": "告东尼",
+"en": "C139",
+"original": "C139",
+"aliases": [
+"C139",
+"告東尼",
+"告东尼"
+]
+},
+{
+"uid": "t-c146",
+"role": "trainer",
+"hk": "高伯新",
+"sc": "高伯新",
+"en": "C146",
+"original": "C146",
+"aliases": [
+"C146",
+"高伯新"
+]
+},
+{
+"uid": "t-c163",
+"role": "trainer",
+"hk": "羅富全",
+"sc": "罗富全",
+"en": "C163",
+"original": "C163",
+"aliases": [
+"C163",
+"羅富全",
+"罗富全"
+]
+},
+{
+"uid": "t-c197",
+"role": "trainer",
+"hk": "鄭俊偉",
+"sc": "郑俊伟",
+"en": "C197",
+"original": "C197",
+"aliases": [
+"C197",
+"鄭俊偉",
+"郑俊伟"
+]
+},
+{
+"uid": "t-c198",
+"role": "trainer",
+"hk": "告東尼",
+"sc": "告东尼",
+"en": "C198",
+"original": "C198",
+"aliases": [
+"C198",
+"告東尼",
+"告东尼"
+]
+},
+{
+"uid": "t-c199",
+"role": "trainer",
+"hk": "C199",
+"sc": "C199",
+"en": "C199",
+"original": "C199",
+"aliases": [
+"C199"
+]
+},
+{
+"uid": "t-c238",
+"role": "trainer",
+"hk": "C238",
+"sc": "C238",
+"en": "C238",
+"original": "C238",
+"aliases": [
+"C238"
+]
+},
+{
+"uid": "t-c429",
+"role": "trainer",
+"hk": "C429",
+"sc": "C429",
+"en": "C429",
+"original": "C429",
+"aliases": [
+"C429"
+]
+},
+{
+"uid": "t-c462",
+"role": "trainer",
+"hk": "C462",
+"sc": "C462",
+"en": "C462",
+"original": "C462",
+"aliases": [
+"C462"
+]
+},
+{
+"uid": "t-c492",
+"role": "trainer",
+"hk": "C492",
+"sc": "C492",
+"en": "C492",
+"original": "C492",
+"aliases": [
+"C492"
 ]
 },
 {
@@ -20835,6 +21639,19 @@
 ]
 },
 {
+"uid": "t-carlos-lafffon-parias",
+"role": "trainer",
+"hk": "柏利時",
+"sc": "柏利时",
+"en": "Carlos Lafffon Parias",
+"original": "Carlos Lafffon Parias",
+"aliases": [
+"Carlos Lafffon Parias",
+"柏利時",
+"柏利时"
+]
+},
+{
 "uid": "t-carlos-laffon-parias",
 "role": "trainer",
 "hk": "柏利時",
@@ -20844,8 +21661,7 @@
 "aliases": [
 "Carlos Laffon-Parias",
 "柏利時",
-"柏利时",
-"C Laffon-Parias"
+"柏利时"
 ]
 },
 {
@@ -20909,8 +21725,7 @@
 "original": "Caspar Fownes",
 "aliases": [
 "Caspar Fownes",
-"方嘉柏",
-"C Fownes"
+"方嘉柏"
 ]
 },
 {
@@ -20964,7 +21779,8 @@
 "aliases": [
 "Cedric Rossi",
 "羅修彥",
-"罗修彦"
+"罗修彦",
+"Ce Rossi"
 ]
 },
 {
@@ -21029,7 +21845,8 @@
 "aliases": [
 "Charles Byrnes",
 "白禮時",
-"白礼时"
+"白礼时",
+"C Byrnes"
 ]
 },
 {
@@ -21148,6 +21965,7 @@
 "aliases": [
 "Charlie Fellowes",
 "范朗善",
+"C Fellowes",
 "C H Fellowes"
 ]
 },
@@ -21395,6 +22213,19 @@
 ]
 },
 {
+"uid": "t-chris-gordon",
+"role": "trainer",
+"hk": "哥頓",
+"sc": "哥顿",
+"en": "Chris Gordon",
+"original": "Chris Gordon",
+"aliases": [
+"Chris Gordon",
+"哥頓",
+"哥顿"
+]
+},
+{
 "uid": "t-chris-meagher",
 "role": "trainer",
 "hk": "馬敬新",
@@ -21438,13 +22269,13 @@
 "role": "trainer",
 "hk": "蘇偉賢",
 "sc": "苏伟贤",
-"en": "Chris So",
-"original": "Chris So",
+"en": "W Y So",
+"original": "W Y So",
 "aliases": [
-"Chris So",
+"W Y So",
 "蘇偉賢",
 "苏伟贤",
-"W Y So"
+"Chris So"
 ]
 },
 {
@@ -21469,7 +22300,8 @@
 "aliases": [
 "Chris Wall",
 "華戈爾",
-"华戈尔"
+"华戈尔",
+"C F Wall"
 ]
 },
 {
@@ -21574,6 +22406,19 @@
 "李學祺",
 "李学祺",
 "C von der Recke"
+]
+},
+{
+"uid": "t-christian-williams",
+"role": "trainer",
+"hk": "韋國天",
+"sc": "韦国天",
+"en": "Christian Williams",
+"original": "Christian Williams",
+"aliases": [
+"Christian Williams",
+"韋國天",
+"韦国天"
 ]
 },
 {
@@ -21698,6 +22543,18 @@
 ]
 },
 {
+"uid": "t-christopher-david-timmons",
+"role": "trainer",
+"hk": "丁望晨",
+"sc": "丁望晨",
+"en": "Christopher David Timmons",
+"original": "Christopher David Timmons",
+"aliases": [
+"Christopher David Timmons",
+"丁望晨"
+]
+},
+{
 "uid": "t-christopher-head",
 "role": "trainer",
 "hk": "赫健輝",
@@ -21746,6 +22603,18 @@
 "original": "Cian Collins",
 "aliases": [
 "Cian Collins",
+"高凌嵩"
+]
+},
+{
+"uid": "t-cian-michael-collins",
+"role": "trainer",
+"hk": "高凌嵩",
+"sc": "高凌嵩",
+"en": "Cian Michael Collins",
+"original": "Cian Michael Collins",
+"aliases": [
+"Cian Michael Collins",
 "高凌嵩"
 ]
 },
@@ -22159,11 +23028,12 @@
 "role": "trainer",
 "hk": "范令雷",
 "sc": "范令雷",
-"en": "Cormac Farrell",
-"original": "Cormac Farrell",
+"en": "C W J Farrell",
+"original": "C W J Farrell",
 "aliases": [
-"Cormac Farrell",
-"范令雷"
+"C W J Farrell",
+"范令雷",
+"Cormac Farrell"
 ]
 },
 {
@@ -22201,6 +23071,18 @@
 "aliases": [
 "Cosme Morgado Neto",
 "莫加度"
+]
+},
+{
+"uid": "t-craig-benton",
+"role": "trainer",
+"hk": "彭朗德",
+"sc": "彭朗德",
+"en": "Craig Benton",
+"original": "Craig Benton",
+"aliases": [
+"Craig Benton",
+"彭朗德"
 ]
 },
 {
@@ -22306,6 +23188,19 @@
 ]
 },
 {
+"uid": "t-d-e-ferraris",
+"role": "trainer",
+"hk": "霍利時",
+"sc": "霍利时",
+"en": "D E Ferraris",
+"original": "D E Ferraris",
+"aliases": [
+"D E Ferraris",
+"霍利時",
+"霍利时"
+]
+},
+{
 "uid": "t-d-meagher",
 "role": "trainer",
 "hk": "馬定賢",
@@ -22316,6 +23211,19 @@
 "D Meagher",
 "馬定賢",
 "马定贤"
+]
+},
+{
+"uid": "t-d-o-brien",
+"role": "trainer",
+"hk": "岳品賢",
+"sc": "岳品贤",
+"en": "D O’Brien",
+"original": "D O’Brien",
+"aliases": [
+"D O’Brien",
+"岳品賢",
+"岳品贤"
 ]
 },
 {
@@ -22355,6 +23263,61 @@
 "D Whitworth Beckman",
 "貝劍明",
 "贝剑明"
+]
+},
+{
+"uid": "t-d023",
+"role": "trainer",
+"hk": "D023",
+"sc": "D023",
+"en": "D023",
+"original": "D023",
+"aliases": [
+"D023"
+]
+},
+{
+"uid": "t-d129",
+"role": "trainer",
+"hk": "D129",
+"sc": "D129",
+"en": "D129",
+"original": "D129",
+"aliases": [
+"D129"
+]
+},
+{
+"uid": "t-d131",
+"role": "trainer",
+"hk": "D131",
+"sc": "D131",
+"en": "D131",
+"original": "D131",
+"aliases": [
+"D131"
+]
+},
+{
+"uid": "t-d168",
+"role": "trainer",
+"hk": "D168",
+"sc": "D168",
+"en": "D168",
+"original": "D168",
+"aliases": [
+"D168"
+]
+},
+{
+"uid": "t-d268",
+"role": "trainer",
+"hk": "D268",
+"sc": "D268",
+"en": "D268",
+"original": "D268",
+"aliases": [
+"D268"
 ]
 },
 {
@@ -22629,6 +23592,19 @@
 ]
 },
 {
+"uid": "t-daniel-james-murphy",
+"role": "trainer",
+"hk": "馬丹尼",
+"sc": "马丹尼",
+"en": "Daniel James Murphy",
+"original": "Daniel James Murphy",
+"aliases": [
+"Daniel James Murphy",
+"馬丹尼",
+"马丹尼"
+]
+},
+{
 "uid": "t-daniel-mcloughlin",
 "role": "trainer",
 "hk": "麥亮禮",
@@ -22760,12 +23736,12 @@
 "role": "trainer",
 "hk": "沈集成",
 "sc": "沈集成",
-"en": "Danny Shum",
-"original": "Danny Shum",
+"en": "C S Shum",
+"original": "C S Shum",
 "aliases": [
-"Danny Shum",
+"C S Shum",
 "沈集成",
-"C S Shum"
+"Danny Shum"
 ]
 },
 {
@@ -22815,7 +23791,8 @@
 "aliases": [
 "Darren Bunyan",
 "巴恩",
-"D J Bunyan"
+"D J Bunyan",
+"D Bunyan"
 ]
 },
 {
@@ -23014,12 +23991,13 @@
 "role": "trainer",
 "hk": "布烈威達",
 "sc": "布烈威达",
-"en": "David Bridgwater",
-"original": "David Bridgwater",
+"en": "D G Bridgwater",
+"original": "D G Bridgwater",
 "aliases": [
-"David Bridgwater",
+"D G Bridgwater",
 "布烈威達",
-"布烈威达"
+"布烈威达",
+"David Bridgwater"
 ]
 },
 {
@@ -23079,12 +24057,13 @@
 "role": "trainer",
 "hk": "游達榮",
 "sc": "游达荣",
-"en": "David Eustace",
-"original": "David Eustace",
+"en": "D Eustace",
+"original": "D Eustace",
 "aliases": [
-"David Eustace",
+"D Eustace",
 "游達榮",
-"游达荣"
+"游达荣",
+"David Eustace"
 ]
 },
 {
@@ -23148,6 +24127,7 @@
 "aliases": [
 "David Griffiths",
 "季凡思",
+"D C Griffiths",
 "David C Griffiths",
 "D Griffiths"
 ]
@@ -23162,7 +24142,8 @@
 "aliases": [
 "David Hall",
 "賀賢",
-"贺贤"
+"贺贤",
+"D J Hall"
 ]
 },
 {
@@ -23265,7 +24246,8 @@
 "original": "David Menuisier",
 "aliases": [
 "David Menuisier",
-"文令山"
+"文令山",
+"D Menuisier"
 ]
 },
 {
@@ -23382,6 +24364,7 @@
 "David Simcock",
 "沈國基",
 "沈国基",
+"D M Simcock",
 "D Simcock"
 ]
 },
@@ -23485,7 +24468,8 @@
 "original": "Dean Ivory",
 "aliases": [
 "Dean Ivory",
-"艾迪恩"
+"艾迪恩",
+"D K Ivory"
 ]
 },
 {
@@ -23550,7 +24534,8 @@
 "aliases": [
 "Declan Carroll",
 "卡勞爾",
-"卡劳尔"
+"卡劳尔",
+"D Carroll"
 ]
 },
 {
@@ -23562,7 +24547,8 @@
 "original": "Denis Coakley",
 "aliases": [
 "Denis Coakley",
-"郭基利"
+"郭基利",
+"D J Coakley"
 ]
 },
 {
@@ -23576,6 +24562,18 @@
 "Denis Cullen",
 "顧樂倫",
 "顾乐伦"
+]
+},
+{
+"uid": "t-denis-gerard-hogan",
+"role": "trainer",
+"hk": "何丹尼",
+"sc": "何丹尼",
+"en": "Denis Gerard Hogan",
+"original": "Denis Gerard Hogan",
+"aliases": [
+"Denis Gerard Hogan",
+"何丹尼"
 ]
 },
 {
@@ -23601,6 +24599,19 @@
 "Denis Pagan",
 "龐瑾賢",
 "庞瑾贤"
+]
+},
+{
+"uid": "t-denis-quinn",
+"role": "trainer",
+"hk": "昆賢",
+"sc": "昆贤",
+"en": "Denis Quinn",
+"original": "Denis Quinn",
+"aliases": [
+"Denis Quinn",
+"昆賢",
+"昆贤"
 ]
 },
 {
@@ -23646,13 +24657,13 @@
 "role": "trainer",
 "hk": "葉楚航",
 "sc": "叶楚航",
-"en": "Dennis Yip",
-"original": "Dennis Yip",
+"en": "C H Yip",
+"original": "C H Yip",
 "aliases": [
-"Dennis Yip",
+"C H Yip",
 "葉楚航",
 "叶楚航",
-"C H Yip"
+"Dennis Yip"
 ]
 },
 {
@@ -23699,13 +24710,13 @@
 "role": "trainer",
 "hk": "衛爾德",
 "sc": "卫尔德",
-"en": "Dermot Weld",
-"original": "Dermot Weld",
+"en": "D K Weld",
+"original": "D K Weld",
 "aliases": [
-"Dermot Weld",
+"D K Weld",
 "衛爾德",
 "卫尔德",
-"D K Weld"
+"Dermot Weld"
 ]
 },
 {
@@ -23867,6 +24878,19 @@
 ]
 },
 {
+"uid": "t-dominic-davis",
+"role": "trainer",
+"hk": "戴允誠",
+"sc": "戴允诚",
+"en": "Dominic Davis",
+"original": "Dominic Davis",
+"aliases": [
+"Dominic Davis",
+"戴允誠",
+"戴允诚"
+]
+},
+{
 "uid": "t-dominic-f-davis",
 "role": "trainer",
 "hk": "戴允誠",
@@ -23876,8 +24900,20 @@
 "aliases": [
 "Dominic F Davis",
 "戴允誠",
-"戴允诚",
-"Dominic Davis"
+"戴允诚"
+]
+},
+{
+"uid": "t-dominic-ffrench-davis",
+"role": "trainer",
+"hk": "戴允誠",
+"sc": "戴允诚",
+"en": "Dominic Ffrench Davis",
+"original": "Dominic Ffrench Davis",
+"aliases": [
+"Dominic Ffrench Davis",
+"戴允誠",
+"戴允诚"
 ]
 },
 {
@@ -23984,6 +25020,19 @@
 ]
 },
 {
+"uid": "t-donnacha-aidan-o-brien",
+"role": "trainer",
+"hk": "岳品賢",
+"sc": "岳品贤",
+"en": "Donnacha Aidan O’Brien",
+"original": "Donnacha Aidan O’Brien",
+"aliases": [
+"Donnacha Aidan O’Brien",
+"岳品賢",
+"岳品贤"
+]
+},
+{
 "uid": "t-donnacha-o-brien",
 "role": "trainer",
 "hk": "岳品賢",
@@ -23993,8 +25042,7 @@
 "aliases": [
 "Donnacha O'Brien",
 "岳品賢",
-"岳品贤",
-"D O’Brien"
+"岳品贤"
 ]
 },
 {
@@ -24094,12 +25142,13 @@
 "role": "trainer",
 "hk": "韋達",
 "sc": "韦达",
-"en": "Douglas Whyte",
-"original": "Douglas Whyte",
+"en": "D J Whyte",
+"original": "D J Whyte",
 "aliases": [
-"Douglas Whyte",
+"D J Whyte",
 "韋達",
-"韦达"
+"韦达",
+"Douglas Whyte"
 ]
 },
 {
@@ -24113,6 +25162,19 @@
 "Dr Richard Newland",
 "紐麟德",
 "纽麟德"
+]
+},
+{
+"uid": "t-dr-richard-newland-jamie-insole",
+"role": "trainer",
+"hk": "紐麟德及殷尚爾",
+"sc": "纽麟德及殷尚尔",
+"en": "Dr Richard Newland & Jamie Insole",
+"original": "Dr Richard Newland & Jamie Insole",
+"aliases": [
+"Dr Richard Newland & Jamie Insole",
+"紐麟德及殷尚爾",
+"纽麟德及殷尚尔"
 ]
 },
 {
@@ -24141,6 +25203,19 @@
 ]
 },
 {
+"uid": "t-e-a-l-dunlop",
+"role": "trainer",
+"hk": "鄧樂普",
+"sc": "邓乐普",
+"en": "E A L Dunlop",
+"original": "E A L Dunlop",
+"aliases": [
+"E A L Dunlop",
+"鄧樂普",
+"邓乐普"
+]
+},
+{
 "uid": "t-e-g-leenders",
 "role": "trainer",
 "hk": "連德善及連達聲",
@@ -24166,6 +25241,19 @@
 ]
 },
 {
+"uid": "t-e-houghton",
+"role": "trainer",
+"hk": "依侯頓",
+"sc": "依侯顿",
+"en": "E Houghton",
+"original": "E Houghton",
+"aliases": [
+"E Houghton",
+"依侯頓",
+"依侯顿"
+]
+},
+{
 "uid": "t-e-lyon",
 "role": "trainer",
 "hk": "利應安",
@@ -24176,6 +25264,32 @@
 "E Lyon",
 "利應安",
 "利应安"
+]
+},
+{
+"uid": "t-e-mcnamara",
+"role": "trainer",
+"hk": "麥律理",
+"sc": "麦律理",
+"en": "E McNamara",
+"original": "E McNamara",
+"aliases": [
+"E McNamara",
+"麥律理",
+"麦律理"
+]
+},
+{
+"uid": "t-ed-crisford",
+"role": "trainer",
+"hk": "紀兆豐",
+"sc": "纪兆丰",
+"en": "Ed Crisford",
+"original": "Ed Crisford",
+"aliases": [
+"Ed Crisford",
+"紀兆豐",
+"纪兆丰"
 ]
 },
 {
@@ -24201,7 +25315,8 @@
 "aliases": [
 "Ed Vaughan",
 "范學勤",
-"范学勤"
+"范学勤",
+"E Vaughan"
 ]
 },
 {
@@ -24215,7 +25330,8 @@
 "Ed Walker",
 "韋嘉",
 "韦嘉",
-"E C D Walker"
+"E C D Walker",
+"E Walker"
 ]
 },
 {
@@ -24255,7 +25371,8 @@
 "Edouard Monfort",
 "蒙輝達",
 "蒙辉达",
-"Ed Monfort"
+"Ed Monfort",
+"E Monfort"
 ]
 },
 {
@@ -24297,6 +25414,19 @@
 ]
 },
 {
+"uid": "t-edward-buckley",
+"role": "trainer",
+"hk": "畢健樑",
+"sc": "毕健梁",
+"en": "Edward Buckley",
+"original": "Edward Buckley",
+"aliases": [
+"Edward Buckley",
+"畢健樑",
+"毕健梁"
+]
+},
+{
 "uid": "t-edward-cummings",
 "role": "trainer",
 "hk": "甘孟斯",
@@ -24313,13 +25443,14 @@
 "role": "trainer",
 "hk": "紀力誠",
 "sc": "纪力诚",
-"en": "Edward De Giles",
-"original": "Edward De Giles",
+"en": "Ed De Giles",
+"original": "Ed De Giles",
 "aliases": [
-"Edward De Giles",
+"Ed De Giles",
 "紀力誠",
 "纪力诚",
-"Ed de Giles"
+"Ed de Giles",
+"Edward De Giles"
 ]
 },
 {
@@ -24515,6 +25646,18 @@
 ]
 },
 {
+"uid": "t-endo-botti",
+"role": "trainer",
+"hk": "布庭",
+"sc": "布庭",
+"en": "Endo Botti",
+"original": "Endo Botti",
+"aliases": [
+"Endo Botti",
+"布庭"
+]
+},
+{
 "uid": "t-endo-botti-galoppo-srl",
 "role": "trainer",
 "hk": "布庭私人有限公司",
@@ -24563,7 +25706,8 @@
 "Eoghan O'Neill",
 "奧理義",
 "奥理义",
-"E O’Neill"
+"E O’Neill",
+"E J O’Neill"
 ]
 },
 {
@@ -24635,12 +25779,13 @@
 "role": "trainer",
 "hk": "黎敬勳",
 "sc": "黎敬勋",
-"en": "Eric Lecoiffier",
-"original": "Eric Lecoiffier",
+"en": "E Lecoiffier",
+"original": "E Lecoiffier",
 "aliases": [
-"Eric Lecoiffier",
+"E Lecoiffier",
 "黎敬勳",
-"黎敬勋"
+"黎敬勋",
+"Eric Lecoiffier"
 ]
 },
 {
@@ -24809,6 +25954,19 @@
 "Ewan Whillans",
 "韋琉生",
 "韦琉生"
+]
+},
+{
+"uid": "t-f-c-lor",
+"role": "trainer",
+"hk": "羅富全",
+"sc": "罗富全",
+"en": "F C Lor",
+"original": "F C Lor",
+"aliases": [
+"F C Lor",
+"羅富全",
+"罗富全"
 ]
 },
 {
@@ -25097,6 +26255,18 @@
 ]
 },
 {
+"uid": "t-fergal-o-brien",
+"role": "trainer",
+"hk": "岳比安",
+"sc": "岳比安",
+"en": "Fergal O’Brien",
+"original": "Fergal O’Brien",
+"aliases": [
+"Fergal O’Brien",
+"岳比安"
+]
+},
+{
 "uid": "t-ferreira-de-oliveira",
 "role": "trainer",
 "hk": "柯練為",
@@ -25168,13 +26338,13 @@
 "role": "trainer",
 "hk": "古友達",
 "sc": "古友达",
-"en": "Florian Guyader",
-"original": "Florian Guyader",
+"en": "F Guyader",
+"original": "F Guyader",
 "aliases": [
-"Florian Guyader",
+"F Guyader",
 "古友達",
 "古友达",
-"F Guyader"
+"Florian Guyader"
 ]
 },
 {
@@ -25213,7 +26383,8 @@
 "Francis-Henri Graffard",
 "葛威法",
 "F H Graffard",
-"F-H Graffard"
+"F-H Graffard",
+"Francis Henri Graffard"
 ]
 },
 {
@@ -25221,13 +26392,13 @@
 "role": "trainer",
 "hk": "呂健威",
 "sc": "吕健威",
-"en": "Francis Lui",
-"original": "Francis Lui",
+"en": "K W Lui",
+"original": "K W Lui",
 "aliases": [
-"Francis Lui",
+"K W Lui",
 "呂健威",
 "吕健威",
-"K W Lui"
+"Francis Lui"
 ]
 },
 {
@@ -25308,9 +26479,22 @@
 "Francoise Rohaut",
 "盧漢德",
 "卢汉德",
-"F Rohaut",
 "Francois Rohaut",
+"F Rohaut",
 "François Rohaut"
+]
+},
+{
+"uid": "t-frank-bishop",
+"role": "trainer",
+"hk": "貝崇平",
+"sc": "贝崇平",
+"en": "Frank Bishop",
+"original": "Frank Bishop",
+"aliases": [
+"Frank Bishop",
+"貝崇平",
+"贝崇平"
 ]
 },
 {
@@ -25349,8 +26533,20 @@
 "aliases": [
 "Frankie Lor",
 "羅富全",
-"罗富全",
-"F C Lor"
+"罗富全"
+]
+},
+{
+"uid": "t-frau-s-steinberg",
+"role": "trainer",
+"hk": "錫丹璧",
+"sc": "锡丹璧",
+"en": "Frau S Steinberg",
+"original": "Frau S Steinberg",
+"aliases": [
+"Frau S Steinberg",
+"錫丹璧",
+"锡丹璧"
 ]
 },
 {
@@ -25487,6 +26683,18 @@
 ]
 },
 {
+"uid": "t-g",
+"role": "trainer",
+"hk": "Brett Crawford",
+"sc": "Brett Crawford",
+"en": "g",
+"original": "g",
+"aliases": [
+"g",
+"Brett Crawford"
+]
+},
+{
 "uid": "t-g-arizkorreta-elosegui",
 "role": "trainer",
 "hk": "艾亮禪",
@@ -25536,6 +26744,19 @@
 "G&N Searle/B Callanan",
 "邵言勵、邵可麗及郭蕾蘭",
 "邵言励、邵可丽及郭蕾兰"
+]
+},
+{
+"uid": "t-g-peckham",
+"role": "trainer",
+"hk": "白國衡",
+"sc": "白国衡",
+"en": "G Peckham",
+"original": "G Peckham",
+"aliases": [
+"G Peckham",
+"白國衡",
+"白国衡"
 ]
 },
 {
@@ -25602,6 +26823,18 @@
 "鮑培迪",
 "鲍培迪",
 "G Barbedette"
+]
+},
+{
+"uid": "t-gai-waterhouse",
+"role": "trainer",
+"hk": "活侯夫人",
+"sc": "活侯夫人",
+"en": "Gai Waterhouse",
+"original": "Gai Waterhouse",
+"aliases": [
+"Gai Waterhouse",
+"活侯夫人"
 ]
 },
 {
@@ -25981,7 +27214,8 @@
 "original": "George Arnold II",
 "aliases": [
 "George Arnold II",
-"晏洛德"
+"晏洛德",
+"George R Arnold Ii"
 ]
 },
 {
@@ -26003,11 +27237,13 @@
 "role": "trainer",
 "hk": "碧嘉",
 "sc": "碧嘉",
-"en": "George M Baker",
-"original": "George M Baker",
+"en": "George Baker",
+"original": "George Baker",
 "aliases": [
+"George Baker",
+"碧嘉",
 "George M Baker",
-"碧嘉"
+"G Baker"
 ]
 },
 {
@@ -26020,7 +27256,8 @@
 "aliases": [
 "George Margarson",
 "馬嘉信",
-"马嘉信"
+"马嘉信",
+"G G Margarson"
 ]
 },
 {
@@ -26128,6 +27365,7 @@
 "Ger Lyons",
 "李漢聲",
 "李汉声",
+"G M Lyons",
 "Gerard Lyons"
 ]
 },
@@ -26188,12 +27426,13 @@
 "role": "trainer",
 "hk": "高烈達",
 "sc": "高烈达",
-"en": "Gerard Collet",
-"original": "Gerard Collet",
+"en": "G Collet",
+"original": "G Collet",
 "aliases": [
-"Gerard Collet",
+"G Collet",
 "高烈達",
-"高烈达"
+"高烈达",
+"Gerard Collet"
 ]
 },
 {
@@ -26227,10 +27466,10 @@
 "role": "trainer",
 "hk": "歐萊利",
 "sc": "欧莱利",
-"en": "Gerard O'Leary",
-"original": "Gerard O'Leary",
+"en": "Gerard O’Leary",
+"original": "Gerard O’Leary",
 "aliases": [
-"Gerard O'Leary",
+"Gerard O’Leary",
 "歐萊利",
 "欧莱利"
 ]
@@ -26272,6 +27511,19 @@
 "巴托里寧",
 "巴托里宁",
 "G Bietolini"
+]
+},
+{
+"uid": "t-gihan-arnolda",
+"role": "trainer",
+"hk": "艾龍登",
+"sc": "艾龙登",
+"en": "Gihan Arnolda",
+"original": "Gihan Arnolda",
+"aliases": [
+"Gihan Arnolda",
+"艾龍登",
+"艾龙登"
 ]
 },
 {
@@ -26391,6 +27643,19 @@
 ]
 },
 {
+"uid": "t-glenn-stevenson",
+"role": "trainer",
+"hk": "冼騰申",
+"sc": "冼腾申",
+"en": "Glenn Stevenson",
+"original": "Glenn Stevenson",
+"aliases": [
+"Glenn Stevenson",
+"冼騰申",
+"冼腾申"
+]
+},
+{
 "uid": "t-gopi-selvaratnam",
 "role": "trainer",
 "hk": "薛華南",
@@ -26425,7 +27690,8 @@
 "aliases": [
 "Gordon Elliott",
 "伊雅樂",
-"伊雅乐"
+"伊雅乐",
+"G Elliott"
 ]
 },
 {
@@ -26466,6 +27732,19 @@
 "Grace Harris",
 "夏蓮詩",
 "夏莲诗"
+]
+},
+{
+"uid": "t-graeme-rogerson",
+"role": "trainer",
+"hk": "羅渣遜",
+"sc": "罗渣逊",
+"en": "Graeme Rogerson",
+"original": "Graeme Rogerson",
+"aliases": [
+"Graeme Rogerson",
+"羅渣遜",
+"罗渣逊"
 ]
 },
 {
@@ -26844,6 +28123,30 @@
 ]
 },
 {
+"uid": "t-h",
+"role": "trainer",
+"hk": "Luis Carvajal Jr",
+"sc": "Luis Carvajal Jr",
+"en": "h",
+"original": "h",
+"aliases": [
+"h",
+"Luis Carvajal Jr"
+]
+},
+{
+"uid": "t-h-graham-motion",
+"role": "trainer",
+"hk": "莫格林",
+"sc": "莫格林",
+"en": "H Graham Motion",
+"original": "H Graham Motion",
+"aliases": [
+"H Graham Motion",
+"莫格林"
+]
+},
+{
 "uid": "t-h-k-tan",
 "role": "trainer",
 "hk": "陳厚勤",
@@ -26947,7 +28250,8 @@
 "Hamad Al Jehani",
 "趙瀚連",
 "赵瀚连",
-"H A Al Jehani"
+"H A Al Jehani",
+"H Al Jehani"
 ]
 },
 {
@@ -27024,7 +28328,8 @@
 "aliases": [
 "Harry Dunlop",
 "鄧力普",
-"邓力普"
+"邓力普",
+"H J L Dunlop"
 ]
 },
 {
@@ -27036,7 +28341,8 @@
 "original": "Harry Eustace",
 "aliases": [
 "Harry Eustace",
-"游孝廉"
+"游孝廉",
+"H Eustace"
 ]
 },
 {
@@ -27049,7 +28355,8 @@
 "aliases": [
 "Harry Fry",
 "傅偉英",
-"傅伟英"
+"傅伟英",
+"H Fry"
 ]
 },
 {
@@ -27114,7 +28421,8 @@
 "aliases": [
 "Heather Main",
 "馬恩",
-"马恩"
+"马恩",
+"H Main"
 ]
 },
 {
@@ -27248,7 +28556,8 @@
 "aliases": [
 "Henri-Francois Devin",
 "戴泳",
-"H F Devin"
+"H F Devin",
+"H-F Devin"
 ]
 },
 {
@@ -27285,7 +28594,8 @@
 "original": "Henry Candy",
 "aliases": [
 "Henry Candy",
-"肯迪"
+"肯迪",
+"H Candy"
 ]
 },
 {
@@ -27293,13 +28603,13 @@
 "role": "trainer",
 "hk": "龐漢達",
 "sc": "庞汉达",
-"en": "Henry de Bromhead",
-"original": "Henry de Bromhead",
+"en": "Henry De Bromhead",
+"original": "Henry De Bromhead",
 "aliases": [
-"Henry de Bromhead",
+"Henry De Bromhead",
 "龐漢達",
 "庞汉达",
-"Henry De Bromhead"
+"Henry de Bromhead"
 ]
 },
 {
@@ -27323,7 +28633,8 @@
 "original": "Henry Spiller",
 "aliases": [
 "Henry Spiller",
-"施沛拿"
+"施沛拿",
+"H Spiller"
 ]
 },
 {
@@ -27639,7 +28950,8 @@
 "original": "Hiroyasu Tanaka",
 "aliases": [
 "Hiroyasu Tanaka",
-"田中博康"
+"田中博康",
+"H Tanaka"
 ]
 },
 {
@@ -27777,7 +29089,8 @@
 "aliases": [
 "Hughie Morrison",
 "莫禮善",
-"莫礼善"
+"莫礼善",
+"H Morrison"
 ]
 },
 {
@@ -27803,7 +29116,8 @@
 "aliases": [
 "Hugo Palmer",
 "彭曉高",
-"彭晓高"
+"彭晓高",
+"H Palmer"
 ]
 },
 {
@@ -27879,7 +29193,8 @@
 "aliases": [
 "Iain Jardine",
 "莊殿然",
-"庄殿然"
+"庄殿然",
+"I Jardine"
 ]
 },
 {
@@ -27930,7 +29245,8 @@
 "aliases": [
 "Ian Williams",
 "韋爾謙",
-"韦尔谦"
+"韦尔谦",
+"I Williams"
 ]
 },
 {
@@ -28053,6 +29369,32 @@
 ]
 },
 {
+"uid": "t-ismail-mohammed-jose-santos",
+"role": "trainer",
+"hk": "穆罕默德及山濤斯",
+"sc": "穆罕默德及山涛斯",
+"en": "Ismail Mohammed & Jose Santos",
+"original": "Ismail Mohammed & Jose Santos",
+"aliases": [
+"Ismail Mohammed & Jose Santos",
+"穆罕默德及山濤斯",
+"穆罕默德及山涛斯"
+]
+},
+{
+"uid": "t-issei-murata",
+"role": "trainer",
+"hk": "村田一誠",
+"sc": "村田一诚",
+"en": "Issei Murata",
+"original": "Issei Murata",
+"aliases": [
+"Issei Murata",
+"村田一誠",
+"村田一诚"
+]
+},
+{
 "uid": "t-ivan-furtado",
 "role": "trainer",
 "hk": "傅達東",
@@ -28102,6 +29444,19 @@
 "J A Janse van Vuuren",
 "J維倫",
 "J维伦"
+]
+},
+{
+"uid": "t-j-a-nash",
+"role": "trainer",
+"hk": "納殊",
+"sc": "纳殊",
+"en": "J A Nash",
+"original": "J A Nash",
+"aliases": [
+"J A Nash",
+"納殊",
+"纳殊"
 ]
 },
 {
@@ -28182,6 +29537,19 @@
 ]
 },
 {
+"uid": "t-j-f-levins",
+"role": "trainer",
+"hk": "利維新",
+"sc": "利维新",
+"en": "J F Levins",
+"original": "J F Levins",
+"aliases": [
+"J F Levins",
+"利維新",
+"利维新"
+]
+},
+{
 "uid": "t-j-g-coogan",
 "role": "trainer",
 "hk": "高儉勤",
@@ -28192,6 +29560,19 @@
 "J G Coogan",
 "高儉勤",
 "高俭勤"
+]
+},
+{
+"uid": "t-j-j-murphy",
+"role": "trainer",
+"hk": "莫頌賢",
+"sc": "莫颂贤",
+"en": "J J Murphy",
+"original": "J J Murphy",
+"aliases": [
+"J J Murphy",
+"莫頌賢",
+"莫颂贤"
 ]
 },
 {
@@ -28234,6 +29615,19 @@
 ]
 },
 {
+"uid": "t-j-moore",
+"role": "trainer",
+"hk": "約翰摩亞",
+"sc": "约翰摩亚",
+"en": "J Moore",
+"original": "J Moore",
+"aliases": [
+"J Moore",
+"約翰摩亞",
+"约翰摩亚"
+]
+},
+{
 "uid": "t-j-mullins",
 "role": "trainer",
 "hk": "莫禮誠",
@@ -28244,6 +29638,19 @@
 "J Mullins",
 "莫禮誠",
 "莫礼诚"
+]
+},
+{
+"uid": "t-j-o-brien",
+"role": "trainer",
+"hk": "岳本賢",
+"sc": "岳本贤",
+"en": "J O’brien",
+"original": "J O’brien",
+"aliases": [
+"J O’brien",
+"岳本賢",
+"岳本贤"
 ]
 },
 {
@@ -28258,6 +29665,19 @@
 "奧詩及查奕通",
 "奥诗及查奕通",
 "John O’Shea & Tom Charlton"
+]
+},
+{
+"uid": "t-j-p-o-brien",
+"role": "trainer",
+"hk": "岳本賢",
+"sc": "岳本贤",
+"en": "J P O'Brien",
+"original": "J P O'Brien",
+"aliases": [
+"J P O'Brien",
+"岳本賢",
+"岳本贤"
 ]
 },
 {
@@ -28286,6 +29706,32 @@
 ]
 },
 {
+"uid": "t-j-richards",
+"role": "trainer",
+"hk": "黎昭昇",
+"sc": "黎昭升",
+"en": "J Richards",
+"original": "J Richards",
+"aliases": [
+"J Richards",
+"黎昭昇",
+"黎昭升"
+]
+},
+{
+"uid": "t-j-size",
+"role": "trainer",
+"hk": "蔡約翰",
+"sc": "蔡约翰",
+"en": "J Size",
+"original": "J Size",
+"aliases": [
+"J Size",
+"蔡約翰",
+"蔡约翰"
+]
+},
+{
 "uid": "t-j-soubagne",
 "role": "trainer",
 "hk": "蘇寶瑩",
@@ -28296,6 +29742,32 @@
 "J Soubagne",
 "蘇寶瑩",
 "苏宝莹"
+]
+},
+{
+"uid": "t-j-soudan",
+"role": "trainer",
+"hk": "蘇東麗",
+"sc": "苏东丽",
+"en": "J Soudan",
+"original": "J Soudan",
+"aliases": [
+"J Soudan",
+"蘇東麗",
+"苏东丽"
+]
+},
+{
+"uid": "t-j-stack",
+"role": "trainer",
+"hk": "史達敬",
+"sc": "史达敬",
+"en": "J Stack",
+"original": "J Stack",
+"aliases": [
+"J Stack",
+"史達敬",
+"史达敬"
 ]
 },
 {
@@ -28347,7 +29819,8 @@
 "original": "Jack Davison",
 "aliases": [
 "Jack Davison",
-"戴唯信"
+"戴唯信",
+"Jack W Davison"
 ]
 },
 {
@@ -28515,19 +29988,6 @@
 ]
 },
 {
-"uid": "t-james-barcoe",
-"role": "trainer",
-"hk": "巴告義",
-"sc": "巴告义",
-"en": "James Barcoe",
-"original": "James Barcoe",
-"aliases": [
-"James Barcoe",
-"巴告義",
-"巴告义"
-]
-},
-{
 "uid": "t-james-bethell",
 "role": "trainer",
 "hk": "博菲爾",
@@ -28627,7 +30087,8 @@
 "aliases": [
 "James Given",
 "基雲",
-"基云"
+"基云",
+"J Given"
 ]
 },
 {
@@ -28671,6 +30132,20 @@
 ]
 },
 {
+"uid": "t-james-m-barcoe",
+"role": "trainer",
+"hk": "巴告義",
+"sc": "巴告义",
+"en": "James M Barcoe",
+"original": "James M Barcoe",
+"aliases": [
+"James M Barcoe",
+"巴告義",
+"巴告义",
+"James Barcoe"
+]
+},
+{
 "uid": "t-james-m-barrett",
 "role": "trainer",
 "hk": "巴律泰",
@@ -28695,16 +30170,29 @@
 ]
 },
 {
+"uid": "t-james-moffatt",
+"role": "trainer",
+"hk": "蒙奉德",
+"sc": "蒙奉德",
+"en": "James Moffatt",
+"original": "James Moffatt",
+"aliases": [
+"James Moffatt",
+"蒙奉德"
+]
+},
+{
 "uid": "t-james-moore",
 "role": "trainer",
 "hk": "施丹摩亞",
 "sc": "施丹摩亚",
-"en": "James Moore",
-"original": "James Moore",
+"en": "J S Moore",
+"original": "J S Moore",
 "aliases": [
-"James Moore",
+"J S Moore",
 "施丹摩亞",
-"施丹摩亚"
+"施丹摩亚",
+"James Moore"
 ]
 },
 {
@@ -28758,6 +30246,8 @@
 "Jamie Osborne",
 "奧斯本",
 "奥斯本",
+"J A Osborne",
+"J Osborne",
 "James Osborne"
 ]
 },
@@ -29025,7 +30515,8 @@
 "aliases": [
 "Jason Ward",
 "韋澤燊",
-"韦泽燊"
+"韦泽燊",
+"J Ward"
 ]
 },
 {
@@ -29078,7 +30569,8 @@
 "Jean-Claude Rouget",
 "盧傑",
 "卢杰",
-"J C Rouget"
+"J C Rouget",
+"J-C Rouget"
 ]
 },
 {
@@ -29369,7 +30861,8 @@
 "aliases": [
 "Jeremy Noseda",
 "羅仕達",
-"罗仕达"
+"罗仕达",
+"J Noseda"
 ]
 },
 {
@@ -29501,6 +30994,19 @@
 ]
 },
 {
+"uid": "t-jessica-harrington",
+"role": "trainer",
+"hk": "夏寧敦夫人",
+"sc": "夏宁敦夫人",
+"en": "Jessica Harrington",
+"original": "Jessica Harrington",
+"aliases": [
+"Jessica Harrington",
+"夏寧敦夫人",
+"夏宁敦夫人"
+]
+},
+{
 "uid": "t-jessica-long",
 "role": "trainer",
 "hk": "郎靜嘉",
@@ -29587,7 +31093,8 @@
 "aliases": [
 "Jim Boyle",
 "波爾",
-"波尔"
+"波尔",
+"J R Boyle"
 ]
 },
 {
@@ -29612,7 +31119,8 @@
 "original": "Jim Goldie",
 "aliases": [
 "Jim Goldie",
-"高迪"
+"高迪",
+"J S Goldie"
 ]
 },
 {
@@ -29816,7 +31324,8 @@
 "aliases": [
 "Joe Lau",
 "劉志森",
-"刘志森"
+"刘志森",
+"J Lau"
 ]
 },
 {
@@ -29886,6 +31395,18 @@
 ]
 },
 {
+"uid": "t-joel-parkinson-sue-smith",
+"role": "trainer",
+"hk": "柏景晨及施密芙",
+"sc": "柏景晨及施密芙",
+"en": "Joel Parkinson & Sue Smith",
+"original": "Joel Parkinson & Sue Smith",
+"aliases": [
+"Joel Parkinson & Sue Smith",
+"柏景晨及施密芙"
+]
+},
+{
 "uid": "t-joel-wilkes",
 "role": "trainer",
 "hk": "韋劍尚",
@@ -29921,6 +31442,19 @@
 "aliases": [
 "Joey Ramsden",
 "林崇德"
+]
+},
+{
+"uid": "t-john-andrew-kinsella",
+"role": "trainer",
+"hk": "簡舍寧",
+"sc": "简舍宁",
+"en": "John Andrew Kinsella",
+"original": "John Andrew Kinsella",
+"aliases": [
+"John Andrew Kinsella",
+"簡舍寧",
+"简舍宁"
 ]
 },
 {
@@ -29984,7 +31518,8 @@
 "original": "John Bridger",
 "aliases": [
 "John Bridger",
-"庇列加"
+"庇列加",
+"J J Bridger"
 ]
 },
 {
@@ -29997,7 +31532,8 @@
 "aliases": [
 "John Butler",
 "畢特拿",
-"毕特拿"
+"毕特拿",
+"J Butler"
 ]
 },
 {
@@ -30011,6 +31547,20 @@
 "John & Chris Ledger",
 "李約翰及李卓雅",
 "李约翰及李卓雅"
+]
+},
+{
+"uid": "t-john-e-thomas-kiely",
+"role": "trainer",
+"hk": "祈謙年及祈日理",
+"sc": "祈谦年及祈日理",
+"en": "John & Thomas Kiely",
+"original": "John & Thomas Kiely",
+"aliases": [
+"John & Thomas Kiely",
+"祈謙年及祈日理",
+"祈谦年及祈日理",
+"John E & Thomas Kiely"
 ]
 },
 {
@@ -30049,7 +31599,8 @@
 "aliases": [
 "John Gallagher",
 "簡力衡",
-"简力衡"
+"简力衡",
+"J Gallagher"
 ]
 },
 {
@@ -30062,6 +31613,7 @@
 "aliases": [
 "John Gosden",
 "高仕登",
+"J H M Gosden",
 "J Gosden"
 ]
 },
@@ -30077,6 +31629,18 @@
 "施茂繁",
 "John Smith",
 "J H Smith"
+]
+},
+{
+"uid": "t-john-hammond",
+"role": "trainer",
+"hk": "夏文",
+"sc": "夏文",
+"en": "John Hammond",
+"original": "John Hammond",
+"aliases": [
+"John Hammond",
+"夏文"
 ]
 },
 {
@@ -30144,16 +31708,57 @@
 ]
 },
 {
+"uid": "t-john-j-nallen",
+"role": "trainer",
+"hk": "利亞倫",
+"sc": "利亚伦",
+"en": "John J Nallen",
+"original": "John J Nallen",
+"aliases": [
+"John J Nallen",
+"利亞倫",
+"利亚伦",
+"John Nallen"
+]
+},
+{
+"uid": "t-john-james-feane",
+"role": "trainer",
+"hk": "樊彥寧",
+"sc": "樊彦宁",
+"en": "John James Feane",
+"original": "John James Feane",
+"aliases": [
+"John James Feane",
+"樊彥寧",
+"樊彦宁"
+]
+},
+{
 "uid": "t-john-jenkins",
 "role": "trainer",
 "hk": "殷健時",
 "sc": "殷健时",
-"en": "John Jenkins",
-"original": "John Jenkins",
+"en": "J R Jenkins",
+"original": "J R Jenkins",
 "aliases": [
-"John Jenkins",
+"J R Jenkins",
 "殷健時",
-"殷健时"
+"殷健时",
+"John Jenkins"
+]
+},
+{
+"uid": "t-john-joseph-murphy",
+"role": "trainer",
+"hk": "莫頌賢",
+"sc": "莫颂贤",
+"en": "John Joseph Murphy",
+"original": "John Joseph Murphy",
+"aliases": [
+"John Joseph Murphy",
+"莫頌賢",
+"莫颂贤"
 ]
 },
 {
@@ -30243,7 +31848,8 @@
 "aliases": [
 "John McConnell",
 "麥高尼",
-"麦高尼"
+"麦高尼",
+"John C McConnell"
 ]
 },
 {
@@ -30294,20 +31900,8 @@
 "original": "John Murtagh",
 "aliases": [
 "John Murtagh",
-"莫狄"
-]
-},
-{
-"uid": "t-john-nallen",
-"role": "trainer",
-"hk": "利亞倫",
-"sc": "利亚伦",
-"en": "John Nallen",
-"original": "John Nallen",
-"aliases": [
-"John Nallen",
-"利亞倫",
-"利亚伦"
+"莫狄",
+"J P Murtagh"
 ]
 },
 {
@@ -30320,7 +31914,8 @@
 "aliases": [
 "John O'Donoghue",
 "歐冬曉",
-"欧冬晓"
+"欧冬晓",
+"John S O’Donoghue"
 ]
 },
 {
@@ -30426,7 +32021,8 @@
 "aliases": [
 "John Ryan",
 "黎偉仁",
-"黎伟仁"
+"黎伟仁",
+"J Ryan"
 ]
 },
 {
@@ -30490,8 +32086,7 @@
 "aliases": [
 "John Size",
 "蔡約翰",
-"蔡约翰",
-"J Size"
+"蔡约翰"
 ]
 },
 {
@@ -30529,19 +32124,6 @@
 "John Thom",
 "唐約翰",
 "唐约翰"
-]
-},
-{
-"uid": "t-john-thomas-kiely",
-"role": "trainer",
-"hk": "祈謙年及祈日理",
-"sc": "祈谦年及祈日理",
-"en": "John & Thomas Kiely",
-"original": "John & Thomas Kiely",
-"aliases": [
-"John & Thomas Kiely",
-"祈謙年及祈日理",
-"祈谦年及祈日理"
 ]
 },
 {
@@ -30635,6 +32217,19 @@
 "aliases": [
 "Jonathan Portman",
 "博迪民"
+]
+},
+{
+"uid": "t-jonjo-o-neill",
+"role": "trainer",
+"hk": "奧尼爾",
+"sc": "奥尼尔",
+"en": "Jonjo O’Neill",
+"original": "Jonjo O’Neill",
+"aliases": [
+"Jonjo O’Neill",
+"奧尼爾",
+"奥尼尔"
 ]
 },
 {
@@ -30779,6 +32374,19 @@
 ]
 },
 {
+"uid": "t-jose-francisco-d-angelo",
+"role": "trainer",
+"hk": "杜正龍",
+"sc": "杜正龙",
+"en": "Jose Francisco D’Angelo",
+"original": "Jose Francisco D’Angelo",
+"aliases": [
+"Jose Francisco D’Angelo",
+"杜正龍",
+"杜正龙"
+]
+},
+{
 "uid": "t-jose-m-alvarez",
 "role": "trainer",
 "hk": "艾偉盛",
@@ -30787,6 +32395,19 @@
 "original": "Jose M Alvarez",
 "aliases": [
 "Jose M Alvarez",
+"艾偉盛",
+"艾伟盛"
+]
+},
+{
+"uid": "t-jose-miguel-alvarez",
+"role": "trainer",
+"hk": "艾偉盛",
+"sc": "艾伟盛",
+"en": "Jose Miguel Alvarez",
+"original": "Jose Miguel Alvarez",
+"aliases": [
+"Jose Miguel Alvarez",
 "艾偉盛",
 "艾伟盛"
 ]
@@ -30864,8 +32485,7 @@
 "aliases": [
 "Joseph O'Brien",
 "岳本賢",
-"岳本贤",
-"J P O’Brien"
+"岳本贤"
 ]
 },
 {
@@ -30883,6 +32503,19 @@
 ]
 },
 {
+"uid": "t-joseph-p-o-brien",
+"role": "trainer",
+"hk": "岳本賢",
+"sc": "岳本贤",
+"en": "Joseph P O’Brien",
+"original": "Joseph P O’Brien",
+"aliases": [
+"Joseph P O’Brien",
+"岳本賢",
+"岳本贤"
+]
+},
+{
 "uid": "t-joseph-parr",
 "role": "trainer",
 "hk": "柏毅",
@@ -30892,6 +32525,19 @@
 "aliases": [
 "Joseph Parr",
 "柏毅"
+]
+},
+{
+"uid": "t-joseph-patrick-o-brien",
+"role": "trainer",
+"hk": "岳本賢",
+"sc": "岳本贤",
+"en": "Joseph Patrick O’Brien",
+"original": "Joseph Patrick O’Brien",
+"aliases": [
+"Joseph Patrick O’Brien",
+"岳本賢",
+"岳本贤"
 ]
 },
 {
@@ -30930,8 +32576,7 @@
 "aliases": [
 "Josephine Soudan",
 "蘇東麗",
-"苏东丽",
-"J Soudan"
+"苏东丽"
 ]
 },
 {
@@ -31380,19 +33025,6 @@
 ]
 },
 {
-"uid": "t-k-philippart-de-foy",
-"role": "trainer",
-"hk": "符定峰",
-"sc": "符定峰",
-"en": "K Philippart de Foy",
-"original": "K Philippart de Foy",
-"aliases": [
-"K Philippart de Foy",
-"符定峰",
-"Kevin Philippart de Foy"
-]
-},
-{
 "uid": "t-k-s-ho",
 "role": "trainer",
 "hk": "何鑑森",
@@ -31582,7 +33214,21 @@
 "aliases": [
 "Karl Burke",
 "伯特",
-"K R Burke"
+"K R Burke",
+"K Burke"
+]
+},
+{
+"uid": "t-karl-thornton",
+"role": "trainer",
+"hk": "方定濤",
+"sc": "方定涛",
+"en": "Karl Thornton",
+"original": "Karl Thornton",
+"aliases": [
+"Karl Thornton",
+"方定濤",
+"方定涛"
 ]
 },
 {
@@ -31777,6 +33423,19 @@
 ]
 },
 {
+"uid": "t-kazuhiro-chonan",
+"role": "trainer",
+"hk": "長南和宏",
+"sc": "长南和宏",
+"en": "Kazuhiro Chonan",
+"original": "Kazuhiro Chonan",
+"aliases": [
+"Kazuhiro Chonan",
+"長南和宏",
+"长南和宏"
+]
+},
+{
 "uid": "t-kazuhiro-kato",
 "role": "trainer",
 "hk": "加藤和宏",
@@ -31959,7 +33618,8 @@
 "original": "Keith Dalgleish",
 "aliases": [
 "Keith Dalgleish",
-"杜格殊"
+"杜格殊",
+"K Dalgleish"
 ]
 },
 {
@@ -32059,7 +33719,9 @@
 "original": "Ken Condon",
 "aliases": [
 "Ken Condon",
-"高敦"
+"高敦",
+"K J Condon",
+"K Condon"
 ]
 },
 {
@@ -32350,6 +34012,20 @@
 ]
 },
 {
+"uid": "t-kevin-philippart-de-foy",
+"role": "trainer",
+"hk": "符定峰",
+"sc": "符定峰",
+"en": "Kevin Philippart De Foy",
+"original": "Kevin Philippart De Foy",
+"aliases": [
+"Kevin Philippart De Foy",
+"符定峰",
+"K Philippart de Foy",
+"Kevin Philippart de Foy"
+]
+},
+{
 "uid": "t-kevin-plisson",
 "role": "trainer",
 "hk": "彭耀守",
@@ -32385,7 +34061,8 @@
 "Kevin Ryan",
 "黎偉安",
 "黎伟安",
-"K A Ryan"
+"K A Ryan",
+"K Ryan"
 ]
 },
 {
@@ -32424,6 +34101,18 @@
 "Kevin Tavares",
 "鄧輝行",
 "邓辉行"
+]
+},
+{
+"uid": "t-kevin-thomas-coleman",
+"role": "trainer",
+"hk": "高令文",
+"sc": "高令文",
+"en": "Kevin Thomas Coleman",
+"original": "Kevin Thomas Coleman",
+"aliases": [
+"Kevin Thomas Coleman",
+"高令文"
 ]
 },
 {
@@ -32474,7 +34163,8 @@
 "aliases": [
 "Kieran Cotter",
 "郭可達",
-"郭可达"
+"郭可达",
+"Kieran P Cotter"
 ]
 },
 {
@@ -32640,6 +34330,19 @@
 "aliases": [
 "Kiyoshi Hagiwara",
 "萩原清"
+]
+},
+{
+"uid": "t-kiyoshi-muroi",
+"role": "trainer",
+"hk": "室井潔",
+"sc": "室井洁",
+"en": "Kiyoshi Muroi",
+"original": "Kiyoshi Muroi",
+"aliases": [
+"Kiyoshi Muroi",
+"室井潔",
+"室井洁"
 ]
 },
 {
@@ -33031,6 +34734,18 @@
 "L Hebrard de Veyrinas",
 "衛曉霞",
 "卫晓霞"
+]
+},
+{
+"uid": "t-l-ho",
+"role": "trainer",
+"hk": "何良",
+"sc": "何良",
+"en": "L Ho",
+"original": "L Ho",
+"aliases": [
+"L Ho",
+"何良"
 ]
 },
 {
@@ -34277,6 +35992,32 @@
 ]
 },
 {
+"uid": "t-m-al-attiya",
+"role": "trainer",
+"hk": "艾鐵意",
+"sc": "艾铁意",
+"en": "M Al Attiya",
+"original": "M Al Attiya",
+"aliases": [
+"M Al Attiya",
+"艾鐵意",
+"艾铁意"
+]
+},
+{
+"uid": "t-m-al-attiyah",
+"role": "trainer",
+"hk": "艾鐵意",
+"sc": "艾铁意",
+"en": "M Al Attiyah",
+"original": "M Al Attiyah",
+"aliases": [
+"M Al Attiyah",
+"艾鐵意",
+"艾铁意"
+]
+},
+{
 "uid": "t-m-alonso-roldan",
 "role": "trainer",
 "hk": "盧浩登",
@@ -34393,6 +36134,19 @@
 ]
 },
 {
+"uid": "t-m-h-k-al-attiyah",
+"role": "trainer",
+"hk": "艾鐵意",
+"sc": "艾铁意",
+"en": "M H K Al Attiyah",
+"original": "M H K Al Attiyah",
+"aliases": [
+"M H K Al Attiyah",
+"艾鐵意",
+"艾铁意"
+]
+},
+{
 "uid": "t-m-halford-t-collins",
 "role": "trainer",
 "hk": "何富德及高莉詩",
@@ -34454,7 +36208,8 @@
 "aliases": [
 "M Moroney & G Thompson",
 "莫朗尼及湯鵬勢",
-"莫朗尼及汤鹏势"
+"莫朗尼及汤鹏势",
+"Michael Moroney & Glen Thompson"
 ]
 },
 {
@@ -34493,7 +36248,8 @@
 "M Price & M Kent (Jnr)",
 "佩思及肯爾迪",
 "佩思及肯尔迪",
-"Mick Price & Michael Kent (Jnr)"
+"Mick Price & Michael Kent (Jnr)",
+"Mick Price & Michael Kent Jnr"
 ]
 },
 {
@@ -34533,6 +36289,18 @@
 "M Van Den Weghe",
 "范敏蘭",
 "范敏兰"
+]
+},
+{
+"uid": "t-m-w-easterby",
+"role": "trainer",
+"hk": "伊德比",
+"sc": "伊德比",
+"en": "M W Easterby",
+"original": "M W Easterby",
+"aliases": [
+"M W Easterby",
+"伊德比"
 ]
 },
 {
@@ -34828,7 +36596,8 @@
 "aliases": [
 "Marco Botti",
 "布銘球",
-"布铭球"
+"布铭球",
+"M Botti"
 ]
 },
 {
@@ -34840,7 +36609,8 @@
 "original": "Marcus Tregoning",
 "aliases": [
 "Marcus Tregoning",
-"卓浩年"
+"卓浩年",
+"M P Tregoning"
 ]
 },
 {
@@ -35088,7 +36858,8 @@
 "aliases": [
 "Mark Johnston",
 "張仕頓",
-"张仕顿"
+"张仕顿",
+"M Johnston"
 ]
 },
 {
@@ -35178,7 +36949,21 @@
 "aliases": [
 "Mark Newnham",
 "廖康銘",
-"廖康铭"
+"廖康铭",
+"M Newnham"
+]
+},
+{
+"uid": "t-mark-rimell",
+"role": "trainer",
+"hk": "李謀",
+"sc": "李谋",
+"en": "Mark Rimell",
+"original": "Mark Rimell",
+"aliases": [
+"Mark Rimell",
+"李謀",
+"李谋"
 ]
 },
 {
@@ -35304,7 +37089,8 @@
 "original": "Markus Munch",
 "aliases": [
 "Markus Munch",
-"孟殊"
+"孟殊",
+"M Munch"
 ]
 },
 {
@@ -35331,6 +37117,19 @@
 "aliases": [
 "Marlena Stanislawska",
 "冼天琪"
+]
+},
+{
+"uid": "t-martin-da-cruz",
+"role": "trainer",
+"hk": "告卓賢",
+"sc": "告卓贤",
+"en": "Martin Da Cruz",
+"original": "Martin Da Cruz",
+"aliases": [
+"Martin Da Cruz",
+"告卓賢",
+"告卓贤"
 ]
 },
 {
@@ -35752,7 +37551,8 @@
 "Mathieu Brasme",
 "畢樹萬",
 "毕树万",
-"M Brasme"
+"M Brasme",
+"M P Brasme"
 ]
 },
 {
@@ -35943,7 +37743,8 @@
 "aliases": [
 "Matthieu Palussiere",
 "鮑思雅",
-"鲍思雅"
+"鲍思雅",
+"M Palussiere"
 ]
 },
 {
@@ -35960,6 +37761,19 @@
 ]
 },
 {
+"uid": "t-maurice-andrew-ahern",
+"role": "trainer",
+"hk": "艾鏗然",
+"sc": "艾铿然",
+"en": "Maurice Andrew Ahern",
+"original": "Maurice Andrew Ahern",
+"aliases": [
+"Maurice Andrew Ahern",
+"艾鏗然",
+"艾铿然"
+]
+},
+{
 "uid": "t-mauricio-delcher-sanchez",
 "role": "trainer",
 "hk": "戴卓雅",
@@ -35968,9 +37782,8 @@
 "original": "Mauricio Delcher-Sanchez",
 "aliases": [
 "Mauricio Delcher-Sanchez",
-"戴卓雅",
-"M Delcher-Sanchez",
-"M Delcher Sanchez"
+"M Delcher Sanchez",
+"Mauricio Delcher Sanchez"
 ]
 },
 {
@@ -36055,12 +37868,12 @@
 "role": "trainer",
 "hk": "徐雨石",
 "sc": "徐雨石",
-"en": "Me Tsui",
-"original": "Me Tsui",
+"en": "Y S Tsui",
+"original": "Y S Tsui",
 "aliases": [
-"Me Tsui",
+"Y S Tsui",
 "徐雨石",
-"Y S Tsui"
+"Me Tsui"
 ]
 },
 {
@@ -36109,7 +37922,8 @@
 "original": "Michael Appleby",
 "aliases": [
 "Michael Appleby",
-"艾培彬"
+"艾培彬",
+"M Appleby"
 ]
 },
 {
@@ -36136,7 +37950,8 @@
 "Michael Bell",
 "包貝義",
 "包贝义",
-"M L W Bell"
+"M L W Bell",
+"M Bell"
 ]
 },
 {
@@ -36150,18 +37965,6 @@
 "Michael Blake",
 "拜立權",
 "拜立权"
-]
-},
-{
-"uid": "t-michael-browne",
-"role": "trainer",
-"hk": "白磊然",
-"sc": "白磊然",
-"en": "Michael Browne",
-"original": "Michael Browne",
-"aliases": [
-"Michael Browne",
-"白磊然"
 ]
 },
 {
@@ -36227,7 +38030,8 @@
 "Michael Dods",
 "杜德誠",
 "杜德诚",
-"M J K Dods"
+"M J K Dods",
+"M Dods"
 ]
 },
 {
@@ -36253,7 +38057,8 @@
 "aliases": [
 "Michael Freedman",
 "麥菲文",
-"麦菲文"
+"麦菲文",
+"M J Freedman"
 ]
 },
 {
@@ -36278,7 +38083,8 @@
 "aliases": [
 "Michael Grassick",
 "簡崇佳",
-"简崇佳"
+"简崇佳",
+"M C Grassick"
 ]
 },
 {
@@ -36290,7 +38096,8 @@
 "original": "Michael Halford",
 "aliases": [
 "Michael Halford",
-"何富德"
+"何富德",
+"M Halford"
 ]
 },
 {
@@ -36330,6 +38137,19 @@
 "Michael Huglin",
 "賀傑寧",
 "贺杰宁"
+]
+},
+{
+"uid": "t-michael-j-browne",
+"role": "trainer",
+"hk": "白磊然",
+"sc": "白磊然",
+"en": "Michael Browne",
+"original": "Michael Browne",
+"aliases": [
+"Michael Browne",
+"白磊然",
+"Michael J Browne"
 ]
 },
 {
@@ -36393,7 +38213,8 @@
 "aliases": [
 "Michael Maker",
 "麥米高",
-"麦米高"
+"麦米高",
+"Michael J Maker"
 ]
 },
 {
@@ -36475,6 +38296,19 @@
 ]
 },
 {
+"uid": "t-michael-mullineaux",
+"role": "trainer",
+"hk": "麥禮諾",
+"sc": "麦礼诺",
+"en": "Michael Mullineaux",
+"original": "Michael Mullineaux",
+"aliases": [
+"Michael Mullineaux",
+"麥禮諾",
+"麦礼诺"
+]
+},
+{
 "uid": "t-michael-mulvany",
 "role": "trainer",
 "hk": "繆允良",
@@ -36497,7 +38331,9 @@
 "aliases": [
 "Michael O'Callaghan",
 "岳禮翰",
-"岳礼翰"
+"岳礼翰",
+"M D O’Callaghan",
+"M O’Callaghan"
 ]
 },
 {
@@ -36537,6 +38373,18 @@
 "Michael Robinson",
 "羅秉珅",
 "罗秉珅"
+]
+},
+{
+"uid": "t-michael-scudamore",
+"role": "trainer",
+"hk": "施敬慕",
+"sc": "施敬慕",
+"en": "Michael Scudamore",
+"original": "Michael Scudamore",
+"aliases": [
+"Michael Scudamore",
+"施敬慕"
 ]
 },
 {
@@ -36813,7 +38661,9 @@
 "aliases": [
 "Mick Channon",
 "陳亮鏞",
-"陈亮镛"
+"陈亮镛",
+"M R Channon",
+"M Channon"
 ]
 },
 {
@@ -36863,7 +38713,8 @@
 "original": "Mickael Seror",
 "aliases": [
 "Mickael Seror",
-"邵弘毅"
+"邵弘毅",
+"M Seror"
 ]
 },
 {
@@ -36953,7 +38804,8 @@
 "original": "Mike de Kock",
 "aliases": [
 "Mike de Kock",
-"郭克"
+"郭克",
+"Mike De Kock"
 ]
 },
 {
@@ -36979,6 +38831,18 @@
 "aliases": [
 "Mike Murphy",
 "莫米高"
+]
+},
+{
+"uid": "t-mike-murphy-michael-keady",
+"role": "trainer",
+"hk": "莫米高及桂宜登",
+"sc": "莫米高及桂宜登",
+"en": "Mike Murphy & Michael Keady",
+"original": "Mike Murphy & Michael Keady",
+"aliases": [
+"Mike Murphy & Michael Keady",
+"莫米高及桂宜登"
 ]
 },
 {
@@ -37114,6 +38978,82 @@
 ]
 },
 {
+"uid": "t-miss-amy-murphy",
+"role": "trainer",
+"hk": "莫鳳儀",
+"sc": "莫凤仪",
+"en": "Miss Amy Murphy",
+"original": "Miss Amy Murphy",
+"aliases": [
+"Miss Amy Murphy",
+"莫鳳儀",
+"莫凤仪"
+]
+},
+{
+"uid": "t-miss-gay-kelleway",
+"role": "trainer",
+"hk": "姬露慧",
+"sc": "姬露慧",
+"en": "Miss Gay Kelleway",
+"original": "Miss Gay Kelleway",
+"aliases": [
+"Miss Gay Kelleway",
+"姬露慧"
+]
+},
+{
+"uid": "t-miss-hilary-mcloughlin",
+"role": "trainer",
+"hk": "麥蕾麗",
+"sc": "麦蕾丽",
+"en": "Miss Hilary McLoughlin",
+"original": "Miss Hilary McLoughlin",
+"aliases": [
+"Miss Hilary McLoughlin",
+"麥蕾麗",
+"麦蕾丽"
+]
+},
+{
+"uid": "t-miss-j-a-camacho",
+"role": "trainer",
+"hk": "甘曼彩",
+"sc": "甘曼彩",
+"en": "Miss J A Camacho",
+"original": "Miss J A Camacho",
+"aliases": [
+"Miss J A Camacho",
+"甘曼彩"
+]
+},
+{
+"uid": "t-miss-kate-mcgivern",
+"role": "trainer",
+"hk": "麥蕎芳",
+"sc": "麦荞芳",
+"en": "Miss Kate McGivern",
+"original": "Miss Kate McGivern",
+"aliases": [
+"Miss Kate McGivern",
+"麥蕎芳",
+"麦荞芳"
+]
+},
+{
+"uid": "t-miss-natalia-lupini",
+"role": "trainer",
+"hk": "陸盼妮",
+"sc": "陆盼妮",
+"en": "Miss Natalia Lupini",
+"original": "Miss Natalia Lupini",
+"aliases": [
+"Miss Natalia Lupini",
+"陸盼妮",
+"陆盼妮"
+]
+},
+{
 "uid": "t-mitchell-beer",
 "role": "trainer",
 "hk": "比雅",
@@ -37239,6 +39179,19 @@
 ]
 },
 {
+"uid": "t-mlle-a-wattel",
+"role": "trainer",
+"hk": "韋天娜",
+"sc": "韦天娜",
+"en": "Mlle A Wattel",
+"original": "Mlle A Wattel",
+"aliases": [
+"Mlle A Wattel",
+"韋天娜",
+"韦天娜"
+]
+},
+{
 "uid": "t-mme-andre-fabre",
 "role": "trainer",
 "hk": "費碧瑩",
@@ -37249,6 +39202,19 @@
 "Mme Andre Fabre",
 "費碧瑩",
 "费碧莹"
+]
+},
+{
+"uid": "t-mme-j-soudan",
+"role": "trainer",
+"hk": "蘇東麗",
+"sc": "苏东丽",
+"en": "Mme J Soudan",
+"original": "Mme J Soudan",
+"aliases": [
+"Mme J Soudan",
+"蘇東麗",
+"苏东丽"
 ]
 },
 {
@@ -37286,9 +39252,7 @@
 "aliases": [
 "Mohammed Al Attiyah",
 "艾鐵意",
-"艾铁意",
-"M Al Attiyah",
-"M H K Al Attiyah"
+"艾铁意"
 ]
 },
 {
@@ -37383,14 +39347,27 @@
 ]
 },
 {
+"uid": "t-mrs-a-j-perrett",
+"role": "trainer",
+"hk": "貝麗絲",
+"sc": "贝丽丝",
+"en": "Mrs A J Perrett",
+"original": "Mrs A J Perrett",
+"aliases": [
+"Mrs A J Perrett",
+"貝麗絲",
+"贝丽丝"
+]
+},
+{
 "uid": "t-mrs-c-o-leary",
 "role": "trainer",
 "hk": "歐蓮麗",
 "sc": "欧莲丽",
-"en": "Mrs C O'Leary",
-"original": "Mrs C O'Leary",
+"en": "Mrs C O’Leary",
+"original": "Mrs C O’Leary",
 "aliases": [
-"Mrs C O'Leary",
+"Mrs C O’Leary",
 "歐蓮麗",
 "欧莲丽"
 ]
@@ -37408,6 +39385,19 @@
 ]
 },
 {
+"uid": "t-mrs-j-harrington",
+"role": "trainer",
+"hk": "夏寧敦夫人",
+"sc": "夏宁敦夫人",
+"en": "Mrs J Harrington",
+"original": "Mrs J Harrington",
+"aliases": [
+"Mrs J Harrington",
+"夏寧敦夫人",
+"夏宁敦夫人"
+]
+},
+{
 "uid": "t-mrs-john-harrington",
 "role": "trainer",
 "hk": "夏寧敦夫人",
@@ -37420,6 +39410,32 @@
 "夏宁敦夫人",
 "J Harrington",
 "Mme J Harrington"
+]
+},
+{
+"uid": "t-mrs-s-gardner",
+"role": "trainer",
+"hk": "郭家諾",
+"sc": "郭家诺",
+"en": "Mrs S Gardner",
+"original": "Mrs S Gardner",
+"aliases": [
+"Mrs S Gardner",
+"郭家諾",
+"郭家诺"
+]
+},
+{
+"uid": "t-ms-sheila-lavery",
+"role": "trainer",
+"hk": "黎韻妮",
+"sc": "黎韵妮",
+"en": "Ms Sheila Lavery",
+"original": "Ms Sheila Lavery",
+"aliases": [
+"Ms Sheila Lavery",
+"黎韻妮",
+"黎韵妮"
 ]
 },
 {
@@ -37509,6 +39525,18 @@
 "Myriam Bollack-Badel",
 "巴迪女士",
 "M Bollack-Badel"
+]
+},
+{
+"uid": "t-n-moore",
+"role": "trainer",
+"hk": "摩利高",
+"sc": "摩利高",
+"en": "N Moore",
+"original": "N Moore",
+"aliases": [
+"N Moore",
+"摩利高"
 ]
 },
 {
@@ -37756,11 +39784,12 @@
 "role": "trainer",
 "hk": "巫浩良",
 "sc": "巫浩良",
-"en": "Neil Mulholland",
-"original": "Neil Mulholland",
+"en": "N P Mulholland",
+"original": "N P Mulholland",
 "aliases": [
-"Neil Mulholland",
-"巫浩良"
+"N P Mulholland",
+"巫浩良",
+"Neil Mulholland"
 ]
 },
 {
@@ -38075,6 +40104,19 @@
 ]
 },
 {
+"uid": "t-nigel-hawke",
+"role": "trainer",
+"hk": "何岳鏗",
+"sc": "何岳铿",
+"en": "Nigel Hawke",
+"original": "Nigel Hawke",
+"aliases": [
+"Nigel Hawke",
+"何岳鏗",
+"何岳铿"
+]
+},
+{
 "uid": "t-nigel-tinkler",
 "role": "trainer",
 "hk": "丁國良",
@@ -38236,7 +40278,8 @@
 "original": "Noel Meade",
 "aliases": [
 "Noel Meade",
-"梅狄"
+"梅狄",
+"N Meade"
 ]
 },
 {
@@ -38428,6 +40471,19 @@
 "卓繼迪",
 "卓继迪",
 "O Trigodet"
+]
+},
+{
+"uid": "t-ollie-pears",
+"role": "trainer",
+"hk": "皮爾遜",
+"sc": "皮尔逊",
+"en": "Ollie Pears",
+"original": "Ollie Pears",
+"aliases": [
+"Ollie Pears",
+"皮爾遜",
+"皮尔逊"
 ]
 },
 {
@@ -38626,6 +40682,19 @@
 ]
 },
 {
+"uid": "t-p-j-f-murphy",
+"role": "trainer",
+"hk": "莫逸風",
+"sc": "莫逸风",
+"en": "P J F Murphy",
+"original": "P J F Murphy",
+"aliases": [
+"P J F Murphy",
+"莫逸風",
+"莫逸风"
+]
+},
+{
 "uid": "t-p-messara-l-gavranich",
 "role": "trainer",
 "hk": "馬善拿及紀芬玲",
@@ -38683,12 +40752,13 @@
 "role": "trainer",
 "hk": "杜明義",
 "sc": "杜明义",
-"en": "Paddy Twomey",
-"original": "Paddy Twomey",
+"en": "P Twomey",
+"original": "P Twomey",
 "aliases": [
-"Paddy Twomey",
+"P Twomey",
 "杜明義",
-"杜明义"
+"杜明义",
+"Paddy Twomey"
 ]
 },
 {
@@ -38946,19 +41016,6 @@
 ]
 },
 {
-"uid": "t-patrick-biancone",
-"role": "trainer",
-"hk": "賓康",
-"sc": "宾康",
-"en": "Patrick Biancone",
-"original": "Patrick Biancone",
-"aliases": [
-"Patrick Biancone",
-"賓康",
-"宾康"
-]
-},
-{
 "uid": "t-patrick-chamings",
 "role": "trainer",
 "hk": "湛銘兆",
@@ -38998,19 +41055,6 @@
 ]
 },
 {
-"uid": "t-patrick-flynn",
-"role": "trainer",
-"hk": "馮禮賢",
-"sc": "冯礼贤",
-"en": "Patrick Flynn",
-"original": "Patrick Flynn",
-"aliases": [
-"Patrick Flynn",
-"馮禮賢",
-"冯礼贤"
-]
-},
-{
 "uid": "t-patrick-foley",
 "role": "trainer",
 "hk": "霍亮勇",
@@ -39020,7 +41064,22 @@
 "aliases": [
 "Patrick Foley",
 "霍亮勇",
+"Patrick T Foley",
 "Partick Foley"
+]
+},
+{
+"uid": "t-patrick-j-flynn",
+"role": "trainer",
+"hk": "馮禮賢",
+"sc": "冯礼贤",
+"en": "Patrick Flynn",
+"original": "Patrick Flynn",
+"aliases": [
+"Patrick Flynn",
+"馮禮賢",
+"冯礼贤",
+"Patrick J Flynn"
 ]
 },
 {
@@ -39050,6 +41109,20 @@
 ]
 },
 {
+"uid": "t-patrick-l-biancone",
+"role": "trainer",
+"hk": "賓康",
+"sc": "宾康",
+"en": "Patrick Biancone",
+"original": "Patrick Biancone",
+"aliases": [
+"Patrick Biancone",
+"賓康",
+"宾康",
+"Patrick L Biancone"
+]
+},
+{
 "uid": "t-patrick-magee",
 "role": "trainer",
 "hk": "馬覺義",
@@ -39072,7 +41145,8 @@
 "aliases": [
 "Patrick McKenna",
 "麥近楠",
-"麦近楠"
+"麦近楠",
+"Patrick J McKenna"
 ]
 },
 {
@@ -39187,7 +41261,8 @@
 "aliases": [
 "Paul Cole",
 "高義理",
-"高义理"
+"高义理",
+"P F I Cole"
 ]
 },
 {
@@ -39239,7 +41314,8 @@
 "aliases": [
 "Paul Flynn",
 "方倫",
-"方伦"
+"方伦",
+"Paul W Flynn"
 ]
 },
 {
@@ -39264,6 +41340,19 @@
 "original": "Paul Gilligan",
 "aliases": [
 "Paul Gilligan",
+"紀列甲",
+"纪列甲"
+]
+},
+{
+"uid": "t-paul-john-gilligan",
+"role": "trainer",
+"hk": "紀列甲",
+"sc": "纪列甲",
+"en": "Paul John Gilligan",
+"original": "Paul John Gilligan",
+"aliases": [
+"Paul John Gilligan",
 "紀列甲",
 "纪列甲"
 ]
@@ -39329,7 +41418,8 @@
 "aliases": [
 "Paul Midgley",
 "麥格禮",
-"麦格礼"
+"麦格礼",
+"P T Midgley"
 ]
 },
 {
@@ -39385,16 +41475,30 @@
 ]
 },
 {
+"uid": "t-paul-nolan",
+"role": "trainer",
+"hk": "駱保羅",
+"sc": "骆保罗",
+"en": "Paul Nolan",
+"original": "Paul Nolan",
+"aliases": [
+"Paul Nolan",
+"駱保羅",
+"骆保罗"
+]
+},
+{
 "uid": "t-paul-o-sullivan",
 "role": "trainer",
 "hk": "蘇保羅",
 "sc": "苏保罗",
-"en": "Paul O’Sullivan",
-"original": "Paul O’Sullivan",
+"en": "P O'Sullivan",
+"original": "P O'Sullivan",
 "aliases": [
-"Paul O’Sullivan",
+"P O'Sullivan",
 "蘇保羅",
-"苏保罗"
+"苏保罗",
+"Paul O’Sullivan"
 ]
 },
 {
@@ -39491,11 +41595,12 @@
 "role": "trainer",
 "hk": "史寰力",
 "sc": "史寰力",
-"en": "Paul Sweeney",
-"original": "Paul Sweeney",
+"en": "P Sweeney",
+"original": "P Sweeney",
 "aliases": [
-"Paul Sweeney",
-"史寰力"
+"P Sweeney",
+"史寰力",
+"Paul Sweeney"
 ]
 },
 {
@@ -39608,7 +41713,8 @@
 "original": "Peter Chapple-Hyam",
 "aliases": [
 "Peter Chapple-Hyam",
-"卓普咸"
+"卓普咸",
+"P W Chapple-Hyam"
 ]
 },
 {
@@ -39786,6 +41892,19 @@
 "aliases": [
 "Peter Jolly",
 "佐尼"
+]
+},
+{
+"uid": "t-peter-lawlor",
+"role": "trainer",
+"hk": "羅朗華",
+"sc": "罗朗华",
+"en": "Peter Lawlor",
+"original": "Peter Lawlor",
+"aliases": [
+"Peter Lawlor",
+"羅朗華",
+"罗朗华"
 ]
 },
 {
@@ -40053,12 +42172,12 @@
 "role": "trainer",
 "hk": "范德培",
 "sc": "范德培",
-"en": "Philippe Van de Poele",
-"original": "Philippe Van de Poele",
+"en": "P Van De Poele",
+"original": "P Van De Poele",
 "aliases": [
-"Philippe Van de Poele",
+"P Van De Poele",
 "范德培",
-"P Van De Poele"
+"Philippe Van de Poele"
 ]
 },
 {
@@ -40213,13 +42332,13 @@
 "role": "trainer",
 "hk": "伍鵬志",
 "sc": "伍鹏志",
-"en": "Pierre Ng",
-"original": "Pierre Ng",
+"en": "P C Ng",
+"original": "P C Ng",
 "aliases": [
-"Pierre Ng",
+"P C Ng",
 "伍鵬志",
 "伍鹏志",
-"P C Ng"
+"Pierre Ng"
 ]
 },
 {
@@ -40336,6 +42455,18 @@
 ]
 },
 {
+"uid": "t-r-gibson",
+"role": "trainer",
+"hk": "高伯新",
+"sc": "高伯新",
+"en": "R Gibson",
+"original": "R Gibson",
+"aliases": [
+"R Gibson",
+"高伯新"
+]
+},
+{
 "uid": "t-r-griffiths-m-de-kock",
 "role": "trainer",
 "hk": "紀飛及郭明勛",
@@ -40388,6 +42519,18 @@
 ]
 },
 {
+"uid": "t-r-mike-smith",
+"role": "trainer",
+"hk": "施勉方",
+"sc": "施勉方",
+"en": "R Mike Smith",
+"original": "R Mike Smith",
+"aliases": [
+"R Mike Smith",
+"施勉方"
+]
+},
+{
 "uid": "t-r-newland-j-insole",
 "role": "trainer",
 "hk": "紐麟德及殷尚爾",
@@ -40398,6 +42541,18 @@
 "R Newland & J Insole",
 "紐麟德及殷尚爾",
 "纽麟德及殷尚尔"
+]
+},
+{
+"uid": "t-rachel-cook-john-bridger",
+"role": "trainer",
+"hk": "谷岸淇及庇列加",
+"sc": "谷岸淇及庇列加",
+"en": "Rachel Cook & John Bridger",
+"original": "Rachel Cook & John Bridger",
+"aliases": [
+"Rachel Cook & John Bridger",
+"谷岸淇及庇列加"
 ]
 },
 {
@@ -40448,7 +42603,8 @@
 "aliases": [
 "Ralph Beckett",
 "白祈達",
-"白祈达"
+"白祈达",
+"R M Beckett"
 ]
 },
 {
@@ -40473,7 +42629,8 @@
 "original": "Raphael Freire",
 "aliases": [
 "Raphael Freire",
-"符意毅"
+"符意毅",
+"Raphael E Freire"
 ]
 },
 {
@@ -40524,7 +42681,8 @@
 "original": "Ray Cody",
 "aliases": [
 "Ray Cody",
-"管瀚德"
+"管瀚德",
+"R P Cody"
 ]
 },
 {
@@ -40537,6 +42695,18 @@
 "aliases": [
 "Raymond Connors",
 "郭亮燊"
+]
+},
+{
+"uid": "t-rebecca-bastiman",
+"role": "trainer",
+"hk": "巴天敏",
+"sc": "巴天敏",
+"en": "Rebecca Bastiman",
+"original": "Rebecca Bastiman",
+"aliases": [
+"Rebecca Bastiman",
+"巴天敏"
 ]
 },
 {
@@ -40767,7 +42937,8 @@
 "Richard Fahey",
 "范鴻禧",
 "范鸿禧",
-"R A Fahey"
+"R A Fahey",
+"R Fahey"
 ]
 },
 {
@@ -40820,6 +42991,19 @@
 "夏偉卓",
 "夏伟卓",
 "R Hughes"
+]
+},
+{
+"uid": "t-richard-john-o-brien",
+"role": "trainer",
+"hk": "奧本良",
+"sc": "奥本良",
+"en": "Richard John O’Brien",
+"original": "Richard John O’Brien",
+"aliases": [
+"Richard John O’Brien",
+"奧本良",
+"奥本良"
 ]
 },
 {
@@ -40933,7 +43117,8 @@
 "aliases": [
 "Richard Spencer",
 "史榮卓",
-"史荣卓"
+"史荣卓",
+"R Spencer"
 ]
 },
 {
@@ -41082,12 +43267,12 @@
 "role": "trainer",
 "hk": "高利",
 "sc": "高利",
-"en": "Robert Collet",
-"original": "Robert Collet",
+"en": "Rob Collet",
+"original": "Rob Collet",
 "aliases": [
-"Robert Collet",
+"Rob Collet",
 "高利",
-"Rob Collet"
+"Robert Collet"
 ]
 },
 {
@@ -41100,7 +43285,8 @@
 "aliases": [
 "Robert Cowell",
 "顧偉堯",
-"顾伟尧"
+"顾伟尧",
+"R M H Cowell"
 ]
 },
 {
@@ -41125,7 +43311,20 @@
 "aliases": [
 "Robert Eddery",
 "魏狄禮",
-"魏狄礼"
+"魏狄礼",
+"R Eddery"
+]
+},
+{
+"uid": "t-robert-edwards",
+"role": "trainer",
+"hk": "魏允善",
+"sc": "魏允善",
+"en": "Robert Edwards",
+"original": "Robert Edwards",
+"aliases": [
+"Robert Edwards",
+"魏允善"
 ]
 },
 {
@@ -41371,7 +43570,8 @@
 "aliases": [
 "Roger Charlton",
 "查爾頓",
-"查尔顿"
+"查尔顿",
+"R Charlton"
 ]
 },
 {
@@ -41385,6 +43585,19 @@
 "Roger Fell",
 "斐禾爵",
 "R G Fell"
+]
+},
+{
+"uid": "t-roger-fell-sean-murray",
+"role": "trainer",
+"hk": "斐禾爵及麥令堯",
+"sc": "斐禾爵及麦令尧",
+"en": "Roger Fell & Sean Murray",
+"original": "Roger Fell & Sean Murray",
+"aliases": [
+"Roger Fell & Sean Murray",
+"斐禾爵及麥令堯",
+"斐禾爵及麦令尧"
 ]
 },
 {
@@ -41422,7 +43635,8 @@
 "aliases": [
 "Roger Teal",
 "陶耀賢",
-"陶耀贤"
+"陶耀贤",
+"R A Teal"
 ]
 },
 {
@@ -41550,7 +43764,8 @@
 "aliases": [
 "Ronald Harris",
 "夏偉誠",
-"夏伟诚"
+"夏伟诚",
+"R Harris"
 ]
 },
 {
@@ -41839,6 +44054,19 @@
 ]
 },
 {
+"uid": "t-s-donohoe",
+"role": "trainer",
+"hk": "杜納海",
+"sc": "杜纳海",
+"en": "S Donohoe",
+"original": "S Donohoe",
+"aliases": [
+"S Donohoe",
+"杜納海",
+"杜纳海"
+]
+},
+{
 "uid": "t-s-e-clotworthy",
 "role": "trainer",
 "hk": "郭為寬及郭愛敏",
@@ -41889,6 +44117,19 @@
 "S Jaffrelot-Bedon",
 "蕭麗碧",
 "萧丽碧"
+]
+},
+{
+"uid": "t-s-lavery",
+"role": "trainer",
+"hk": "黎韻妮",
+"sc": "黎韵妮",
+"en": "S Lavery",
+"original": "S Lavery",
+"aliases": [
+"S Lavery",
+"黎韻妮",
+"黎韵妮"
 ]
 },
 {
@@ -41982,6 +44223,19 @@
 ]
 },
 {
+"uid": "t-sachio-yukubo",
+"role": "trainer",
+"hk": "湯窪幸雄",
+"sc": "汤洼幸雄",
+"en": "Sachio Yukubo",
+"original": "Sachio Yukubo",
+"aliases": [
+"Sachio Yukubo",
+"湯窪幸雄",
+"汤洼幸雄"
+]
+},
+{
 "uid": "t-saeed-bin-suroor",
 "role": "trainer",
 "hk": "蘇萊",
@@ -41992,7 +44246,8 @@
 "Saeed bin Suroor",
 "蘇萊",
 "苏莱",
-"S bin Suroor"
+"S bin Suroor",
+"Saeed Bin Suroor"
 ]
 },
 {
@@ -42111,6 +44366,32 @@
 "Sam Kavanagh",
 "卡偉利",
 "卡伟利"
+]
+},
+{
+"uid": "t-sam-thomas",
+"role": "trainer",
+"hk": "湯明常",
+"sc": "汤明常",
+"en": "Sam Thomas",
+"original": "Sam Thomas",
+"aliases": [
+"Sam Thomas",
+"湯明常",
+"汤明常"
+]
+},
+{
+"uid": "t-samantha-jacqueline-coward",
+"role": "trainer",
+"hk": "顧清曼及顧清琪",
+"sc": "顾清曼及顾清琪",
+"en": "Samantha & Jacqueline Coward",
+"original": "Samantha & Jacqueline Coward",
+"aliases": [
+"Samantha & Jacqueline Coward",
+"顧清曼及顧清琪",
+"顾清曼及顾清琪"
 ]
 },
 {
@@ -42418,7 +44699,8 @@
 "aliases": [
 "Scott Dixon",
 "戴誠",
-"戴诚"
+"戴诚",
+"S Dixon"
 ]
 },
 {
@@ -42454,7 +44736,8 @@
 "original": "Seamus Durack",
 "aliases": [
 "Seamus Durack",
-"杜立德"
+"杜立德",
+"S Durack"
 ]
 },
 {
@@ -42487,11 +44770,12 @@
 "role": "trainer",
 "hk": "胡森",
 "sc": "胡森",
-"en": "Sean Woods",
-"original": "Sean Woods",
+"en": "S Woods",
+"original": "S Woods",
 "aliases": [
-"Sean Woods",
-"胡森"
+"S Woods",
+"胡森",
+"Sean Woods"
 ]
 },
 {
@@ -42727,6 +45011,19 @@
 ]
 },
 {
+"uid": "t-shannon-roughan",
+"role": "trainer",
+"hk": "盧綺盈",
+"sc": "卢绮盈",
+"en": "Shannon Roughan",
+"original": "Shannon Roughan",
+"aliases": [
+"Shannon Roughan",
+"盧綺盈",
+"卢绮盈"
+]
+},
+{
 "uid": "t-shaun-dwyer",
 "role": "trainer",
 "hk": "戴永賢",
@@ -42750,6 +45047,19 @@
 "Shaun Lycett",
 "賴悉達",
 "赖悉达"
+]
+},
+{
+"uid": "t-shaune-ritchie-colm-murray",
+"role": "trainer",
+"hk": "列卓奇及麥敖廉",
+"sc": "列卓奇及麦敖廉",
+"en": "Shaune Ritchie & Colm Murray",
+"original": "Shaune Ritchie & Colm Murray",
+"aliases": [
+"Shaune Ritchie & Colm Murray",
+"列卓奇及麥敖廉",
+"列卓奇及麦敖廉"
 ]
 },
 {
@@ -43124,7 +45434,8 @@
 "original": "Simon Dow",
 "aliases": [
 "Simon Dow",
-"杜傲"
+"杜傲",
+"S Dow"
 ]
 },
 {
@@ -43242,16 +45553,16 @@
 ]
 },
 {
-"uid": "t-sir-mark-prescott-bt",
+"uid": "t-sir-mark-prescott",
 "role": "trainer",
 "hk": "皮仕高爵士",
 "sc": "皮仕高爵士",
-"en": "Sir Mark Prescott Bt",
-"original": "Sir Mark Prescott Bt",
+"en": "Sir Mark Prescott",
+"original": "Sir Mark Prescott",
 "aliases": [
-"Sir Mark Prescott Bt",
-"皮仕高爵士",
 "Sir Mark Prescott",
+"皮仕高爵士",
+"Sir Mark Prescott Bt",
 "Sir M Prescott"
 ]
 },
@@ -43277,7 +45588,8 @@
 "aliases": [
 "Sir Michael Stoute",
 "司徒德爵士",
-"Sir M R Stoute"
+"Sir M R Stoute",
+"Sir M Stoute"
 ]
 },
 {
@@ -43466,12 +45778,13 @@
 "role": "trainer",
 "hk": "高凡陞",
 "sc": "高凡升",
-"en": "Stephane Gouvaze",
-"original": "Stephane Gouvaze",
+"en": "S Gouvaze",
+"original": "S Gouvaze",
 "aliases": [
-"Stephane Gouvaze",
+"S Gouvaze",
 "高凡陞",
-"高凡升"
+"高凡升",
+"Stephane Gouvaze"
 ]
 },
 {
@@ -43543,6 +45856,19 @@
 ]
 },
 {
+"uid": "t-stephen-autridge",
+"role": "trainer",
+"hk": "歐利捷",
+"sc": "欧利捷",
+"en": "Stephen Autridge",
+"original": "Stephen Autridge",
+"aliases": [
+"Stephen Autridge",
+"歐利捷",
+"欧利捷"
+]
+},
+{
 "uid": "t-stephen-autridge-jamie-richards",
 "role": "trainer",
 "hk": "歐利捷及李占美",
@@ -43579,6 +45905,19 @@
 "瑞爾士",
 "瑞尔士",
 "S Gray"
+]
+},
+{
+"uid": "t-stephen-hanlon",
+"role": "trainer",
+"hk": "漢傲萊",
+"sc": "汉傲莱",
+"en": "Stephen Hanlon",
+"original": "Stephen Hanlon",
+"aliases": [
+"Stephen Hanlon",
+"漢傲萊",
+"汉傲莱"
 ]
 },
 {
@@ -43852,6 +46191,19 @@
 ]
 },
 {
+"uid": "t-stuart-webb",
+"role": "trainer",
+"hk": "韋仕釗",
+"sc": "韦仕钊",
+"en": "Stuart Webb",
+"original": "Stuart Webb",
+"aliases": [
+"Stuart Webb",
+"韋仕釗",
+"韦仕钊"
+]
+},
+{
 "uid": "t-stuart-williams",
 "role": "trainer",
 "hk": "韋禮時",
@@ -44097,6 +46449,18 @@
 ]
 },
 {
+"uid": "t-t-d-barron",
+"role": "trainer",
+"hk": "柏朗",
+"sc": "柏朗",
+"en": "T D Barron",
+"original": "T D Barron",
+"aliases": [
+"T D Barron",
+"柏朗"
+]
+},
+{
 "uid": "t-t-edmonds-s-mclean",
 "role": "trainer",
 "hk": "魏明仕及麥傑倫",
@@ -44145,6 +46509,19 @@
 "T M Walsh",
 "華偉思",
 "华伟思"
+]
+},
+{
+"uid": "t-t-p-yung",
+"role": "trainer",
+"hk": "容天鵬",
+"sc": "容天鹏",
+"en": "T P Yung",
+"original": "T P Yung",
+"aliases": [
+"T P Yung",
+"容天鵬",
+"容天鹏"
 ]
 },
 {
@@ -44324,6 +46701,19 @@
 "Takashi Kanari",
 "金成貴史",
 "金成贵史"
+]
+},
+{
+"uid": "t-takashi-kodama",
+"role": "trainer",
+"hk": "兒玉敬",
+"sc": "儿玉敬",
+"en": "Takashi Kodama",
+"original": "Takashi Kodama",
+"aliases": [
+"Takashi Kodama",
+"兒玉敬",
+"儿玉敬"
 ]
 },
 {
@@ -44868,6 +47258,18 @@
 ]
 },
 {
+"uid": "t-thomas-sadler",
+"role": "trainer",
+"hk": "薛德勒",
+"sc": "薛德勒",
+"en": "Thomas Sadler",
+"original": "Thomas Sadler",
+"aliases": [
+"Thomas Sadler",
+"薛德勒"
+]
+},
+{
 "uid": "t-tiarnna-noske",
 "role": "trainer",
 "hk": "駱庭蘭",
@@ -44929,7 +47331,8 @@
 "aliases": [
 "Tim Easterby",
 "伊特寶",
-"伊特宝"
+"伊特宝",
+"T D Easterby"
 ]
 },
 {
@@ -45221,7 +47624,8 @@
 "original": "Tom Dascombe",
 "aliases": [
 "Tom Dascombe",
-"戴善勤"
+"戴善勤",
+"T Dascombe"
 ]
 },
 {
@@ -45229,11 +47633,24 @@
 "role": "trainer",
 "hk": "何靳",
 "sc": "何靳",
-"en": "Tom Hogan",
-"original": "Tom Hogan",
+"en": "T Hogan",
+"original": "T Hogan",
 "aliases": [
-"Tom Hogan",
-"何靳"
+"T Hogan",
+"何靳",
+"Tom Hogan"
+]
+},
+{
+"uid": "t-tom-lacey",
+"role": "trainer",
+"hk": "黎醒言",
+"sc": "黎醒言",
+"en": "Tom Lacey",
+"original": "Tom Lacey",
+"aliases": [
+"Tom Lacey",
+"黎醒言"
 ]
 },
 {
@@ -45416,17 +47833,29 @@
 ]
 },
 {
+"uid": "t-tony-coyle-kaine-wood",
+"role": "trainer",
+"hk": "高祺遨及胡允道",
+"sc": "高祺遨及胡允道",
+"en": "Tony Coyle & Kaine Wood",
+"original": "Tony Coyle & Kaine Wood",
+"aliases": [
+"Tony Coyle & Kaine Wood",
+"高祺遨及胡允道"
+]
+},
+{
 "uid": "t-tony-cruz",
 "role": "trainer",
 "hk": "告東尼",
 "sc": "告东尼",
-"en": "Tony Cruz",
-"original": "Tony Cruz",
+"en": "A S Cruz",
+"original": "A S Cruz",
 "aliases": [
-"Tony Cruz",
+"A S Cruz",
 "告東尼",
 "告东尼",
-"A S Cruz"
+"Tony Cruz"
 ]
 },
 {
@@ -45661,6 +48090,19 @@
 ]
 },
 {
+"uid": "t-toyoji-nishihashi",
+"role": "trainer",
+"hk": "西橋豊治",
+"sc": "西桥豊治",
+"en": "Toyoji Nishihashi",
+"original": "Toyoji Nishihashi",
+"aliases": [
+"Toyoji Nishihashi",
+"西橋豊治",
+"西桥豊治"
+]
+},
+{
 "uid": "t-tracey-bartley",
 "role": "trainer",
 "hk": "巴迪梨",
@@ -45888,6 +48330,17 @@
 ]
 },
 {
+"uid": "t-v388",
+"role": "trainer",
+"hk": "V388",
+"sc": "V388",
+"en": "V388",
+"original": "V388",
+"aliases": [
+"V388"
+]
+},
+{
 "uid": "t-vaclav-luka",
 "role": "trainer",
 "hk": "盧格",
@@ -46072,17 +48525,30 @@
 ]
 },
 {
+"uid": "t-w-k-mo",
+"role": "trainer",
+"hk": "巫偉傑",
+"sc": "巫伟杰",
+"en": "W K Mo",
+"original": "W K Mo",
+"aliases": [
+"W K Mo",
+"巫偉傑",
+"巫伟杰"
+]
+},
+{
 "uid": "t-w-muir-c-grassick",
 "role": "trainer",
 "hk": "莫爾及簡世剛",
 "sc": "莫尔及简世刚",
-"en": "W Muir & C Grassick",
-"original": "W Muir & C Grassick",
+"en": "William Muir & Chris Grassick",
+"original": "William Muir & Chris Grassick",
 "aliases": [
-"W Muir & C Grassick",
+"William Muir & Chris Grassick",
 "莫爾及簡世剛",
 "莫尔及简世刚",
-"William Muir & Chris Grassick"
+"W Muir & C Grassick"
 ]
 },
 {
@@ -46130,11 +48596,12 @@
 "role": "trainer",
 "hk": "戴隆德",
 "sc": "戴隆德",
-"en": "Walter Delalande",
-"original": "Walter Delalande",
+"en": "W Delalande",
+"original": "W Delalande",
 "aliases": [
-"Walter Delalande",
-"戴隆德"
+"W Delalande",
+"戴隆德",
+"Walter Delalande"
 ]
 },
 {
@@ -46338,6 +48805,7 @@
 "Wesley Ward",
 "華特",
 "华特",
+"Wesley A Ward",
 "W Ward"
 ]
 },
@@ -46352,6 +48820,19 @@
 "Will Clarken",
 "郭朗堅",
 "郭朗坚"
+]
+},
+{
+"uid": "t-will-clarken-niki-o-shea",
+"role": "trainer",
+"hk": "郭朗堅及奧力基",
+"sc": "郭朗坚及奥力基",
+"en": "Will Clarken & Niki O’Shea",
+"original": "Will Clarken & Niki O’Shea",
+"aliases": [
+"Will Clarken & Niki O’Shea",
+"郭朗堅及奧力基",
+"郭朗坚及奥力基"
 ]
 },
 {
@@ -46456,7 +48937,9 @@
 "aliases": [
 "William Muir",
 "莫爾",
-"莫尔"
+"莫尔",
+"W R Muir",
+"W Muir"
 ]
 },
 {
@@ -46509,6 +48992,7 @@
 "aliases": [
 "Willie Mullins",
 "莫威利",
+"W P Mullins",
 "William Mullins"
 ]
 },

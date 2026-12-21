@@ -409,10 +409,22 @@ def _table_without_anchor(cells: list[str], h: int, stop: int) -> list[list[str]
             buf = []
     if buf:
         pieces.append(buf)
-    rows = [p for p in pieces if len(p) == 4]
-    if len(rows) < 4:                            # 少于 4 匹的「名单」不是名单，是误判
-        return None
-    return [["Horse Name", "馬名", "Trainer", "練馬師"]] + rows
+    rows4 = [p for p in pieces if len(p) == 4]
+    # 報名馬匹名單（.doc 整表塞在一格）：行是 6 列 [英名, 港译, 馬齡, 性別, 练师英, 练师中]，
+    # 每段第一行还带「參賽國/地區」分组格（7 列）。按列数拆回 6 列标准表头。
+    rows6: list[list[str]] = []
+    for p in pieces:
+        if len(p) == 7:
+            p = p[1:]
+        if len(p) == 6:
+            rows6.append(p)
+    # 6 列行更多时按 6 列表返回：4 列表尾常混进少量脚注/后备行（实测 5 条 vs 43 条），
+    # 不能因为「≥4 条 4 列行」就抢先把主表丢掉。
+    if len(rows6) >= 4 and len(rows6) > len(rows4):
+        return [["Horse Name", "馬名", "馬齡", "性別", "Trainer", "練馬師"]] + rows6
+    if len(rows4) >= 4:                            # 少于 4 匹的「名单」不是名单，是误判
+        return [["Horse Name", "馬名", "Trainer", "練馬師"]] + rows4
+    return None
 
 
 if __name__ == "__main__":

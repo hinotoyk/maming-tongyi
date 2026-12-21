@@ -33,6 +33,7 @@ import re
 import shutil
 import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -254,21 +255,52 @@ def clean_info(info: str) -> str:
     return t
 
 
-def sheet_name(info: str, title_zh: str | None) -> str | None:
+def sheet_name(info: str, title_zh: str | None, *, intl_grade: bool = False) -> str | None:
     """名单表自己的赛事名（去掉「XX賽馬日」「越洋轉播賽事」这类前缀）。
 
     一天多场时，公告标题是「某某賽馬日」，表头里才是这一场叫什么；
     与标题同名就返回 None（单场公告不需要重复）。
+    報名名單的表头常带「4/11/2026 浪琴香港國際賽事-…星期日 浪琴香港盃(一級賽)-…」这种
+    前缀：先剥开头日期、取「星期日」之后那截才是这一场的名字。
     """
-    t = re.split(r"\s+[-–—]\s+", info or "")[0]
-    t = re.sub(r"[（(][一二三四五]級賽[)）].*$", "", t).strip()
+    t = (info or "").strip()
+    t = re.sub(r"^\s*\d{1,2}/\d{1,2}/\d{4}\s*", "", t)
+    if "國際賽事" in t:
+        # 只认「浪琴香港國際賽事-…星期日 浪琴香港盃(一級賽)…」这种报名表头：星期之前不能出现途程（「米」）。
+        # 越洋赛马日那种信息行（「…十二月浪琴香港國際賽事溫蓋尼讓賽 (表列賽) - 一○○○米 … 星期日 南非基維爾馬場」）
+        # 赛名里也含「國際賽事」，按星期截会把马场名当成赛名。
+        m = re.match(r"^([^米]{0,40}?)星期[一二三四五六日天]\s*[-–—]?\s*(.+)$", t)
+        if m:
+            t = m.group(2)
+    t = re.split(r"\s+[-–—]\s+", t)[0]
+    # 「(國際一級賽)」只有報名名單表头会出现（香港國際賽事那几场），剥掉它才会露出赛事名；
+    # 老公告（2017 短途錦標、jra 溫蓋尼讓賽）的「(國際三級賽)」不能剥——sheet_name 决定 race_uid，
+    # 剥了那 6 场会改 uid，旧真源里它们会被并集补录成重复赛事。所以按 is_bm 分流。
+    grade = r"[（(](?:國際)?[一二三四五]級賽[)）]" if intl_grade else r"[（(][一二三四五]級賽[)）]"
+    t = re.sub(grade + r".*$", "", t).strip()
     for _ in range(3):
         if title_zh and t.startswith(title_zh):
             t = t[len(title_zh):]
         t = re.sub(r"^(?:賽馬日|賽日|日|越洋轉播賽事|海外賽事|轉播賽事)", "", t).strip(" -–—")
     if not t or t == title_zh:
         return None
+    if re.fullmatch(r"[\d\s/.\-年月日]+", t):      # 表头只有日期（如「26/3/2018」）不是赛名
+        return None
     return t
+
+
+_ADDENDUM_RE = re.compile(
+    r"海外馬匹報名名單|OVERSEAS\s+ENTRY|^(?:macau|澳門)\s*[（(]?\d+[）)]?$", re.I)
+
+
+def _is_addendum(sub: str | None) -> bool:
+    """报名公告里附在主表后面的「小表」：同一场的补充名单，不是另一场赛事。
+
+    实测（2018/2023 港澳盃報名名單：主表 + 「澳門 (4)」；2026-11 中銀香港馬會盃報名名單：
+    主表 + 「海外馬匹報名名單 OVERSEAS ENTRY」）。按表名另起一场会得到 1–3 匹的假赛事，
+    所以并回主表（名单取并集）。
+    """
+    return bool(sub and _ADDENDUM_RE.search(sub.strip()))
 
 
 def table_score(info: str, recs: list[dict], want: str, index: int) -> tuple:
@@ -715,7 +747,24 @@ def parse_doc(uid: str, meta: dict, soffice: str | None, verbose: bool = False,
     # uid 派生用 title_zh（冻结版），站点/库里的赛事名用 title_disp（会剥掉「暫定」「(更新)」等）
     title_disp = C.display_title_zh(meta.get("title", "")) or title_zh
     want = title_zh
-    best = max(parsed, key=lambda p: table_score(p["info"], p["recs"], want, p["i"]))
+    is_bm = C.is_baoming_list(meta.get("title", ""))
+
+    def _score(p: dict) -> tuple:
+        return table_score(p["info"], p["recs"], want, p["i"])
+
+    best = max(parsed, key=_score)
+
+    # 报名公告里附在主表后面的补充小表（海外马匹 / 澳门马匹）并回主表，不当成另一场赛事。
+    # 先剔掉补充表再挑主表：补充表的信息行字少，table_score 的字符重合反而可能赢过主表。
+    if len(parsed) > 1:
+        rest = [p for p in parsed if not _is_addendum(sheet_name(p["info"], title_zh, intl_grade=is_bm))]
+        if rest and len(rest) < len(parsed):
+            rest_ids = {id(p) for p in rest}
+            best = max(rest, key=_score)
+            for p in parsed:
+                if id(p) not in rest_ids:
+                    best["recs"].extend(p["recs"])
+            parsed = rest
 
     # 全文兜底：表头信息行缺字段时（个别公告的信息行被拆成两格），从整篇文字里再抓一遍
     # 全文兜底只对附件（docx/doc）做：那是整份文件，正文可信。
@@ -737,7 +786,16 @@ def parse_doc(uid: str, meta: dict, soffice: str | None, verbose: bool = False,
         if not facts.get("race_date") or not facts.get("distance"):
             for k, v in fallback.items():
                 facts.setdefault(k, v)
-        sub = sheet_name(p["info"], title_zh)
+        if is_bm and facts.get("race_date") and facts["race_date"] <= announce_date:
+            # 報名名單上的日期是名單發出日 / 報名截止日，不是賽期：實測 2019 墨爾本盃寫 31/10/2019、
+            # 2018 短途馬錦標寫 24/9/2018、2018 高松宮紀念賽寫 9/3/2018，都在公告日之前。
+            # 丢掉它，赛期留给正式名单补（fill_facts_from_siblings / dedupe_same_race）。
+            facts["race_date"] = None
+        sub = sheet_name(p["info"], title_zh, intl_grade=is_bm)
+        if sub and is_bm and not re.search(r"[\u4e00-\u9fff]", sub):
+            # 2022 年那批報名名單的表头信息行是英文（「ENTRIES (First Stage)」「(For 4 year olds only)」），
+            # 不是赛名：退回公告标题（寶馬香港打吡大賽2022 等），否则站点上会出现英文假赛事名。
+            sub = None
         if sub and not C.display_title_zh(sub):
             # 表前文字只有「宣佈出賽馬匹名單」「最後宣佈出賽馬匹名單及排位」这类套话时，
             # sheet_name 会把它当成赛名，于是 race.title 丢了真正的赛事名，s4 清洗后又
@@ -780,6 +838,8 @@ def parse_doc(uid: str, meta: dict, soffice: str | None, verbose: bool = False,
         race = {
             "race_uid": rid,
             "uid_suffixed": suffixed,
+            # 報名/補充報名名單：早期版本，合并时只贡献名单，不抢正式名单的赛事行/uid。
+            "_baoming": is_bm,
             "announce_date": announce_date,
             "region": region,
             # 表名可能整段是套话（「暫定宣佈出賽馬匹名單 歌劇錦標」），显示前先剥噪声
@@ -842,32 +902,36 @@ def dedupe_same_race(races: list[dict], entries: list[dict], report: dict[str, d
     """
     groups: dict[tuple, list[dict]] = {}
     for r in races:
-        if r.get("race_date") and r.get("session") and r.get("distance"):
-            groups.setdefault((r["race_date"], r["session"], r["distance"], r.get("venue")), []).append(r)
+        if not (r.get("race_date") and r.get("distance")):
+            continue
+        if r.get("session"):
+            key = ("s", r["race_date"], r["session"], r["distance"], r.get("venue"))
+        elif r.get("_selected") or r.get("_baoming"):
+            # 获选名单没有场次（session 为空）；补充报名/早期报名也常没有场次、甚至没写马场。
+            # 这两类按「赛期 + 途程 + 赛事名」配对（不靠 session/venue），让补充报名能并回获选名单那场。
+            key = ("n", r["race_date"], r["distance"], _race_name_key(r.get("title", "")))
+        else:
+            continue
+        groups.setdefault(key, []).append(r)
 
     drop: set[str] = set()
     by_race: dict[str, list[dict]] = {}
     for e in entries:
         by_race.setdefault(e["race_uid"], []).append(e)
 
-    for group in groups.values():
-        if len(group) < 2:
-            continue
-        best = max(group, key=lambda r: (r["entries_count"] or 0,
-                                         not r.get("uid_suffixed"),
-                                         r["table_count"] == 1,
-                                         r["announce_date"]))
+    def _entry_key(e: dict) -> tuple:
+        # 马 uid 最稳：早期「宣佈」名单没有马号，跟排位表对不上号就会重复成两行
+        return ("uid", e["horse_uid"]) if e.get("horse_uid") else \
+               ("no", e.get("saddle_no") or "", e.get("horse_zh") or e.get("horse_en") or "")
+
+    def _merge(best: dict, group: list[dict]) -> None:
         kept = by_race.setdefault(best["race_uid"], [])
-        def _key(e: dict) -> tuple:
-            # 马 uid 最稳：早期「宣佈」名单没有马号，跟排位表对不上号就会重复成两行
-            return ("uid", e["horse_uid"]) if e.get("horse_uid") else \
-                   ("no", e.get("saddle_no") or "", e.get("horse_zh") or e.get("horse_en") or "")
-        index = {_key(e): e for e in kept}
+        index = {_entry_key(e): e for e in kept}
         for r in group:
             if r is best:
                 continue
             for e in by_race.get(r["race_uid"], []):
-                key = _key(e)
+                key = _entry_key(e)
                 tgt = index.get(key)
                 if tgt is None:
                     moved = dict(e)
@@ -884,6 +948,42 @@ def dedupe_same_race(races: list[dict], entries: list[dict], report: dict[str, d
                 rep["problems"] = ";".join(filter(None, [rep["problems"], f"duplicate-of:{best['race_uid']}"]))
         best["entries_count"] = len(kept)
 
+    def _pick(group: list[dict]) -> dict:
+        return max(group, key=lambda r: (not r.get("_baoming"),
+                                         r["entries_count"] or 0,
+                                         not r.get("uid_suffixed"),
+                                         r["table_count"] == 1,
+                                         r["announce_date"]))
+
+    for group in groups.values():
+        if len(group) < 2:
+            continue
+        # 報名/補充報名（早期名单）不能当主记录：即使它行数更多，也要让正式名单
+        # （宣佈出賽 / 最後宣佈 / 獲選）当主记录，否则历史 uid 与公告链接会整体漂移。
+        _merge(_pick(group), group)
+
+    # 第二遍：報名/補充報名常是纯名单页——没有赛期/途程，上面按 (赛期, 途程) 分组进不去，
+    # 而正式名单那场也可能同样没写赛期（香港经典一哩赛 / 打吡 / 主席锦标等内联名单）。
+    # 这类按「赛事名归一 + 公告日相距 ≤90 天」认作同一场并回正式名单（名单取并集）。
+    # 90 天：打吡第一階段报名（1 月）到最终名单（3 月）实测隔 52 天；同名赛事每年一届，不会跨年误并。
+    formal: dict[str, list[dict]] = {}
+    for r in races:
+        if r["race_uid"] in drop or r.get("_baoming"):
+            continue
+        k = _race_name_key(r.get("title", ""))
+        if k:
+            formal.setdefault(k, []).append(r)
+    for r in races:
+        if r["race_uid"] in drop or not r.get("_baoming"):
+            continue
+        if r.get("race_date") and r.get("distance"):
+            continue
+        cands = [d for d in formal.get(_race_name_key(r.get("title", "")), [])
+                 if d["race_uid"] != r["race_uid"]
+                 and _gap_days(d.get("announce_date", ""), r.get("announce_date", "")) <= 90]
+        if cands:
+            _merge(_pick(cands), [r])
+
     if not drop:
         return races, entries
     kept_races = [r for r in races if r["race_uid"] not in drop]
@@ -898,6 +998,22 @@ def _gap_days(a: str, b: str) -> int:
         return abs((date.fromisoformat(a) - date.fromisoformat(b)).days)
     except (TypeError, ValueError):
         return 10 ** 6
+
+
+def _race_name_key(t: str) -> str:
+    """赛事名归一，用于同赛事跨公告配对（报名/補充報名 vs 正式名单）。
+
+    去：级别/途程/奖金后缀（「主席短途獎 一級賽–一二○○米（獎金…）」→「主席短途獎」）、
+    年份（「2024寶馬香港打吡大賽」与「寶馬香港打吡大賽2024」同 key）、空白、
+    「賽馬日/賽日/日」尾巴与末尾「賽/大賽」。
+    """
+    s = unicodedata.normalize("NFKC", C.display_title_zh(t or "") or t or "")
+    s = re.sub(r"[（(](?:國際)?[一二三四五]級賽[)）]", "", s)
+    s = re.sub(r"[（(]?(?:國際)?[一二三四五]級賽.*$", "", s)
+    s = re.sub(r"[\s\u3000]+", "", s)
+    s = re.sub(r"(?:19|20)\d{2}", "", s)
+    s = re.sub(r"(?:大賽|賽)?(?:賽馬日|賽日|日)$", "", s)
+    return re.sub(r"(?:大賽|賽)$", "", s)
 
 
 def fill_facts_from_siblings(races: list[dict], entries: list[dict],
@@ -922,8 +1038,7 @@ def fill_facts_from_siblings(races: list[dict], entries: list[dict],
         if en:
             names.setdefault(e["race_uid"], set()).add(en)
 
-    donors = [r for r in races if r.get("race_date") and r.get("distance")
-              and not r.get("_selected")]
+    donors = [r for r in races if r.get("race_date") and r.get("distance")]
     if not donors:
         return races, entries
 
@@ -938,9 +1053,12 @@ def fill_facts_from_siblings(races: list[dict], entries: list[dict],
         mine = names.get(r["race_uid"]) or set()
         if not mine:
             continue
+        my_key = _race_name_key(r.get("title", "")) if r.get("_baoming") else ""
         best, score = None, 0.0
         for d in donors:
             if d["race_uid"] == r["race_uid"]:
+                continue
+            if d.get("_selected") and not r.get("_baoming"):
                 continue
             if _gap_days(d.get("announce_date", ""), r.get("announce_date", "")) > max_gap:
                 continue
@@ -948,6 +1066,10 @@ def fill_facts_from_siblings(races: list[dict], entries: list[dict],
             if not other:
                 continue
             ov = len(mine & other) / max(len(mine), 1)
+            # 報名名單常比最终名单多（含退赛马），按马名重合算会掉到 80% 以下；
+            # 同一赛事名 + 公告日相近（≤21 天）时直接认作同一场，不再看重合率。
+            if my_key and my_key == _race_name_key(d.get("title", "")):
+                ov = max(ov, 1.0)
             if ov > score:
                 best, score = d, ov
         if best is None or score < thr:

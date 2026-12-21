@@ -260,15 +260,16 @@ def region_prefix(region: str) -> str:
 
 _TITLE_TAIL = re.compile(
     r"\s*(?:[–—\-]\s*)?(?:最後宣佈出賽馬匹名單及排位|最後宣佈出賽馬匹名單|出賽馬匹名單及排位|"
-    r"出賽馬匹名單|排位表|宣佈出賽馬匹).*$"
+    r"出賽馬匹名單|(?:補充)?報名馬匹名單(?:及配磅)?|排位表|宣佈出賽馬匹).*$"
 )
 _TITLE_SEP = re.compile(r"\s+[–—\-]\s+")
 # 「(暫定)宣佈出賽馬匹名單(及排位)」不是尾巴而是**一段噪声**：真名可能在它后面
 # （「暫定宣佈出賽馬匹名單 歌劇錦標」→ 歌劇錦標），整段截断会把真名一起吞掉。
 _TITLE_NOISE = re.compile(
-    r"(?:最後|暫定|確定)?\s*(?:宣佈出賽馬匹名單(?:及排位)?|出賽馬匹名單(?:及排位)?|排位表)"
+    r"(?:最後|暫定|確定)?\s*(?:宣佈出賽馬匹名單(?:及排位)?|出賽馬匹名單(?:及排位)?|排位表|"
+    r"(?:海外|補充)?報名馬匹名單(?:及配磅)?)"
 )
-_TITLE_MARK = re.compile(r"[（(]\s*(?:更新|修訂|更正)\s*[)）]")
+_TITLE_MARK = re.compile(r"[（(]\s*(?:更新|修訂|更正|第[一二三四五]階段)\s*[)）]")
 # 剥完噪声后残留在末尾的修饰词（「羅斯齊爾德大賽日-暫定」→「羅斯齊爾德大賽日」）
 _TITLE_MOD_TAIL = re.compile(r"\s*(?:[–—\-]\s*)?(?:暫定|最後|確定|排位表?|名單)\s*$")
 
@@ -281,6 +282,24 @@ SELECTED_KEYWORD = "獲選馬匹名單"
 
 def is_selected_list(title: str) -> bool:
     return SELECTED_KEYWORD in (title or "")
+
+
+# 「報名馬匹名單」= 赛前 1–2 周的早期报名名单（只有馬名/練馬師，没有排位/磅重）；
+# 「補充報名馬匹名單」是补充报名（部分附馬齡/性別）。2026-12 起纳入采集口径：
+# S1 收录、S2 另起 uid（避免被几天后的「宣佈出賽」按 uid 顶掉）、S3 并回同赛事（名单取并集）。
+# 不收：香港報名馬匹名單（香港马报名海外赛，语义不同）、繳費/留位階段報名馬匹名單（多阶段提名）。
+BAOMING_KEYWORD = "報名馬匹名單"
+
+
+def is_baoming_list(title: str) -> bool:
+    t = title or ""
+    if BAOMING_KEYWORD not in t:
+        return False
+    if "香港報名" in t or "香港補充報名" in t or "香港馬匹補充報名" in t:
+        return False
+    if "繳費" in t or "留位" in t:
+        return False
+    return True
 
 
 def race_title_zh(title: str) -> str | None:
@@ -623,6 +642,11 @@ def parse_header(text: str) -> dict:
         m = re.search(r"(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日", text)
         if m:
             out["race_date"] = f"{int(m.group(1)):04d}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
+        else:
+            # 報名名單的表头常只写 dd/mm/yyyy（如「26/3/2018」）
+            m = re.search(r"(\d{1,2})/(\d{1,2})/(\d{4})", text)
+            if m:
+                out["race_date"] = f"{m.group(3)}-{int(m.group(2)):02d}-{int(m.group(1)):02d}"
 
     m = re.search(r"星期[一二三四五六日天]\s*([^\s]{2,24}?(?:競馬場|馬場|跑馬地))", text)
     if not m:
@@ -707,9 +731,15 @@ def looks_like_header(cells: list[str]) -> bool:
 _NAME_ROLES = {"horse", "jockey", "trainer"}
 
 
-def header_roles(cells: list[str]) -> dict[str, int]:
-    """表头 → 列下标。合并表头（`馬名` 后面跟一个空格子）按「英文左、中文右」拆成两列。"""
+def header_layout(cells: list[str]) -> tuple[dict[str, int], dict[str, tuple[int, int]]]:
+    """表头 → (列下标, 合并列范围)。
+
+    合并表头（`馬名`/`練馬師` 后面跟一个或多个空格子）按 span 记录：docx/doc 转出来的
+    合并格在数据行里位置不固定（英文在前、中文在后，中间可能夹空格），按 span 取非空值
+    再按字符集中英分派，不按固定下标。
+    """
     idx: dict[str, int] = {}
+    spans: dict[str, tuple[int, int]] = {}
     n = len(cells)
     for i, raw in enumerate(cells):
         role = classify_header(raw)
@@ -718,17 +748,28 @@ def header_roles(cells: list[str]) -> dict[str, int]:
         base = role.split("_")[0]
         if base in _NAME_ROLES and i + 1 < n and not _cell_text(cells[i + 1]):
             if f"{base}_en" not in idx and f"{base}_zh" not in idx:
-                idx[f"{base}_en"], idx[f"{base}_zh"] = i, i + 1
+                j = i + 1
+                while j + 1 < n and not _cell_text(cells[j + 1]):
+                    j += 1
+                spans[base] = (i, j)
+                idx[f"{base}_en"] = idx[f"{base}_zh"] = i
                 continue
         idx[role] = i
     # 只有英文列没有中文列（或反之）：让两栏共用同一格，值是不是汉字由 S3 判定
     for base in _NAME_ROLES:
         en, zh = f"{base}_en", f"{base}_zh"
+        if base in spans:
+            continue
         if en in idx and zh not in idx:
             idx[zh] = idx[en]
         elif zh in idx and en not in idx:
             idx[en] = idx[zh]
-    return idx
+    return idx, spans
+
+
+def header_roles(cells: list[str]) -> dict[str, int]:
+    """表头 → 列下标（兼容旧引用；合并列按 span 解析的用 header_layout）。"""
+    return header_layout(cells)[0]
 
 
 def parse_entry_rows(table: list[list[str]], ctx_text: str = "") -> tuple[str, list[dict]]:
@@ -748,7 +789,22 @@ def parse_entry_rows(table: list[list[str]], ctx_text: str = "") -> tuple[str, l
     if not info and ctx_text:
         info = ctx_text
 
-    roles = header_roles(table[hdr_at])
+    roles, spans = header_layout(table[hdr_at])
+
+    def _span_names(row: list[str], a: int, b: int) -> tuple[str, str]:
+        vals = [_cell_text(row[k]) for k in range(a, min(b + 1, len(row))) if _cell_text(row[k])]
+        # 纯数字/评分不是人名：2020 打吡報名表的数据行比表头少两格（練馬師只有中文一格），
+        # 合并格按位置取值会把「評分」当成英文练马师名（t-83 / '83' 就是这么来的）。
+        vals = [v for v in vals if not re.fullmatch(r"[\d.\s]+", v)]
+        if not vals:
+            return "", ""
+        if len(vals) == 1:
+            return ("", vals[0]) if has_cjk(vals[0]) else (vals[0], "")
+        cjk = [v for v in vals if has_cjk(v)]
+        lat = [v for v in vals if not has_cjk(v)]
+        if cjk and lat:
+            return lat[0], cjk[0]
+        return vals[0], vals[1]
 
     out: list[dict] = []
     for row in table[hdr_at + 1:]:
@@ -756,6 +812,9 @@ def parse_entry_rows(table: list[list[str]], ctx_text: str = "") -> tuple[str, l
         if len(filled) < 2:
             continue
         rec = {role: (_cell_text(row[i]) if i < len(row) else "") for role, i in roles.items()}
+        for base, (a, b) in spans.items():
+            en, zh = _span_names(row, a, b)
+            rec[f"{base}_en"], rec[f"{base}_zh"] = en, zh
         if not (rec.get("horse_en") or "").strip() and not (rec.get("horse_zh") or "").strip():
             continue
         out.append(rec)

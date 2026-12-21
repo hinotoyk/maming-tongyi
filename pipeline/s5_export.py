@@ -455,11 +455,31 @@ def merge_races(db: list[dict], prev: dict[str, dict]) -> tuple[list[dict], int,
     return out, carried, kept_arch
 
 
+def _merged_away_uids() -> set[str]:
+    """已被 s3b 归一掉的人物 uid（identity_map.csv 的 old_uid）。
+
+    这些 uid 是「改名/合并前的旧身份」：s3b 已经把它们并进主 uid，产物里不该再有独立实体。
+    如果旧真源里还留着它们，并集补录会把它们整条搬回来，于是同港译出现两页
+    （check_data 报「同港译多实体未处理」，而 s3b 根本看不到它们、也进不了复核队列）。
+    """
+    path = C.CACHE / "identity_map.csv"
+    if not path.exists():
+        return set()
+    return {str(r.get("old_uid") or "").strip() for r in C.read_csv(path)
+            if str(r.get("old_uid") or "").strip()}
+
+
 def merge_persons(db: list[dict], prev: dict[str, dict]) -> tuple[list[dict], int]:
-    """人物并集：标量字段取 DB，关联马匹取 `sorted(set(旧 ∪ 新))`。"""
+    """人物并集：标量字段取 DB，关联马匹取 `sorted(set(旧 ∪ 新))`。
+
+    已被归一的旧 uid 不补录（见 `_merged_away_uids`）。
+    """
     got = {p["uid"]: p for p in db}
+    gone = _merged_away_uids()
     carried = 0
     for uid in sorted(prev):
+        if uid in gone:
+            continue
         old = prev[uid]
         cur = got.get(uid)
         if cur is None:

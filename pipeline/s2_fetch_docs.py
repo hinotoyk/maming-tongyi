@@ -151,6 +151,13 @@ def build_plan(rows: list[dict]) -> tuple[list[dict], list[dict]]:
             uid = f"{uid}-u{C.short_hash(r['url'], 6)}"
             if uid in plan:
                 continue
+        elif C.is_baoming_list(r["title"]):
+            # 「報名/補充報名馬匹名單」是同一赛事的早期版本（赛前 1–2 周）：不能按 uid
+            # 只留最新，否则会被几天后的「宣佈出賽」按 announce_date 顶掉、整篇不抓。
+            # 每篇另起 uid，S3 按赛事事实并回正式名单那场（名单取并集，主记录仍用正式名单）。
+            uid = f"{uid}-bm{C.short_hash(r['url'], 6)}"
+            if uid in plan:
+                continue
         if uid in plan:
             dups.append({
                 "race_uid": uid,

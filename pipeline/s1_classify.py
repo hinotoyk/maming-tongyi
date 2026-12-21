@@ -4,8 +4,11 @@
 输入：cache/all_titles.json（由 s0_enumerate_all.py 生成）
 输出：data-src/hkjc_entries_index.csv（入库，供后续解析与站点使用）
 
-口径说明：按**标题**含「出賽馬匹名單」严格过滤。2026-11-24 实测全站 19,368 篇中
-命中 958 篇（2017-07-07 起），与关键词搜索结果一致——说明标题口径没有漏检。
+口径说明：按**标题**过滤，两类：
+  · 「出賽馬匹名單」/「獲選馬匹名單」——正式名单（含排位/磅重或获选名单）；
+  · 「報名馬匹名單」/「補充報名馬匹名單」——赛前 1–2 周的早期报名名单（2026-12 起纳入，
+    口径见 common.is_baoming_list：排除香港報名与繳費/留位阶段）。
+标题口径严格，2026-11-24 实测「出賽馬匹名單」全站 19,368 篇中命中 958 篇（2017-07-07 起）。
 
 地区是「赛事所属赛马日」的判断，不是参赛马产地：一篇日本赛马日公告里
 也会出现 (USA)、(IRE) 的马匹。判断依据是标题里的赛事/赛马日关键词，
@@ -22,11 +25,15 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "pipeline"))
+import common as C  # noqa: E402
+
 SRC = ROOT / "cache" / "all_titles.json"
 DST = ROOT / "data-src" / "hkjc_entries_index.csv"
 
-# 标题口径：两种出赛名单。前者是越洋赛马日的「宣佈出賽馬匹名單」，
-# 后者是香港本地大赛的「獲選馬匹名單」（香港国际赛事 / 冠军赛马日，多场分表、有更新版）。
+# 标题口径：正式名单两种 + 早期报名名单（后者由 common.is_baoming_list 判，排除香港報名/繳費留位）。
+# 前者是越洋赛马日的「宣佈出賽馬匹名單」，后者是香港本地大赛的「獲選馬匹名單」
+# （香港国际赛事 / 冠军赛马日，多场分表、有更新版）。
 KEYWORDS = ("出賽馬匹名單", "獲選馬匹名單")
 KEYWORD = KEYWORDS[0]      # 兼容旧引用
 
@@ -140,7 +147,7 @@ def main() -> int:
     picked: list[dict] = []
     for r in rows:
         title = clean(r["title"]["rendered"])
-        if not any(k in title for k in KEYWORDS):
+        if not (any(k in title for k in KEYWORDS) or C.is_baoming_list(title)):
             continue
         link = r["link"].replace("http://", "https://")
         if link in seen:          # 历史数据里出现过同一 URL 重复
