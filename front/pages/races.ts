@@ -83,7 +83,9 @@ if (root) {
     filters: [
       { key: 'y', label: '年份', options: async () => distinct(await loadAll(), (r) => (r.date || '').slice(0, 4), true) },
       { key: 'r', label: '地区', options: async () => distinct(await loadAll(), (r) => r.region) },
-      { key: 'g', label: '级别', options: async () => distinct(await loadAll(), (r) => r.grade) },
+      { key: 'g', label: '级别', options: async () =>
+          // Handicap（让磅赛）不是级别档位，不进筛选下拉；行内徽章仍照常显示，也仍在「全部」里
+          distinct(await loadAll(), (r) => r.grade).filter((o) => o.v !== 'Handicap') },
     ],
     keyword: async (q) => {
       const hits = await searchNames(q, 200000);
