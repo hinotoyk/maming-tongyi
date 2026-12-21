@@ -558,6 +558,33 @@ C 只对马匹成立：赛事索引按契约是 `race_date` 倒序（`aus-2026-1
 - 同名冲突（同一角色下同一写法指向不同译名，如个别英文拼写变体）由消费端标记歧义、回退原文；
   仅「外文表记」（含拉丁字母或片假名）的姓名参与替换，日文汉字姓名保持原文。
 
+### 4.2.2 跨站马名字典 `cross/horse-names.json`（2026-12-18）
+
+**给兄弟站（deep-impact-global-stakes 种公马树等）消费的马名产物**：只读真源 `data/horses/*.jsonl`，
+由同一个 `pipeline/s5c_cross.py` 生成，`s6c_split_public.py` 原样复制进 `public/data/cross/horse-names.json`
+（随 Pages 发布，线上 `.../data/cross/horse-names.json`，GitHub Pages 带 CORS `*`）。
+
+```json
+{
+  "_meta": {"schema": "cross/horse-names/v1", "updated": "2026-12-18",
+            "count": 21799, "fold": "NFKC + lower + 去空白 / . / ・ / · / •"},
+  "horses": [
+    {"uid": "jp-contrail", "hk": "鐵鳥翱天", "sc": "铁鸟翱天", "en": "Contrail",
+     "original": "コントレイル", "birth_year": 2017, "jbis_id": "0001237042", "origin": "JPN",
+     "aliases": ["コントレイル", "Contrail", "鐵鳥翱天", "铁鸟翱天"]}
+  ]
+}
+```
+
+- `aliases` = 该马全部写法（`original` / `en` / `hk` / `sc` + `variants`，目前马匹无 variants）；
+  消费端按 `_meta.fold` 归一化后建索引，值取简体 `sc`，对照取港译繁体 `hk`。
+- **同名马必须复核**：`Silver State`（2023 爱尔兰）与日产 `シルバーステート`（2013）英文同形，
+  消费端优先用 `jbis_id` 精确匹配；退回名匹配时必须用 `birth_year` 复核（缺生年且写法唯一才可接受，
+  生年不符一律判未命中并回退原文）。
+- **只提供译名，不替代各站数据**：消费站不改数据里的马匹原名（筛选 / URL 内部值保持原值）；
+  展示层未命中 / 未配置 / 加载失败一律**回退原名**。
+- 与人物字典同源约定：消费站配置在各自站点配置的 `site.cross_site.maming_tongyi`（空串 = 关闭，fail-closed）。
+
 ### 4.3 检索
 
 - 演示期：行级 `data-q`（原文+英文+港译+简体+自译+简称+国籍，小写空格拼接），
@@ -719,6 +746,7 @@ C 只对马匹成立：赛事索引按契约是 `race_date` 倒序（`aus-2026-1
 
 | 版本 | 日期 | 变更 |
 | --- | --- | --- |
+| `cross/horse-names/v1` | 2026-12-18 | 新增跨站马名字典 `data/cross/horse-names.json`（`pipeline/s5c_cross.py` 同时导出，`s6c` 复制到 `public/data/cross/`），给兄弟站展示层按原名取简体 / 港译，带 `birth_year` / `jbis_id` 供同名复核 |
 | `cross/person-names/v1` | 2026-12-16 | 新增跨站译名字典 `data/cross/person-names.json`（`pipeline/s5c_cross.py`，`s6c` 复制到 `public/data/cross/`），供 yunji / kzn 展示层把 `騎手`/`調教師` 外文表记替换为简体中文名（回退原文） |
 | `store/v1` | 2026-12-10 | P4：真源迁到 `data/` 分桶 JSONL，删除 sqlite 与 build_db，新增 store/facts/s6c |
 | `names/v4` | 2026-12-09 | 站点改「9 个静态入口 + 运行期取分类 JSON」：产物从分片改为「列表索引 + 一实体一文件」，实体详情走 `?uid=` 运行期渲染；`/sources/` 与 `/edit/merge/` 下线 |
