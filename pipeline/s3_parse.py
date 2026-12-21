@@ -2,7 +2,8 @@
 """S3 · 解析公告 → cache/races.csv + cache/entries.csv
 
 输入  cache/docs/{race_uid}/（S2 产物：article.html + attach.docx|attach.doc + meta.json）
-输出  cache/races.csv（一公告一行）、cache/entries.csv（一行一匹马一场比赛）
+输出  cache/races.csv（一公告一行）、cache/entries.csv（一行一匹马一场比赛，并集）、
+      cache/doc_entries.csv（并集前的逐篇原始名单，供赛事页按公告分表）
 
 三种正文形态（各约 1/3，只处理一种会漏 2/3）：
   · attach.docx            —— ZIP，直接读第一张表的列头
@@ -889,7 +890,8 @@ def num_out(v):
     return int(f) if f.is_integer() else f
 
 
-def dedupe_same_race(races: list[dict], entries: list[dict], report: dict[str, dict]) -> tuple[list[dict], list[dict]]:
+def dedupe_same_race(races: list[dict], entries: list[dict],
+                     report: dict[str, dict]) -> tuple[list[dict], list[dict], dict[str, str]]:
     """同一场赛事被两份公告覆盖时并成一场，**名单取并集**。
 
     实测：HKJC 先发「XX賽馬日 – 名單」（一天多場，含正赛那张表），再发「XX – 名單」（单场）。
@@ -899,6 +901,9 @@ def dedupe_same_race(races: list[dict], entries: list[dict], report: dict[str, d
     后缀」再看行数——结果早期那份纯名单（无档位/骑师/磅重）常常赢过几天后的排位表。
     现在改成：赛事行按「行数多的优先」挑主记录，名单按 (马号, 马 uid) 取并集，
     同号同马时用对方的非空字段补全。这样「宣佈」的港译与「最後宣佈」的档位/骑师都在。
+
+    第三个返回值是被并掉的 race_uid → 主记录 race_uid 的映射（逐篇公告的原始名单
+    doc_entries 靠它改挂到主记录下）。
     """
     groups: dict[tuple, list[dict]] = {}
     for r in races:
@@ -915,6 +920,7 @@ def dedupe_same_race(races: list[dict], entries: list[dict], report: dict[str, d
         groups.setdefault(key, []).append(r)
 
     drop: set[str] = set()
+    mapping: dict[str, str] = {}
     by_race: dict[str, list[dict]] = {}
     for e in entries:
         by_race.setdefault(e["race_uid"], []).append(e)
@@ -943,6 +949,7 @@ def dedupe_same_race(races: list[dict], entries: list[dict], report: dict[str, d
                         if not tgt.get(f) and v:
                             tgt[f] = v
             drop.add(r["race_uid"])
+            mapping[r["race_uid"]] = best["race_uid"]
             rep = report.get(r["race_uid"])
             if rep:
                 rep["problems"] = ";".join(filter(None, [rep["problems"], f"duplicate-of:{best['race_uid']}"]))
@@ -985,11 +992,11 @@ def dedupe_same_race(races: list[dict], entries: list[dict], report: dict[str, d
             _merge(_pick(cands), [r])
 
     if not drop:
-        return races, entries
+        return races, entries, mapping
     kept_races = [r for r in races if r["race_uid"] not in drop]
     kept_entries = [e for r in kept_races for e in by_race.get(r["race_uid"], [])]
     print(f"同一赛事双公告：合并 {len(drop)} 场（名单取并集，保留 {len(kept_entries)} 行）")
-    return kept_races, kept_entries
+    return kept_races, kept_entries, mapping
 
 
 def _gap_days(a: str, b: str) -> int:
@@ -1163,10 +1170,23 @@ def main(argv: list[str] | None = None) -> int:
     if n_facts:
         print(f"人工赛期（race-facts.csv）：套用 {n_facts} 场")
     races, entries = fill_facts_from_siblings(races, entries, race_report)
-    races, entries = dedupe_same_race(races, entries, race_report)
+    # 并集前的逐篇原始名单：dedupe 会把同一匹马在多篇公告里的行并成一行（doc_url 只留一篇的），
+    # 赛事页要按公告分表展示各自原表，所以在这之前留一份快照，随后把 race_uid 映射到主记录。
+    raw_entries = [dict(e) for e in entries]
+    races, entries, doc_race = dedupe_same_race(races, entries, race_report)
+
+    def final_race_uid(uid: str) -> str:
+        seen: set[str] = set()
+        while uid in doc_race and uid not in seen:
+            seen.add(uid)
+            uid = doc_race[uid]
+        return uid
+
+    doc_entries = [dict(e, race_uid=final_race_uid(e["race_uid"])) for e in raw_entries]
 
     C.write_csv(C.RACES_CSV, races, RACE_FIELDS)
     C.write_csv(C.ENTRIES_CSV, entries, ENTRY_FIELDS)
+    C.write_csv(C.DOC_ENTRIES_CSV, doc_entries, ENTRY_FIELDS)
     C.write_csv(C.CACHE / "parse_report.csv", report, ["race_uid", "races", "entries", "problems"])
 
     no_date = sum(1 for r in races if not r.get("race_date"))

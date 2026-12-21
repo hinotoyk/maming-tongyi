@@ -253,3 +253,169 @@ tbody td a[target="_blank"] {
     transition: none;
   }
 }
+
+/* ── 赛事页：按公告分表（一篇公告一个可折叠区块） ─────────────
+ * 同一场并入多篇公告（報名名單 + 最後宣佈出賽…）时按公告日升序列出；
+ * 默认展开（都可见），点标题行即可收起。日期/类型/标题/匹数一行读完，
+ * 出处链接放在展开后的表上方，避免把可点链接塞进 <summary> 抢点击。 */
+.ann-group {
+  margin-bottom: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-card);
+  overflow: hidden;
+}
+
+.ann-group:last-child {
+  margin-bottom: 0;
+}
+
+.ann-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  background: var(--color-card);
+  transition: background 0.12s ease;
+}
+
+.ann-head::-webkit-details-marker {
+  display: none;
+}
+
+.ann-head:hover {
+  background: var(--color-muted);
+}
+
+.ann-head:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: -2px;
+}
+
+.ann-date {
+  flex: none;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.2px;
+  color: var(--color-muted-foreground);
+}
+
+.ann-kind {
+  flex: none;
+  border-radius: 100px;
+  padding: 1px 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.2px;
+  background: var(--color-muted);
+  color: var(--color-secondary-foreground);
+}
+
+.ann-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-foreground);
+}
+
+.ann-count {
+  flex: none;
+  font-size: 11.5px;
+  color: var(--color-muted-foreground);
+}
+
+.ann-chev {
+  flex: none;
+  width: 14px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--color-muted-foreground);
+  transition: transform 0.15s ease;
+}
+
+.ann-group[open] .ann-chev {
+  transform: rotate(180deg);
+}
+
+.ann-body {
+  padding: 0 14px 14px;
+  border-top: 1px solid var(--color-border);
+}
+
+.ann-body .card {
+  border-radius: 8px;
+}
+
+.ann-src {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 0;
+  font-size: 12px;
+  color: var(--color-muted-foreground);
+}
+
+.ann-src a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ann-src-k {
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  color: var(--color-muted-foreground);
+}
+
+.ann-dot {
+  color: #d4d4d4;
+}
+
+.ann-note {
+  border-radius: 100px;
+  padding: 1px 7px;
+  font-size: 10.5px;
+  line-height: 1.6;
+  background: var(--color-muted);
+  color: var(--color-muted-foreground);
+}
+
+@media (max-width: 780px) {
+  .ann-head {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    padding: 10px 12px;
+  }
+
+  .ann-title {
+    order: 5;
+    flex: 1 0 100%;
+    white-space: normal;
+    overflow: visible;
+    line-height: 1.45;
+  }
+
+  .ann-count {
+    margin-left: auto;
+  }
+
+  .ann-body {
+    padding: 0 10px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ann-chev,
+  .ann-head {
+    transition: none;
+  }
+}

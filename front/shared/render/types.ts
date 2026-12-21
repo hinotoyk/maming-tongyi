@@ -7,7 +7,7 @@
  * 但页面确实拿得到、也确实要显示。契约文件留给产物层，这里只做**只读扩展**，
  * 两边字段同名同义——等契约补上这几个字段，这里删掉扩展即可，页面不用改。
  */
-import type { Entry, Horse, Names, Pedigree, Person, Race } from '../../lib/types';
+import type { Entry, Horse, Names, Pedigree, Person, Race, RaceAnnouncement } from '../../lib/types';
 
 export type { Entry, Horse, Names, Pedigree, Person, Race };
 
@@ -30,8 +30,14 @@ export type HorseView = Omit<Horse, 'entries'> & { entries: HorseEntry[] };
 /** 赛事名单条目：马名 / 骑师名 / 练马师名已内嵌，页面不再按 uid 回查 */
 export type RaceEntry = Entry & { hn?: string | null; jn?: string | null; tn?: string | null };
 
+/** 赛事详情里的一篇公告（entries 换成内嵌显示名的形状） */
+export type RaceAnnouncementView = Omit<RaceAnnouncement, 'entries'> & { entries: RaceEntry[] };
+
 /** 赛事详情 */
-export type RaceView = Omit<Race, 'entries'> & { entries: RaceEntry[] };
+export type RaceView = Omit<Race, 'entries' | 'announcements'> & {
+  entries: RaceEntry[];
+  announcements?: RaceAnnouncementView[];
+};
 
 /** 人物详情：`horses` 与 `horse_names` 等长同序（名字为 null 时回落到 uid） */
 export type PersonView = Person & { horse_names?: (string | null)[] };

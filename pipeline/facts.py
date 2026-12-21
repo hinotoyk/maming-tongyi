@@ -154,6 +154,16 @@ class Facts:
         # 按 article_url 反查 —— 一篇公告对应一个附件，同一篇公告拆出的每一场都该带上它。
         self.doc_meta = {m["race_uid"]: m for m in C.read_csv(C.DOCS / "manifest.csv")
                          if m.get("race_uid")}
+        # article_url → 该篇公告的元数据（一份公告一条 manifest 行，article_url 唯一）
+        self.doc_by_url: dict[str, dict] = {}
+        for m in sorted(self.doc_meta.values(), key=lambda x: str(x.get("race_uid") or "")):
+            u = as_text(m.get("article_url"))
+            if u and u not in self.doc_by_url:
+                self.doc_by_url[u] = {
+                    "title": as_text(m.get("title")) or "",
+                    "announce_date": as_text(m.get("announce_date")) or "",
+                    "attach_url": as_text(m.get("attach_url")) or "",
+                }
         man_attach = {as_text(m.get("article_url")): as_text(m.get("attach_url"))
                       for m in self.doc_meta.values() if m.get("article_url")}
         self.races: list[dict] = []
@@ -259,6 +269,34 @@ class Facts:
         for e in entries:
             self.entries_by_race[e["race_uid"]].append(e)
             self.entries_by_horse[e["horse_uid"]].append(e)
+
+        # 逐篇公告的原始名单（s3 产出，并集前）：同一匹马同时出现在報名表与正式表时，
+        # entries.csv 只会留一行（doc_url 只记其中一篇）；赛事页按公告分表展示要靠这份。
+        # 旧 cache 没有这个文件时留空，s5/前端各自退回并集单表。
+        self.doc_entries: list[dict] = []
+        self.doc_entries_by_race: dict[str, list[dict]] = defaultdict(list)
+        for e in _dedupe(C.read_csv(C.DOC_ENTRIES_CSV), ("race_uid", "doc_url", "horse_uid")):
+            ruid, du, huid = (as_text(e.get("race_uid")), as_text(e.get("doc_url")),
+                              as_text(e.get("horse_uid")))
+            if not (ruid and du and huid):
+                continue
+            row = {
+                "race_uid": ruid,
+                "horse_uid": huid,
+                "no": as_int(e.get("saddle_no")),
+                "draw": as_int(e.get("draw")),
+                "gear": as_text(e.get("gear")),
+                "jockey_uid": as_text(e.get("jockey_uid")),
+                "trainer_uid": as_text(e.get("trainer_uid")),
+                "lb": as_float(e.get("lb")),
+                "claim": as_float(e.get("claim_lb")),
+                "rating": as_int(e.get("rating")),
+                "sex": as_text(e.get("sex")),
+                "age": as_int(e.get("age")),
+                "doc_url": du,
+            }
+            self.doc_entries.append(row)
+            self.doc_entries_by_race[ruid].append(row)
 
         # ── 名称 / 简称 ───────────────────────────────────────────────
         self.names = build_names(C.read_csv(C.NAMES_CSV), C.read_csv(C.ALIASES_CSV))

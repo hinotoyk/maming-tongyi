@@ -140,6 +140,8 @@ def scan_races(races: list[dict], horse_uids: set[str], person_uids: set[str]) -
     n_bad_pn = 0
     bad_pn: list[tuple[str, str, object]] = []
     jn_null = tn_null = 0
+    n_races_ann = n_ann_groups = n_ann_bad = n_ann_miss = 0
+    bad_ann: list[str] = []
 
     for r in races:
         uid = str(r.get("uid") or "")
@@ -193,13 +195,80 @@ def scan_races(races: list[dict], horse_uids: set[str], person_uids: set[str]) -
                     if len(bad_pn) < 3:
                         bad_pn.append((uid, k, v))
 
+        # H：按公告分表（race.announcements）—— 时间升序、字段齐全、每篇名单非空、
+        # 并集 entries 里的每匹马至少在一篇公告的原表里出现。
+        if "announcements" in r:
+            n_races_ann += 1
+            anns = r.get("announcements")
+            if not isinstance(anns, list) or not anns:
+                n_ann_bad += 1
+                if len(bad_ann) < 4:
+                    bad_ann.append(f"{uid}: announcements 不是非空数组")
+            else:
+                prev_key = None
+                covered: set[str] = set()
+                for a in anns:
+                    n_ann_groups += 1
+                    if not isinstance(a, dict):
+                        n_ann_bad += 1
+                        if len(bad_ann) < 4:
+                            bad_ann.append(f"{uid}: announcement 不是对象")
+                        continue
+                    du = str(a.get("doc_url") or "")
+                    ad = str(a.get("announce_date") or "")
+                    src = a.get("source") if isinstance(a.get("source"), dict) else {}
+                    art = src.get("article") if isinstance(src.get("article"), dict) else {}
+                    att = src.get("attachment") if isinstance(src.get("attachment"), dict) else {}
+                    aes = a.get("entries")
+                    problems = []
+                    if not du:
+                        problems.append("doc_url 空")
+                    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", ad):
+                        problems.append("announce_date")
+                    if not isinstance(a.get("title"), str):
+                        problems.append("title")
+                    if art.get("url") != du:
+                        problems.append("source.article.url≠doc_url")
+                    if not isinstance(art.get("archive_url"), str) or not isinstance(att.get("url"), str) \
+                            or not isinstance(att.get("archive_url"), str):
+                        problems.append("source 形状")
+                    if not isinstance(aes, list) or not aes:
+                        problems.append("entries 空")
+                    else:
+                        for e in aes:
+                            if not isinstance(e, dict) or not str(e.get("horse_uid") or ""):
+                                problems.append("entry 无 horse_uid")
+                                break
+                            if not (isinstance(e.get("hn"), str) and e["hn"].strip()):
+                                problems.append("entry hn 空")
+                                break
+                            if not all(k in e for k in ("jn", "tn")):
+                                problems.append("entry 缺 jn/tn")
+                                break
+                            covered.add(str(e.get("horse_uid") or ""))
+                    key = (ad, du)
+                    if prev_key is not None and key < prev_key:
+                        problems.append("未按公告日升序")
+                    prev_key = key
+                    if problems:
+                        n_ann_bad += 1
+                        if len(bad_ann) < 4:
+                            bad_ann.append(f"{uid}: {du[-48:]}：{','.join(problems)}")
+                miss = seen - covered
+                if miss:
+                    n_ann_miss += len(miss)
+                    if len(bad_ann) < 4:
+                        bad_ann.append(f"{uid}: {len(miss)} 匹并集马不在任何公告原表里（{sorted(miss)[:2]}）")
+
     return {"per_race": per_race, "n_e": n_e, "lb_all": lb_all, "lb_bad": lb_bad,
             "n_dup": n_dup, "dup": dup,
             "n_dang_horse": n_dang_horse, "dang_horse": dang_horse,
             "n_dang_person": n_dang_person, "dang_person": dang_person,
             "n_miss_keys": n_miss_keys, "n_bad_hn": n_bad_hn, "bad_hn": bad_hn,
             "n_bad_pn": n_bad_pn, "bad_pn": bad_pn,
-            "jn_null": jn_null, "tn_null": tn_null}
+            "jn_null": jn_null, "tn_null": tn_null,
+            "n_races_ann": n_races_ann, "n_ann_groups": n_ann_groups,
+            "n_ann_bad": n_ann_bad, "n_ann_miss": n_ann_miss, "bad_ann": bad_ann}
 
 
 def scan_horses(horses: list[dict], person_uids: set[str]) -> dict:
@@ -659,6 +728,21 @@ def report_union(rs: dict, hs: dict, ps: dict) -> None:
         ok("赛事 entries：hn/jn/tn",
            f"{rs['n_e']} 条名单：hn 全部有值；jn {rs['n_e'] - rs['jn_null']} 有值 / "
            f"{rs['jn_null']} null；tn {rs['n_e'] - rs['tn_null']} 有值 / {rs['tn_null']} null")
+
+    # H：按公告分表（announcements）：有则该场分组须按公告日升序、原表非空且覆盖并集全部马。
+    # 极少数只存在于旧真源、本次 cache 已没有的并集补录场没有 announcements，页面按并集单表回退。
+    n_races = len(rs["per_race"])
+    if rs["n_ann_bad"] or rs["n_ann_miss"]:
+        fail("赛事按公告分表（announcements）",
+             f"带 announcements 的赛事 {rs['n_races_ann']}/{n_races} · 分组 {rs['n_ann_groups']} · "
+             f"格式错 {rs['n_ann_bad']} · 并集马未覆盖 {rs['n_ann_miss']}：{rs['bad_ann'][:3]}")
+    elif rs["n_races_ann"] == 0:
+        fail("赛事按公告分表（announcements）", "所有赛事都没有 announcements（s5/facts 没导出来？）")
+    else:
+        legacy = n_races - rs["n_races_ann"]
+        ok("赛事按公告分表（announcements）",
+           f"{rs['n_races_ann']}/{n_races} 场 / {rs['n_ann_groups']} 篇公告：时间升序、字段齐全、"
+           f"并集马逐篇可追溯" + (f"（旧补录 {legacy} 场走并集单表回退）" if legacy else ""))
 
     if not hs["n_e"]:
         fail("马匹 entries 赛事段无法核对", "真源里一条马匹名单都没有（导出空？）")

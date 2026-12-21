@@ -500,7 +500,28 @@ trainer_uid/lb/claim/rating/sex/age/race_uid` 顺序不变，三个新键追加�
 2017-10-30「報名馬匹名單」，不在 2017-11-02「最後宣佈出賽馬匹名單及排位」）若沿用该场
 `article_url`，马匹页「原站」点过去查无此马。`entries.csv` 每行自带 `doc_url`，`facts.py`
 读入、`s5_export.py` 按 `(race_uid, horse_uid)` 的 `doc_url` 取该篇的 `announce_date` /
-`article_url` / 存档地址（`doc_date` 映射来自 `manifest.csv`）。`race.source` 仍是主记录那一篇。
+`article_url` / 存档地址（`doc_date` 映射来自 `manifest.csv`）。`race.source` 仍是主记录那一篇；
+各篇公告各自的出处与原始名单见下面的 `announcements`。
+
+**按公告分表 `race.entity.announcements`**（2026-12-21 新增，追加在 `source` 之后；`entity/v4` 不变）：
+同一场赛事并了多篇公告时，`race.entries` 仍是并集（按 `horse_uid` 去重，老读者不受影响），
+`announcements` 把各篇公告的**原始名单**按公告时间升序列出，每篇带自己的出处与名单：
+
+| 位置 | 字段 | 取值 | 缺省 |
+| --- | --- | --- | --- |
+| `race.entity.announcements` | — | 数组，按 `(announce_date, doc_url)` 升序 | 旧并集补录场无此键（页面回退并集单表） |
+| `announcements[*]` | `doc_url` | 该篇公告原站地址 | 恒为字符串 |
+| `announcements[*]` | `announce_date` | 该篇公告日 `YYYY-MM-DD` | 恒为字符串 |
+| `announcements[*]` | `title` | `manifest.csv` 的公告标题 | 恒为字符串 |
+| `announcements[*]` | `source` | 同 `race.source` 形状：`article` / `attachment` 各 `{url, archive_url}` | `attachment.url` 可为空串 |
+| `announcements[*]` | `entries` | 该篇公告的原表名单（字段同 `race.entries[*]`，含 `hn/jn/tn`；`race_uid` = 合并后赛事 uid） | 非空数组 |
+
+同一匹马同时出现在報名表与正式出賽表时，两边的 `announcements[*].entries` 各有它的一行
+（原表逐篇保留，字段取该篇自己的解析值），而 `race.entries` 并集里只出现一次。数据来自
+`cache/doc_entries.csv`（`s3_parse.py` 在 `dedupe_same_race` 之前留的逐篇原始名单，并把
+doc 级 race_uid 映射到合并后赛事；`s3b_identity.py` 同步改写人物 uid；`facts.py` 读入，
+`s5_export.py` 按 `doc_url` 分组、补 `hn/jn/tn` 与出处；`s5_export` 并集补录时按 `doc_url`
+合并上一版 announcements，页面按公告分组折叠展示）。
 
 **出处是逐场落的，不是公告级**：`race.article_url` / `race.attach_url` 两列（S3 写 `article_url`，
 `facts.py` 组装时按 `article_url` 从 manifest 回填附件直链）。越洋「賽馬日」一篇公告拆出好几场，

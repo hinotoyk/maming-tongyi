@@ -209,6 +209,16 @@ def main(argv: list[str] | None = None) -> int:
                     e[up] = old_to_new[uid]
         C.write_csv(C.ENTRIES_CSV, entries, list(entries[0].keys()))
         print(f"改写 entries.csv 人物引用 {pinned} 处")
+        # 逐篇原始名单（赛事页按公告分表）也带骑练 uid，必须同步改写，否则页面链接指回归一前实体
+        if C.DOC_ENTRIES_CSV.exists():
+            doc_entries = C.read_csv(C.DOC_ENTRIES_CSV)
+            for e in doc_entries:
+                for up in ("jockey_uid", "trainer_uid"):
+                    uid = (e.get(up) or "").strip()
+                    if uid and uid in old_to_new:
+                        e[up] = old_to_new[uid]
+            C.write_csv(C.DOC_ENTRIES_CSV, doc_entries,
+                        list(doc_entries[0].keys()) if doc_entries else list(entries[0].keys()))
 
     C.write_csv(C.CACHE / "identity_map.csv", [
         {"old_uid": o, "new_uid": n, "role": persons[n].role, "hk": persons[n].hk,

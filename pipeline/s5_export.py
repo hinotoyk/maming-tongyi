@@ -427,6 +427,29 @@ def merge_horses(db: list[dict], prev: dict[str, dict]) -> tuple[list[dict], int
     return sorted(got.values(), key=lambda h: str(h["uid"])), carried
 
 
+def _carry_announcements(cur: dict, old: dict) -> None:
+    """按 doc_url 合并上一版的 announcements：本次有该篇就用本次的，旧版独有的整组带过来。
+
+    本轮 cache/docs 完整度可能不如上一版（见模块头），旧版里某篇公告的名单组不能因为
+    本次没解析到就消失。`cur` 完全没有分组时（旧 cache 没 doc_entries.csv）直接沿用旧版。
+    """
+    old_as = old.get("announcements")
+    if not isinstance(old_as, list) or not old_as:
+        return
+    cur_as = cur.get("announcements")
+    if not isinstance(cur_as, list) or not cur_as:
+        cur["announcements"] = old_as
+        return
+    have = {str(a.get("doc_url") or "") for a in cur_as if isinstance(a, dict)}
+    extra = [a for a in old_as
+             if isinstance(a, dict) and str(a.get("doc_url") or "") not in have]
+    if not extra:
+        return
+    cur["announcements"] = sorted(list(cur_as) + extra,
+                                  key=lambda a: (str(a.get("announce_date") or ""),
+                                                 str(a.get("doc_url") or "")))
+
+
 def merge_races(db: list[dict], prev: dict[str, dict]) -> tuple[list[dict], int, int]:
     """赛事并集：标量字段取 DB，entries 按 `horse_uid` 取并集、按鞍号升序。
 
@@ -448,6 +471,7 @@ def merge_races(db: list[dict], prev: dict[str, dict]) -> tuple[list[dict], int,
                            "horse_uid", f"赛事 {uid}")
         es.sort(key=_race_entries_key)
         cur["entries"] = es
+        _carry_announcements(cur, old)
     # 顺序：race_date 倒序 + uid 升序（NULL 日期的排最后，与 SQL 的 DESC 一致）。
     # 两次稳定排序：先 uid 升序，再按日期倒序，同日内自然是 uid 升序。
     out = sorted(got.values(), key=lambda r: str(r["uid"]))
@@ -702,6 +726,52 @@ def main(argv: list[str] | None = None) -> int:
         a = (archive.get(au) or None) if au else race_archive.get(race_uid)
         return a, ad, au
 
+    doc_by_url = F.doc_by_url
+
+    def announcement_entries(rows: list[dict]) -> list[dict]:
+        """一篇公告里的原始名单行（字段与并集 entries 同一形状 + hn/jn/tn 显示名）。"""
+        out = []
+        for e in sorted(rows, key=_race_entries_key):
+            out.append({
+                "no": e["no"], "draw": e["draw"], "gear": e["gear"],
+                "horse_uid": e["horse_uid"], "jockey_uid": e["jockey_uid"], "trainer_uid": e["trainer_uid"],
+                "lb": e["lb"], "claim": e["claim"],
+                "rating": e["rating"], "sex": e["sex"], "age": e["age"],
+                "race_uid": e["race_uid"],
+                "hn": horse_label.get(e["horse_uid"]) or "—",
+                "jn": person_label_of(e["jockey_uid"]),
+                "tn": person_label_of(e["trainer_uid"]),
+            })
+        return out
+
+    def announcements_of(uid: str) -> list[dict]:
+        """该场并入的各篇公告：按公告日升序（报名表 → 正式出赛表），各带原表名单与出处。
+
+        数据来自 cache/doc_entries.csv（并集前的逐篇原始行）；旧 cache 没有这份文件时返回空，
+        页面会退回原来的并集单表，不至于整块空掉。
+        """
+        groups: dict[str, list[dict]] = {}
+        for e in F.doc_entries_by_race.get(uid, []):
+            du = (e.get("doc_url") or "").strip()
+            if du:
+                groups.setdefault(du, []).append(e)
+        out: list[dict] = []
+        for du, rows in groups.items():
+            dm = doc_by_url.get(du) or {}
+            att = (dm.get("attach_url") or "").strip()
+            out.append({
+                "doc_url": du,
+                "announce_date": (dm.get("announce_date") or "").strip() or race_announce.get(uid) or "",
+                "title": (dm.get("title") or "").strip(),
+                "source": {
+                    "article": {"url": du, "archive_url": archive.get(du, "")},
+                    "attachment": {"url": att, "archive_url": archive.get(att, "") if att else ""},
+                },
+                "entries": announcement_entries(rows),
+            })
+        out.sort(key=lambda a: (a["announce_date"], a["doc_url"]))
+        return out
+
     races = []
     for r in F.races:
         meta = doc_meta.get(r["race_uid"], {})
@@ -735,6 +805,9 @@ def main(argv: list[str] | None = None) -> int:
                              tn=person_label_of(e["trainer_uid"]))
                         for e in entries_by_race.get(r["race_uid"], [])],
             "source": src,
+            # 各篇并入公告按时间顺序列出（並集 entries 保留；页面按公告分表展示/可折叠）
+            **({"announcements": announcements_of(r["race_uid"])}
+               if F.doc_entries_by_race.get(r["race_uid"]) else {}),
         })
 
     horses = []

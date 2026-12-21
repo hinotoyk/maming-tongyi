@@ -417,6 +417,16 @@ def split_name(raw) -> tuple[str, str | None]:
   `entry_source()` 按 `(race_uid, horse_uid)` 取该篇的 `announce_date` / `article_url` / 存档地址
   （`doc_date` 由 `manifest.csv` 的 `article_url → announce_date` 建）；`refresh_derived` 不再拿
   race 级值整批覆盖 `ad/au/a`，只补缺。`race.source` 仍指主记录那一篇。
+- 赛事页按公告分表（2026-12-21）：同一场并多篇公告（報名表 / 正式出賽表 / 獲選名單…）时，
+  `race.entries` 仍并集，但赛事页改为**按公告时间顺序列出各篇原表、可折叠**（默认展开），
+  每篇带自己的公告日/标题/原站/存档/附件——点「原站」点过去就能在同篇公告里看到那匹马（如
+  試金石只在 2017-10-30 報名名單 33 匹里，10-30 表里全部 33 匹原样列出）。
+  `s3_parse.py` 在 `dedupe_same_race` 前把逐篇原始名单另存 `cache/doc_entries.csv`（映射到
+  合并后 race_uid；`s3b_identity.py` 同步改人物 uid；`facts.py` 读入 `doc_entries_by_race` /
+  `doc_by_url`）；`s5_export.py` 生成 `race.announcements`（追加在 source 后，`s5` 并集补录
+  时按 doc_url 合并旧分组）。前端 `front/pages/race.ts` + `styles/detail.css` 渲染
+  `<details class="ann-group">`，`check_data.py` 增加 H 断言（时间升序、字段齐全、原表非空、
+  并集马逐篇覆盖）。旧补录且 cache 查不到的 2 场无 announcements，页面自动回退并集单表。
 - 首轮回补结果：s1 索引 1033 → 1469 行（+436）；s2 抓 437 篇（ok 421+12+4，giveup 14 篇多为早期国际赛
   「補充報名」页面已无名单）；真源 赛事 2874 → 3094 场、名单 56763 行、人物 3878、马匹 25215；
   `check_data.py` 0 失败（`--partial` 口径；日本马血统 74.5% 仍待 JBIS 分批跑）。

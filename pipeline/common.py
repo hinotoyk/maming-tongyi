@@ -39,6 +39,9 @@ VARIANT_NAMES_CSV = DATA_SRC / "person-name-variants.csv"
 
 RACES_CSV = CACHE / "races.csv"
 ENTRIES_CSV = CACHE / "entries.csv"
+# 逐篇公告的原始名单（并集前）：同一匹马同时出现在報名表与正式表时 entries.csv 会并成一行，
+# 赛事页要按公告分表展示各自原表，所以另存一份（race_uid 已映射到合并后的赛事 uid）
+DOC_ENTRIES_CSV = CACHE / "doc_entries.csv"
 NAMES_CSV = CACHE / "names.csv"
 ALIASES_CSV = CACHE / "aliases.csv"
 ARCHIVE_CSV = CACHE / "archive.csv"

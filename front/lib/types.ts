@@ -107,6 +107,22 @@ export type Horse = {
   entries: Entry[];
 };
 
+export type RaceLink = { url: string; archive_url: string };
+
+/**
+ * 并入同一场赛事的一篇公告（报名表 / 正式出赛表 / 获选名单…），按公告日升序。
+ * 同一匹马在多篇公告都出现时，各自的 entries 里都会有一行（原表逐篇保留）；
+ * race.entries 仍是并集（按 horse_uid 去重）。
+ */
+export type RaceAnnouncement = {
+  /** 原站公告地址（= source.article.url） */
+  doc_url: string;
+  announce_date: string;
+  title: string;
+  source: { article: RaceLink; attachment: RaceLink };
+  entries: Entry[];
+};
+
 export type Race = {
   uid: string;
   names: Names;
@@ -123,9 +139,10 @@ export type Race = {
   surface: string | null;
   entries: Entry[];
   source: {
-    article: { url: string; archive_url: string };
-    attachment: { url: string; archive_url: string };
+    article: RaceLink;
+    attachment: RaceLink;
   };
+  announcements?: RaceAnnouncement[];
 };
 
 export type Person = {
