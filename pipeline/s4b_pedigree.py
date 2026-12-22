@@ -106,7 +106,9 @@ def main(argv: list[str] | None = None) -> int:
         # 检索页明确回「没这匹马」就不必再试：每轮重查一遍只会白烧 10 秒。
         # 抓取失败（fetch-xxx）仍要重试。
         give_up = str(jb.get("status") or "").startswith(("no-match", "empty"))
-        return (not ok and not give_up, ok and uid not in prof_rows, ok and uid not in ped_rows)
+        # --skip-profile 时不要把「缺基本情報」算成待补，否则只剩它时 todo 永远清不掉
+        return (not ok and not give_up, ok and not a.skip_profile and uid not in prof_rows,
+                ok and uid not in ped_rows)
 
     todo = [u for u in sorted(jpn) if any(need(u))]
     if a.limit:
@@ -157,7 +159,7 @@ def main(argv: list[str] | None = None) -> int:
                     continue
                 hid = jbis_rows[uid]["jbis_id"]
                 # 刚拿到 id：这一匹的生日与血统也顺手补齐（不要等下一轮）
-                want_prof, want_ped = uid not in prof_rows, uid not in ped_rows
+                want_prof, want_ped = (not a.skip_profile and uid not in prof_rows), uid not in ped_rows
             else:
                 hid = jbis_rows[uid]["jbis_id"]
 

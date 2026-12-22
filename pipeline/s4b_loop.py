@@ -57,6 +57,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--batch", type=int, default=400)
     ap.add_argument("--wait", type=int, default=200)
     ap.add_argument("--pause-on-risk", type=int, default=1800, help="疑似风控时停多少秒")
+    ap.add_argument("--skip-profile", action="store_true", help="只补血统页（透传给 s4b_pedigree.py）")
     a = ap.parse_args(argv)
 
     wait_quiet(a.wait)
@@ -67,8 +68,11 @@ def main(argv: list[str] | None = None) -> int:
         log(f"第 {rnd} 批开始（--limit {a.batch}）")
         # 必须逐行透传：一批 400 匹要跑三小时，若用 capture_output 攒到批次结束才写，
         # 这期间的 s4b_loop.log 是死的，半小时汇报会误判成「已停」。
+        cmd = [sys.executable, str(ROOT / "pipeline" / "s4b_pedigree.py"), "--limit", str(a.batch)]
+        if a.skip_profile:
+            cmd.append("--skip-profile")
         proc = subprocess.Popen(
-            [sys.executable, str(ROOT / "pipeline" / "s4b_pedigree.py"), "--limit", str(a.batch)],
+            cmd,
             cwd=str(ROOT), stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
             text=True, encoding="utf-8", errors="replace", bufsize=1,
         )
