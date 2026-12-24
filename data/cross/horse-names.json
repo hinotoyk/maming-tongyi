@@ -1,8 +1,8 @@
 {
 "_meta": {
 "schema": "cross/horse-names/v1",
-"updated": "2026-12-22",
-"count": 25189,
+"updated": "2026-12-24",
+"count": 25514,
 "fold": "NFKC + lower + 去空白 / . / ・ / · / •",
 "source": "maming-tongyi data/horses（names.original/en/hk/sc + birth_year + pedigree.jbis_id）",
 "note": "跨站马名字典：消费端按 aliases 归一化建索引，值取 sc（简体）、对照取 hk（港译繁体）；同名马以 jbis_id / birth_year 复核，判不了回退原文。"
@@ -243961,6 +243961,21 @@
 ]
 },
 {
+"uid": "jp-adjudimitsuo",
+"hk": "三雄判令",
+"sc": "三雄判令",
+"en": "Adjudi Mitsuo",
+"original": "アジュディミツオー",
+"birth_year": 2001,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"アジュディミツオー",
+"Adjudi Mitsuo",
+"三雄判令"
+]
+},
+{
 "uid": "jp-admiral-ship",
 "hk": "上將軍艦",
 "sc": "上将军舰",
@@ -244291,6 +244306,164 @@
 ]
 },
 {
+"uid": "jp-admireaura",
+"hk": "喜氣滿盈",
+"sc": "喜气满盈",
+"en": "Admire Aura",
+"original": "アドマイヤオーラ",
+"birth_year": 2004,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"アドマイヤオーラ",
+"Admire Aura",
+"喜氣滿盈",
+"喜气满盈"
+]
+},
+{
+"uid": "jp-admireboss",
+"hk": "愛美波士",
+"sc": "爱美波士",
+"en": "Admire Boss",
+"original": "アドマイヤボス",
+"birth_year": 1997,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"アドマイヤボス",
+"Admire Boss",
+"愛美波士",
+"爱美波士"
+]
+},
+{
+"uid": "jp-admirecozzene",
+"hk": "喜高善",
+"sc": "喜高善",
+"en": "Admire Cozzene",
+"original": "アドマイヤコジーン",
+"birth_year": 1996,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"アドマイヤコジーン",
+"Admire Cozzene",
+"喜高善"
+]
+},
+{
+"uid": "jp-admiredon",
+"hk": "尊師重道",
+"sc": "尊师重道",
+"en": "Admire Don",
+"original": "アドマイヤドン",
+"birth_year": 1999,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"アドマイヤドン",
+"Admire Don",
+"尊師重道",
+"尊师重道"
+]
+},
+{
+"uid": "jp-admirejapan",
+"hk": "賞東瀛",
+"sc": "赏东瀛",
+"en": "Admire Japan",
+"original": "アドマイヤジャパン",
+"birth_year": 2002,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"アドマイヤジャパン",
+"Admire Japan",
+"賞東瀛",
+"赏东瀛"
+]
+},
+{
+"uid": "jp-admiremain",
+"hk": "至愛",
+"sc": "至爱",
+"en": "Admire Main",
+"original": "アドマイヤメイン",
+"birth_year": 2003,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"アドマイヤメイン",
+"Admire Main",
+"至愛",
+"至爱"
+]
+},
+{
+"uid": "jp-admiremax",
+"hk": "大賞識",
+"sc": "大赏识",
+"en": "Admire Max",
+"original": "アドマイヤマックス",
+"birth_year": 1999,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"アドマイヤマックス",
+"Admire Max",
+"大賞識",
+"大赏识"
+]
+},
+{
+"uid": "jp-admiremoon",
+"hk": "賞月",
+"sc": "赏月",
+"en": "Admire Moon",
+"original": "アドマイヤムーン",
+"birth_year": 2003,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"アドマイヤムーン",
+"Admire Moon",
+"賞月",
+"赏月"
+]
+},
+{
+"uid": "jp-admiremornach",
+"hk": "尊皇",
+"sc": "尊皇",
+"en": "Admire Mornach",
+"original": "アドマイヤモナーク",
+"birth_year": 2001,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"アドマイヤモナーク",
+"Admire Mornach",
+"尊皇"
+]
+},
+{
+"uid": "jp-admirevega",
+"hk": "愛慕織姬",
+"sc": "爱慕织姬",
+"en": "Admire Vega",
+"original": "アドマイヤベガ",
+"birth_year": 1996,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"アドマイヤベガ",
+"Admire Vega",
+"愛慕織姬",
+"爱慕织姬"
+]
+},
+{
 "uid": "jp-adramelech",
 "hk": "紅焰王",
 "sc": "红焰王",
@@ -244397,6 +244570,54 @@
 "AGNES LIBERTY",
 "愛麗自由",
 "爱丽自由"
+]
+},
+{
+"uid": "jp-agnesflight",
+"hk": "愛麗航程",
+"sc": "爱丽航程",
+"en": "Agnes Flight",
+"original": "アグネスフライト",
+"birth_year": 1997,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"アグネスフライト",
+"Agnes Flight",
+"愛麗航程",
+"爱丽航程"
+]
+},
+{
+"uid": "jp-agnesflora",
+"hk": "愛麗花",
+"sc": "爱丽花",
+"en": "Agnes Flora",
+"original": "アグネスフローラ",
+"birth_year": 1987,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"アグネスフローラ",
+"Agnes Flora",
+"愛麗花",
+"爱丽花"
+]
+},
+{
+"uid": "jp-agnestachyon",
+"hk": "愛麗速子",
+"sc": "爱丽速子",
+"en": "Agnes Tachyon",
+"original": "アグネスタキオン",
+"birth_year": 1998,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"アグネスタキオン",
+"Agnes Tachyon",
+"愛麗速子",
+"爱丽速子"
 ]
 },
 {
@@ -244618,6 +244839,86 @@
 "Air Windsor",
 "天域皇宮",
 "天域皇宫"
+]
+},
+{
+"uid": "jp-airgroove",
+"hk": "氣槽",
+"sc": "气槽",
+"en": "Air Groove",
+"original": "エアグルーヴ",
+"birth_year": 1993,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"エアグルーヴ",
+"Air Groove",
+"氣槽",
+"气槽"
+]
+},
+{
+"uid": "jp-airjihad",
+"hk": "空中聖戰",
+"sc": "空中圣战",
+"en": "Air Jihad",
+"original": "エアジハード",
+"birth_year": 1995,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"エアジハード",
+"Air Jihad",
+"空中聖戰",
+"空中圣战"
+]
+},
+{
+"uid": "jp-airshakur",
+"hk": "空中神宮",
+"sc": "空中神宫",
+"en": "Air Shakur",
+"original": "エアシャカール",
+"birth_year": 1997,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"エアシャカール",
+"Air Shakur",
+"空中神宮",
+"空中神宫"
+]
+},
+{
+"uid": "jp-airspinel",
+"hk": "天域龍馬",
+"sc": "天域龙马",
+"en": "Air Spinel",
+"original": "エアスピネル",
+"birth_year": 2013,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"エアスピネル",
+"Air Spinel",
+"天域龍馬",
+"天域龙马"
+]
+},
+{
+"uid": "jp-airthule",
+"hk": "空中北國",
+"sc": "空中北国",
+"en": "Air Thule",
+"original": "エアトゥーレ",
+"birth_year": 1997,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"エアトゥーレ",
+"Air Thule",
+"空中北國",
+"空中北国"
 ]
 },
 {
@@ -244857,6 +245158,22 @@
 "ALBERIC",
 "薔薇花放",
 "蔷薇花放"
+]
+},
+{
+"uid": "jp-albert",
+"hk": "阿爾拔",
+"sc": "阿尔拔",
+"en": "Albert",
+"original": "アルベルト",
+"birth_year": 2011,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"アルベルト",
+"Albert",
+"阿爾拔",
+"阿尔拔"
 ]
 },
 {
@@ -245307,6 +245624,22 @@
 ]
 },
 {
+"uid": "jp-ambitious",
+"hk": "鴻鵠大志",
+"sc": "鸿鹄大志",
+"en": "Ambitious",
+"original": "アンビシャス",
+"birth_year": 2012,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"アンビシャス",
+"Ambitious",
+"鴻鵠大志",
+"鸿鹄大志"
+]
+},
+{
 "uid": "jp-american-star",
 "hk": "花旗星",
 "sc": "花旗星",
@@ -245644,6 +245977,22 @@
 "APAIXONAR",
 "進愛海",
 "进爱海"
+]
+},
+{
+"uid": "jp-apapane",
+"hk": "夏威夷鳥",
+"sc": "夏威夷鸟",
+"en": "Apapane",
+"original": "アパパネ",
+"birth_year": 2007,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"アパパネ",
+"Apapane",
+"夏威夷鳥",
+"夏威夷鸟"
 ]
 },
 {
@@ -246295,6 +246644,22 @@
 ]
 },
 {
+"uid": "jp-asakusakings",
+"hk": "淺草皇帝",
+"sc": "浅草皇帝",
+"en": "Asakusa Kings",
+"original": "アサクサキングス",
+"birth_year": 2004,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"アサクサキングス",
+"Asakusa Kings",
+"淺草皇帝",
+"浅草皇帝"
+]
+},
+{
 "uid": "jp-asamano-itazura",
 "hk": "淺間發威",
 "sc": "浅间发威",
@@ -246369,6 +246734,22 @@
 "ASHAKA TOBE",
 "躍進",
 "跃进"
+]
+},
+{
+"uid": "jp-ashinhikari",
+"hk": "榮進之光",
+"sc": "荣进之光",
+"en": "A Shin Hikari",
+"original": "エイシンヒカリ",
+"birth_year": 2011,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"エイシンヒカリ",
+"A Shin Hikari",
+"榮進之光",
+"荣进之光"
 ]
 },
 {
@@ -246702,6 +247083,22 @@
 ]
 },
 {
+"uid": "jp-astonmachan",
+"hk": "真弓快車",
+"sc": "真弓快车",
+"en": "Aston Machan",
+"original": "アストンマーチャン",
+"birth_year": 2004,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"アストンマーチャン",
+"Aston Machan",
+"真弓快車",
+"真弓快车"
+]
+},
+{
 "uid": "jp-astra-cent-ans",
 "hk": "世紀新星",
 "sc": "世纪新星",
@@ -246730,6 +247127,22 @@
 "アストラエンブレム",
 "Astra Emblem",
 "神箭徽章"
+]
+},
+{
+"uid": "jp-asukakurichan",
+"hk": "飛鳥阿栗",
+"sc": "飞鸟阿栗",
+"en": "Asuka Kurichan",
+"original": "アスカクリチャン",
+"birth_year": 2007,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"アスカクリチャン",
+"Asuka Kurichan",
+"飛鳥阿栗",
+"飞鸟阿栗"
 ]
 },
 {
@@ -247354,6 +247767,21 @@
 ]
 },
 {
+"uid": "jp-balanceofgame",
+"hk": "各有千秋",
+"sc": "各有千秋",
+"en": "Balance Of Game",
+"original": "バランスオブゲーム",
+"birth_year": 1999,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"バランスオブゲーム",
+"Balance Of Game",
+"各有千秋"
+]
+},
+{
 "uid": "jp-balder-brain",
 "hk": "耀光之神",
 "sc": "耀光之神",
@@ -247426,6 +247854,37 @@
 "バルサムノート",
 "Balsam Note",
 "薰馥郁"
+]
+},
+{
+"uid": "jp-bambooere",
+"hk": "成竹在胸",
+"sc": "成竹在胸",
+"en": "Bamboo Ere",
+"original": "バンブーエール",
+"birth_year": 2003,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"バンブーエール",
+"Bamboo Ere",
+"成竹在胸"
+]
+},
+{
+"uid": "jp-bamboomemory",
+"hk": "青竹回憶",
+"sc": "青竹回忆",
+"en": "Bamboo Memory",
+"original": "バンブーメモリー",
+"birth_year": 1985,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"バンブーメモリー",
+"Bamboo Memory",
+"青竹回憶",
+"青竹回忆"
 ]
 },
 {
@@ -247965,6 +248424,22 @@
 ]
 },
 {
+"uid": "jp-beatblack",
+"hk": "霹靂戰駒",
+"sc": "霹雳战驹",
+"en": "Beat Black",
+"original": "ビートブラック",
+"birth_year": 2007,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ビートブラック",
+"Beat Black",
+"霹靂戰駒",
+"霹雳战驹"
+]
+},
+{
 "uid": "jp-beau-monde",
 "hk": "錦繡天下",
 "sc": "锦绣天下",
@@ -248041,6 +248516,21 @@
 ]
 },
 {
+"uid": "jp-behindthemask",
+"hk": "流行金曲",
+"sc": "流行金曲",
+"en": "Behind The Mask",
+"original": "ビハインドザマスク",
+"birth_year": 1996,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ビハインドザマスク",
+"Behind The Mask",
+"流行金曲"
+]
+},
+{
 "uid": "jp-bel-dinah-pharoah",
 "hk": "丹娜法老",
 "sc": "丹娜法老",
@@ -248053,6 +248543,21 @@
 "ベルダイナフェロー",
 "Bel Dinah Pharoah",
 "丹娜法老"
+]
+},
+{
+"uid": "jp-believe",
+"hk": "信念",
+"sc": "信念",
+"en": "Believe",
+"original": "ビリーヴ",
+"birth_year": 1998,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ビリーヴ",
+"Believe",
+"信念"
 ]
 },
 {
@@ -248208,6 +248713,22 @@
 "Bellwood Asahi",
 "貝城旭日",
 "贝城旭日"
+]
+},
+{
+"uid": "jp-belshazzar",
+"hk": "巴比倫王",
+"sc": "巴比伦王",
+"en": "Belshazzar",
+"original": "ベルシャザール",
+"birth_year": 2008,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ベルシャザール",
+"Belshazzar",
+"巴比倫王",
+"巴比伦王"
 ]
 },
 {
@@ -248631,6 +249152,36 @@
 ]
 },
 {
+"uid": "jp-biwahayahide",
+"hk": "琵琶晨光",
+"sc": "琵琶晨光",
+"en": "Biwa Hayahide",
+"original": "ビワハヤヒデ",
+"birth_year": 1990,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ビワハヤヒデ",
+"Biwa Hayahide",
+"琵琶晨光"
+]
+},
+{
+"uid": "jp-biwaheidi",
+"hk": "琵琶海蒂",
+"sc": "琵琶海蒂",
+"en": "Biwa Heidi",
+"original": "ビワハイジ",
+"birth_year": 1993,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ビワハイジ",
+"Biwa Heidi",
+"琵琶海蒂"
+]
+},
+{
 "uid": "jp-black-armet",
 "hk": "黑鋼盔",
 "sc": "黑钢盔",
@@ -248817,6 +249368,21 @@
 ]
 },
 {
+"uid": "jp-blacktide",
+"hk": "黑潮",
+"sc": "黑潮",
+"en": "Black Tide",
+"original": "ブラックタイド",
+"birth_year": 2001,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ブラックタイド",
+"Black Tide",
+"黑潮"
+]
+},
+{
 "uid": "jp-blanc-noir",
 "hk": "BLANC NOIR (JPN)",
 "sc": "BLANC NOIR (JPN)",
@@ -248829,6 +249395,21 @@
 "ブランノワール",
 "BLANC NOIR",
 "BLANC NOIR (JPN)"
+]
+},
+{
+"uid": "jp-blancbonheur",
+"hk": "白富美",
+"sc": "白富美",
+"en": "Blanc Bonheur",
+"original": "ブランボヌール",
+"birth_year": 2013,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ブランボヌール",
+"Blanc Bonheur",
+"白富美"
 ]
 },
 {
@@ -249634,6 +250215,21 @@
 ]
 },
 {
+"uid": "jp-breaktime",
+"hk": "歇息",
+"sc": "歇息",
+"en": "Breaktime",
+"original": "ブレイクタイム",
+"birth_year": 1997,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ブレイクタイム",
+"Breaktime",
+"歇息"
+]
+},
+{
 "uid": "jp-breakup",
 "hk": "破空極光",
 "sc": "破空极光",
@@ -249825,6 +250421,21 @@
 ]
 },
 {
+"uid": "jp-bubblegumfellow",
+"hk": "吹波糖",
+"sc": "吹波糖",
+"en": "Bubble Gum Fellow",
+"original": "バブルガムフェロー",
+"birth_year": 1993,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"バブルガムフェロー",
+"Bubble Gum Fellow",
+"吹波糖"
+]
+},
+{
 "uid": "jp-buchanan-tesoro",
 "hk": "盈寶俊郎",
 "sc": "盈宝俊郎",
@@ -249869,6 +250480,21 @@
 "ブエナディオサ",
 "BUENA DIOSA",
 "美妙女仙"
+]
+},
+{
+"uid": "jp-buenavista",
+"hk": "迷人景致",
+"sc": "迷人景致",
+"en": "Buena Vista",
+"original": "ブエナビスタ",
+"birth_year": 2006,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ブエナビスタ",
+"Buena Vista",
+"迷人景致"
 ]
 },
 {
@@ -250214,6 +250840,22 @@
 ]
 },
 {
+"uid": "jp-calstonelighto",
+"hk": "金鎮之光",
+"sc": "金镇之光",
+"en": "Calstone Light O",
+"original": "カルストンライトオ",
+"birth_year": 1998,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"カルストンライトオ",
+"Calstone Light O",
+"金鎮之光",
+"金镇之光"
+]
+},
+{
 "uid": "jp-camino-real",
 "hk": "王道路向",
 "sc": "王道路向",
@@ -250380,6 +251022,37 @@
 "Captaincy",
 "領班子",
 "领班子"
+]
+},
+{
+"uid": "jp-captaintule",
+"hk": "北國隊長",
+"sc": "北国队长",
+"en": "Captain Tule",
+"original": "キャプテントゥーレ",
+"birth_year": 2005,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"キャプテントゥーレ",
+"Captain Tule",
+"北國隊長",
+"北国队长"
+]
+},
+{
+"uid": "jp-caribsong",
+"hk": "加勒比歌",
+"sc": "加勒比歌",
+"en": "Carib Song",
+"original": "カリブソング",
+"birth_year": 1986,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"カリブソング",
+"Carib Song",
+"加勒比歌"
 ]
 },
 {
@@ -250722,6 +251395,22 @@
 "Cervinia",
 "雪嶺熱點",
 "雪岭热点"
+]
+},
+{
+"uid": "jp-cesario",
+"hk": "西沙里奧",
+"sc": "西沙里奥",
+"en": "Cesario",
+"original": "シーザリオ",
+"birth_year": 2002,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"シーザリオ",
+"Cesario",
+"西沙里奧",
+"西沙里奥"
 ]
 },
 {
@@ -251933,6 +252622,22 @@
 ]
 },
 {
+"uid": "jp-company",
+"hk": "結伴行",
+"sc": "结伴行",
+"en": "Company",
+"original": "カンパニー",
+"birth_year": 2001,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"カンパニー",
+"Company",
+"結伴行",
+"结伴行"
+]
+},
+{
 "uid": "jp-compounder",
 "hk": "煉丹者",
 "sc": "炼丹者",
@@ -252471,6 +253176,37 @@
 ]
 },
 {
+"uid": "jp-copanorichard",
+"hk": "李察先生",
+"sc": "李察先生",
+"en": "Copano Richard",
+"original": "コパノリチャード",
+"birth_year": 2010,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"コパノリチャード",
+"Copano Richard",
+"李察先生"
+]
+},
+{
+"uid": "jp-copanorickey",
+"hk": "小林歷奇",
+"sc": "小林历奇",
+"en": "Copano Rickey",
+"original": "コパノリッキー",
+"birth_year": 2010,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"コパノリッキー",
+"Copano Rickey",
+"小林歷奇",
+"小林历奇"
+]
+},
+{
 "uid": "jp-cor-de-anil",
 "hk": "藍靛真彩",
 "sc": "蓝靛真彩",
@@ -252641,6 +253377,22 @@
 "Corin Vanilla",
 "哥連芳草",
 "哥连芳草"
+]
+},
+{
+"uid": "jp-corinberry",
+"hk": "哥連寶莉",
+"sc": "哥连宝莉",
+"en": "Corin Berry",
+"original": "コーリンベリー",
+"birth_year": 2011,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"コーリンベリー",
+"Corin Berry",
+"哥連寶莉",
+"哥连宝莉"
 ]
 },
 {
@@ -253086,6 +253838,37 @@
 "COSMO STACK",
 "宇宙疊見",
 "宇宙叠见"
+]
+},
+{
+"uid": "jp-cosmobulk",
+"hk": "大宇宙",
+"sc": "大宇宙",
+"en": "Cosmo Bulk",
+"original": "コスモバルク",
+"birth_year": 2001,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"コスモバルク",
+"Cosmo Bulk",
+"大宇宙"
+]
+},
+{
+"uid": "jp-cosmodream",
+"hk": "賭場夢",
+"sc": "赌场梦",
+"en": "Cosmo Dream",
+"original": "コスモドリーム",
+"birth_year": 1985,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"コスモドリーム",
+"Cosmo Dream",
+"賭場夢",
+"赌场梦"
 ]
 },
 {
@@ -253781,6 +254564,38 @@
 ]
 },
 {
+"uid": "jp-currenblackhill",
+"hk": "機伶獵駒",
+"sc": "机伶猎驹",
+"en": "Curren Black Hill",
+"original": "カレンブラックヒル",
+"birth_year": 2009,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"カレンブラックヒル",
+"Curren Black Hill",
+"機伶獵駒",
+"机伶猎驹"
+]
+},
+{
+"uid": "jp-currenchan",
+"hk": "真機伶",
+"sc": "真机伶",
+"en": "Curren Chan",
+"original": "カレンチャン",
+"birth_year": 2007,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"カレンチャン",
+"Curren Chan",
+"真機伶",
+"真机伶"
+]
+},
+{
 "uid": "jp-cutie-chrome",
 "hk": "可愛閃閃",
 "sc": "可爱闪闪",
@@ -254012,6 +254827,22 @@
 ]
 },
 {
+"uid": "jp-daiichiruby",
+"hk": "第一紅寶",
+"sc": "第一红宝",
+"en": "Daiichi Ruby",
+"original": "ダイイチルビー",
+"birth_year": 1987,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ダイイチルビー",
+"Daiichi Ruby",
+"第一紅寶",
+"第一红宝"
+]
+},
+{
 "uid": "jp-daimei-corrida",
 "hk": "DAIMEI CORRIDA (JPN)",
 "sc": "DAIMEI CORRIDA (JPN)",
@@ -254147,6 +254978,21 @@
 ]
 },
 {
+"uid": "jp-daitakuriva",
+"hk": "大德之都",
+"sc": "大德之都",
+"en": "Daitaku Riva",
+"original": "ダイタクリーヴァ",
+"birth_year": 1997,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ダイタクリーヴァ",
+"Daitaku Riva",
+"大德之都"
+]
+},
+{
 "uid": "jp-daiwa-cagney",
 "hk": "大和卡尼",
 "sc": "大和卡尼",
@@ -254239,6 +255085,53 @@
 ]
 },
 {
+"uid": "jp-daiwamajor",
+"hk": "大和主將",
+"sc": "大和主将",
+"en": "Daiwa Major",
+"original": "ダイワメジャー",
+"birth_year": 2001,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ダイワメジャー",
+"Daiwa Major",
+"大和主將",
+"大和主将"
+]
+},
+{
+"uid": "jp-daiwascarlet",
+"hk": "大和赤驥",
+"sc": "大和赤骥",
+"en": "Daiwa Scarlet",
+"original": "ダイワスカーレット",
+"birth_year": 2004,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ダイワスカーレット",
+"Daiwa Scarlet",
+"大和赤驥",
+"大和赤骥"
+]
+},
+{
+"uid": "jp-daiwatexas",
+"hk": "大和德州",
+"sc": "大和德州",
+"en": "Daiwa Texas",
+"original": "ダイワテキサス",
+"birth_year": 1993,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ダイワテキサス",
+"Daiwa Texas",
+"大和德州"
+]
+},
+{
 "uid": "jp-danburite",
 "hk": "賽黃晶",
 "sc": "赛黄晶",
@@ -254299,6 +255192,52 @@
 "リュウノースジョイ",
 "Dance In The Wind",
 "翩翩起舞"
+]
+},
+{
+"uid": "jp-danceinthedark",
+"hk": "夜舞",
+"sc": "夜舞",
+"en": "Dance In The Dark",
+"original": "ダンスインザダーク",
+"birth_year": 1993,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ダンスインザダーク",
+"Dance In The Dark",
+"夜舞"
+]
+},
+{
+"uid": "jp-danceinthemood",
+"hk": "隨心起舞",
+"sc": "随心起舞",
+"en": "Dance In the Mood",
+"original": "ダンスインザムード",
+"birth_year": 2001,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ダンスインザムード",
+"Dance In the Mood",
+"隨心起舞",
+"随心起舞"
+]
+},
+{
+"uid": "jp-dancepartner",
+"hk": "舞伴",
+"sc": "舞伴",
+"en": "Dance Partner",
+"original": "ダンスパートナー",
+"birth_year": 1992,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ダンスパートナー",
+"Dance Partner",
+"舞伴"
 ]
 },
 {
@@ -254914,6 +255853,69 @@
 ]
 },
 {
+"uid": "jp-danonballade",
+"hk": "野田詩韻",
+"sc": "野田诗韵",
+"en": "Danon Ballade",
+"original": "ダノンバラード",
+"birth_year": 2008,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ダノンバラード",
+"Danon Ballade",
+"野田詩韻",
+"野田诗韵"
+]
+},
+{
+"uid": "jp-danonchantilly",
+"hk": "野田尚城",
+"sc": "野田尚城",
+"en": "Danon Chantilly",
+"original": "ダノンシャンティ",
+"birth_year": 2007,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ダノンシャンティ",
+"Danon Chantilly",
+"野田尚城"
+]
+},
+{
+"uid": "jp-danonplatina",
+"hk": "野田金駒",
+"sc": "野田金驹",
+"en": "Danon Platina",
+"original": "ダノンプラチナ",
+"birth_year": 2012,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ダノンプラチナ",
+"Danon Platina",
+"野田金駒",
+"野田金驹"
+]
+},
+{
+"uid": "jp-danonshark",
+"hk": "碧海銀鯊",
+"sc": "碧海银鲨",
+"en": "Danon Shark",
+"original": "ダノンシャーク",
+"birth_year": 2008,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ダノンシャーク",
+"Danon Shark",
+"碧海銀鯊",
+"碧海银鲨"
+]
+},
+{
 "uid": "jp-dante-s-view",
 "hk": "但丁勝境",
 "sc": "但丁胜境",
@@ -254975,6 +255977,22 @@
 "DANTSU GOYU",
 "鼓起勇氣",
 "鼓起勇气"
+]
+},
+{
+"uid": "jp-dantsuflame",
+"hk": "烈焰快駒",
+"sc": "烈焰快驹",
+"en": "Dantsu Flame",
+"original": "ダンツフレーム",
+"birth_year": 1998,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ダンツフレーム",
+"Dantsu Flame",
+"烈焰快駒",
+"烈焰快驹"
 ]
 },
 {
@@ -255070,6 +256088,21 @@
 "DARK’N STORMY",
 "暗風暴",
 "暗风暴"
+]
+},
+{
+"uid": "jp-darkshadow",
+"hk": "夜之影",
+"sc": "夜之影",
+"en": "Dark Shadow",
+"original": "ダークシャドウ",
+"birth_year": 2007,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ダークシャドウ",
+"Dark Shadow",
+"夜之影"
 ]
 },
 {
@@ -255287,6 +256320,22 @@
 ]
 },
 {
+"uid": "jp-deemajesty",
+"hk": "氣概凜然",
+"sc": "气概凛然",
+"en": "Dee Majesty",
+"original": "ディーマジェスティ",
+"birth_year": 2013,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ディーマジェスティ",
+"Dee Majesty",
+"氣概凜然",
+"气概凛然"
+]
+},
+{
 "uid": "jp-deep-adorare",
 "hk": "至深崇敬",
 "sc": "至深崇敬",
@@ -255380,6 +256429,53 @@
 ]
 },
 {
+"uid": "jp-deepbrillante",
+"hk": "華麗輝煌",
+"sc": "华丽辉煌",
+"en": "Deep Brillante",
+"original": "ディープブリランテ",
+"birth_year": 2009,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ディープブリランテ",
+"Deep Brillante",
+"華麗輝煌",
+"华丽辉煌"
+]
+},
+{
+"uid": "jp-deepimpact",
+"hk": "大震撼",
+"sc": "大震撼",
+"en": "Deep Impact",
+"original": "ディープインパクト",
+"birth_year": 2002,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ディープインパクト",
+"Deep Impact",
+"大震撼"
+]
+},
+{
+"uid": "jp-deepsky",
+"hk": "天空深處",
+"sc": "天空深处",
+"en": "Deep Sky",
+"original": "ディープスカイ",
+"birth_year": 2005,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ディープスカイ",
+"Deep Sky",
+"天空深處",
+"天空深处"
+]
+},
+{
 "uid": "jp-definitivo",
 "hk": "終極選",
 "sc": "终极选",
@@ -255439,6 +256535,21 @@
 "デリシュレーヌ",
 "Delicieux Reine",
 "甜女君"
+]
+},
+{
+"uid": "jp-deltablues",
+"hk": "密州怨曲",
+"sc": "密州怨曲",
+"en": "Delta Blues",
+"original": "デルタブルース",
+"birth_year": 2001,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"デルタブルース",
+"Delta Blues",
+"密州怨曲"
 ]
 },
 {
@@ -255891,6 +257002,22 @@
 ]
 },
 {
+"uid": "jp-diadelanovia",
+"hk": "情人節",
+"sc": "情人节",
+"en": "Dia de la Novia",
+"original": "ディアデラノビア",
+"birth_year": 2002,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ディアデラノビア",
+"Dia de la Novia",
+"情人節",
+"情人节"
+]
+},
+{
 "uid": "jp-diamant-minoru",
 "hk": "實搏閃鑽",
 "sc": "实搏闪钻",
@@ -256232,6 +257359,22 @@
 ]
 },
 {
+"uid": "jp-divinelight",
+"hk": "神聖之光",
+"sc": "神圣之光",
+"en": "Divine Light",
+"original": "ディヴァインライト",
+"birth_year": 1995,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ディヴァインライト",
+"Divine Light",
+"神聖之光",
+"神圣之光"
+]
+},
+{
 "uid": "jp-dixie-queen",
 "hk": "迪克女王",
 "sc": "迪克女王",
@@ -256337,6 +257480,22 @@
 "ドゥアイズ",
 "DOE EYES",
 "柔情妙目"
+]
+},
+{
+"uid": "jp-dojimamuteki",
+"hk": "堂山無敵",
+"sc": "堂山无敌",
+"en": "Dojima Muteki",
+"original": "ドージマムテキ",
+"birth_year": 1990,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ドージマムテキ",
+"Dojima Muteki",
+"堂山無敵",
+"堂山无敌"
 ]
 },
 {
@@ -256779,6 +257938,54 @@
 ]
 },
 {
+"uid": "jp-dreamjourney",
+"hk": "夢之旅",
+"sc": "梦之旅",
+"en": "Dream Journey",
+"original": "ドリームジャーニー",
+"birth_year": 2004,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ドリームジャーニー",
+"Dream Journey",
+"夢之旅",
+"梦之旅"
+]
+},
+{
+"uid": "jp-dreampassport",
+"hk": "網絡亨通",
+"sc": "网络亨通",
+"en": "Dream Passport",
+"original": "ドリームパスポート",
+"birth_year": 2003,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ドリームパスポート",
+"Dream Passport",
+"網絡亨通",
+"网络亨通"
+]
+},
+{
+"uid": "jp-dreamvalentino",
+"hk": "華倫之夢",
+"sc": "华伦之梦",
+"en": "Dream Valentino",
+"original": "ドリームバレンチノ",
+"birth_year": 2007,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ドリームバレンチノ",
+"Dream Valentino",
+"華倫之夢",
+"华伦之梦"
+]
+},
+{
 "uid": "jp-drop-of-light",
 "hk": "點滴耀彩",
 "sc": "点滴耀彩",
@@ -256919,6 +258126,38 @@
 ]
 },
 {
+"uid": "jp-duramente",
+"hk": "大鳴大放",
+"sc": "大鸣大放",
+"en": "Duramente",
+"original": "ドゥラメンテ",
+"birth_year": 2012,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ドゥラメンテ",
+"Duramente",
+"大鳴大放",
+"大鸣大放"
+]
+},
+{
+"uid": "jp-durandal",
+"hk": "多旺達",
+"sc": "多旺达",
+"en": "Durandal",
+"original": "デュランダル",
+"birth_year": 1999,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"デュランダル",
+"Durandal",
+"多旺達",
+"多旺达"
+]
+},
+{
 "uid": "jp-durezza",
 "hk": "堅韌力",
 "sc": "坚韧力",
@@ -256994,6 +258233,22 @@
 "Eagle Rock",
 "鷹山徑",
 "鹰山径"
+]
+},
+{
+"uid": "jp-earnestly",
+"hk": "熱誠真摯",
+"sc": "热诚真挚",
+"en": "Earnestly",
+"original": "アーネストリー",
+"birth_year": 2005,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"アーネストリー",
+"Earnestly",
+"熱誠真摯",
+"热诚真挚"
 ]
 },
 {
@@ -257296,6 +258551,22 @@
 ]
 },
 {
+"uid": "jp-egaoomisete",
+"hk": "展歡顏",
+"sc": "展欢颜",
+"en": "Egao o Misete",
+"original": "エガオヲミセテ",
+"birth_year": 1995,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"エガオヲミセテ",
+"Egao o Misete",
+"展歡顏",
+"展欢颜"
+]
+},
+{
 "uid": "jp-egremni",
 "hk": "碧灘麗景",
 "sc": "碧滩丽景",
@@ -257419,6 +258690,54 @@
 "Eis Lien",
 "冰牽縈",
 "冰牵萦"
+]
+},
+{
+"uid": "jp-eishindeputy",
+"hk": "榮進代表",
+"sc": "荣进代表",
+"en": "Eishin Deputy",
+"original": "エイシンデピュティ",
+"birth_year": 2002,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"エイシンデピュティ",
+"Eishin Deputy",
+"榮進代表",
+"荣进代表"
+]
+},
+{
+"uid": "jp-eishinflash",
+"hk": "榮進閃耀",
+"sc": "荣进闪耀",
+"en": "Eishin Flash",
+"original": "エイシンフラッシュ",
+"birth_year": 2007,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"エイシンフラッシュ",
+"Eishin Flash",
+"榮進閃耀",
+"荣进闪耀"
+]
+},
+{
+"uid": "jp-eishinsansan",
+"hk": "榮進珊珊",
+"sc": "荣进珊珊",
+"en": "Eishin Sansan",
+"original": "エイシンサンサン",
+"birth_year": 1992,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"エイシンサンサン",
+"Eishin Sansan",
+"榮進珊珊",
+"荣进珊珊"
 ]
 },
 {
@@ -257622,6 +258941,22 @@
 "Emanuele",
 "意猛龍",
 "意猛龙"
+]
+},
+{
+"uid": "jp-embrassermoi",
+"hk": "擁抱我",
+"sc": "拥抱我",
+"en": "Embrasser Moi",
+"original": "アンブラスモア",
+"birth_year": 1994,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"アンブラスモア",
+"Embrasser Moi",
+"擁抱我",
+"拥抱我"
 ]
 },
 {
@@ -258000,6 +259335,22 @@
 ]
 },
 {
+"uid": "jp-epicearome",
+"hk": "辛辣風味",
+"sc": "辛辣风味",
+"en": "Epice Arome",
+"original": "エピセアローム",
+"birth_year": 2009,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"エピセアローム",
+"Epice Arome",
+"辛辣風味",
+"辛辣风味"
+]
+},
+{
 "uid": "jp-epicure",
 "hk": "食家",
 "sc": "食家",
@@ -258027,6 +259378,22 @@
 "EPILOGUE",
 "結語",
 "结语"
+]
+},
+{
+"uid": "jp-epiphaneia",
+"hk": "神威啟示",
+"sc": "神威启示",
+"en": "Epiphaneia",
+"original": "エピファネイア",
+"birth_year": 2010,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"エピファネイア",
+"Epiphaneia",
+"神威啟示",
+"神威启示"
 ]
 },
 {
@@ -258230,6 +259597,21 @@
 "エスポワール",
 "Espoir",
 "希冀"
+]
+},
+{
+"uid": "jp-espoircity",
+"hk": "希望之城",
+"sc": "希望之城",
+"en": "Espoir City",
+"original": "エスポワールシチー",
+"birth_year": 2005,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"エスポワールシチー",
+"Espoir City",
+"希望之城"
 ]
 },
 {
@@ -258835,6 +260217,21 @@
 ]
 },
 {
+"uid": "jp-fastfriend",
+"hk": "忠心好友",
+"sc": "忠心好友",
+"en": "Fast Friend",
+"original": "ファストフレンド",
+"birth_year": 1994,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ファストフレンド",
+"Fast Friend",
+"忠心好友"
+]
+},
+{
 "uid": "jp-fate",
 "hk": "命好運好",
 "sc": "命好运好",
@@ -259003,6 +260400,22 @@
 "Fenice d'Oro",
 "永生金鳥",
 "永生金鸟"
+]
+},
+{
+"uid": "jp-fenomeno",
+"hk": "超常駿驥",
+"sc": "超常骏骥",
+"en": "Fenomeno",
+"original": "フェノーメノ",
+"birth_year": 2009,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"フェノーメノ",
+"Fenomeno",
+"超常駿驥",
+"超常骏骥"
 ]
 },
 {
@@ -259267,6 +260680,21 @@
 "Fine Rouge",
 "煥發嫣紅",
 "焕发嫣红"
+]
+},
+{
+"uid": "jp-finegrain",
+"hk": "精雕微琢",
+"sc": "精雕微琢",
+"en": "Fine Grain",
+"original": "ファイングレイン",
+"birth_year": 2003,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ファイングレイン",
+"Fine Grain",
+"精雕微琢"
 ]
 },
 {
@@ -259606,6 +261034,22 @@
 "aliases": [
 "FLOWER STREAM",
 "浣花流"
+]
+},
+{
+"uid": "jp-flowerpark",
+"hk": "花公園",
+"sc": "花公园",
+"en": "Flower Park",
+"original": "フラワーパーク",
+"birth_year": 1992,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"フラワーパーク",
+"Flower Park",
+"花公園",
+"花公园"
 ]
 },
 {
@@ -260166,6 +261610,21 @@
 ]
 },
 {
+"uid": "jp-fujiyamakenzan",
+"hk": "富士山",
+"sc": "富士山",
+"en": "Fujiyama Kenzan",
+"original": "フジヤマケンザン",
+"birth_year": 1988,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"フジヤマケンザン",
+"Fujiyama Kenzan",
+"富士山"
+]
+},
+{
 "uid": "jp-fukuchan-sho",
 "hk": "福小子",
 "sc": "福小子",
@@ -260362,6 +261821,101 @@
 "Funade",
 "啟航程",
 "启航程"
+]
+},
+{
+"uid": "jp-furioso",
+"hk": "火氣盛",
+"sc": "火气盛",
+"en": "Furioso",
+"original": "フリオーソ",
+"birth_year": 2004,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"フリオーソ",
+"Furioso",
+"火氣盛",
+"火气盛"
+]
+},
+{
+"uid": "jp-fusaichiairedale",
+"hk": "靈犬",
+"sc": "灵犬",
+"en": "Fusaichi Airedale",
+"original": "フサイチエアデール",
+"birth_year": 1996,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"フサイチエアデール",
+"Fusaichi Airedale",
+"靈犬",
+"灵犬"
+]
+},
+{
+"uid": "jp-fusaichiconcorde",
+"hk": "房一協和",
+"sc": "房一协和",
+"en": "Fusaichi Concorde",
+"original": "フサイチコンコルド",
+"birth_year": 1993,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"フサイチコンコルド",
+"Fusaichi Concorde",
+"房一協和",
+"房一协和"
+]
+},
+{
+"uid": "jp-fusaichipandora",
+"hk": "火神",
+"sc": "火神",
+"en": "Fusaichi Pandora",
+"original": "フサイチパンドラ",
+"birth_year": 2003,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"フサイチパンドラ",
+"Fusaichi Pandora",
+"火神"
+]
+},
+{
+"uid": "jp-fusaichirichard",
+"hk": "李察靈駒",
+"sc": "李察灵驹",
+"en": "Fusaichi Richard",
+"original": "フサイチリシャール",
+"birth_year": 2003,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"フサイチリシャール",
+"Fusaichi Richard",
+"李察靈駒",
+"李察灵驹"
+]
+},
+{
+"uid": "jp-fusaichizenon",
+"hk": "全能靈駒",
+"sc": "全能灵驹",
+"en": "Fusaichi Zenon",
+"original": "フサイチゼノン",
+"birth_year": 1997,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"フサイチゼノン",
+"Fusaichi Zenon",
+"全能靈駒",
+"全能灵驹"
 ]
 },
 {
@@ -260661,6 +262215,37 @@
 ]
 },
 {
+"uid": "jp-garbo",
+"hk": "禮貌周到",
+"sc": "礼貌周到",
+"en": "Garbo",
+"original": "ガルボ",
+"birth_year": 2007,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ガルボ",
+"Garbo",
+"禮貌周到",
+"礼貌周到"
+]
+},
+{
+"uid": "jp-garnet",
+"hk": "石榴石",
+"sc": "石榴石",
+"en": "Garnet",
+"original": "ガーネット",
+"birth_year": 1955,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ガーネット",
+"Garnet",
+"石榴石"
+]
+},
+{
 "uid": "jp-garnet-flare",
 "hk": "赤寶火彩",
 "sc": "赤宝火彩",
@@ -260903,6 +262488,38 @@
 "ジェノバフレイバー",
 "Genova Flavor",
 "港之彩"
+]
+},
+{
+"uid": "jp-gentildonna",
+"hk": "貴婦人",
+"sc": "贵妇人",
+"en": "Gentildonna",
+"original": "ジェンティルドンナ",
+"birth_year": 2009,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ジェンティルドンナ",
+"Gentildonna",
+"貴婦人",
+"贵妇人"
+]
+},
+{
+"uid": "jp-genuine",
+"hk": "真誠",
+"sc": "真诚",
+"en": "Genuine",
+"original": "ジェニュイン",
+"birth_year": 1992,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ジェニュイン",
+"Genuine",
+"真誠",
+"真诚"
 ]
 },
 {
@@ -261899,6 +263516,22 @@
 ]
 },
 {
+"uid": "jp-goldallure",
+"hk": "黃金魅力",
+"sc": "黄金魅力",
+"en": "Gold Allure",
+"original": "ゴールドアリュール",
+"birth_year": 1999,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ゴールドアリュール",
+"Gold Allure",
+"黃金魅力",
+"黄金魅力"
+]
+},
+{
 "uid": "jp-goldcot",
 "hk": "金杏",
 "sc": "金杏",
@@ -261911,6 +263544,22 @@
 "ゴールドコット",
 "Goldcot",
 "金杏"
+]
+},
+{
+"uid": "jp-golddream",
+"hk": "金色夢",
+"sc": "金色梦",
+"en": "Gold Dream",
+"original": "ゴールドドリーム",
+"birth_year": 2013,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ゴールドドリーム",
+"Gold Dream",
+"金色夢",
+"金色梦"
 ]
 },
 {
@@ -261988,6 +263637,38 @@
 "Golden Tips",
 "紅茶金尖",
 "红茶金尖"
+]
+},
+{
+"uid": "jp-goldmountain",
+"hk": "黃金山嶽",
+"sc": "黄金山岳",
+"en": "Gold Mountain",
+"original": "ゴールドマウンテン",
+"birth_year": 1989,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ゴールドマウンテン",
+"Gold Mountain",
+"黃金山嶽",
+"黄金山岳"
+]
+},
+{
+"uid": "jp-goldship",
+"hk": "黃金船",
+"sc": "黄金船",
+"en": "Gold Ship",
+"original": "ゴールドシップ",
+"birth_year": 2009,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ゴールドシップ",
+"Gold Ship",
+"黃金船",
+"黄金船"
 ]
 },
 {
@@ -262282,6 +263963,22 @@
 "Gotto Go Go",
 "勢銳進",
 "势锐进"
+]
+},
+{
+"uid": "jp-gourmetfrontier",
+"hk": "美食先驅",
+"sc": "美食先驱",
+"en": "Gourmet Frontier",
+"original": "グルメフロンティア",
+"birth_year": 1992,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"グルメフロンティア",
+"Gourmet Frontier",
+"美食先驅",
+"美食先驱"
 ]
 },
 {
@@ -262593,6 +264290,38 @@
 ]
 },
 {
+"uid": "jp-grandezza",
+"hk": "雄偉駒",
+"sc": "雄伟驹",
+"en": "Grandezza",
+"original": "グランデッツァ",
+"birth_year": 2009,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"グランデッツァ",
+"Grandezza",
+"雄偉駒",
+"雄伟驹"
+]
+},
+{
+"uid": "jp-grandprixboss",
+"hk": "大賽波士",
+"sc": "大赛波士",
+"en": "Grand Prix Boss",
+"original": "グランプリボス",
+"birth_year": 2008,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"グランプリボス",
+"Grand Prix Boss",
+"大賽波士",
+"大赛波士"
+]
+},
+{
 "uid": "jp-granite",
 "hk": "花崗石",
 "sc": "花岗石",
@@ -262606,6 +264335,22 @@
 "Granite",
 "花崗石",
 "花岗石"
+]
+},
+{
+"uid": "jp-grapebrandy",
+"hk": "果釀醇酒",
+"sc": "果酿醇酒",
+"en": "Grape Brandy",
+"original": "グレープブランデー",
+"birth_year": 2008,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"グレープブランデー",
+"Grape Brandy",
+"果釀醇酒",
+"果酿醇酒"
 ]
 },
 {
@@ -262668,6 +264413,22 @@
 "aliases": [
 "GRASS VOYAGER",
 "草地旅者"
+]
+},
+{
+"uid": "jp-grasswonder",
+"hk": "草上飛",
+"sc": "草上飞",
+"en": "Grass Wonder",
+"original": "グラスワンダー",
+"birth_year": 1995,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"グラスワンダー",
+"Grass Wonder",
+"草上飛",
+"草上飞"
 ]
 },
 {
@@ -263410,6 +265171,21 @@
 ]
 },
 {
+"uid": "jp-hakusanmoon",
+"hk": "白山明月",
+"sc": "白山明月",
+"en": "Hakusan Moon",
+"original": "ハクサンムーン",
+"birth_year": 2009,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ハクサンムーン",
+"Hakusan Moon",
+"白山明月"
+]
+},
+{
 "uid": "jp-halbmond",
 "hk": "月兒彎",
 "sc": "月儿弯",
@@ -263437,6 +265213,22 @@
 "HANA’S LEGEND",
 "哈娜演義",
 "哈娜演义"
+]
+},
+{
+"uid": "jp-hanasgoal",
+"hk": "哈娜目標",
+"sc": "哈娜目标",
+"en": "Hana‘s Goal",
+"original": "ハナズゴール",
+"birth_year": 2009,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ハナズゴール",
+"Hana‘s Goal",
+"哈娜目標",
+"哈娜目标"
 ]
 },
 {
@@ -263660,6 +265452,22 @@
 ]
 },
 {
+"uid": "jp-harpstar",
+"hk": "織女星",
+"sc": "织女星",
+"en": "Harp Star",
+"original": "ハープスター",
+"birth_year": 2011,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ハープスター",
+"Harp Star",
+"織女星",
+"织女星"
+]
+},
+{
 "uid": "jp-haru-aube",
 "hk": "春曉",
 "sc": "春晓",
@@ -263751,6 +265559,38 @@
 "HASHIKAMI",
 "階上良駿",
 "阶上良骏"
+]
+},
+{
+"uid": "jp-hasirusyougun",
+"hk": "夏將軍",
+"sc": "夏将军",
+"en": "Hasiru Syougun",
+"original": "ハシルショウグン",
+"birth_year": 1988,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ハシルショウグン",
+"Hasiru Syougun",
+"夏將軍",
+"夏将军"
+]
+},
+{
+"uid": "jp-hattrick",
+"hk": "三連冠",
+"sc": "三连冠",
+"en": "Hat Trick",
+"original": "ハットトリック",
+"birth_year": 2001,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ハットトリック",
+"Hat Trick",
+"三連冠",
+"三连冠"
 ]
 },
 {
@@ -263911,6 +265751,22 @@
 ]
 },
 {
+"uid": "jp-heartscry",
+"hk": "真心呼喚",
+"sc": "真心呼唤",
+"en": "Heart's Cry",
+"original": "ハーツクライ",
+"birth_year": 2001,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ハーツクライ",
+"Heart's Cry",
+"真心呼喚",
+"真心呼唤"
+]
+},
+{
 "uid": "jp-heat-lightning",
 "hk": "HEAT LIGHTNING (JPN)",
 "sc": "HEAT LIGHTNING (JPN)",
@@ -263938,6 +265794,21 @@
 "Heat On Beat",
 "沉醉節拍",
 "沉醉节拍"
+]
+},
+{
+"uid": "jp-heavenlyromance",
+"hk": "美妙浪漫",
+"sc": "美妙浪漫",
+"en": "Heavenly Romance",
+"original": "ヘヴンリーロマンス",
+"birth_year": 2000,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ヘヴンリーロマンス",
+"Heavenly Romance",
+"美妙浪漫"
 ]
 },
 {
@@ -264419,6 +266290,21 @@
 ]
 },
 {
+"uid": "jp-hirabokudeep",
+"hk": "平田震撼",
+"sc": "平田震撼",
+"en": "Hiraboku Deep",
+"original": "ヒラボクディープ",
+"birth_year": 2010,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ヒラボクディープ",
+"Hiraboku Deep",
+"平田震撼"
+]
+},
+{
 "uid": "jp-hiro-shige-gold",
 "hk": "廣重黃金",
 "sc": "广重黄金",
@@ -264592,6 +266478,22 @@
 ]
 },
 {
+"uid": "jp-hirunodamour",
+"hk": "萬千寵愛",
+"sc": "万千宠爱",
+"en": "Hiruno d'Amour",
+"original": "ヒルノダムール",
+"birth_year": 2007,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ヒルノダムール",
+"Hiruno d'Amour",
+"萬千寵愛",
+"万千宠爱"
+]
+},
+{
 "uid": "jp-hisame",
 "hk": "雨冰",
 "sc": "雨冰",
@@ -264682,6 +266584,22 @@
 "Hishi Victory",
 "菱氏勝驥",
 "菱氏胜骥"
+]
+},
+{
+"uid": "jp-hishimiracle",
+"hk": "菱鑽奇寶",
+"sc": "菱钻奇宝",
+"en": "Hishi Miracle",
+"original": "ヒシミラクル",
+"birth_year": 1999,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ヒシミラクル",
+"Hishi Miracle",
+"菱鑽奇寶",
+"菱钻奇宝"
 ]
 },
 {
@@ -265143,6 +267061,21 @@
 "aliases": [
 "HOKKO LEIDEN",
 "北港名校"
+]
+},
+{
+"uid": "jp-hokkotarumae",
+"hk": "北港火山",
+"sc": "北港火山",
+"en": "Hokko Tarumae",
+"original": "ホッコータルマエ",
+"birth_year": 2009,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ホッコータルマエ",
+"Hokko Tarumae",
+"北港火山"
 ]
 },
 {
@@ -265868,6 +267801,21 @@
 ]
 },
 {
+"uid": "jp-ikunodictus",
+"hk": "狄杜斯",
+"sc": "狄杜斯",
+"en": "Ikuno Dictus",
+"original": "イクノディクタス",
+"birth_year": 1987,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"イクノディクタス",
+"Ikuno Dictus",
+"狄杜斯"
+]
+},
+{
 "uid": "jp-il-circo",
 "hk": "馬戲姿采",
 "sc": "马戏姿采",
@@ -266292,12 +268240,12 @@
 "hk": "日輪之神",
 "sc": "日轮之神",
 "en": "INTI",
-"original": "アンティーム",
-"birth_year": 2023,
-"jbis_id": "0001373725",
+"original": "インティ",
+"birth_year": 2014,
+"jbis_id": "0001189892",
 "origin": "JPN",
 "aliases": [
-"アンティーム",
+"インティ",
 "INTI",
 "日輪之神",
 "日轮之神"
@@ -266547,6 +268495,38 @@
 "Isachilkazenitatsu",
 "迎風而立",
 "迎风而立"
+]
+},
+{
+"uid": "jp-ishinosunday",
+"hk": "石野週日",
+"sc": "石野周日",
+"en": "Ishino Sunday",
+"original": "イシノサンデー",
+"birth_year": 1993,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"イシノサンデー",
+"Ishino Sunday",
+"石野週日",
+"石野周日"
+]
+},
+{
+"uid": "jp-islabonita",
+"hk": "明媚島",
+"sc": "明媚岛",
+"en": "Isla Bonita",
+"original": "イスラボニータ",
+"birth_year": 2011,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"イスラボニータ",
+"Isla Bonita",
+"明媚島",
+"明媚岛"
 ]
 },
 {
@@ -267222,6 +269202,22 @@
 ]
 },
 {
+"uid": "jp-jocappuccino",
+"hk": "咖啡寶",
+"sc": "咖啡宝",
+"en": "Jo Cappuccino",
+"original": "ジョーカプチーノ",
+"birth_year": 2006,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ジョーカプチーノ",
+"Jo Cappuccino",
+"咖啡寶",
+"咖啡宝"
+]
+},
+{
 "uid": "jp-jocelyn",
 "hk": "尊鮮麗",
 "sc": "尊鲜丽",
@@ -267719,6 +269715,22 @@
 ]
 },
 {
+"uid": "jp-junglepocket",
+"hk": "森林寶穴",
+"sc": "森林宝穴",
+"en": "Jungle Pocket",
+"original": "ジャングルポケット",
+"birth_year": 1998,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ジャングルポケット",
+"Jungle Pocket",
+"森林寶穴",
+"森林宝穴"
+]
+},
+{
 "uid": "jp-juniper-berry",
 "hk": "刺柏果",
 "sc": "刺柏果",
@@ -267776,6 +269788,21 @@
 "Just Beat",
 "優勝分明",
 "优胜分明"
+]
+},
+{
+"uid": "jp-justaway",
+"hk": "一路通",
+"sc": "一路通",
+"en": "Just A Way",
+"original": "ジャスタウェイ",
+"birth_year": 2009,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ジャスタウェイ",
+"Just A Way",
+"一路通"
 ]
 },
 {
@@ -268028,6 +270055,21 @@
 "Ka Pilina",
 "牽心絆意",
 "牵心绊意"
+]
+},
+{
+"uid": "jp-kabutoyama",
+"hk": "兜山",
+"sc": "兜山",
+"en": "Kabutoyama",
+"original": "カブトヤマ",
+"birth_year": 1930,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"カブトヤマ",
+"Kabutoyama",
+"兜山"
 ]
 },
 {
@@ -268416,6 +270458,21 @@
 ]
 },
 {
+"uid": "jp-kanetsufleuve",
+"hk": "桂冠河",
+"sc": "桂冠河",
+"en": "Kanetsu Fleuve",
+"original": "カネツフルーヴ",
+"birth_year": 1997,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"カネツフルーヴ",
+"Kanetsu Fleuve",
+"桂冠河"
+]
+},
+{
 "uid": "jp-kangchenjunga",
 "hk": "五雪峰",
 "sc": "五雪峰",
@@ -268460,6 +270517,21 @@
 "KAPPATSUHATCHI",
 "元氣充沛",
 "元气充沛"
+]
+},
+{
+"uid": "jp-karakontie",
+"hk": "彩色茶",
+"sc": "彩色茶",
+"en": "Karakontie",
+"original": "カラコンティ",
+"birth_year": 2011,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"カラコンティ",
+"Karakontie",
+"彩色茶"
 ]
 },
 {
@@ -268550,6 +270622,36 @@
 "Katsuji",
 "勝治",
 "胜治"
+]
+},
+{
+"uid": "jp-katsuragiace",
+"hk": "皇牌",
+"sc": "皇牌",
+"en": "Katsuragi Ace",
+"original": "カツラギエース",
+"birth_year": 1980,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"カツラギエース",
+"Katsuragi Ace",
+"皇牌"
+]
+},
+{
+"uid": "jp-kawakamiprincess",
+"hk": "川上公主",
+"sc": "川上公主",
+"en": "Kawakami Princess",
+"original": "カワカミプリンセス",
+"birth_year": 2003,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"カワカミプリンセス",
+"Kawakami Princess",
+"川上公主"
 ]
 },
 {
@@ -269496,6 +271598,37 @@
 ]
 },
 {
+"uid": "jp-kinghalo",
+"hk": "帝皇光輝",
+"sc": "帝皇光辉",
+"en": "King Halo",
+"original": "キングヘイロー",
+"birth_year": 1995,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"キングヘイロー",
+"King Halo",
+"帝皇光輝",
+"帝皇光辉"
+]
+},
+{
+"uid": "jp-kingkamehameha",
+"hk": "夏威夷王",
+"sc": "夏威夷王",
+"en": "King Kamehameha",
+"original": "キングカメハメハ",
+"birth_year": 2001,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"キングカメハメハ",
+"King Kamehameha",
+"夏威夷王"
+]
+},
+{
 "uid": "jp-kingmaker",
 "hk": "擁王立國",
 "sc": "拥王立国",
@@ -269573,6 +271706,21 @@
 ]
 },
 {
+"uid": "jp-kiripower",
+"hk": "桐力",
+"sc": "桐力",
+"en": "Kiri Power",
+"original": "キリパワー",
+"birth_year": 1985,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"キリパワー",
+"Kiri Power",
+"桐力"
+]
+},
+{
 "uid": "jp-kiseki",
 "hk": "神業",
 "sc": "神业",
@@ -269586,6 +271734,21 @@
 "Kiseki",
 "神業",
 "神业"
+]
+},
+{
+"uid": "jp-kisstoheaven",
+"hk": "天之吻",
+"sc": "天之吻",
+"en": "Kiss To Heaven",
+"original": "キストゥヘヴン",
+"birth_year": 2003,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"キストゥヘヴン",
+"Kiss To Heaven",
+"天之吻"
 ]
 },
 {
@@ -269830,6 +271993,21 @@
 "Kitten's Craft",
 "小貓巨作",
 "小猫巨作"
+]
+},
+{
+"uid": "jp-kizuna",
+"hk": "高情厚意",
+"sc": "高情厚意",
+"en": "Kizuna",
+"original": "キズナ",
+"birth_year": 2010,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"キズナ",
+"Kizuna",
+"高情厚意"
 ]
 },
 {
@@ -270107,6 +272285,21 @@
 "Krautrock",
 "前衛搖滾",
 "前卫摇滚"
+]
+},
+{
+"uid": "jp-kristhebrave",
+"hk": "勇敢基斯",
+"sc": "勇敢基斯",
+"en": "Kris The Brave",
+"original": "クリスザブレイヴ",
+"birth_year": 1994,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"クリスザブレイヴ",
+"Kris The Brave",
+"勇敢基斯"
 ]
 },
 {
@@ -270631,6 +272824,38 @@
 ]
 },
 {
+"uid": "jp-kyoeimarch",
+"hk": "協榮三月",
+"sc": "协荣三月",
+"en": "Kyoei March",
+"original": "キョウエイマーチ",
+"birth_year": 1994,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"キョウエイマーチ",
+"Kyoei March",
+"協榮三月",
+"协荣三月"
+]
+},
+{
+"uid": "jp-kyoeitap",
+"hk": "協榮龍頭",
+"sc": "协荣龙头",
+"en": "Kyoei Tap",
+"original": "キョウエイタップ",
+"birth_year": 1987,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"キョウエイタップ",
+"Kyoei Tap",
+"協榮龍頭",
+"协荣龙头"
+]
+},
+{
 "uid": "jp-kyohei",
 "hk": "俠平",
 "sc": "侠平",
@@ -270909,6 +273134,22 @@
 ]
 },
 {
+"uid": "jp-lachesis",
+"hk": "命運女神",
+"sc": "命运女神",
+"en": "Lachesis",
+"original": "ラキシス",
+"birth_year": 2010,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ラキシス",
+"Lachesis",
+"命運女神",
+"命运女神"
+]
+},
+{
 "uid": "jp-lady-ballantine",
 "hk": "百伶夫人",
 "sc": "百伶夫人",
@@ -270951,6 +273192,22 @@
 "LADY MADONNA",
 "雋永名曲",
 "隽永名曲"
+]
+},
+{
+"uid": "jp-ladypastel",
+"hk": "蠟筆少女",
+"sc": "蜡笔少女",
+"en": "Lady Pastel",
+"original": "レディパステル",
+"birth_year": 1998,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"レディパステル",
+"Lady Pastel",
+"蠟筆少女",
+"蜡笔少女"
 ]
 },
 {
@@ -271466,6 +273723,22 @@
 ]
 },
 {
+"uid": "jp-laurelguerreiro",
+"hk": "桂冠戰士",
+"sc": "桂冠战士",
+"en": "Laurel Guerreiro",
+"original": "ローレルゲレイロ",
+"birth_year": 2004,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ローレルゲレイロ",
+"Laurel Guerreiro",
+"桂冠戰士",
+"桂冠战士"
+]
+},
+{
 "uid": "jp-laurier-tesoro",
 "hk": "月桂珍品",
 "sc": "月桂珍品",
@@ -271762,6 +274035,21 @@
 ]
 },
 {
+"uid": "jp-legacyworld",
+"hk": "昔日世界",
+"sc": "昔日世界",
+"en": "Legacy World",
+"original": "レガシーワールド",
+"birth_year": 1989,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"レガシーワールド",
+"Legacy World",
+"昔日世界"
+]
+},
+{
 "uid": "jp-legal-mind",
 "hk": "精確判斷",
 "sc": "精确判断",
@@ -271887,6 +274175,21 @@
 ]
 },
 {
+"uid": "jp-leontes",
+"hk": "醋丈夫",
+"sc": "醋丈夫",
+"en": "Leontes",
+"original": "リオンディーズ",
+"birth_year": 2013,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"リオンディーズ",
+"Leontes",
+"醋丈夫"
+]
+},
+{
 "uid": "jp-les-annees-folles",
 "hk": "繁華盛世",
 "sc": "繁华盛世",
@@ -271962,6 +274265,22 @@
 "レッツゴードンキ",
 "Let's Go Donki",
 "唐吉快跑"
+]
+},
+{
+"uid": "jp-letsgotarquin",
+"hk": "大君起駕",
+"sc": "大君起驾",
+"en": "Let's Go Tarquin",
+"original": "レッツゴーターキン",
+"birth_year": 1987,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"レッツゴーターキン",
+"Let's Go Tarquin",
+"大君起駕",
+"大君起驾"
 ]
 },
 {
@@ -272334,6 +274653,21 @@
 ]
 },
 {
+"uid": "jp-lincoln",
+"hk": "林肯",
+"sc": "林肯",
+"en": "Lincoln",
+"original": "リンカーン",
+"birth_year": 2000,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"リンカーン",
+"Lincoln",
+"林肯"
+]
+},
+{
 "uid": "jp-lindo-lago",
 "hk": "浩氣湖",
 "sc": "浩气湖",
@@ -272669,6 +275003,54 @@
 "ロジティナ",
 "Logi Tina",
 "火光熊熊"
+]
+},
+{
+"uid": "jp-logiuniverse",
+"hk": "宇宙無極",
+"sc": "宇宙无极",
+"en": "Logi Universe",
+"original": "ロジユニヴァース",
+"birth_year": 2006,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ロジユニヴァース",
+"Logi Universe",
+"宇宙無極",
+"宇宙无极"
+]
+},
+{
+"uid": "jp-logotype",
+"hk": "標誌名駒",
+"sc": "标志名驹",
+"en": "Logotype",
+"original": "ロゴタイプ",
+"birth_year": 2010,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ロゴタイプ",
+"Logotype",
+"標誌名駒",
+"标志名驹"
+]
+},
+{
+"uid": "jp-lohengrin",
+"hk": "天鵝騎士",
+"sc": "天鹅骑士",
+"en": "Lohengrin",
+"original": "ローエングリン",
+"birth_year": 1999,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ローエングリン",
+"Lohengrin",
+"天鵝騎士",
+"天鹅骑士"
 ]
 },
 {
@@ -273392,6 +275774,22 @@
 ]
 },
 {
+"uid": "jp-lordkanaloa",
+"hk": "龍王",
+"sc": "龙王",
+"en": "Lord Kanaloa",
+"original": "ロードカナロア",
+"birth_year": 2008,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ロードカナロア",
+"Lord Kanaloa",
+"龍王",
+"龙王"
+]
+},
+{
 "uid": "jp-lorrenzo",
 "hk": "意國紳士",
 "sc": "意国绅士",
@@ -273621,6 +276019,21 @@
 "ラヴリーティアラ",
 "Lovely Tiara",
 "美冠"
+]
+},
+{
+"uid": "jp-lovelyday",
+"hk": "朗日清天",
+"sc": "朗日清天",
+"en": "Lovely Day",
+"original": "ラブリーデイ",
+"birth_year": 2010,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ラブリーデイ",
+"Lovely Day",
+"朗日清天"
 ]
 },
 {
@@ -274692,6 +277105,21 @@
 ]
 },
 {
+"uid": "jp-manhattancafe",
+"hk": "曼城茶座",
+"sc": "曼城茶座",
+"en": "Manhattan Café",
+"original": "マンハッタンカフェ",
+"birth_year": 1998,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"マンハッタンカフェ",
+"Manhattan Café",
+"曼城茶座"
+]
+},
+{
 "uid": "jp-mannat",
 "hk": "山海之盟",
 "sc": "山海之盟",
@@ -274734,6 +277162,22 @@
 "マーブルロック",
 "Marble Rock",
 "大理石"
+]
+},
+{
+"uid": "jp-marcellina",
+"hk": "瑪莎蓮娜",
+"sc": "玛莎莲娜",
+"en": "Marcellina",
+"original": "マルチェリーナ",
+"birth_year": 2008,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"マルチェリーナ",
+"Marcellina",
+"瑪莎蓮娜",
+"玛莎莲娜"
 ]
 },
 {
@@ -274816,6 +277260,22 @@
 ]
 },
 {
+"uid": "jp-marialite",
+"hk": "勝之石",
+"sc": "胜之石",
+"en": "Marialite",
+"original": "マリアライト",
+"birth_year": 2011,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"マリアライト",
+"Marialite",
+"勝之石",
+"胜之石"
+]
+},
+{
 "uid": "jp-marino-estela",
 "hk": "鐵翼捲雲",
 "sc": "铁翼卷云",
@@ -274890,6 +277350,22 @@
 "Mars Odyssey",
 "火星任務",
 "火星任务"
+]
+},
+{
+"uid": "jp-martinborough",
+"hk": "馬田鎮",
+"sc": "马田镇",
+"en": "Martinborough",
+"original": "マーティンボロ",
+"birth_year": 2009,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"マーティンボロ",
+"Martinborough",
+"馬田鎮",
+"马田镇"
 ]
 },
 {
@@ -275048,6 +277524,38 @@
 ]
 },
 {
+"uid": "jp-marvelouscrown",
+"hk": "美麗皇冠",
+"sc": "美丽皇冠",
+"en": "Marvelous Crown",
+"original": "マーベラスクラウン",
+"birth_year": 1990,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"マーベラスクラウン",
+"Marvelous Crown",
+"美麗皇冠",
+"美丽皇冠"
+]
+},
+{
+"uid": "jp-marveloussunday",
+"hk": "美麗週日",
+"sc": "美丽周日",
+"en": "Marvelous Sunday",
+"original": "マーベラスサンデー",
+"birth_year": 1992,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"マーベラスサンデー",
+"Marvelous Sunday",
+"美麗週日",
+"美丽周日"
+]
+},
+{
 "uid": "jp-masahaya-dream",
 "hk": "夢飛翔",
 "sc": "梦飞翔",
@@ -275077,6 +277585,22 @@
 "Masahaya Nice",
 "夢勝景",
 "梦胜景"
+]
+},
+{
+"uid": "jp-masalucky",
+"hk": "真僥倖",
+"sc": "真侥幸",
+"en": "Masa Lucky",
+"original": "マサラッキ",
+"birth_year": 1993,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"マサラッキ",
+"Masa Lucky",
+"真僥倖",
+"真侥幸"
 ]
 },
 {
@@ -275361,6 +277885,38 @@
 ]
 },
 {
+"uid": "jp-matikanefukukitaru",
+"hk": "待兼福來",
+"sc": "待兼福来",
+"en": "Matikane Fukukitaru",
+"original": "マチカネフクキタル",
+"birth_year": 1994,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"マチカネフクキタル",
+"Matikane Fukukitaru",
+"待兼福來",
+"待兼福来"
+]
+},
+{
+"uid": "jp-matikanetannhauser",
+"hk": "詩歌劇",
+"sc": "诗歌剧",
+"en": "Matikanetannhauser",
+"original": "マチカネタンホイザ",
+"birth_year": 1989,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"マチカネタンホイザ",
+"Matikanetannhauser",
+"詩歌劇",
+"诗歌剧"
+]
+},
+{
 "uid": "jp-matsuribayashi",
 "hk": "音樂祭典",
 "sc": "音乐祭典",
@@ -275377,6 +277933,22 @@
 ]
 },
 {
+"uid": "jp-matsuridagogh",
+"hk": "梵高藝展",
+"sc": "梵高艺展",
+"en": "Matsurida Gogh",
+"original": "マツリダゴッホ",
+"birth_year": 2003,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"マツリダゴッホ",
+"Matsurida Gogh",
+"梵高藝展",
+"梵高艺展"
+]
+},
+{
 "uid": "jp-matthias",
 "hk": "MATTHIAS (JPN)",
 "sc": "MATTHIAS (JPN)",
@@ -275388,6 +277960,22 @@
 "aliases": [
 "MATTHIAS",
 "MATTHIAS (JPN)"
+]
+},
+{
+"uid": "jp-maurice",
+"hk": "滿樂時",
+"sc": "满乐时",
+"en": "Maurice",
+"original": "モーリス",
+"birth_year": 2011,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"モーリス",
+"Maurice",
+"滿樂時",
+"满乐时"
 ]
 },
 {
@@ -275513,6 +278101,22 @@
 "MAY TESORO",
 "盈寶明耀",
 "盈宝明耀"
+]
+},
+{
+"uid": "jp-mayanotopgun",
+"hk": "重砲",
+"sc": "重炮",
+"en": "Mayano Top Gun",
+"original": "マヤノトップガン",
+"birth_year": 1992,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"マヤノトップガン",
+"Mayano Top Gun",
+"重砲",
+"重炮"
 ]
 },
 {
@@ -276341,6 +278945,54 @@
 "aliases": [
 "MEINER ZEIT",
 "千金一刻"
+]
+},
+{
+"uid": "jp-meinerhoo",
+"hk": "鳳凰之威",
+"sc": "凤凰之威",
+"en": "Meiner Ho O",
+"original": "マイネルホウオウ",
+"birth_year": 2010,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"マイネルホウオウ",
+"Meiner Ho O",
+"鳳凰之威",
+"凤凰之威"
+]
+},
+{
+"uid": "jp-meinermax",
+"hk": "礦脈",
+"sc": "矿脉",
+"en": "Meiner Max",
+"original": "マイネルマックス",
+"birth_year": 1994,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"マイネルマックス",
+"Meiner Max",
+"礦脈",
+"矿脉"
+]
+},
+{
+"uid": "jp-meinerselect",
+"hk": "礦之選",
+"sc": "矿之选",
+"en": "Meiner Select",
+"original": "マイネルセレクト",
+"birth_year": 1999,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"マイネルセレクト",
+"Meiner Select",
+"礦之選",
+"矿之选"
 ]
 },
 {
@@ -277597,6 +280249,208 @@
 ]
 },
 {
+"uid": "jp-meishobeluga",
+"hk": "名將巨鯨",
+"sc": "名将巨鲸",
+"en": "Meisho Beluga",
+"original": "メイショウベルーガ",
+"birth_year": 2005,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"メイショウベルーガ",
+"Meisho Beluga",
+"名將巨鯨",
+"名将巨鲸"
+]
+},
+{
+"uid": "jp-meishobowler",
+"hk": "名將球手",
+"sc": "名将球手",
+"en": "Meisho Bowler",
+"original": "メイショウボーラー",
+"birth_year": 2001,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"メイショウボーラー",
+"Meisho Bowler",
+"名將球手",
+"名将球手"
+]
+},
+{
+"uid": "jp-meishomanbo",
+"hk": "名將間風",
+"sc": "名将间风",
+"en": "Meisho Manbo",
+"original": "メイショウマンボ",
+"birth_year": 2010,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"メイショウマンボ",
+"Meisho Manbo",
+"名將間風",
+"名将间风"
+]
+},
+{
+"uid": "jp-meishoodo",
+"hk": "名將大道",
+"sc": "名将大道",
+"en": "Meisho Odo",
+"original": "メイショウオウドウ",
+"birth_year": 1995,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"メイショウオウドウ",
+"Meisho Odo",
+"名將大道",
+"名将大道"
+]
+},
+{
+"uid": "jp-meishosamson",
+"hk": "名將森遜",
+"sc": "名将森逊",
+"en": "Meisho Samson",
+"original": "メイショウサムソン",
+"birth_year": 2003,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"メイショウサムソン",
+"Meisho Samson",
+"名將森遜",
+"名将森逊"
+]
+},
+{
+"uid": "jp-mejiroardan",
+"hk": "雅丹",
+"sc": "雅丹",
+"en": "Mejiro Ardan",
+"original": "メジロアルダン",
+"birth_year": 1985,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"メジロアルダン",
+"Mejiro Ardan",
+"雅丹"
+]
+},
+{
+"uid": "jp-mejirobright",
+"hk": "目白光明",
+"sc": "目白光明",
+"en": "Mejiro Bright",
+"original": "メジロブライト",
+"birth_year": 1994,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"メジロブライト",
+"Mejiro Bright",
+"目白光明"
+]
+},
+{
+"uid": "jp-mejirodarling",
+"hk": "目白情人",
+"sc": "目白情人",
+"en": "Mejiro Darling",
+"original": "メジロダーリング",
+"birth_year": 1996,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"メジロダーリング",
+"Mejiro Darling",
+"目白情人"
+]
+},
+{
+"uid": "jp-mejirodober",
+"hk": "目白多伯",
+"sc": "目白多伯",
+"en": "Mejiro Dober",
+"original": "メジロドーベル",
+"birth_year": 1994,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"メジロドーベル",
+"Mejiro Dober",
+"目白多伯"
+]
+},
+{
+"uid": "jp-mejiromcqueen",
+"hk": "麥昆",
+"sc": "麦昆",
+"en": "Mejiro McQueen",
+"original": "メジロマックイーン",
+"birth_year": 1987,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"メジロマックイーン",
+"Mejiro McQueen",
+"麥昆",
+"麦昆"
+]
+},
+{
+"uid": "jp-mejiromontrey",
+"hk": "目白蒙利",
+"sc": "目白蒙利",
+"en": "Mejiro Montrey",
+"original": "メジロモントレー",
+"birth_year": 1986,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"メジロモントレー",
+"Mejiro Montrey",
+"目白蒙利"
+]
+},
+{
+"uid": "jp-mejiropalmer",
+"hk": "目白善信",
+"sc": "目白善信",
+"en": "Mejiro Palmer",
+"original": "メジロパーマー",
+"birth_year": 1987,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"メジロパーマー",
+"Mejiro Palmer",
+"目白善信"
+]
+},
+{
+"uid": "jp-mejiroryan",
+"hk": "目白韋仁",
+"sc": "目白韦仁",
+"en": "Mejiro Ryan",
+"original": "メジロライアン",
+"birth_year": 1987,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"メジロライアン",
+"Mejiro Ryan",
+"目白韋仁",
+"目白韦仁"
+]
+},
+{
 "uid": "jp-meliorem",
 "hk": "更加好",
 "sc": "更加好",
@@ -278073,6 +280927,21 @@
 ]
 },
 {
+"uid": "jp-mihonobourbon",
+"hk": "美浦波旁",
+"sc": "美浦波旁",
+"en": "Mihono Bourbon",
+"original": "ミホノブルボン",
+"birth_year": 1989,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ミホノブルボン",
+"Mihono Bourbon",
+"美浦波旁"
+]
+},
+{
 "uid": "jp-mikatte-yondeii",
 "hk": "小名美琪",
 "sc": "小名美琪",
@@ -278389,6 +281258,22 @@
 ]
 },
 {
+"uid": "jp-mikkiisle",
+"hk": "覓奇島",
+"sc": "觅奇岛",
+"en": "Mikki Isle",
+"original": "ミッキーアイル",
+"birth_year": 2011,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ミッキーアイル",
+"Mikki Isle",
+"覓奇島",
+"觅奇岛"
+]
+},
+{
 "uid": "jp-mikuni-inspire",
 "hk": "妙力鼓舞",
 "sc": "妙力鼓舞",
@@ -278667,6 +281552,22 @@
 "Miroir",
 "寶鏡",
 "宝镜"
+]
+},
+{
+"uid": "jp-miscast",
+"hk": "亂點兵",
+"sc": "乱点兵",
+"en": "Miscast",
+"original": "ミスキャスト",
+"birth_year": 1998,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ミスキャスト",
+"Miscast",
+"亂點兵",
+"乱点兵"
 ]
 },
 {
@@ -279873,6 +282774,22 @@
 ]
 },
 {
+"uid": "jp-museesultan",
+"hk": "蘇丹",
+"sc": "苏丹",
+"en": "Musee Sultan",
+"original": "ミュゼスルタン",
+"birth_year": 2012,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ミュゼスルタン",
+"Musee Sultan",
+"蘇丹",
+"苏丹"
+]
+},
+{
 "uid": "jp-museum-mile",
 "hk": "博物街",
 "sc": "博物街",
@@ -280188,6 +283105,22 @@
 ]
 },
 {
+"uid": "jp-nakayamafesta",
+"hk": "中山慶典",
+"sc": "中山庆典",
+"en": "Nakayama Festa",
+"original": "ナカヤマフェスタ",
+"birth_year": 2006,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ナカヤマフェスタ",
+"Nakayama Festa",
+"中山慶典",
+"中山庆典"
+]
+},
+{
 "uid": "jp-nambei-sun",
 "hk": "南美艷陽",
 "sc": "南美艳阳",
@@ -280476,6 +283409,36 @@
 ]
 },
 {
+"uid": "jp-naritabrian",
+"hk": "成田拜仁",
+"sc": "成田拜仁",
+"en": "Narita Brian",
+"original": "ナリタブライアン",
+"birth_year": 1991,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ナリタブライアン",
+"Narita Brian",
+"成田拜仁"
+]
+},
+{
+"uid": "jp-naritatoproad",
+"hk": "成田路",
+"sc": "成田路",
+"en": "Narita Top Road",
+"original": "ナリタトップロード",
+"birth_year": 1996,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ナリタトップロード",
+"Narita Top Road",
+"成田路"
+]
+},
+{
 "uid": "jp-nasuno-kangetsu",
 "hk": "那須寒月",
 "sc": "那须寒月",
@@ -280680,6 +283643,22 @@
 ]
 },
 {
+"uid": "jp-nekopunch",
+"hk": "貓之拳",
+"sc": "猫之拳",
+"en": "Neko Punch",
+"original": "ネコパンチ",
+"birth_year": 2006,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ネコパンチ",
+"Neko Punch",
+"貓之拳",
+"猫之拳"
+]
+},
+{
 "uid": "jp-neo-amazones",
 "hk": "新亞馬遜",
 "sc": "新亚马逊",
@@ -280817,6 +283796,21 @@
 "Neorealism",
 "新寫實派",
 "新写实派"
+]
+},
+{
+"uid": "jp-neouniverse",
+"hk": "新宇宙",
+"sc": "新宇宙",
+"en": "Neo Universe",
+"original": "ネオユニヴァース",
+"birth_year": 2000,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ネオユニヴァース",
+"Neo Universe",
+"新宇宙"
 ]
 },
 {
@@ -280985,6 +283979,21 @@
 "ナイスプレーアスク",
 "Nice Play Ask",
 "盛演"
+]
+},
+{
+"uid": "jp-nicenature",
+"hk": "好品性",
+"sc": "好品性",
+"en": "Nice Nature",
+"original": "ナイスネイチャ",
+"birth_year": 1988,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ナイスネイチャ",
+"Nice Nature",
+"好品性"
 ]
 },
 {
@@ -281209,6 +284218,22 @@
 "NIHONPIRO TIDE",
 "日和潮湧",
 "日和潮涌"
+]
+},
+{
+"uid": "jp-nihonpiroours",
+"hk": "大和熱驥",
+"sc": "大和热骥",
+"en": "Nihonpiro Ours",
+"original": "ニホンピロアワーズ",
+"birth_year": 2007,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ニホンピロアワーズ",
+"Nihonpiro Ours",
+"大和熱驥",
+"大和热骥"
 ]
 },
 {
@@ -281572,6 +284597,21 @@
 ]
 },
 {
+"uid": "jp-nishinoflower",
+"hk": "西野花",
+"sc": "西野花",
+"en": "Nishino Flower",
+"original": "ニシノフラワー",
+"birth_year": 1989,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ニシノフラワー",
+"Nishino Flower",
+"西野花"
+]
+},
+{
 "uid": "jp-no-double-dip",
 "hk": "講禮貌",
 "sc": "讲礼貌",
@@ -281852,6 +284892,22 @@
 ]
 },
 {
+"uid": "jp-nonkonoyume",
+"hk": "信子之夢",
+"sc": "信子之梦",
+"en": "Nonkono Yume",
+"original": "ノンコノユメ",
+"birth_year": 2012,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ノンコノユメ",
+"Nonkono Yume",
+"信子之夢",
+"信子之梦"
+]
+},
+{
 "uid": "jp-nonlicense",
 "hk": "非許可",
 "sc": "非许可",
@@ -281880,6 +284936,21 @@
 "ノルドヴェスト",
 "NORD OVEST",
 "西北方向"
+]
+},
+{
+"uid": "jp-noreason",
+"hk": "莫名其妙",
+"sc": "莫名其妙",
+"en": "No Reason",
+"original": "ノーリーズン",
+"birth_year": 1999,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ノーリーズン",
+"No Reason",
+"莫名其妙"
 ]
 },
 {
@@ -281946,6 +285017,22 @@
 ]
 },
 {
+"uid": "jp-northflight",
+"hk": "北方飛翔",
+"sc": "北方飞翔",
+"en": "North Flight",
+"original": "ノースフライト",
+"birth_year": 1990,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ノースフライト",
+"North Flight",
+"北方飛翔",
+"北方飞翔"
+]
+},
+{
 "uid": "jp-not-yet",
 "hk": "待時機",
 "sc": "待时机",
@@ -281958,6 +285045,22 @@
 "NOT YET",
 "待時機",
 "待时机"
+]
+},
+{
+"uid": "jp-nuovorecord",
+"hk": "新紀錄",
+"sc": "新纪录",
+"en": "Nuovo Record",
+"original": "ヌーヴォレコルト",
+"birth_year": 2011,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ヌーヴォレコルト",
+"Nuovo Record",
+"新紀錄",
+"新纪录"
 ]
 },
 {
@@ -282116,6 +285219,21 @@
 ]
 },
 {
+"uid": "jp-offsidetrap",
+"hk": "越位陷阱",
+"sc": "越位陷阱",
+"en": "Offside Trap",
+"original": "オフサイドトラップ",
+"birth_year": 1991,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"オフサイドトラップ",
+"Offside Trap",
+"越位陷阱"
+]
+},
+{
 "uid": "jp-ofukuhime",
 "hk": "奧福姫",
 "sc": "奥福姫",
@@ -282129,6 +285247,21 @@
 "OFUKUHIME",
 "奧福姫",
 "奥福姫"
+]
+},
+{
+"uid": "jp-oguricap",
+"hk": "小栗帽",
+"sc": "小栗帽",
+"en": "Oguri Cap",
+"original": "オグリキャップ",
+"birth_year": 1985,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"オグリキャップ",
+"Oguri Cap",
+"小栗帽"
 ]
 },
 {
@@ -282272,6 +285405,21 @@
 "Oken Rosita",
 "麗仙蹄",
 "丽仙蹄"
+]
+},
+{
+"uid": "jp-okenbrucelee",
+"hk": "功夫巨星",
+"sc": "功夫巨星",
+"en": "Oken Bruce Lee",
+"original": "オウケンブルースリ",
+"birth_year": 2005,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"オウケンブルースリ",
+"Oken Bruce Lee",
+"功夫巨星"
 ]
 },
 {
@@ -282781,6 +285929,37 @@
 ]
 },
 {
+"uid": "jp-orewamatteruze",
+"hk": "我情可待",
+"sc": "我情可待",
+"en": "Orewa Matteruze",
+"original": "オレハマッテルゼ",
+"birth_year": 2000,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"オレハマッテルゼ",
+"Orewa Matteruze",
+"我情可待"
+]
+},
+{
+"uid": "jp-orfevre",
+"hk": "黃金巨匠",
+"sc": "黄金巨匠",
+"en": "Orfevre",
+"original": "オルフェーヴル",
+"birth_year": 2008,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"オルフェーヴル",
+"Orfevre",
+"黃金巨匠",
+"黄金巨匠"
+]
+},
+{
 "uid": "jp-orso-bianco",
 "hk": "北極熊寶",
 "sc": "北极熊宝",
@@ -282809,6 +285988,22 @@
 "ORTHOCLASE",
 "堅之石",
 "坚之石"
+]
+},
+{
+"uid": "jp-osaichigeorge",
+"hk": "長佐治",
+"sc": "长佐治",
+"en": "Osaichi George",
+"original": "オサイチジョージ",
+"birth_year": 1986,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"オサイチジョージ",
+"Osaichi George",
+"長佐治",
+"长佐治"
 ]
 },
 {
@@ -283122,6 +286317,22 @@
 ]
 },
 {
+"uid": "jp-palbright",
+"hk": "友誼之光",
+"sc": "友谊之光",
+"en": "Pal Bright",
+"original": "パルブライト",
+"birth_year": 1992,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"パルブライト",
+"Pal Bright",
+"友誼之光",
+"友谊之光"
+]
+},
+{
 "uid": "jp-palingenesis",
 "hk": "再生",
 "sc": "再生",
@@ -283352,6 +286563,21 @@
 "Pasaran",
 "護守絨球",
 "护守绒球"
+]
+},
+{
+"uid": "jp-pasdetrois",
+"hk": "三人共舞",
+"sc": "三人共舞",
+"en": "Pas de Trois",
+"original": "パドトロワ",
+"birth_year": 2007,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"パドトロワ",
+"Pas de Trois",
+"三人共舞"
 ]
 },
 {
@@ -283771,6 +286997,22 @@
 "aliases": [
 "PELE",
 "火山女神"
+]
+},
+{
+"uid": "jp-pelusa",
+"hk": "飛毛駒",
+"sc": "飞毛驹",
+"en": "Pelusa",
+"original": "ペルーサ",
+"birth_year": 2007,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ペルーサ",
+"Pelusa",
+"飛毛駒",
+"飞毛驹"
 ]
 },
 {
@@ -284280,6 +287522,22 @@
 ]
 },
 {
+"uid": "jp-pinkcameo",
+"hk": "粉紅瑰寶",
+"sc": "粉红瑰宝",
+"en": "Pink Cameo",
+"original": "ピンクカメオ",
+"birth_year": 2004,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ピンクカメオ",
+"Pink Cameo",
+"粉紅瑰寶",
+"粉红瑰宝"
+]
+},
+{
 "uid": "jp-pinna",
 "hk": "振翅翔天",
 "sc": "振翅翔天",
@@ -284730,6 +287988,22 @@
 ]
 },
 {
+"uid": "jp-poprock",
+"hk": "搖滾樂",
+"sc": "摇滚乐",
+"en": "Pop Rock",
+"original": "ポップロック",
+"birth_year": 2001,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ポップロック",
+"Pop Rock",
+"搖滾樂",
+"摇滚乐"
+]
+},
+{
 "uid": "jp-portfolio",
 "hk": "履歷",
 "sc": "履历",
@@ -284929,6 +288203,21 @@
 "Predestinare",
 "命定天選",
 "命定天选"
+]
+},
+{
+"uid": "jp-preeminence",
+"hk": "卓越才俊",
+"sc": "卓越才俊",
+"en": "Preeminence",
+"original": "プリエミネンス",
+"birth_year": 1997,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"プリエミネンス",
+"Preeminence",
+"卓越才俊"
 ]
 },
 {
@@ -285846,6 +289135,21 @@
 ]
 },
 {
+"uid": "jp-queenspumante",
+"hk": "美酒皇后",
+"sc": "美酒皇后",
+"en": "Queen Spumante",
+"original": "クィーンスプマンテ",
+"birth_year": 2004,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"クィーンスプマンテ",
+"Queen Spumante",
+"美酒皇后"
+]
+},
+{
 "uid": "jp-quickfire",
 "hk": "飛勁快",
 "sc": "飞劲快",
@@ -286293,6 +289597,22 @@
 ]
 },
 {
+"uid": "jp-rascalsuzuka",
+"hk": "淘氣鈴鹿",
+"sc": "淘气铃鹿",
+"en": "Rascal Suzuka",
+"original": "ラスカルスズカ",
+"birth_year": 1996,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ラスカルスズカ",
+"Rascal Suzuka",
+"淘氣鈴鹿",
+"淘气铃鹿"
+]
+},
+{
 "uid": "jp-rastrillo",
 "hk": "盡收囊中",
 "sc": "尽收囊中",
@@ -286385,6 +289705,21 @@
 "Rayon Laser",
 "鐳射線",
 "镭射线"
+]
+},
+{
+"uid": "jp-reachthecrown",
+"hk": "帝王加冕",
+"sc": "帝王加冕",
+"en": "Reach The Crown",
+"original": "リーチザクラウン",
+"birth_year": 2006,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"リーチザクラウン",
+"Reach The Crown",
+"帝王加冕"
 ]
 },
 {
@@ -286493,6 +289828,22 @@
 "Real Steel",
 "不撓真鋼",
 "不挠真钢"
+]
+},
+{
+"uid": "jp-realimpact",
+"hk": "實際影響",
+"sc": "实际影响",
+"en": "Real Impact",
+"original": "リアルインパクト",
+"birth_year": 2008,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"リアルインパクト",
+"Real Impact",
+"實際影響",
+"实际影响"
 ]
 },
 {
@@ -287192,6 +290543,22 @@
 ]
 },
 {
+"uid": "jp-reddesire",
+"hk": "紅色夢想",
+"sc": "红色梦想",
+"en": "Red Desire",
+"original": "レッドディザイア",
+"birth_year": 2006,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"レッドディザイア",
+"Red Desire",
+"紅色夢想",
+"红色梦想"
+]
+},
+{
 "uid": "jp-redentor",
 "hk": "拯救者",
 "sc": "拯救者",
@@ -287204,6 +290571,38 @@
 "ヘデントール",
 "REDENTOR",
 "拯救者"
+]
+},
+{
+"uid": "jp-redreveur",
+"hk": "夢幻舞台",
+"sc": "梦幻舞台",
+"en": "Red Reveur",
+"original": "レッドリヴェール",
+"birth_year": 2011,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"レッドリヴェール",
+"Red Reveur",
+"夢幻舞台",
+"梦幻舞台"
+]
+},
+{
+"uid": "jp-redspada",
+"hk": "赤劍",
+"sc": "赤剑",
+"en": "Red Spada",
+"original": "レッドスパーダ",
+"birth_year": 2006,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"レッドスパーダ",
+"Red Spada",
+"赤劍",
+"赤剑"
 ]
 },
 {
@@ -287263,6 +290662,22 @@
 "REGARD CALME",
 "靜心凝看",
 "静心凝看"
+]
+},
+{
+"uid": "jp-regentbluff",
+"hk": "攝政王",
+"sc": "摄政王",
+"en": "Regent Bluff",
+"original": "リージェントブラフ",
+"birth_year": 1996,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"リージェントブラフ",
+"Regent Bluff",
+"攝政王",
+"摄政王"
 ]
 },
 {
@@ -287639,6 +291054,22 @@
 ]
 },
 {
+"uid": "jp-revemistral",
+"hk": "疾風之夢",
+"sc": "疾风之梦",
+"en": "Reve Mistral",
+"original": "レーヴミストラル",
+"birth_year": 2012,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"レーヴミストラル",
+"Reve Mistral",
+"疾風之夢",
+"疾风之梦"
+]
+},
+{
 "uid": "jp-reves-lien",
 "hk": "夢連牽",
 "sc": "梦连牵",
@@ -287827,6 +291258,22 @@
 ]
 },
 {
+"uid": "jp-rheinkraft",
+"hk": "萊茵力量",
+"sc": "莱茵力量",
+"en": "Rhein Kraft",
+"original": "ラインクラフト",
+"birth_year": 2002,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ラインクラフト",
+"Rhein Kraft",
+"萊茵力量",
+"莱茵力量"
+]
+},
+{
 "uid": "jp-rhinebeck",
 "hk": "萊伯城鎮",
 "sc": "莱伯城镇",
@@ -287901,6 +291348,21 @@
 "リアド",
 "Riad",
 "庭院大宅"
+]
+},
+{
+"uid": "jp-riceshower",
+"hk": "米糟",
+"sc": "米糟",
+"en": "Rice Shower",
+"original": "ライスシャワー",
+"birth_year": 1989,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ライスシャワー",
+"Rice Shower",
+"米糟"
 ]
 },
 {
@@ -288201,6 +291663,22 @@
 ]
 },
 {
+"uid": "jp-robetissage",
+"hk": "織紗長袍",
+"sc": "织纱长袍",
+"en": "Robe Tissage",
+"original": "ローブティサージュ",
+"birth_year": 2010,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ローブティサージュ",
+"Robe Tissage",
+"織紗長袍",
+"织纱长袍"
+]
+},
+{
 "uid": "jp-roche-lobe",
 "hk": "重力區",
 "sc": "重力区",
@@ -288338,6 +291816,22 @@
 "ROLLING TOWER",
 "移動棚架",
 "移动棚架"
+]
+},
+{
+"uid": "jp-romanlegend",
+"hk": "古國傳說",
+"sc": "古国传说",
+"en": "Roman Legend",
+"original": "ローマンレジェンド",
+"birth_year": 2008,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ローマンレジェンド",
+"Roman Legend",
+"古國傳說",
+"古国传说"
 ]
 },
 {
@@ -288558,6 +292052,37 @@
 ]
 },
 {
+"uid": "jp-rosebud",
+"hk": "美少女",
+"sc": "美少女",
+"en": "Rosebud",
+"original": "ローズバド",
+"birth_year": 1998,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ローズバド",
+"Rosebud",
+"美少女"
+]
+},
+{
+"uid": "jp-rosekingdom",
+"hk": "玫瑰帝國",
+"sc": "玫瑰帝国",
+"en": "Rose Kingdom",
+"original": "ローズキングダム",
+"birth_year": 2007,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ローズキングダム",
+"Rose Kingdom",
+"玫瑰帝國",
+"玫瑰帝国"
+]
+},
+{
 "uid": "jp-roselite",
 "hk": "赤寶",
 "sc": "赤宝",
@@ -288571,6 +292096,22 @@
 "Roselite",
 "赤寶",
 "赤宝"
+]
+},
+{
+"uid": "jp-rosenkavalier",
+"hk": "羅生武士",
+"sc": "罗生武士",
+"en": "Rosen Kavalier",
+"original": "ローゼンカバリー",
+"birth_year": 1993,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ローゼンカバリー",
+"Rosen Kavalier",
+"羅生武士",
+"罗生武士"
 ]
 },
 {
@@ -288913,6 +292454,38 @@
 ]
 },
 {
+"uid": "jp-royaltouch",
+"hk": "欽點",
+"sc": "钦点",
+"en": "Royal Touch",
+"original": "ロイヤルタッチ",
+"birth_year": 1993,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ロイヤルタッチ",
+"Royal Touch",
+"欽點",
+"钦点"
+]
+},
+{
+"uid": "jp-royceandroyce",
+"hk": "超級駿馬",
+"sc": "超级骏马",
+"en": "Royce And Royce",
+"original": "ロイスアンドロイス",
+"birth_year": 1990,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ロイスアンドロイス",
+"Royce And Royce",
+"超級駿馬",
+"超级骏马"
+]
+},
+{
 "uid": "jp-ruby-casablanca",
 "hk": "赤百合",
 "sc": "赤百合",
@@ -289005,6 +292578,22 @@
 ]
 },
 {
+"uid": "jp-rulership",
+"hk": "統治地位",
+"sc": "统治地位",
+"en": "Rulership",
+"original": "ルーラーシップ",
+"birth_year": 2007,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ルーラーシップ",
+"Rulership",
+"統治地位",
+"统治地位"
+]
+},
+{
 "uid": "jp-rumino-meteore",
 "hk": "飛星破空",
 "sc": "飞星破空",
@@ -289065,6 +292654,22 @@
 "ランフォーヴァウ",
 "Run for Vow",
 "起誓跑"
+]
+},
+{
+"uid": "jp-runforthedream",
+"hk": "追夢",
+"sc": "追梦",
+"en": "Run For The Dream",
+"original": "ランフォザドリーム",
+"birth_year": 1994,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ランフォザドリーム",
+"Run For The Dream",
+"追夢",
+"追梦"
 ]
 },
 {
@@ -289346,6 +292951,22 @@
 "SADAMU SCAT",
 "擬聲傳神",
 "拟声传神"
+]
+},
+{
+"uid": "jp-sadamupatek",
+"hk": "瑞士名錶",
+"sc": "瑞士名表",
+"en": "Sadamu Patek",
+"original": "サダムパテック",
+"birth_year": 2008,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"サダムパテック",
+"Sadamu Patek",
+"瑞士名錶",
+"瑞士名表"
 ]
 },
 {
@@ -289774,6 +293395,54 @@
 ]
 },
 {
+"uid": "jp-sakurabakushino",
+"hk": "櫻花進王",
+"sc": "樱花进王",
+"en": "Sakura Bakushin O",
+"original": "サクラバクシンオー",
+"birth_year": 1989,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"サクラバクシンオー",
+"Sakura Bakushin O",
+"櫻花進王",
+"樱花进王"
+]
+},
+{
+"uid": "jp-sakuragospel",
+"hk": "櫻花福音",
+"sc": "樱花福音",
+"en": "Sakura Gospel",
+"original": "サクラゴスペル",
+"birth_year": 2008,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"サクラゴスペル",
+"Sakura Gospel",
+"櫻花福音",
+"樱花福音"
+]
+},
+{
+"uid": "jp-sakurapresident",
+"hk": "櫻花會長",
+"sc": "樱花会长",
+"en": "Sakura President",
+"original": "サクラプレジデント",
+"birth_year": 2000,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"サクラプレジデント",
+"Sakura President",
+"櫻花會長",
+"樱花会长"
+]
+},
+{
 "uid": "jp-salacia",
 "hk": "大海之女",
 "sc": "大海之女",
@@ -290053,6 +293722,22 @@
 "サナチャン",
 "Sanachan",
 "莎安娜"
+]
+},
+{
+"uid": "jp-sancarlo",
+"hk": "聖卡羅",
+"sc": "圣卡罗",
+"en": "San Carlo",
+"original": "サンカルロ",
+"birth_year": 2006,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"サンカルロ",
+"San Carlo",
+"聖卡羅",
+"圣卡罗"
 ]
 },
 {
@@ -291069,6 +294754,22 @@
 ]
 },
 {
+"uid": "jp-satonorasen",
+"hk": "里見奔騰",
+"sc": "里见奔腾",
+"en": "Satono Rasen",
+"original": "サトノラーゼン",
+"birth_year": 2012,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"サトノラーゼン",
+"Satono Rasen",
+"里見奔騰",
+"里见奔腾"
+]
+},
+{
 "uid": "jp-satsuki-smile",
 "hk": "喜逐顏開",
 "sc": "喜逐颜开",
@@ -291409,6 +295110,22 @@
 "Screen Process",
 "銀幕合成",
 "银幕合成"
+]
+},
+{
+"uid": "jp-screenhero",
+"hk": "銀幕英雄",
+"sc": "银幕英雄",
+"en": "Screen Hero",
+"original": "スクリーンヒーロー",
+"birth_year": 2004,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"スクリーンヒーロー",
+"Screen Hero",
+"銀幕英雄",
+"银幕英雄"
 ]
 },
 {
@@ -291844,6 +295561,22 @@
 ]
 },
 {
+"uid": "jp-seiunsky",
+"hk": "青雲天空",
+"sc": "青云天空",
+"en": "Seiun Sky",
+"original": "セイウンスカイ",
+"birth_year": 1995,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"セイウンスカイ",
+"Seiun Sky",
+"青雲天空",
+"青云天空"
+]
+},
+{
 "uid": "jp-seizinger",
 "hk": "勝先機",
 "sc": "胜先机",
@@ -291873,6 +295606,22 @@
 "Sekifu",
 "輕而鬆",
 "轻而松"
+]
+},
+{
+"uid": "jp-sekiteiryuo",
+"hk": "石庭龍王",
+"sc": "石庭龙王",
+"en": "Sekitei Ryu O",
+"original": "セキテイリュウオー",
+"birth_year": 1989,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"セキテイリュウオー",
+"Sekitei Ryu O",
+"石庭龍王",
+"石庭龙王"
 ]
 },
 {
@@ -292299,6 +296048,22 @@
 ]
 },
 {
+"uid": "jp-shadowgate",
+"hk": "關之影",
+"sc": "关之影",
+"en": "Shadow Gate",
+"original": "シャドウゲイト",
+"birth_year": 2002,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"シャドウゲイト",
+"Shadow Gate",
+"關之影",
+"关之影"
+]
+},
+{
 "uid": "jp-shahryar",
 "hk": "大帝",
 "sc": "大帝",
@@ -292437,6 +296202,21 @@
 "SHEAR LINE",
 "變化自如",
 "变化自如"
+]
+},
+{
+"uid": "jp-sheistosho",
+"hk": "藤田小姐",
+"sc": "藤田小姐",
+"en": "She is Tosho",
+"original": "シーイズトウショウ",
+"birth_year": 2000,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"シーイズトウショウ",
+"She is Tosho",
+"藤田小姐"
 ]
 },
 {
@@ -292808,6 +296588,22 @@
 ]
 },
 {
+"uid": "jp-shinkowindy",
+"hk": "新光風",
+"sc": "新光风",
+"en": "Shinko Windy",
+"original": "シンコウウインディ",
+"birth_year": 1993,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"シンコウウインディ",
+"Shinko Windy",
+"新光風",
+"新光风"
+]
+},
+{
 "uid": "jp-shinryokuka",
 "hk": "曲動心神",
 "sc": "曲动心神",
@@ -292864,6 +296660,21 @@
 "シャイニーシップ",
 "Shiny Ship",
 "晴照船行"
+]
+},
+{
+"uid": "jp-shinzan",
+"hk": "新山",
+"sc": "新山",
+"en": "Shinzan",
+"original": "シンザン",
+"birth_year": 1961,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"シンザン",
+"Shinzan",
+"新山"
 ]
 },
 {
@@ -292970,6 +296781,22 @@
 "aliases": [
 "SHISEI TAKERU",
 "SHISEI TAKERU (JPN)"
+]
+},
+{
+"uid": "jp-shiva",
+"hk": "昇華",
+"sc": "升华",
+"en": "Shiva",
+"original": "シーヴァ",
+"birth_year": 1995,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"シーヴァ",
+"Shiva",
+"昇華",
+"升华"
 ]
 },
 {
@@ -293465,6 +297292,53 @@
 ]
 },
 {
+"uid": "jp-shonankampf",
+"hk": "湘南之戰",
+"sc": "湘南之战",
+"en": "Shonan Kampf",
+"original": "ショウナンカンプ",
+"birth_year": 1998,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ショウナンカンプ",
+"Shonan Kampf",
+"湘南之戰",
+"湘南之战"
+]
+},
+{
+"uid": "jp-shonannadeshiko",
+"hk": "湘南撫子",
+"sc": "湘南抚子",
+"en": "Shonan Nadeshiko",
+"original": "ショウナンナデシコ",
+"birth_year": 2017,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ショウナンナデシコ",
+"Shonan Nadeshiko",
+"湘南撫子",
+"湘南抚子"
+]
+},
+{
+"uid": "jp-shonanpandora",
+"hk": "湘南魔瓶",
+"sc": "湘南魔瓶",
+"en": "Shonan Pandora",
+"original": "ショウナンパンドラ",
+"birth_year": 2011,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ショウナンパンドラ",
+"Shonan Pandora",
+"湘南魔瓶"
+]
+},
+{
 "uid": "jp-shooting-guy",
 "hk": "射擊者",
 "sc": "射击者",
@@ -293537,6 +297411,21 @@
 "aliases": [
 "SHOW TENSHI",
 "SHOW TENSHI (JPN)"
+]
+},
+{
+"uid": "jp-showamodern",
+"hk": "昭和革新",
+"sc": "昭和革新",
+"en": "Showa Modern",
+"original": "ショウワモダン",
+"birth_year": 2004,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ショウワモダン",
+"Showa Modern",
+"昭和革新"
 ]
 },
 {
@@ -293633,6 +297522,22 @@
 ]
 },
 {
+"uid": "jp-silencesuzuka",
+"hk": "無聲鈴鹿",
+"sc": "无声铃鹿",
+"en": "Silence Suzuka",
+"original": "サイレンススズカ",
+"birth_year": 1994,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"サイレンススズカ",
+"Silence Suzuka",
+"無聲鈴鹿",
+"无声铃鹿"
+]
+},
+{
 "uid": "jp-silent-swoop",
 "hk": "悄然猛衝",
 "sc": "悄然猛冲",
@@ -293676,6 +297581,38 @@
 "シルフレイ",
 "Silflay",
 "走出去"
+]
+},
+{
+"uid": "jp-silkjustice",
+"hk": "御用律師",
+"sc": "御用律师",
+"en": "Silk Justice",
+"original": "シルクジャスティス",
+"birth_year": 1994,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"シルクジャスティス",
+"Silk Justice",
+"御用律師",
+"御用律师"
+]
+},
+{
+"uid": "jp-silkprimadonna",
+"hk": "第一絲綢",
+"sc": "第一丝绸",
+"en": "Silk Prima Donna",
+"original": "シルクプリマドンナ",
+"birth_year": 1997,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"シルクプリマドンナ",
+"Silk Prima Donna",
+"第一絲綢",
+"第一丝绸"
 ]
 },
 {
@@ -293883,6 +297820,22 @@
 ]
 },
 {
+"uid": "jp-sinhalite",
+"hk": "錫蘭寶石",
+"sc": "锡兰宝石",
+"en": "Sinhalite",
+"original": "シンハライト",
+"birth_year": 2013,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"シンハライト",
+"Sinhalite",
+"錫蘭寶石",
+"锡兰宝石"
+]
+},
+{
 "uid": "jp-sirius-colt",
 "hk": "犬星驕子",
 "sc": "犬星骄子",
@@ -293912,6 +297865,22 @@
 "Sixpence",
 "幸運銀幣",
 "幸运银币"
+]
+},
+{
+"uid": "jp-sixsense",
+"hk": "超預感",
+"sc": "超预感",
+"en": "Six Sense",
+"original": "シックスセンス",
+"birth_year": 2002,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"シックスセンス",
+"Six Sense",
+"超預感",
+"超预感"
 ]
 },
 {
@@ -294053,6 +298022,21 @@
 "Slap Shot",
 "猛擊",
 "猛击"
+]
+},
+{
+"uid": "jp-sleeplessnight",
+"hk": "不眠之夜",
+"sc": "不眠之夜",
+"en": "Sleepless Night",
+"original": "スリープレスナイト",
+"birth_year": 2004,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"スリープレスナイト",
+"Sleepless Night",
+"不眠之夜"
 ]
 },
 {
@@ -294346,6 +298330,22 @@
 ]
 },
 {
+"uid": "jp-smartfalcon",
+"hk": "醒目飛鷹",
+"sc": "醒目飞鹰",
+"en": "Smart Falcon",
+"original": "スマートファルコン",
+"birth_year": 2005,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"スマートファルコン",
+"Smart Falcon",
+"醒目飛鷹",
+"醒目飞鹰"
+]
+},
+{
 "uid": "jp-smashing-hearts",
 "hk": "碎心者",
 "sc": "碎心者",
@@ -294404,6 +298404,21 @@
 "SMILE FORCE",
 "微笑戰力",
 "微笑战力"
+]
+},
+{
+"uid": "jp-smiletomorrow",
+"hk": "明日微笑",
+"sc": "明日微笑",
+"en": "Smile Tomorrow",
+"original": "スマイルトゥモロー",
+"birth_year": 1999,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"スマイルトゥモロー",
+"Smile Tomorrow",
+"明日微笑"
 ]
 },
 {
@@ -294502,12 +298517,12 @@
 "hk": "雪滿天",
 "sc": "雪满天",
 "en": "SNOWFALL",
-"original": "Snow Fall(USA)",
-"birth_year": 2008,
-"jbis_id": "0001143237",
+"original": "スノーフォール",
+"birth_year": 2018,
+"jbis_id": "0001270243",
 "origin": "JPN",
 "aliases": [
-"Snow Fall(USA)",
+"スノーフォール",
 "SNOWFALL",
 "雪滿天",
 "雪满天"
@@ -294823,6 +298838,22 @@
 ]
 },
 {
+"uid": "jp-songofwind",
+"hk": "風之歌",
+"sc": "风之歌",
+"en": "Song of Wind",
+"original": "ソングオブウインド",
+"birth_year": 2003,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ソングオブウインド",
+"Song of Wind",
+"風之歌",
+"风之歌"
+]
+},
+{
 "uid": "jp-sonnet-phrase",
 "hk": "粉馨美態",
 "sc": "粉馨美态",
@@ -295104,6 +299135,22 @@
 ]
 },
 {
+"uid": "jp-soundtrue",
+"hk": "聽來真",
+"sc": "听来真",
+"en": "Sound True",
+"original": "サウンドトゥルー",
+"birth_year": 2010,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"サウンドトゥルー",
+"Sound True",
+"聽來真",
+"听来真"
+]
+},
+{
 "uid": "jp-sourire-mignon",
 "hk": "甜笑容",
 "sc": "甜笑容",
@@ -295303,6 +299350,22 @@
 ]
 },
 {
+"uid": "jp-specialweek",
+"hk": "特別週",
+"sc": "特别周",
+"en": "Special Week",
+"original": "スペシャルウィーク",
+"birth_year": 1995,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"スペシャルウィーク",
+"Special Week",
+"特別週",
+"特别周"
+]
+},
+{
 "uid": "jp-spectrogram",
 "hk": "聲譜",
 "sc": "声谱",
@@ -295374,6 +299437,21 @@
 "シュピカ",
 "Spica",
 "乙女星耀"
+]
+},
+{
+"uid": "jp-spielberg",
+"hk": "史匹堡",
+"sc": "史匹堡",
+"en": "Spielberg",
+"original": "スピルバーグ",
+"birth_year": 2009,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"スピルバーグ",
+"Spielberg",
+"史匹堡"
 ]
 },
 {
@@ -295701,6 +299779,22 @@
 ]
 },
 {
+"uid": "jp-staygold",
+"hk": "黃金旅程",
+"sc": "黄金旅程",
+"en": "Stay Gold",
+"original": "ステイゴールド",
+"birth_year": 1994,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ステイゴールド",
+"Stay Gold",
+"黃金旅程",
+"黄金旅程"
+]
+},
+{
 "uid": "jp-stella-crown",
 "hk": "星后冠",
 "sc": "星后冠",
@@ -295840,6 +299934,22 @@
 ]
 },
 {
+"uid": "jp-stillinlove",
+"hk": "愛如往昔",
+"sc": "爱如往昔",
+"en": "Still In Love",
+"original": "スティルインラブ",
+"birth_year": 2000,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"スティルインラブ",
+"Still In Love",
+"愛如往昔",
+"爱如往昔"
+]
+},
+{
 "uid": "jp-stillness",
 "hk": "無風無浪",
 "sc": "无风无浪",
@@ -295872,6 +299982,22 @@
 ]
 },
 {
+"uid": "jp-stinger",
+"hk": "痛快駒",
+"sc": "痛快驹",
+"en": "Stinger",
+"original": "スティンガー",
+"birth_year": 1996,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"スティンガー",
+"Stinger",
+"痛快駒",
+"痛快驹"
+]
+},
+{
 "uid": "jp-stinger-glass",
 "hk": "杯進酒",
 "sc": "杯进酒",
@@ -295900,6 +300026,22 @@
 "シャーンゴッセ",
 "Stjarn Gosse",
 "星少年"
+]
+},
+{
+"uid": "jp-stlite",
+"hk": "聖烈特",
+"sc": "圣烈特",
+"en": "St Lite",
+"original": "セントライト",
+"birth_year": 1938,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"セントライト",
+"St Lite",
+"聖烈特",
+"圣烈特"
 ]
 },
 {
@@ -296013,6 +300155,22 @@
 ]
 },
 {
+"uid": "jp-straightgirl",
+"hk": "真誠少女",
+"sc": "真诚少女",
+"en": "Straight Girl",
+"original": "ストレイトガール",
+"birth_year": 2009,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ストレイトガール",
+"Straight Girl",
+"真誠少女",
+"真诚少女"
+]
+},
+{
 "uid": "jp-stratege",
 "hk": "兵法謀略",
 "sc": "兵法谋略",
@@ -296072,6 +300230,22 @@
 "STRIKE",
 "大進擊",
 "大进击"
+]
+},
+{
+"uid": "jp-strongreturn",
+"hk": "強勁回報",
+"sc": "强劲回报",
+"en": "Strong Return",
+"original": "ストロングリターン",
+"birth_year": 2006,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ストロングリターン",
+"Strong Return",
+"強勁回報",
+"强劲回报"
 ]
 },
 {
@@ -296532,6 +300706,22 @@
 ]
 },
 {
+"uid": "jp-sunningdale",
+"hk": "陽光谷",
+"sc": "阳光谷",
+"en": "Sunningdale",
+"original": "サニングデール",
+"birth_year": 1999,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"サニングデール",
+"Sunningdale",
+"陽光谷",
+"阳光谷"
+]
+},
+{
 "uid": "jp-sunny-cloud",
 "hk": "晴天白雲",
 "sc": "晴天白云",
@@ -296588,6 +300778,22 @@
 "aliases": [
 "SUNNY SAFFRON",
 "SUNNY SAFFRON (JPN)"
+]
+},
+{
+"uid": "jp-sunnybrian",
+"hk": "陽光白仁",
+"sc": "阳光白仁",
+"en": "Sunny Brian",
+"original": "サニーブライアン",
+"birth_year": 1994,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"サニーブライアン",
+"Sunny Brian",
+"陽光白仁",
+"阳光白仁"
 ]
 },
 {
@@ -296941,6 +301147,38 @@
 ]
 },
 {
+"uid": "jp-supercreek",
+"hk": "超級溪流",
+"sc": "超级溪流",
+"en": "Super Creek",
+"original": "スーパークリーク",
+"birth_year": 1985,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"スーパークリーク",
+"Super Creek",
+"超級溪流",
+"超级溪流"
+]
+},
+{
+"uid": "jp-superhornet",
+"hk": "超級黃蜂",
+"sc": "超级黄蜂",
+"en": "Super Hornet",
+"original": "スーパーホーネット",
+"birth_year": 2003,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"スーパーホーネット",
+"Super Hornet",
+"超級黃蜂",
+"超级黄蜂"
+]
+},
+{
 "uid": "jp-superior-city",
 "hk": "優越城",
 "sc": "优越城",
@@ -297222,6 +301460,38 @@
 ]
 },
 {
+"uid": "jp-suzukacauseway",
+"hk": "鈴鹿長堤",
+"sc": "铃鹿长堤",
+"en": "Suzuka Causeway",
+"original": "スズカコーズウェイ",
+"birth_year": 2004,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"スズカコーズウェイ",
+"Suzuka Causeway",
+"鈴鹿長堤",
+"铃鹿长堤"
+]
+},
+{
+"uid": "jp-suzukamanbo",
+"hk": "鈴鹿間風",
+"sc": "铃鹿间风",
+"en": "Suzuka Manbo",
+"original": "スズカマンボ",
+"birth_year": 2001,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"スズカマンボ",
+"Suzuka Manbo",
+"鈴鹿間風",
+"铃鹿间风"
+]
+},
+{
 "uid": "jp-suzukano-rosso",
 "hk": "紅赤羅索",
 "sc": "红赤罗索",
@@ -297234,6 +301504,22 @@
 "SUZUKANO ROSSO",
 "紅赤羅索",
 "红赤罗索"
+]
+},
+{
+"uid": "jp-suzukaphoenix",
+"hk": "鈴鹿鳳凰",
+"sc": "铃鹿凤凰",
+"en": "Suzuka Phoenix",
+"original": "スズカフェニックス",
+"birth_year": 2002,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"スズカフェニックス",
+"Suzuka Phoenix",
+"鈴鹿鳳凰",
+"铃鹿凤凰"
 ]
 },
 {
@@ -297379,6 +301665,22 @@
 ]
 },
 {
+"uid": "jp-sweeptosho",
+"hk": "東商變革",
+"sc": "东商变革",
+"en": "Sweep Tosho",
+"original": "スイープトウショウ",
+"birth_year": 2001,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"スイープトウショウ",
+"Sweep Tosho",
+"東商變革",
+"东商变革"
+]
+},
+{
 "uid": "jp-sweet-aries",
 "hk": "白羊座",
 "sc": "白羊座",
@@ -297484,6 +301786,21 @@
 ]
 },
 {
+"uid": "jp-swiftcurrent",
+"hk": "急流",
+"sc": "急流",
+"en": "Swift Current",
+"original": "スウィフトカレント",
+"birth_year": 2001,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"スウィフトカレント",
+"Swift Current",
+"急流"
+]
+},
+{
 "uid": "jp-sword-line",
 "hk": "揮劍留痕",
 "sc": "挥剑留痕",
@@ -297544,6 +301861,22 @@
 "Symbolic Realm",
 "標誌領域",
 "标志领域"
+]
+},
+{
+"uid": "jp-symbolirudolf",
+"hk": "樂多富",
+"sc": "乐多富",
+"en": "Symboli Rudolf",
+"original": "シンボリルドルフ",
+"birth_year": 1981,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"シンボリルドルフ",
+"Symboli Rudolf",
+"樂多富",
+"乐多富"
 ]
 },
 {
@@ -298600,6 +302933,22 @@
 ]
 },
 {
+"uid": "jp-taikifortune",
+"hk": "幸運樹",
+"sc": "幸运树",
+"en": "Taiki Fortune",
+"original": "タイキフォーチュン",
+"birth_year": 1993,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"タイキフォーチュン",
+"Taiki Fortune",
+"幸運樹",
+"幸运树"
+]
+},
+{
 "uid": "jp-tail-wind",
 "hk": "順風奔馳",
 "sc": "顺风奔驰",
@@ -299289,6 +303638,21 @@
 ]
 },
 {
+"uid": "jp-tamamocross",
+"hk": "玉藻十字",
+"sc": "玉藻十字",
+"en": "Tamamo Cross",
+"original": "タマモクロス",
+"birth_year": 1984,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"タマモクロス",
+"Tamamo Cross",
+"玉藻十字"
+]
+},
+{
 "uid": "jp-tamamoichibamboshi",
 "hk": "夜空首星",
 "sc": "夜空首星",
@@ -299347,6 +303711,22 @@
 "Tana San Black",
 "田野玄駒",
 "田野玄驹"
+]
+},
+{
+"uid": "jp-taninocreate",
+"hk": "谷野創作",
+"sc": "谷野创作",
+"en": "Tanino Create",
+"original": "タニノクリエイト",
+"birth_year": 1992,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"タニノクリエイト",
+"Tanino Create",
+"谷野創作",
+"谷野创作"
 ]
 },
 {
@@ -299470,6 +303850,21 @@
 "ティーハーフ",
 "Teehaff",
 "丁字湖"
+]
+},
+{
+"uid": "jp-telegnosis",
+"hk": "千里通",
+"sc": "千里通",
+"en": "Telegnosis",
+"original": "テレグノシス",
+"birth_year": 1999,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"テレグノシス",
+"Telegnosis",
+"千里通"
 ]
 },
 {
@@ -299811,6 +304206,22 @@
 "Thank You Letter",
 "答謝函",
 "答谢函"
+]
+},
+{
+"uid": "jp-thatstheplenty",
+"hk": "豐盈",
+"sc": "丰盈",
+"en": "That's The Plenty",
+"original": "ザッツザプレンティ",
+"birth_year": 2000,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ザッツザプレンティ",
+"That's The Plenty",
+"豐盈",
+"丰盈"
 ]
 },
 {
@@ -300280,6 +304691,38 @@
 ]
 },
 {
+"uid": "jp-tmocean",
+"hk": "海洋駿驥",
+"sc": "海洋骏骥",
+"en": "T M Ocean",
+"original": "テイエムオーシャン",
+"birth_year": 1998,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"テイエムオーシャン",
+"T M Ocean",
+"海洋駿驥",
+"海洋骏骥"
+]
+},
+{
+"uid": "jp-tmoperao",
+"hk": "好歌劇",
+"sc": "好歌剧",
+"en": "T M Opera O",
+"original": "テイエムオペラオー",
+"birth_year": 1996,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"テイエムオペラオー",
+"T M Opera O",
+"好歌劇",
+"好歌剧"
+]
+},
+{
 "uid": "jp-toa-raiden",
 "hk": "豐浦雷電",
 "sc": "丰浦雷电",
@@ -300387,6 +304830,38 @@
 "Toho Tenryu",
 "東寶天龍",
 "东宝天龙"
+]
+},
+{
+"uid": "jp-tohoemperor",
+"hk": "東寶皇帝",
+"sc": "东宝皇帝",
+"en": "Toho Emperor",
+"original": "トーホウエンペラー",
+"birth_year": 1996,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"トーホウエンペラー",
+"Toho Emperor",
+"東寶皇帝",
+"东宝皇帝"
+]
+},
+{
+"uid": "jp-tohojackal",
+"hk": "東寶狐狼",
+"sc": "东宝狐狼",
+"en": "Toho Jackal",
+"original": "トーホウジャッカル",
+"birth_year": 2011,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"トーホウジャッカル",
+"Toho Jackal",
+"東寶狐狼",
+"东宝狐狼"
 ]
 },
 {
@@ -300514,6 +304989,38 @@
 ]
 },
 {
+"uid": "jp-tokaipoint",
+"hk": "東海角",
+"sc": "东海角",
+"en": "Tokai Point",
+"original": "トウカイポイント",
+"birth_year": 1996,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"トウカイポイント",
+"Tokai Point",
+"東海角",
+"东海角"
+]
+},
+{
+"uid": "jp-tokaiteio",
+"hk": "東海帝皇",
+"sc": "东海帝皇",
+"en": "Tokai Teio",
+"original": "トウカイテイオー",
+"birth_year": 1988,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"トウカイテイオー",
+"Tokai Teio",
+"東海帝皇",
+"东海帝皇"
+]
+},
+{
 "uid": "jp-tokei-waraukado",
 "hk": "東京笑顏",
 "sc": "东京笑颜",
@@ -300527,6 +305034,22 @@
 "TOKEI WARAUKADO",
 "東京笑顏",
 "东京笑颜"
+]
+},
+{
+"uid": "jp-tokeihalo",
+"hk": "東京光環",
+"sc": "东京光环",
+"en": "Tokei Halo",
+"original": "トウケイヘイロー",
+"birth_year": 2009,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"トウケイヘイロー",
+"Tokei Halo",
+"東京光環",
+"东京光环"
 ]
 },
 {
@@ -300619,6 +305142,22 @@
 "TOMIKEN KIRKAS",
 "光鮮亮麗",
 "光鲜亮丽"
+]
+},
+{
+"uid": "jp-tomoeregent",
+"hk": "巴攝政",
+"sc": "巴摄政",
+"en": "Tomoe Regent",
+"original": "トモエリージェント",
+"birth_year": 1988,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"トモエリージェント",
+"Tomoe Regent",
+"巴攝政",
+"巴摄政"
 ]
 },
 {
@@ -301058,6 +305597,38 @@
 ]
 },
 {
+"uid": "jp-tosenjordan",
+"hk": "東瀛佐敦",
+"sc": "东瀛佐敦",
+"en": "Tosen Jordan",
+"original": "トーセンジョーダン",
+"birth_year": 2006,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"トーセンジョーダン",
+"Tosen Jordan",
+"東瀛佐敦",
+"东瀛佐敦"
+]
+},
+{
+"uid": "jp-tosenra",
+"hk": "太陽神驥",
+"sc": "太阳神骥",
+"en": "Tosen Ra",
+"original": "トーセンラー",
+"birth_year": 2008,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"トーセンラー",
+"Tosen Ra",
+"太陽神驥",
+"太阳神骥"
+]
+},
+{
 "uid": "jp-toshin-macau",
 "hk": "濠城",
 "sc": "濠城",
@@ -301101,6 +305672,54 @@
 "トータルクラリティ",
 "Total Clarity",
 "全清晰"
+]
+},
+{
+"uid": "jp-totheglory",
+"hk": "邁向輝煌",
+"sc": "迈向辉煌",
+"en": "To The Glory",
+"original": "トゥザグローリー",
+"birth_year": 2007,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"トゥザグローリー",
+"To The Glory",
+"邁向輝煌",
+"迈向辉煌"
+]
+},
+{
+"uid": "jp-tothevictory",
+"hk": "快得勝",
+"sc": "快得胜",
+"en": "To The Victory",
+"original": "トゥザヴィクトリー",
+"birth_year": 1996,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"トゥザヴィクトリー",
+"To The Victory",
+"快得勝",
+"快得胜"
+]
+},
+{
+"uid": "jp-totheworld",
+"hk": "邁向世界",
+"sc": "迈向世界",
+"en": "To The World",
+"original": "トゥザワールド",
+"birth_year": 2011,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"トゥザワールド",
+"To The World",
+"邁向世界",
+"迈向世界"
 ]
 },
 {
@@ -301196,6 +305815,54 @@
 "TOWER OF LONDON",
 "倫敦塔",
 "伦敦塔"
+]
+},
+{
+"uid": "jp-toyolyphard",
+"hk": "東洋利法",
+"sc": "东洋利法",
+"en": "Toyo Lyphard",
+"original": "トーヨーリファール",
+"birth_year": 1990,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"トーヨーリファール",
+"Toyo Lyphard",
+"東洋利法",
+"东洋利法"
+]
+},
+{
+"uid": "jp-trailblazer",
+"hk": "始創先鋒",
+"sc": "始创先锋",
+"en": "Trailblazer",
+"original": "トレイルブレイザー",
+"birth_year": 2007,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"トレイルブレイザー",
+"Trailblazer",
+"始創先鋒",
+"始创先锋"
+]
+},
+{
+"uid": "jp-transcend",
+"hk": "創升",
+"sc": "创升",
+"en": "Transcend",
+"original": "トランセンド",
+"birth_year": 2006,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"トランセンド",
+"Transcend",
+"創升",
+"创升"
 ]
 },
 {
@@ -301461,6 +306128,37 @@
 ]
 },
 {
+"uid": "jp-trotstar",
+"hk": "多樂星",
+"sc": "多乐星",
+"en": "Trot Star",
+"original": "トロットスター",
+"birth_year": 1996,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"トロットスター",
+"Trot Star",
+"多樂星",
+"多乐星"
+]
+},
+{
+"uid": "jp-trotthunder",
+"hk": "步步雷霆",
+"sc": "步步雷霆",
+"en": "Trot Thunder",
+"original": "トロットサンダー",
+"birth_year": 1989,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"トロットサンダー",
+"Trot Thunder",
+"步步雷霆"
+]
+},
+{
 "uid": "jp-trovatore",
 "hk": "詩歌遊子",
 "sc": "诗歌游子",
@@ -301583,6 +306281,38 @@
 "Tsunesan",
 "外號",
 "外号"
+]
+},
+{
+"uid": "jp-tsurumaruboy",
+"hk": "鶴丸小子",
+"sc": "鹤丸小子",
+"en": "Tsurumaru Boy",
+"original": "ツルマルボーイ",
+"birth_year": 1998,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ツルマルボーイ",
+"Tsurumaru Boy",
+"鶴丸小子",
+"鹤丸小子"
+]
+},
+{
+"uid": "jp-tsurumarutsuyoshi",
+"hk": "鶴丸剛志",
+"sc": "鹤丸刚志",
+"en": "Tsurumaru Tsuyoshi",
+"original": "ツルマルツヨシ",
+"birth_year": 1995,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ツルマルツヨシ",
+"Tsurumaru Tsuyoshi",
+"鶴丸剛志",
+"鹤丸刚志"
 ]
 },
 {
@@ -301910,6 +306640,21 @@
 ]
 },
 {
+"uid": "jp-umenofiber",
+"hk": "梅雄快奔",
+"sc": "梅雄快奔",
+"en": "Umeno Fiber",
+"original": "ウメノファイバー",
+"birth_year": 1996,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ウメノファイバー",
+"Umeno Fiber",
+"梅雄快奔"
+]
+},
+{
 "uid": "jp-umetaro",
 "hk": "幽默太郎",
 "sc": "幽默太郎",
@@ -302034,6 +306779,21 @@
 "Unlimit",
 "不設上限",
 "不设上限"
+]
+},
+{
+"uid": "jp-unrivaled",
+"hk": "所向披靡",
+"sc": "所向披靡",
+"en": "Unrivaled",
+"original": "アンライバルド",
+"birth_year": 2006,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"アンライバルド",
+"Unrivaled",
+"所向披靡"
 ]
 },
 {
@@ -302192,6 +306952,22 @@
 ]
 },
 {
+"uid": "jp-utopia",
+"hk": "烏托邦",
+"sc": "乌托邦",
+"en": "Utopia",
+"original": "ユートピア",
+"birth_year": 2000,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ユートピア",
+"Utopia",
+"烏托邦",
+"乌托邦"
+]
+},
+{
 "uid": "jp-vafuram",
 "hk": "熊熊聖火",
 "sc": "熊熊圣火",
@@ -302328,6 +307104,22 @@
 "VANILLA ICE",
 "雲呢拿冰",
 "云呢拿冰"
+]
+},
+{
+"uid": "jp-vanquishrun",
+"hk": "征服之戰",
+"sc": "征服之战",
+"en": "Vanquish Run",
+"original": "ヴァンキッシュラン",
+"birth_year": 2013,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ヴァンキッシュラン",
+"Vanquish Run",
+"征服之戰",
+"征服之战"
 ]
 },
 {
@@ -302579,6 +307371,22 @@
 ]
 },
 {
+"uid": "jp-vermilion",
+"hk": "赤兔馬",
+"sc": "赤兔马",
+"en": "Vermilion",
+"original": "ヴァーミリアン",
+"birth_year": 2002,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ヴァーミリアン",
+"Vermilion",
+"赤兔馬",
+"赤兔马"
+]
+},
+{
 "uid": "jp-vero-cuore",
 "hk": "真摯心",
 "sc": "真挚心",
@@ -302623,6 +307431,22 @@
 "Vers Un Reve",
 "向夢",
 "向梦"
+]
+},
+{
+"uid": "jp-verxina",
+"hk": "極峰",
+"sc": "极峰",
+"en": "Verxina",
+"original": "ヴィルシーナ",
+"birth_year": 2009,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ヴィルシーナ",
+"Verxina",
+"極峰",
+"极峰"
 ]
 },
 {
@@ -302672,6 +307496,22 @@
 ]
 },
 {
+"uid": "jp-victoirepisa",
+"hk": "比薩勝駒",
+"sc": "比萨胜驹",
+"en": "Victoire Pisa",
+"original": "ヴィクトワールピサ",
+"birth_year": 2007,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ヴィクトワールピサ",
+"Victoire Pisa",
+"比薩勝駒",
+"比萨胜驹"
+]
+},
+{
 "uid": "jp-victor-barows",
 "hk": "勇勝巴魯",
 "sc": "勇胜巴鲁",
@@ -302717,6 +307557,22 @@
 "VICTORIA",
 "勝券天女",
 "胜券天女"
+]
+},
+{
+"uid": "jp-victory",
+"hk": "永威勝",
+"sc": "永威胜",
+"en": "Victory",
+"original": "ヴィクトリー",
+"birth_year": 2004,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ヴィクトリー",
+"Victory",
+"永威勝",
+"永威胜"
 ]
 },
 {
@@ -302809,6 +307665,22 @@
 "Vina Hai Van",
 "海雲關",
 "海云关"
+]
+},
+{
+"uid": "jp-vincennes",
+"hk": "萬千里",
+"sc": "万千里",
+"en": "Vincennes",
+"original": "ヴアンサンヌ",
+"birth_year": 2009,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ヴアンサンヌ",
+"Vincennes",
+"萬千里",
+"万千里"
 ]
 },
 {
@@ -302964,6 +307836,21 @@
 "Vocalize",
 "放聲",
 "放声"
+]
+},
+{
+"uid": "jp-vodka",
+"hk": "伏特加",
+"sc": "伏特加",
+"en": "Vodka",
+"original": "ウオッカ",
+"birth_year": 2004,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ウオッカ",
+"Vodka",
+"伏特加"
 ]
 },
 {
@@ -303538,6 +308425,22 @@
 ]
 },
 {
+"uid": "jp-whalecapture",
+"hk": "捕鯨之旅",
+"sc": "捕鲸之旅",
+"en": "Whale Capture",
+"original": "ホエールキャプチャ",
+"birth_year": 2008,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ホエールキャプチャ",
+"Whale Capture",
+"捕鯨之旅",
+"捕鲸之旅"
+]
+},
+{
 "uid": "jp-when-doves-cry",
 "hk": "飛鴿高歌",
 "sc": "飞鸽高歌",
@@ -303613,6 +308516,21 @@
 "WHITE TURF",
 "雪上競勝",
 "雪上竞胜"
+]
+},
+{
+"uid": "jp-whitestone",
+"hk": "白石",
+"sc": "白石",
+"en": "White Stone",
+"original": "ホワイトストーン",
+"birth_year": 1987,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ホワイトストーン",
+"White Stone",
+"白石"
 ]
 },
 {
@@ -304485,6 +309403,22 @@
 ]
 },
 {
+"uid": "jp-wingarrow",
+"hk": "飛箭",
+"sc": "飞箭",
+"en": "Wing Arrow",
+"original": "ウイングアロー",
+"birth_year": 1995,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ウイングアロー",
+"Wing Arrow",
+"飛箭",
+"飞箭"
+]
+},
+{
 "uid": "jp-winkle-salute",
 "hk": "乾杯勝",
 "sc": "干杯胜",
@@ -304497,6 +309431,22 @@
 "WINKLE SALUTE",
 "乾杯勝",
 "干杯胜"
+]
+},
+{
+"uid": "jp-winkluger",
+"hk": "勝賢",
+"sc": "胜贤",
+"en": "Win Kluger",
+"original": "ウインクリューガー",
+"birth_year": 2000,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ウインクリューガー",
+"Win Kluger",
+"勝賢",
+"胜贤"
 ]
 },
 {
@@ -304516,6 +309466,22 @@
 ]
 },
 {
+"uid": "jp-winningticket",
+"hk": "勝利獎券",
+"sc": "胜利奖券",
+"en": "Winning Ticket",
+"original": "ウイニングチケット",
+"birth_year": 1990,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ウイニングチケット",
+"Winning Ticket",
+"勝利獎券",
+"胜利奖券"
+]
+},
+{
 "uid": "jp-winter-lily",
 "hk": "冬百合",
 "sc": "冬百合",
@@ -304527,6 +309493,22 @@
 "aliases": [
 "WINTER LILY",
 "冬百合"
+]
+},
+{
+"uid": "jp-winvariation",
+"hk": "凱旋芭蕾",
+"sc": "凯旋芭蕾",
+"en": "Win Variation",
+"original": "ウインバリアシオン",
+"birth_year": 2008,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ウインバリアシオン",
+"Win Variation",
+"凱旋芭蕾",
+"凯旋芭蕾"
 ]
 },
 {
@@ -304697,6 +309679,22 @@
 ]
 },
 {
+"uid": "jp-wonderacute",
+"hk": "奇銳駿",
+"sc": "奇锐骏",
+"en": "Wonder Acute",
+"original": "ワンダーアキュート",
+"birth_year": 2006,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ワンダーアキュート",
+"Wonder Acute",
+"奇銳駿",
+"奇锐骏"
+]
+},
+{
 "uid": "jp-wonderful-rush",
 "hk": "完美衝刺",
 "sc": "完美冲刺",
@@ -304838,6 +309836,37 @@
 ]
 },
 {
+"uid": "jp-worldace",
+"hk": "世界王牌",
+"sc": "世界王牌",
+"en": "World Ace",
+"original": "ワールドエース",
+"birth_year": 2009,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ワールドエース",
+"World Ace",
+"世界王牌"
+]
+},
+{
+"uid": "jp-worldcleek",
+"hk": "大鐵鈎",
+"sc": "大铁钩",
+"en": "World Cleek",
+"original": "ワールドクリーク",
+"birth_year": 1995,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ワールドクリーク",
+"World Cleek",
+"大鐵鈎",
+"大铁钩"
+]
+},
+{
 "uid": "jp-wurttemberg",
 "hk": "林森處",
 "sc": "林森处",
@@ -304882,6 +309911,22 @@
 "Yabusame",
 "策馬彎弓",
 "策马弯弓"
+]
+},
+{
+"uid": "jp-yaenomuteki",
+"hk": "八重無敵",
+"sc": "八重无敌",
+"en": "Yaeno Muteki",
+"original": "ヤエノムテキ",
+"birth_year": 1985,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ヤエノムテキ",
+"Yaeno Muteki",
+"八重無敵",
+"八重无敌"
 ]
 },
 {
@@ -304960,6 +310005,22 @@
 "YAMAKATSU SAPPHIRE",
 "山勝藍寶",
 "山胜蓝宝"
+]
+},
+{
+"uid": "jp-yamakatsusuzuran",
+"hk": "勝山鈴駒",
+"sc": "胜山铃驹",
+"en": "Yamakatsu Suzuran",
+"original": "ヤマカツスズラン",
+"birth_year": 1997,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ヤマカツスズラン",
+"Yamakatsu Suzuran",
+"勝山鈴駒",
+"胜山铃驹"
 ]
 },
 {
@@ -305195,6 +310256,38 @@
 "Yamanin Sympa",
 "俊型駒",
 "俊型驹"
+]
+},
+{
+"uid": "jp-yamaninglobal",
+"hk": "環球之霸",
+"sc": "环球之霸",
+"en": "Yamanin Global",
+"original": "ヤマニングローバル",
+"birth_year": 1987,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ヤマニングローバル",
+"Yamanin Global",
+"環球之霸",
+"环球之霸"
+]
+},
+{
+"uid": "jp-yamaninzephyr",
+"hk": "也文攝輝",
+"sc": "也文摄辉",
+"en": "Yamanin Zephyr",
+"original": "ヤマニンゼファー",
+"birth_year": 1988,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ヤマニンゼファー",
+"Yamanin Zephyr",
+"也文攝輝",
+"也文摄辉"
 ]
 },
 {
@@ -305848,6 +310941,21 @@
 "ゼンノミチザネ",
 "Zenno Michizane",
 "得道封神"
+]
+},
+{
+"uid": "jp-zennorobroy",
+"hk": "荒漠英雄",
+"sc": "荒漠英雄",
+"en": "Zenno Rob Roy",
+"original": "ゼンノロブロイ",
+"birth_year": 2000,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ゼンノロブロイ",
+"Zenno Rob Roy",
+"荒漠英雄"
 ]
 },
 {

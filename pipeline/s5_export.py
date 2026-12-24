@@ -43,6 +43,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import sys
@@ -884,6 +885,68 @@ def main(argv: list[str] | None = None) -> int:
             "race_uid": first.get("race_uid"),
             "entries": es,
         })
+
+    # 历史马种子（data-src/legacy-horse-seed.csv）：无公告记录的历史马直接并入。
+    # 已在当前结果里的 uid 不重复加；实体本身不存出处，出处留档在种子 CSV 与 data-src/README。
+    legacy_csv = C.DATA_SRC / "legacy-horse-seed.csv"
+    if legacy_csv.exists():
+        have_uid = {h["uid"] for h in horses}
+        added_legacy = 0
+        with legacy_csv.open(encoding="utf-8-sig", newline="") as fh_legacy:
+            for r in csv.DictReader(fh_legacy):
+                uid = (r.get("uid") or "").strip()
+                if not uid or uid in have_uid:
+                    continue
+                try:
+                    by = int(str(r.get("birth_year") or "").strip()) or None
+                except ValueError:
+                    by = None
+                horses.append({
+                    "uid": uid,
+                    "names": {"original": (r.get("original") or "").strip(),
+                              "en": (r.get("en") or "").strip(),
+                              "hk": (r.get("hk") or "").strip(),
+                              "sc": (r.get("sc") or "").strip(),
+                              "own": None, "alias": [], "variants": []},
+                    "origin": (r.get("origin") or "JPN").strip() or "JPN",
+                    "country": (r.get("country") or "日本").strip() or "日本",
+                    "sex": (r.get("sex") or "").strip() or None,
+                    "sex_cn": (r.get("sex_cn") or "").strip(),
+                    "birth_date": None, "birth_year": by, "color": None,
+                    "age": None, "rating": None, "lb": None, "no": None, "draw": None, "gear": None,
+                    "pedigree": None,
+                    "curation": "curated", "status": "curated",
+                    "jockey_uid": None, "trainer_uid": None, "race_uid": None,
+                    "entries": [],
+                })
+                have_uid.add(uid)
+                added_legacy += 1
+        if added_legacy:
+            print(f"  历史马种子：并入 {added_legacy} 匹（data-src/legacy-horse-seed.csv）")
+
+    # 马匹人工覆盖层（data-src/horse-overrides.json）：按 uid 覆盖实体字段（names 只改给出的子栏）。
+    # 在并集之前套用 → 本轮结果带上覆盖值，并集时「两边都有取本次」，cache 再旧也盖不掉。
+    ov_path = C.DATA_SRC / "horse-overrides.json"
+    if ov_path.exists():
+        ov_doc = json.loads(ov_path.read_text(encoding="utf-8"))
+        ov_by_uid = {h["uid"]: h for h in horses}
+        ov_n = 0
+        for uid, patch in (ov_doc.get("entries") or {}).items():
+            if uid.startswith("_") or not isinstance(patch, dict):
+                continue
+            target = ov_by_uid.get(uid)
+            if target is None:
+                continue
+            for fld, val in patch.items():
+                if fld.startswith("_"):
+                    continue
+                if fld == "names" and isinstance(val, dict):
+                    target["names"].update(val)
+                else:
+                    target[fld] = val
+            ov_n += 1
+        if ov_n:
+            print(f"  人工覆盖：{ov_n} 匹（data-src/horse-overrides.json）")
 
     horses_by_person = F.horses_by_person()
     persons = []

@@ -7,6 +7,8 @@
 | `hkjc_entries_index.csv` | 956 条「出賽馬匹名單」公告索引（日期/地区/标题/URL），2017-07-07 ~ 2026-11-20 | `pipeline/s1_classify.py` 生成 |
 | `race-facts.csv` | 61 场「獲選馬匹名單」赛事的官方赛日/马场（2017–2026 香港国际赛事 + 2019–2026 冠军赛马日），逐行带官方赛果页出处 | 2026-12-16 按 HKJC 官方赛果页核实 |
 | `horse-name-seed.csv` | 63 匹日本马的中·日·英名称对照（含「前译名/民间」列） | 2026-11-02 人工整理 |
+| `legacy-horse-seed.csv` | 325 匹无公告记录的历史日本马（日文原名/英文/港译繁体/简体/生年/性别），s5 并入真源 | 2026-12-24 维基核验 + 编辑台勾选（名称来源记「网络」） |
+| `horse-overrides.json` | 马匹实体人工覆盖层（按 uid 改 names / 生年 / 性别 / 血统等），s5 在并集前套用 | 2026-12-24（修 jp-snowfall / jp-inti 的 JBIS 错配） |
 | `jockey-name-match.csv` | 483 名骑手的中日英对照与匹配状态 | 2026-11-02 人工整理 |
 | `person-name-variants.csv` | 人物「其他写法」种子：骑手/练马师的日文名（`ja`）与英文异写（`en`），逐行带出处 | 2026-12-16 人工核对（netkeiba 骑手档案、维基百科《騎師》） |
 | `samples/20261120_MileChampionship_FinalDecl_C.docx` | 一哩冠军赛最终名单附件样本，用于验证解析器 | 香港赛马会公告附件 |
@@ -52,6 +54,28 @@
 | `前译名/民间` | 民间通译或旧译 |
 | `赛绩` | 战绩档位 |
 | `状态` | `一致` / `待补` 等核对状态 |
+
+**legacy-horse-seed.csv**
+
+| 列 | 说明 |
+| --- | --- |
+| `uid` | 马匹 uid（`jp-<英文名slug>`，与站内无冲突） |
+| `en` / `original` | 英文名 / 日文原名（取自核验数据） |
+| `hk` / `sc` | 港译繁体（香港繁体）/ 简体（逐字派生，`sc` 只作种子核对，入库时实体 sc 按 hk 现算） |
+| `birth_year` / `sex` / `sex_cn` | 生年 / 代码（M/F/G）/ 中文（雄/雌/骟） |
+| `origin` / `country` | 产地代码 / 中文国名（本批均为 JPN / 日本） |
+| `name_source` / `decided_at` | 名称出处（本批统一写「网络」）/ 核对日期 |
+| `wiki_url` | 维基条目（有则填，仅留档） |
+| `note` | 校验备注（繁体补/改等） |
+
+> 这批马没有 HKJC 公告记录（`entries` 为空），`s5_export.py` 在组装时把它们并入 horses；
+> `check_data.py` 的名称出处检查同时接受本文件与 `cache/names.csv`。
+
+**horse-overrides.json**
+
+`entries.{uid}` 为按实体键的最小覆盖（`names` 只更新给出的子栏），s5 在并集前套用，避免
+cache 里的旧值/错值把修正盖回去。当前两条：`jp-snowfall`（JBIS 0001270243，2018-02-09 牝）、
+`jp-inti`（JBIS 0001189892，2014-04-08 牡），原为 JBIS 自动匹配错马。
 
 **jockey-name-match.csv**
 

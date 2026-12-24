@@ -496,14 +496,29 @@ def report_names(sc: dict) -> None:
         # 真源里的每个港译名都必须能追到一行出处；追不到就是「有名字没出处」，不能上线
         csv_hk = {r.get("value") for r in names
                   if r.get("field") == "hk" and (r.get("value") or "").strip()}
+        # 历史马种子（data-src/legacy-horse-seed.csv）也是人工声明的出处：逐行要带 name_source/decided_at
+        seed_rows = C.read_csv(C.DATA_SRC / "legacy-horse-seed.csv")
+        seed_hk = set()
+        seed_bad = 0
+        for r in seed_rows:
+            v = (r.get("hk") or "").strip()
+            if v:
+                seed_hk.add(v)
+            if not (r.get("name_source") or "").strip() or not (r.get("decided_at") or "").strip():
+                seed_bad += 1
+        if seed_rows and seed_bad:
+            fail("历史马种子缺出处", f"{seed_bad} 行缺 name_source/decided_at（共 {len(seed_rows)} 行）")
+        elif seed_rows:
+            ok("历史马种子出处完整", f"{len(seed_rows)} 行全部带 name_source + decided_at")
+        csv_hk |= seed_hk
         missing = sorted(sc["hk_values"] - csv_hk)
         if missing:
             fail("真源有名字没出处",
-                 f"{len(missing)} 个 names.hk 在 names.csv 里找不到对应行：{missing[:3]}"
+                 f"{len(missing)} 个 names.hk 在 names.csv / 历史马种子 里找不到对应行：{missing[:3]}"
                  f"（s4_names 没落全？）")
         else:
             ok("名称出处可追溯",
-               f"真源 {len(sc['hk_values'])} 个不同港译名全部能在 names.csv 找到出处行")
+               f"真源 {len(sc['hk_values'])} 个不同港译名全部能在 names.csv / 历史马种子 找到出处行")
 
     # 5. 简体派生：逐字转写、长度不变，且必须与实体里存的 sc 完全一致（sc 只派生不手改）
     if sc["sc_len"]:
