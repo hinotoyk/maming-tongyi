@@ -901,6 +901,9 @@ def main(argv: list[str] | None = None) -> int:
                     by = int(str(r.get("birth_year") or "").strip()) or None
                 except ValueError:
                     by = None
+                origin = (r.get("origin") or "JPN").strip() or "JPN"
+                # 维护范围仍只覆盖日本籍（SCHEMA §1.2）：非日本种子只补事实与港译，curation 记 pending
+                cur = "curated" if origin == "JPN" else "pending"
                 horses.append({
                     "uid": uid,
                     "names": {"original": (r.get("original") or "").strip(),
@@ -908,14 +911,14 @@ def main(argv: list[str] | None = None) -> int:
                               "hk": (r.get("hk") or "").strip(),
                               "sc": (r.get("sc") or "").strip(),
                               "own": None, "alias": [], "variants": []},
-                    "origin": (r.get("origin") or "JPN").strip() or "JPN",
+                    "origin": origin,
                     "country": (r.get("country") or "日本").strip() or "日本",
                     "sex": (r.get("sex") or "").strip() or None,
                     "sex_cn": (r.get("sex_cn") or "").strip(),
                     "birth_date": None, "birth_year": by, "color": None,
                     "age": None, "rating": None, "lb": None, "no": None, "draw": None, "gear": None,
                     "pedigree": None,
-                    "curation": "curated", "status": "curated",
+                    "curation": cur, "status": "curated" if cur == "curated" else "pending",
                     "jockey_uid": None, "trainer_uid": None, "race_uid": None,
                     "entries": [],
                 })

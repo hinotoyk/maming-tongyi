@@ -1,8 +1,8 @@
 {
  "_meta": {
   "schema": "horse-overrides/v1",
-  "updated": "2026-12-24",
-  "note": "马匹实体人工覆盖层：键=horse uid，字段按实体键覆盖（names 只改给出的子栏）；s5_export 在并集前套用，DB/cache 再旧也盖不掉。只放经核实的修正（如 JBIS 错配）。"
+  "updated": "2026-12-25",
+  "note": "马匹实体人工覆盖层：键=horse uid，字段按实体键覆盖（names 只改给出的子栏）；s5_export 在并集前套用，DB/cache 再旧也盖不掉。只放经核实的修正（JBIS 错配 / 2026-12-25 非日本 1290 核对后的 45 条字段订正）。改 names.hk 的条目带 _name_source / _name_decided_at 供 check_data 核出处。"
  },
  "entries": {
   "jp-snowfall": {
@@ -974,6 +974,204 @@
     "fetched_at": "2026-12-24"
    },
    "_note": "JBIS 0001189892 インティ（2014-04-08）；原误配 0001373725 アンティーム（2023）"
+  },
+  "au-anamoe": {
+   "birth_year": 2018,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2018 覆盖系统 2019"
+  },
+  "au-beauty-eternal": {
+   "birth_year": 2018,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2018 覆盖系统 2019"
+  },
+  "ire-blackbeard": {
+   "birth_year": 2020,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2020 覆盖系统 缺"
+  },
+  "au-champion-s-way": {
+   "birth_year": 2015,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2015 覆盖系统 缺"
+  },
+  "au-conte": {
+   "birth_year": 2013,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2013 覆盖系统 2014"
+  },
+  "nz-courier-wonder": {
+   "birth_year": 2017,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2017 覆盖系统 2018"
+  },
+  "ger-dschingis-secret": {
+   "birth_year": 2013,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2013 覆盖系统 缺"
+  },
+  "nz-furore": {
+   "birth_year": 2014,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2014 覆盖系统 2015"
+  },
+  "us-giant-treasure": {
+   "birth_year": 2011,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2011 覆盖系统 缺"
+  },
+  "au-golden-sixty": {
+   "birth_year": 2015,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2015 覆盖系统 2016"
+  },
+  "au-healthy-happy": {
+   "birth_year": 2016,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2016 覆盖系统 2017"
+  },
+  "au-hitotsu": {
+   "birth_year": 2018,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2018 覆盖系统 2019"
+  },
+  "au-howdeepisyourlove": {
+   "birth_year": 2019,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2019 覆盖系统 2020"
+  },
+  "au-imperatriz": {
+   "birth_year": 2018,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2018 覆盖系统 2019"
+  },
+  "us-imperial-hint": {
+   "names": {
+    "hk": "帝之錦囊",
+    "sc": "帝之锦囊"
+   },
+   "_name_source": "WPStud",
+   "_name_decided_at": "2026-12-25",
+   "_name_url": "https://www.wpstud.com/Translation/Horse/HorseList.html",
+   "_note": "港译按 2026-12-25 用户裁定取 WPStud：帝之錦囊 / 帝之锦囊（系统原 美國(1) / 美国(1)）"
+  },
+  "au-invincible-sage": {
+   "birth_year": 2019,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2019 覆盖系统 2020"
+  },
+  "au-jolly-banner": {
+   "birth_year": 2011,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2011 覆盖系统 2012"
+  },
+  "ire-magic-wand": {
+   "names": {
+    "hk": "魔術杖",
+    "sc": "魔术杖"
+   },
+   "_name_source": "WPStud",
+   "_name_decided_at": "2026-12-25",
+   "_name_url": "https://www.wpstud.com/Translation/Horse/HorseList.html",
+   "_note": "港译按 2026-12-25 用户裁定取 WPStud：魔術杖 / 魔术杖（系统原 巫師杖 / 巫师杖）"
+  },
+  "ire-marsha": {
+   "birth_year": 2013,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2013 覆盖系统 缺；港译保留系统「天將瑪莎」（WPStud 作「天將馬莎」，「馬」按 HKJC 2017-09-29 出賽表改为「瑪」，不改系统名）"
+  },
+  "au-nature-strip": {
+   "birth_year": 2014,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2014 覆盖系统 2015"
+  },
+  "au-observer": {
+   "birth_year": 2022,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2022 覆盖系统 2023"
+  },
+  "us-oscar-performance": {
+   "birth_year": 2014,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2014 覆盖系统 缺"
+  },
+  "nz-ping-hai-star": {
+   "birth_year": 2013,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2013 覆盖系统 缺"
+  },
+  "au-pride-of-jenni": {
+   "birth_year": 2017,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2017 覆盖系统 2018"
+  },
+  "ire-profitable": {
+   "birth_year": 2012,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2012 覆盖系统 缺"
+  },
+  "au-rubylot": {
+   "birth_year": 2020,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2020 覆盖系统 2021"
+  },
+  "ire-seventh-heaven": {
+   "birth_year": 2013,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2013 覆盖系统 缺"
+  },
+  "au-sight-success": {
+   "birth_year": 2016,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2016 覆盖系统 2017"
+  },
+  "fr-silverwave": {
+   "birth_year": 2012,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2012 覆盖系统 缺"
+  },
+  "us-sioux-nation": {
+   "birth_year": 2015,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2015 覆盖系统 缺"
+  },
+  "us-siskin": {
+   "birth_year": 2017,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2017 覆盖系统 缺"
+  },
+  "au-southern-legend": {
+   "birth_year": 2012,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2012 覆盖系统 2013"
+  },
+  "us-stormy-liberal": {
+   "names": {
+    "hk": "極地風暴",
+    "sc": "极地风暴"
+   },
+   "_name_source": "WPStud",
+   "_name_decided_at": "2026-12-25",
+   "_name_url": "https://www.wpstud.com/Translation/Horse/HorseList.html",
+   "_note": "港译按 2026-12-25 用户裁定取 WPStud：極地風暴 / 极地风暴（系统原 狂暴不羈 / 狂暴不羁）"
+  },
+  "ire-study-of-man": {
+   "birth_year": 2015,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2015 覆盖系统 缺"
+  },
+  "au-super-sunny-sing": {
+   "birth_year": 2018,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2018 覆盖系统 缺"
+  },
+  "au-sword-point": {
+   "birth_year": 2018,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2018 覆盖系统 2019"
+  },
+  "au-tentyris": {
+   "birth_year": 2022,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2022 覆盖系统 2023"
+  },
+  "au-thanks-forever": {
+   "birth_year": 2015,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2015 覆盖系统 2016"
+  },
+  "au-the-autumn-sun": {
+   "birth_year": 2015,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2015 覆盖系统 缺"
+  },
+  "au-think-it-over": {
+   "birth_year": 2015,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2015 覆盖系统 2016"
+  },
+  "ire-winter": {
+   "birth_year": 2014,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2014 覆盖系统 缺"
+  },
+  "au-winx": {
+   "birth_year": 2011,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2011 覆盖系统 2012"
+  },
+  "gb-wuheida": {
+   "birth_year": 2014,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2014 覆盖系统 缺"
+  },
+  "fr-zarak": {
+   "birth_year": 2013,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2013 覆盖系统 缺"
+  },
+  "au-amphitrite": {
+   "birth_year": 2015,
+   "_note": "生年按 2026-12-25 用户特批：以核对数据 2015 覆盖系统 2016"
   }
  }
 }

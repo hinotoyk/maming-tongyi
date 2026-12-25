@@ -511,6 +511,31 @@ def report_names(sc: dict) -> None:
         elif seed_rows:
             ok("历史马种子出处完整", f"{len(seed_rows)} 行全部带 name_source + decided_at")
         csv_hk |= seed_hk
+        # 马匹人工覆盖层（horse-overrides.json）改过的港译同样要有人工出处：
+        # entry 里带 names.hk 的，必须同时带 `_name_source` 与 `_name_decided_at`。
+        ov_hk = set()
+        ov_bad = []
+        ov_path = C.DATA_SRC / "horse-overrides.json"
+        if ov_path.exists():
+            ov_doc = json.loads(ov_path.read_text(encoding="utf-8"))
+            for uid, patch in (ov_doc.get("entries") or {}).items():
+                if uid.startswith("_") or not isinstance(patch, dict):
+                    continue
+                nm = patch.get("names")
+                if not isinstance(nm, dict):
+                    continue
+                v = (nm.get("hk") or "").strip()
+                if not v:
+                    continue
+                ov_hk.add(v)
+                if not (patch.get("_name_source") or "").strip() or not (patch.get("_name_decided_at") or "").strip():
+                    ov_bad.append(uid)
+        if ov_bad:
+            fail("覆盖层名称缺出处",
+                 f"{len(ov_bad)} 条 horse-overrides 改了 hk 但缺 _name_source/_name_decided_at：{ov_bad[:3]}")
+        elif ov_hk:
+            ok("覆盖层名称出处完整", f"{len(ov_hk)} 个覆盖港译带 _name_source + _name_decided_at")
+        csv_hk |= ov_hk
         missing = sorted(sc["hk_values"] - csv_hk)
         if missing:
             fail("真源有名字没出处",

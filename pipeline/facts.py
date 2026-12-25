@@ -215,7 +215,8 @@ class Facts:
             h = by_uid.get(as_text(p.get("horse_uid")) or "")
             if not h:
                 continue
-            sex = {"牡": "M", "牝": "F", "騸": "G"}.get((p.get("sex_jp") or "")[:1], "")
+            # JBIS 基本情報的骟马写作「セ」（セン），与「騸」同义，一并折成 G
+            sex = {"牡": "M", "牝": "F", "騸": "G", "セ": "G"}.get((p.get("sex_jp") or "")[:1], "")
             h["birth_date"] = as_text(p.get("birth_date")) or h["birth_date"]
             h["color"] = as_text(p.get("color")) or h["color"]
             h["sex"] = sex or h["sex"]
