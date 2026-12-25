@@ -115,6 +115,27 @@ function renderHorse(h: HorseView): string {
     })
     .join('');
 
+  // 出处记录：有公告的马照旧逐场列（公告日 → 赛事 → 出现形式 → 原件）。
+  // 没有公告的不是「查无出处」：核对台选中导入的历史马（data-src/legacy-horse-seed.csv，1,287 匹）
+  // 本来就不在赛马会公告里，出处是网络公开资料——右注与正文直接写明「数据来源于网络」，
+  // 不摆一张四列空表（公告日/赛事/出现形式/原件）去说「暂无公告记录」。
+  // 当前数据里 entries 为空 ⇔ 这批历史马（1,287/1,287 已核对）；以后若有其它来源的无公告马，
+  // 要先在实体上补出处字段，不能再靠 entries 为空推断。
+  const sourcesBlock = rows
+    ? `<div class="sec">出处记录 · <span class="en">SOURCES</span>` +
+      `<span class="sec-right">${h.entries.length} 场公告</span></div>` +
+      // mbcards = 窄屏一行一卡的开关（styles/mobile.css 只认这个 class，桌面无任何规则）
+      `<div class="card mbcards"><table>` +
+      `<thead><tr>` +
+      `<th style="width:112px">公告日</th><th>赛事</th>` +
+      `<th style="width:120px">出现形式</th><th style="width:132px">原件</th>` +
+      `</tr></thead>` +
+      `<tbody>${rows}</tbody>` +
+      `</table></div>`
+    : `<div class="sec">出处记录 · <span class="en">SOURCES</span>` +
+      `<span class="sec-right">数据来源于网络</span></div>` +
+      `<div class="empty"><b>数据来源于网络</b>该马匹暂无赛马会公告记录，档案整理自维基百科、WPStud 等网络公开资料。</div>`;
+
   return (
     renderBack(listHref, '返回马匹') +
     `<div class="crumb">` +
@@ -140,16 +161,7 @@ function renderHorse(h: HorseView): string {
     (pedRight ? `<span class="sec-right">${pedRight}</span>` : '') +
     `</div>` +
     pedBlock +
-    `<div class="sec">出处记录 · <span class="en">SOURCES</span>` +
-    `<span class="sec-right">${h.entries.length} 场公告</span></div>` +
-    // mbcards = 窄屏一行一卡的开关（styles/mobile.css 只认这个 class，桌面无任何规则）
-    `<div class="card mbcards"><table>` +
-    `<thead><tr>` +
-    `<th style="width:112px">公告日</th><th>赛事</th>` +
-    `<th style="width:120px">出现形式</th><th style="width:132px">原件</th>` +
-    `</tr></thead>` +
-    `<tbody>${rows || '<tr><td colspan="4" class="nores mb-full">暂无公告记录。</td></tr>'}</tbody>` +
-    `</table></div>`
+    sourcesBlock
   );
 }
 

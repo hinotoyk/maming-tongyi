@@ -72,6 +72,8 @@ COVERAGE_NOTE = ("news.last_date = 已发布处理到的日期（取本机 cache
 
 # 分页顺序不再由导出侧算「加权轮转」：v4 的翻页顺序 = 索引行序（马匹按桶名 + uid，
 # 赛事按 race_date 倒序，人物按 role + uid），前端直接按索引切片，不再复制一份 rows.json。
+# 例外：/horses/ 页面逻辑装配全量索引后按「生年倒序 → 同生年按地区拼音分组 → uid」重排
+# （front/pages/horses.ts，SCHEMA §4.2）；索引存储序不动。
 SCHEMA = "names/v4"
 INDEX_SCHEMA = "index/v4"
 ENTITY_SCHEMA = "entity/v4"
