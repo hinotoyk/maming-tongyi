@@ -5,14 +5,14 @@
   "note": "分桶 JSONL 真源：桶内一行一实体、按 uid 升序；站点产物由 s6c_split_public 拆出来",
   "source": "cache/*.csv（S3 / S4）经 pipeline/facts.py 组装"
  },
- "generated_at": "2026-12-25T13:06:32+08:00",
+ "generated_at": "2026-12-25T14:30:24+08:00",
  "counts": {
   "horses": 26502,
   "races": 3095,
   "persons": 3878,
   "names": 33446,
   "aliases": 2,
-  "pedigree": 3366
+  "pedigree": 4356
  },
  "entities": {
   "horses": 26502,
