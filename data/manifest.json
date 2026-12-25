@@ -5,28 +5,28 @@
   "note": "分桶 JSONL 真源：桶内一行一实体、按 uid 升序；站点产物由 s6c_split_public 拆出来",
   "source": "cache/*.csv（S3 / S4）经 pipeline/facts.py 组装"
  },
- "generated_at": "2026-12-25T17:26:54+08:00",
+ "generated_at": "2026-12-25T22:34:50+00:00",
  "counts": {
-  "horses": 26007,
-  "races": 3089,
-  "persons": 3866,
-  "names": 32933,
+  "horses": 26045,
+  "races": 3093,
+  "persons": 3867,
+  "names": 32976,
   "aliases": 2,
-  "pedigree": 4356
+  "pedigree": 3003
  },
  "entities": {
-  "horses": 26007,
-  "races": 3089,
-  "persons": 3866
+  "horses": 26045,
+  "races": 3093,
+  "persons": 3867
  },
  "curation": {
-  "curated": 4356,
-  "pending": 21651,
+  "curated": 4393,
+  "pending": 21652,
   "policy": "抓取全量、译名只维护日本籍（horse.curation = curated）",
   "regions": [
    {
     "region": "日本",
-    "announcements": 403,
+    "announcements": 404,
     "status": "curated"
    },
    {
@@ -160,7 +160,7 @@
    },
    {
     "p": "ir",
-    "n": 6246
+    "n": 6247
    },
    {
     "p": "it",
@@ -168,7 +168,7 @@
    },
    {
     "p": "jp",
-    "n": 4356
+    "n": 4393
    },
    {
     "p": "ko",
@@ -246,7 +246,7 @@
    },
    {
     "p": "jr",
-    "n": 498
+    "n": 502
    },
    {
     "p": "ko",
@@ -280,7 +280,7 @@
    },
    {
     "p": "t_",
-    "n": 2507
+    "n": 2508
    }
   ]
  },
@@ -300,7 +300,7 @@
     "runs",
     "curation"
    ],
-   "count": 26007,
+   "count": 26045,
    "buckets": [
     "ar",
     "au",
@@ -347,7 +347,7 @@
     "region",
     "runners"
    ],
-   "count": 3089
+   "count": 3093
   },
   "persons": {
    "file": "index/persons.jsonl",
@@ -360,7 +360,7 @@
     "horses",
     "variants"
    ],
-   "count": 3866
+   "count": 3867
   }
  },
  "formats": {
@@ -370,8 +370,8 @@
  },
  "carry": {
   "horses": 0,
-  "races": 1,
+  "races": 0,
   "persons": 0
  },
- "index_total": 1470
+ "index_total": 1471
 }

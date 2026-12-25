@@ -2,10 +2,10 @@
 "_meta": {
 "schema": "cross/person-names/v1",
 "updated": "2026-12-25",
-"count": 3863,
+"count": 3864,
 "roles": {
 "jockey": 1359,
-"trainer": 2504
+"trainer": 2505
 },
 "fold": "NFKC + lower + 去空白 / . / ・ / · / •",
 "source": "maming-tongyi data/persons（names.original/en/hk/sc + variants）",
@@ -28744,6 +28744,19 @@
 "Hiroki Kawashima",
 "河嶋宏樹",
 "河嶋宏树"
+]
+},
+{
+"uid": "t-hiroki-koga",
+"role": "trainer",
+"hk": "古賀大生",
+"sc": "古贺大生",
+"en": "Hiroki Koga",
+"original": "Hiroki Koga",
+"aliases": [
+"Hiroki Koga",
+"古賀大生",
+"古贺大生"
 ]
 },
 {
