@@ -404,6 +404,10 @@ ORIGIN = {
     "RUS": ("rus", "俄罗斯", "RUS"),
     "IND": ("ind", "印度", "IND"),
     "MAL": ("mal", "马来西亚", "MYS"),
+    # HKJC 公告里出现的其他产地后缀（2026-12-25 补齐：原来落到「未知」导致国家码直出）
+    "CRO": ("cro", "克罗地亚", "HRV"),
+    "KSA": ("ksa", "沙特阿拉伯", "SAU"),
+    "MOR": ("mor", "摩洛哥", "MAR"),
 }
 
 
@@ -697,6 +701,10 @@ def classify_header(cell: str) -> str | None:
         return "gear"
     if re.search(r"horse\s*name", c):
         return "horse_en"
+    # 香港賽馬會「優先出賽馬匹名單」表頭只写 `Horse`（不是 `Horse Name`），
+    # 漏认它会让整张表把中文名当英文名（2026-12-25 修：打吡/經典盃优先名单）
+    if re.fullmatch(r"horse", c):
+        return "horse_en"
     if re.search(r"馬名|马名|獲選馬匹|获选马匹", c):
         return "horse_zh"
     if re.search(r"draw|排位|檔位|档位", c):
@@ -714,6 +722,101 @@ def classify_header(cell: str) -> str | None:
     if re.search(r"trainer|練馬師|练马师", c):
         return "trainer_en" if "trainer" in c else "trainer_zh"
     return None
+
+
+# ── 马名清洗 / 非马匹行（2026-12-25 数据清洗） ─────────────────────────────
+# HKJC 表里的脚注标记（`*` 優先出賽、`#` / `@` 名單註腳）和原件转换带出的私用区字符
+# 都不是马名的一部分；不剥掉会造出 `紫荊拼搏 #` 这种实体，还让同一匹马裂成两个 uid。
+_HORSE_EDGE_MARK = " \t\r\n\u00a0\u3000#＃@＊*※†‡"
+_HORSE_MARK_TRANS = str.maketrans("", "", _HORSE_EDGE_MARK)
+
+
+def clean_horse_name(text: str | None) -> str:
+    """剥掉马名首尾的脚注标记 / 私用区字符，压缩空白。只清边缘，不动名字本身。"""
+    t = unicodedata.normalize("NFC", text or "")
+    # 私用区（PowerPoint/PDF 转出来的图标字）与格式控制符：不是文字
+    t = "".join(ch for ch in t if not (0xE000 <= ord(ch) <= 0xF8FF)
+                and unicodedata.category(ch) not in ("Cf", "Co", "Cs"))
+    t = t.strip(_HORSE_EDGE_MARK)
+    t = re.sub(r"[ \t\u00a0\u3000]+", " ", t)
+    return t.strip()
+
+
+_SECTION_ZH_RE = re.compile(
+    r"^(?:[一二三四五六七八九十\d]+歲(?:及以上|以上)?)\s*[－\-–—]?\s*"
+    r"(?:雄馬|雌馬|閹馬|雄馬及閹馬|雌馬及牝馬|馬匹)"
+)
+_SECTION_EN_RE = re.compile(r"^\d+\s*year\s*olds?\b", re.I)
+_SECTION_EN_SEX_RE = re.compile(r"\b(colts?|fillies|geldings?|mares?|horses?)\b", re.I)
+_LABEL_NAMES = {
+    "horse", "horse name", "horse names", "馬名", "马名",
+    "trainer", "trainer name", "練馬師", "练马师",
+    "jockey", "jockey name", "騎師", "骑师",
+    "brand no", "烙印編號", "烙印编号", "香港烙印編號", "澳門烙印編號",
+    "評分", "评分", "ratings", "rating", "age", "sex",
+}
+
+
+def is_non_horse_row(en: str | None, zh: str | None) -> bool:
+    """表格里的非马匹行：按年龄/性别分组的段标题、重复表头、名单尾注。
+
+    2026-12-25 修：報名名單的 `四歲及以上－雄馬及閹馬 / 4 year olds and upwards - Colts,
+    Horses and Geldings`、优先名单尾注 `退出 Withdrawn:`、重复表头 `馬名 Horse Name`
+    曾被当成马匹入库，造出 `unk-3-year-olds-fillies` 这类脏实体。
+    """
+    e = clean_horse_name(en)
+    z = clean_horse_name(zh)
+    if not e and not z:
+        return True
+    el = e.lower().strip()
+    zl = z.strip()
+    if _SECTION_EN_RE.search(el) and _SECTION_EN_SEX_RE.search(el):
+        return True
+    if _SECTION_ZH_RE.search(zl):
+        return True
+    if el in _LABEL_NAMES or zl in _LABEL_NAMES:
+        return True
+    if re.search(r"brand\s*no|烙印|horse\s*name", el) or re.search(r"烙印|馬名|练马师|練馬師", zl):
+        # 该格是表头文字而不是马名：典型是重复表头行（`烙印編號 Brand No Horse`）
+        return True
+    if re.search(r"^(?:退出|後備|后备|withdrawn|reserves?)\b", el) or \
+       re.search(r"^(?:退出|後備|后备|reserve)", zl, re.I):
+        return True
+    # 纯品牌/护照编号（`J050` 这种错位列被读成马名）
+    if re.fullmatch(r"[A-Z]\d{3}", el) or re.fullmatch(r"[A-Z]\d{3}", zl):
+        return True
+    return False
+
+
+_RESERVE_BLOCK_RE = re.compile(
+    r"^(?:後備名單|後備馬匹|後備|后备名单|后备|備用|reserves?|退出\s*withdrawn|退出馬匹|退出|withdrawn)\s*[:：]?$",
+    re.I,
+)
+
+
+def is_tail_block(cells: list[str]) -> bool:
+    """名单表尾部区块（後備名單 / 退出 Withdrawn）的起始行。
+
+    与「獲選馬匹名單」口径一致：後備 / 退出馬匹不算正选名单，遇到即停止解析该表。
+    只在「整行只有这一个小标题」（≤2 个非空格）时才算，避免把表格数据里的
+    Draw 列 = 「退出」当成区块标题（澳洲排位表常见）。
+    """
+    filled = [re.sub(r"\s+", " ", _cell_text(c)).strip() for c in cells if _cell_text(c)]
+    if len(filled) > 2:
+        return False
+    for t in filled:
+        if _RESERVE_BLOCK_RE.match(t):
+            return True
+    return False
+
+
+def is_withdrawn_row(cells: list[str]) -> bool:
+    """单匹马「退出 / Withdrawn」行（排位表把 Draw 格写成退出，其余列留空）。"""
+    vals = [re.sub(r"\s+", " ", _cell_text(c)).strip().lower() for c in cells if _cell_text(c)]
+    if len(vals) > 4:
+        return False
+    return any(v in ("退出", "withdrawn", "scratched", "scr") for v in vals) and \
+        not any(re.search(r"\d", v) for v in vals)
 
 
 def looks_like_header(cells: list[str]) -> bool:
@@ -793,6 +896,29 @@ def parse_entry_rows(table: list[list[str]], ctx_text: str = "") -> tuple[str, l
         info = ctx_text
 
     roles, spans = header_layout(table[hdr_at])
+    data_rows = table[hdr_at + 1:]
+
+    # 「空表头在名字列之前」的模板（港澳盃 2018：`烙印 / 空 / 馬名 / 空 / 練馬師 / 評分`，
+    # 数据行是 `V110 / JOYFUL TRINITY (IRE) / 壯思飛 / C Fownes / 方嘉柏 / 110`）：
+    # 表头把英文副列放在中文列前面，按「合并格在後」去解释会把练马师当成马名。
+    # 只在数据行确实能满足「空列是拉丁名、名字列是汉字」时才改映射，避免误伤合并格。
+    for base in _NAME_ROLES:
+        zh_i = roles.get(f"{base}_zh")
+        if zh_i is None or zh_i <= 0 or _cell_text(table[hdr_at][zh_i - 1]):
+            continue
+        hits = 0
+        for row in data_rows[:8]:
+            if zh_i >= len(row):
+                continue
+            left = _cell_text(row[zh_i - 1])
+            here = _cell_text(row[zh_i])
+            if (left and not has_cjk(left) and re.search(r"[A-Za-z]{2,}", left)
+                    and has_cjk(here)):
+                hits += 1
+        if hits:
+            roles[f"{base}_en"] = zh_i - 1
+            roles[f"{base}_zh"] = zh_i
+            spans.pop(base, None)
 
     def _span_names(row: list[str], a: int, b: int) -> tuple[str, str]:
         vals = [_cell_text(row[k]) for k in range(a, min(b + 1, len(row))) if _cell_text(row[k])]
@@ -810,15 +936,25 @@ def parse_entry_rows(table: list[list[str]], ctx_text: str = "") -> tuple[str, l
         return vals[0], vals[1]
 
     out: list[dict] = []
-    for row in table[hdr_at + 1:]:
-        filled = [_cell_text(c) for c in row if _cell_text(c)]
+    for row in data_rows:
+        cells_raw = [_cell_text(c) for c in row]
+        if is_tail_block(cells_raw):
+            break                        # 後備 / 退出 区块：不算正选名单
+        if is_withdrawn_row(cells_raw):
+            continue                     # 该匹马已退出，不算本场名单
+        # 后备行首格是顺位 `R1`（与表头列数错开一格），且整段已在上面截断；单独拦一道
+        if cells_raw and re.fullmatch(r"R\d+", cells_raw[0] or ""):
+            continue
+        filled = [c for c in cells_raw if c]
         if len(filled) < 2:
             continue
-        rec = {role: (_cell_text(row[i]) if i < len(row) else "") for role, i in roles.items()}
+        rec = {role: (cells_raw[i] if i < len(cells_raw) else "") for role, i in roles.items()}
         for base, (a, b) in spans.items():
             en, zh = _span_names(row, a, b)
             rec[f"{base}_en"], rec[f"{base}_zh"] = en, zh
         if not (rec.get("horse_en") or "").strip() and not (rec.get("horse_zh") or "").strip():
+            continue
+        if is_non_horse_row(rec.get("horse_en"), rec.get("horse_zh")):
             continue
         out.append(rec)
     return info, out

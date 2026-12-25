@@ -5,23 +5,23 @@
   "note": "分桶 JSONL 真源：桶内一行一实体、按 uid 升序；站点产物由 s6c_split_public 拆出来",
   "source": "cache/*.csv（S3 / S4）经 pipeline/facts.py 组装"
  },
- "generated_at": "2026-12-25T14:30:24+08:00",
+ "generated_at": "2026-12-25T14:56:45+08:00",
  "counts": {
-  "horses": 26502,
-  "races": 3095,
-  "persons": 3878,
-  "names": 33446,
+  "horses": 26007,
+  "races": 3089,
+  "persons": 3866,
+  "names": 32933,
   "aliases": 2,
-  "pedigree": 4356
+  "pedigree": 4031
  },
  "entities": {
-  "horses": 26502,
-  "races": 3095,
-  "persons": 3878
+  "horses": 26007,
+  "races": 3089,
+  "persons": 3866
  },
  "curation": {
   "curated": 4356,
-  "pending": 22146,
+  "pending": 21651,
   "policy": "抓取全量、译名只维护日本籍（horse.curation = curated）",
   "regions": [
    {
@@ -100,11 +100,11 @@
   "horses": [
    {
     "p": "ar",
-    "n": 109
+    "n": 108
    },
    {
     "p": "au",
-    "n": 3791
+    "n": 3821
    },
    {
     "p": "be",
@@ -112,7 +112,7 @@
    },
    {
     "p": "br",
-    "n": 42
+    "n": 44
    },
    {
     "p": "ca",
@@ -136,7 +136,7 @@
    },
    {
     "p": "fr",
-    "n": 2088
+    "n": 2089
    },
    {
     "p": "gb",
@@ -145,6 +145,10 @@
    {
     "p": "ge",
     "n": 582
+   },
+   {
+    "p": "hk",
+    "n": 248
    },
    {
     "p": "ho",
@@ -156,7 +160,7 @@
    },
    {
     "p": "ir",
-    "n": 6238
+    "n": 6246
    },
    {
     "p": "it",
@@ -180,7 +184,7 @@
    },
    {
     "p": "nz",
-    "n": 1117
+    "n": 1133
    },
    {
     "p": "pe",
@@ -195,6 +199,10 @@
     "n": 1564
    },
    {
+    "p": "si",
+    "n": 56
+   },
+   {
     "p": "sp",
     "n": 3
    },
@@ -207,16 +215,12 @@
     "n": 5
    },
    {
-    "p": "un",
-    "n": 856
-   },
-   {
     "p": "ur",
     "n": 12
    },
    {
     "p": "us",
-    "n": 1359
+    "n": 1360
    }
   ],
   "races": [
@@ -234,11 +238,11 @@
    },
    {
     "p": "gb",
-    "n": 1157
+    "n": 1155
    },
    {
     "p": "hk",
-    "n": 110
+    "n": 107
    },
    {
     "p": "jr",
@@ -254,7 +258,7 @@
    },
    {
     "p": "mi",
-    "n": 11
+    "n": 10
    },
    {
     "p": "sa",
@@ -272,11 +276,11 @@
   "persons": [
    {
     "p": "j_",
-    "n": 1360
+    "n": 1359
    },
    {
     "p": "t_",
-    "n": 2518
+    "n": 2507
    }
   ]
  },
@@ -296,7 +300,7 @@
     "runs",
     "curation"
    ],
-   "count": 26502,
+   "count": 26007,
    "buckets": [
     "ar",
     "au",
@@ -310,6 +314,7 @@
     "fr",
     "gb",
     "ge",
+    "hk",
     "ho",
     "hu",
     "ir",
@@ -322,10 +327,10 @@
     "pe",
     "po",
     "sa",
+    "si",
     "sp",
     "sw",
     "tu",
-    "un",
     "ur",
     "us"
    ]
@@ -342,7 +347,7 @@
     "region",
     "runners"
    ],
-   "count": 3095
+   "count": 3089
   },
   "persons": {
    "file": "index/persons.jsonl",
@@ -355,7 +360,7 @@
     "horses",
     "variants"
    ],
-   "count": 3878
+   "count": 3866
   }
  },
  "formats": {
@@ -365,7 +370,7 @@
  },
  "carry": {
   "horses": 0,
-  "races": 2,
+  "races": 1,
   "persons": 0
  },
  "index_total": 1470

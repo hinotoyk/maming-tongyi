@@ -102,8 +102,9 @@ def strip_cn_suffix(raw: str) -> tuple[str, str | None]:
 
 def pick_names(a: str, b: str) -> tuple[str | None, str | None, str | None]:
     """两列里分出（拉丁名, 汉字名, 汉字后缀给出的产地）。列序不可靠，按字符集判断。"""
-    a_clean, a_cn = strip_cn_suffix(a)
-    b_clean, b_cn = strip_cn_suffix(b)
+    # 先剥脚注标记（`*` / `#` / `@`）和转换残字：它们是表格注脚，不是名字的一部分
+    a_clean, a_cn = strip_cn_suffix(C.clean_horse_name(a))
+    b_clean, b_cn = strip_cn_suffix(C.clean_horse_name(b))
     a_latin = bool(a_clean) and not C.has_cjk(a_clean)
     b_latin = bool(b_clean) and not C.has_cjk(b_clean)
     if C.has_cjk(a_clean) and b_latin:
@@ -188,9 +189,15 @@ def rows_to_entries(recs: list[dict], race_uid: str, scraped_from: str, doc_url:
         en, zh, origin_cn = pick_names(rec.get("horse_en", ""), rec.get("horse_zh", ""))
         if not en and not zh:
             continue
+        if C.is_non_horse_row(en, zh):
+            continue
         origin = None
         if en:
             en, origin = C.split_en(en)
+            en = C.clean_horse_name(en) or None
+        zh = C.clean_horse_name(zh) or None
+        if not en and not zh:
+            continue
         origin = origin or origin_cn
         prefix, _, _ = C.origin_meta(origin)
         uid = f"{prefix}-{C.slug(en)}" if en and C.slug(en) else f"{prefix}-{C.short_hash(en or zh or '', 8)}"
@@ -438,7 +445,8 @@ def parse_selected_rows(table: list[list[str]]) -> list[dict]:
             horse_en, horse_zh = (a if latin(a) else b), ""
         else:
             continue
-        if len(horse_en) < 2:
+        horse_en, horse_zh = C.clean_horse_name(horse_en), C.clean_horse_name(horse_zh)
+        if len(horse_en) < 2 or C.is_non_horse_row(horse_en, horse_zh):
             continue
         rating = None
         for j in range(k - 3, -1, -1):
@@ -473,6 +481,9 @@ def _awards_rows_from_cells(cells: list[str]) -> list[dict]:
         elif latin(a) or latin(b):
             horse_en, horse_zh = (a if latin(a) else b), ""
         else:
+            continue
+        horse_en, horse_zh = C.clean_horse_name(horse_en), C.clean_horse_name(horse_zh)
+        if len(horse_en) < 2 or C.is_non_horse_row(horse_en, horse_zh):
             continue
         rating = ""
         for j in range(i - 3, max(-1, i - 6), -1):
@@ -672,6 +683,171 @@ def merge_selected_races(races: list[dict], entries: list[dict],
         if not (e["race_uid"] in best_doc and e.get("_src_doc") != best_doc[e["race_uid"]])
     ]
     return kept_races, kept_entries
+
+
+# ── 未知产地马匹归并（2026-12-25） ──────────────────────────────────────
+# 報名名單 / 優先出賽名單 / 早期「宣佈出賽馬匹名單」只给中文名（或英文名不带产地后缀），
+# 早期逻辑一律造 `unk-{hash}` / `unk-{slug}`，结果同一匹香港马在正式名单里有正规 uid、
+# 在报名阶段又冒出一个 unk 分身：列表里「地区」是一排「—」，还和马匹页重复。
+# 这里按「同一场比赛/全部公告里出现过的同名实体」把它们并回正规 uid；实在没有正规记录
+# 的本地赛驹，按赛事地区补成香港（HK）/ 新加坡（SIN）——它们确是当地赛驹，产地未公布，
+# 地区列取注册/出赛地区（与原产地后缀的「地区」口径在缺省时一致，见 SCHEMA §4.5）。
+_REGION_ORIGIN = {"香港": "HK", "其他/待核对": "HK", "新加坡": "SIN"}
+
+
+def resolve_unknown_horses(races: list[dict], entries: list[dict],
+                           doc_entries: list[dict]) -> tuple[int, int, int]:
+    """把 `unk-*` 马匹并入正规 uid（同名唯一才并），剩下的按赛事地区补 origin/uid。
+
+    返回 (并入正规实体数, 新建本地实体数, 仍有未决 uid 数)。
+    """
+    def kz(v) -> str:
+        return re.sub(r"\s+", "", C.fold_name(C.clean_horse_name(v)))
+
+    def ke(v) -> str:
+        return re.sub(r"\s+", " ", C.fold_name(C.clean_horse_name(v))).strip().lower()
+
+    canon_en: dict[str, set[str]] = {}
+    canon_zh: dict[str, set[str]] = {}
+    canon_origin: dict[str, str] = {}
+    for e in entries:
+        u = e.get("horse_uid") or ""
+        if not u or u.startswith("unk-"):
+            continue
+        en, zh = ke(e.get("horse_en")), kz(e.get("horse_zh"))
+        if en:
+            canon_en.setdefault(en, set()).add(u)
+        if zh:
+            canon_zh.setdefault(zh, set()).add(u)
+        if e.get("origin") and not canon_origin.get(u):
+            canon_origin[u] = e["origin"]
+
+    unk_uids = {e.get("horse_uid") for e in entries
+                if (e.get("horse_uid") or "").startswith("unk-")}
+    if not unk_uids:
+        return 0, 0, 0
+
+    # 按同名（中文或英文）连通 unk 分身
+    parent = {u: u for u in unk_uids}
+
+    def find(x: str) -> str:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    def union(a: str, b: str) -> None:
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[max(ra, rb)] = min(ra, rb)
+
+    first: dict[tuple[str, str], str] = {}
+    rows_by_uid: dict[str, list[dict]] = {}
+    for e in entries:
+        u = e.get("horse_uid") or ""
+        if u not in parent:
+            continue
+        rows_by_uid.setdefault(u, []).append(e)
+        for kind, val in (("z", kz(e.get("horse_zh"))), ("e", ke(e.get("horse_en")))):
+            if not val:
+                continue
+            key = (kind, val)
+            if key in first:
+                union(u, first[key])
+            else:
+                first[key] = u
+
+    groups: dict[str, list[str]] = {}
+    for u in unk_uids:
+        groups.setdefault(find(u), []).append(u)
+
+    race_by_uid = {r["race_uid"]: r for r in races}
+    taken = set(canon_origin) | {e.get("horse_uid") for e in entries if e.get("horse_uid")}
+    mapping: dict[str, tuple[str, str]] = {}
+    merged_into, created = 0, 0
+    for members in groups.values():
+        g_rows = [r for u in members for r in rows_by_uid.get(u, [])]
+        votes: dict[str, int] = {}
+        for e in g_rows:
+            en, zh = ke(e.get("horse_en")), kz(e.get("horse_zh"))
+            for table, val in ((canon_en, en), (canon_zh, zh)):
+                if val and len(table.get(val, ())) == 1:
+                    cu = next(iter(table[val]))
+                    votes[cu] = votes.get(cu, 0) + 1
+        if votes:
+            target = sorted(votes.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+            fill = canon_origin.get(target, "")
+            for u in members:
+                mapping[u] = (target, fill)
+            merged_into += 1
+            continue
+
+        # 没有正规记录：按赛事地区补出赛/注册地（只对能确定地区的本地赛事）
+        regions: dict[str, int] = {}
+        for e in g_rows:
+            rg = race_by_uid.get(e["race_uid"], {}).get("region") or ""
+            regions[rg] = regions.get(rg, 0) + 1
+        region = max(regions.items(), key=lambda kv: kv[1])[0] if regions else ""
+        origin = _REGION_ORIGIN.get(region, "")
+        if not origin:
+            continue                     # 留作 unk-，由体检暴露出来，不硬猜
+        en_votes: dict[str, tuple[str, int]] = {}
+        zh_votes: dict[str, tuple[str, int]] = {}
+        for e in g_rows:
+            raw_en = C.clean_horse_name(e.get("horse_en"))
+            raw_zh = C.clean_horse_name(e.get("horse_zh"))
+            if raw_en:
+                k = ke(raw_en)
+                en_votes[k] = (raw_en, en_votes.get(k, (raw_en, 0))[1] + 1)
+            if raw_zh:
+                k = kz(raw_zh)
+                zh_votes[k] = (raw_zh, zh_votes.get(k, (raw_zh, 0))[1] + 1)
+        en_disp = max(en_votes.values(), key=lambda x: x[1])[0] if en_votes else ""
+        zh_disp = max(zh_votes.values(), key=lambda x: x[1])[0] if zh_votes else ""
+        body = C.slug(en_disp) if en_disp else C.short_hash(zh_disp or en_disp or members[0], 8)
+        prefix = C.origin_meta(origin)[0]
+        new_uid = f"{prefix}-{body}"
+        if new_uid in taken:
+            new_uid = f"{new_uid}-{C.short_hash(members[0], 4)}"
+        taken.add(new_uid)
+        for u in members:
+            mapping[u] = (new_uid, origin)
+        created += 1
+
+    for rows in (entries, doc_entries):
+        for e in rows:
+            hit = mapping.get(e.get("horse_uid") or "")
+            if not hit:
+                continue
+            e["horse_uid"] = hit[0]
+            if hit[1] and not (e.get("origin") or "").strip():
+                e["origin"] = hit[1]
+
+    def merge_dups(rows: list[dict], keys: tuple[str, ...]) -> list[dict]:
+        out: list[dict] = []
+        seen: dict[tuple, dict] = {}
+        for e in rows:
+            k = tuple(e.get(f) or "" for f in keys)
+            tgt = seen.get(k)
+            if tgt is None:
+                seen[k] = e
+                out.append(e)
+            else:
+                for f, v in e.items():
+                    if not tgt.get(f) and v:
+                        tgt[f] = v
+        return out
+
+    entries[:] = merge_dups(entries, ("race_uid", "horse_uid"))
+    doc_entries[:] = merge_dups(doc_entries, ("race_uid", "doc_url", "horse_uid"))
+    counts: dict[str, int] = {}
+    for e in entries:
+        counts[e["race_uid"]] = counts.get(e["race_uid"], 0) + 1
+    for r in races:
+        r["entries_count"] = counts.get(r["race_uid"], 0)
+
+    left = len({e.get("horse_uid") for e in entries if (e.get("horse_uid") or "").startswith("unk-")})
+    return merged_into, created, left
 
 
 def parse_doc(uid: str, meta: dict, soffice: str | None, verbose: bool = False,
@@ -983,11 +1159,24 @@ def dedupe_same_race(races: list[dict], entries: list[dict],
     for r in races:
         if r["race_uid"] in drop or not r.get("_baoming"):
             continue
-        if r.get("race_date") and r.get("distance"):
+        # 报名名单即使带上了赛期/途程（如 2024 打吡第三階段从表里取到了 4-28 / 2000 米），
+        # 只要正式名单那场缺赛期（内联名单常见），第一遍按 (赛期, 途程) 就配不上；
+        # HKJC 这类内联报名公告仍按「赛事名归一 + 公告日 ≤90 天」并回正式名单，
+        # 避免留下 1 匹马的碎片赛事。海外同名让赛太多（「三歲以上馬讓賽」一周好几场），
+        # 带赛期/途程的报名公告维持原口径不参与第二遍，防止跨场误并。
+        if r.get("race_date") and r.get("distance") and not str(r["race_uid"]).startswith("hkjc-"):
             continue
-        cands = [d for d in formal.get(_race_name_key(r.get("title", "")), [])
-                 if d["race_uid"] != r["race_uid"]
-                 and _gap_days(d.get("announce_date", ""), r.get("announce_date", "")) <= 90]
+        cands = []
+        for d in formal.get(_race_name_key(r.get("title", "")), []):
+            if d["race_uid"] == r["race_uid"]:
+                continue
+            if _gap_days(d.get("announce_date", ""), r.get("announce_date", "")) > 90:
+                continue
+            rd, dd = r.get("race_date"), r.get("distance")
+            if rd and dd and d.get("race_date") and d.get("distance") \
+                    and (d.get("race_date") != rd or d.get("distance") != dd):
+                continue
+            cands.append(d)
         if cands:
             _merge(_pick(cands), [r])
 
@@ -1182,7 +1371,21 @@ def main(argv: list[str] | None = None) -> int:
             uid = doc_race[uid]
         return uid
 
+    # 被并掉的 race_uid → 主记录（s5 并集载入旧真源时据此跳过旧产物里的碎片赛事，
+    # 不写的话旧真源会把已合并的报名公告场次重新补录回来，留下 1 匹马的假赛事）
+    C.write_csv(C.CACHE / "race_merges.csv",
+                [{"old_uid": u, "new_uid": final_race_uid(u)} for u in sorted(doc_race)],
+                ["old_uid", "new_uid"])
+
     doc_entries = [dict(e, race_uid=final_race_uid(e["race_uid"])) for e in raw_entries]
+    n_merged, n_created, n_left = resolve_unknown_horses(races, entries, doc_entries)
+    if n_merged or n_created or n_left:
+        print(f"未知产地马匹：并入正规实体 {n_merged} 组 · 补本地地区 {n_created} 组 · 未决 {n_left} 组")
+    # 清洗后一条名单都不剩的赛事（原件只有分组标题行 / 退出行 / 非名单表）：整场不落库
+    empty_races = [r["race_uid"] for r in races if not (r.get("entries_count") or 0)]
+    if empty_races:
+        races = [r for r in races if r["race_uid"] not in set(empty_races)]
+        print(f"空名单赛事 {len(empty_races)} 场已剔除：{', '.join(empty_races[:4])}")
 
     C.write_csv(C.RACES_CSV, races, RACE_FIELDS)
     C.write_csv(C.ENTRIES_CSV, entries, ENTRY_FIELDS)

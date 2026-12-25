@@ -2,10 +2,10 @@
 "_meta": {
 "schema": "cross/person-names/v1",
 "updated": "2026-12-25",
-"count": 3875,
+"count": 3863,
 "roles": {
-"jockey": 1360,
-"trainer": 2515
+"jockey": 1359,
+"trainer": 2504
 },
 "fold": "NFKC + lower + 去空白 / . / ・ / · / •",
 "source": "maming-tongyi data/persons（names.original/en/hk/sc + variants）",
@@ -7496,19 +7496,6 @@
 "Joaquin Herrera O",
 "漢厚立",
 "汉厚立"
-]
-},
-{
-"uid": "j-jockey",
-"role": "jockey",
-"hk": "騎師",
-"sc": "骑师",
-"en": "Jockey",
-"original": "Jockey",
-"aliases": [
-"Jockey",
-"騎師",
-"骑师"
 ]
 },
 {
@@ -17375,110 +17362,6 @@
 ]
 },
 {
-"uid": "t-109",
-"role": "trainer",
-"hk": "115",
-"sc": "115",
-"en": "109",
-"original": "109",
-"aliases": [
-"109",
-"115"
-]
-},
-{
-"uid": "t-113",
-"role": "trainer",
-"hk": "119",
-"sc": "119",
-"en": "113",
-"original": "113",
-"aliases": [
-"113",
-"119"
-]
-},
-{
-"uid": "t-116",
-"role": "trainer",
-"hk": "120",
-"sc": "120",
-"en": "116",
-"original": "116",
-"aliases": [
-"116",
-"120"
-]
-},
-{
-"uid": "t-117",
-"role": "trainer",
-"hk": "123",
-"sc": "123",
-"en": "117",
-"original": "117",
-"aliases": [
-"117",
-"123"
-]
-},
-{
-"uid": "t-120",
-"role": "trainer",
-"hk": "124",
-"sc": "124",
-"en": "120",
-"original": "120",
-"aliases": [
-"120",
-"124"
-]
-},
-{
-"uid": "t-122",
-"role": "trainer",
-"hk": "122",
-"sc": "122",
-"en": "122",
-"original": "122",
-"aliases": [
-"122"
-]
-},
-{
-"uid": "t-124",
-"role": "trainer",
-"hk": "124",
-"sc": "124",
-"en": "124",
-"original": "124",
-"aliases": [
-"124"
-]
-},
-{
-"uid": "t-126",
-"role": "trainer",
-"hk": "126",
-"sc": "126",
-"en": "126",
-"original": "126",
-"aliases": [
-"126"
-]
-},
-{
-"uid": "t-128",
-"role": "trainer",
-"hk": "128",
-"sc": "128",
-"en": "128",
-"original": "128",
-"aliases": [
-"128"
-]
-},
-{
 "uid": "t-a-bain-n-taylor",
 "role": "trainer",
 "hk": "貝恩年及戴嵐朗",
@@ -20043,14 +19926,12 @@
 {
 "uid": "t-b307",
 "role": "trainer",
-"hk": "約翰摩亞",
-"sc": "约翰摩亚",
+"hk": "B307",
+"sc": "B307",
 "en": "B307",
 "original": "B307",
 "aliases": [
-"B307",
-"約翰摩亞",
-"约翰摩亚"
+"B307"
 ]
 },
 {
@@ -21264,27 +21145,23 @@
 {
 "uid": "t-c049",
 "role": "trainer",
-"hk": "約翰摩亞",
-"sc": "约翰摩亚",
+"hk": "C049",
+"sc": "C049",
 "en": "C049",
 "original": "C049",
 "aliases": [
-"C049",
-"約翰摩亞",
-"约翰摩亚"
+"C049"
 ]
 },
 {
 "uid": "t-c054",
 "role": "trainer",
-"hk": "羅富全",
-"sc": "罗富全",
+"hk": "C054",
+"sc": "C054",
 "en": "C054",
 "original": "C054",
 "aliases": [
-"C054",
-"羅富全",
-"罗富全"
+"C054"
 ]
 },
 {
@@ -21314,14 +21191,12 @@
 {
 "uid": "t-c071",
 "role": "trainer",
-"hk": "羅富全",
-"sc": "罗富全",
+"hk": "C071",
+"sc": "C071",
 "en": "C071",
 "original": "C071",
 "aliases": [
-"C071",
-"羅富全",
-"罗富全"
+"C071"
 ]
 },
 {
@@ -21378,13 +21253,12 @@
 {
 "uid": "t-c146",
 "role": "trainer",
-"hk": "高伯新",
-"sc": "高伯新",
+"hk": "C146",
+"sc": "C146",
 "en": "C146",
 "original": "C146",
 "aliases": [
-"C146",
-"高伯新"
+"C146"
 ]
 },
 {
@@ -21403,14 +21277,12 @@
 {
 "uid": "t-c197",
 "role": "trainer",
-"hk": "鄭俊偉",
-"sc": "郑俊伟",
+"hk": "C197",
+"sc": "C197",
 "en": "C197",
 "original": "C197",
 "aliases": [
-"C197",
-"鄭俊偉",
-"郑俊伟"
+"C197"
 ]
 },
 {
@@ -35073,13 +34945,13 @@
 {
 "uid": "t-lee-sang-young",
 "role": "trainer",
-"hk": "李相永",
-"sc": "李相永",
+"hk": "李相永",
+"sc": "李相永",
 "en": "Lee Sang Young",
 "original": "Lee Sang Young",
 "aliases": [
 "Lee Sang Young",
-"李相永"
+"李相永"
 ]
 },
 {
@@ -41862,13 +41734,13 @@
 {
 "uid": "t-peter-ho",
 "role": "trainer",
-"hk": "木火兄弟",
-"sc": "木火兄弟",
+"hk": "何良",
+"sc": "何良",
 "en": "Peter Ho",
 "original": "Peter Ho",
 "aliases": [
 "Peter Ho",
-"木火兄弟"
+"何良"
 ]
 },
 {
@@ -41918,7 +41790,8 @@
 "original": "Peter Leyshan",
 "aliases": [
 "Peter Leyshan",
-"李森"
+"李森",
+"P Leyshan"
 ]
 },
 {
@@ -42457,18 +42330,6 @@
 ]
 },
 {
-"uid": "t-r-gibson",
-"role": "trainer",
-"hk": "高伯新",
-"sc": "高伯新",
-"en": "R Gibson",
-"original": "R Gibson",
-"aliases": [
-"R Gibson",
-"高伯新"
-]
-},
-{
 "uid": "t-r-griffiths-m-de-kock",
 "role": "trainer",
 "hk": "紀飛及郭明勛",
@@ -42964,7 +42825,8 @@
 "original": "Richard Gibson",
 "aliases": [
 "Richard Gibson",
-"高伯新"
+"高伯新",
+"R Gibson"
 ]
 },
 {
@@ -48140,19 +48002,6 @@
 "Tracy Waggott",
 "韋絳緹",
 "韦绛缇"
-]
-},
-{
-"uid": "t-trainer",
-"role": "trainer",
-"hk": "練馬師",
-"sc": "练马师",
-"en": "Trainer",
-"original": "Trainer",
-"aliases": [
-"Trainer",
-"練馬師",
-"练马师"
 ]
 },
 {

@@ -101,6 +101,7 @@ COUNTRY_CN = {
     "NOR": "挪威", "FIN": "芬兰", "POL": "波兰", "CZE": "捷克", "HUN": "匈牙利",
     "AUT": "奥地利", "CHE": "瑞士", "BEL": "比利时", "NLD": "荷兰", "RUS": "俄罗斯",
     "IND": "印度", "MYS": "马来西亚",
+    "HRV": "克罗地亚", "SAU": "沙特阿拉伯", "MAR": "摩洛哥",
 }
 SEX_CN = {"M": "雄", "F": "雌", "G": "骟"}
 
@@ -412,11 +413,43 @@ def _carry_archive(cur: dict, old: dict) -> int:
     return kept
 
 
-def merge_horses(db: list[dict], prev: dict[str, dict]) -> tuple[list[dict], int]:
-    """马匹并集：标量字段一律取 DB，entries 按 `race_uid` 取并集。返回 (列表, 补录数)。"""
+def retired_horse_uids(prev: dict[str, dict]) -> set[str]:
+    """旧真源里应被跳过的占位马 uid（`unk-*`）。
+
+    `unk-` 是解析名单时没拿到产地/出处时造的临时 uid（`origin_meta("")`）。2026-12-25 起
+    `s3_parse.resolve_unknown_horses` 已把它们按同名并回正规实体，或按赛区补成 `hk-` / `sin-`；
+    并集若把旧产物里的 `unk-*` 整条搬回来，脏实体和带脚注符号的旧马名（如 `美麗同享 @`）就会重新出现，
+    旧赛事 entries / announcements / 人物关联里的 `unk-*` 引用也会跟着留下。载入旧产物时统一跳过。
+    """
+    return {uid for uid in prev if str(uid).startswith("unk-")}
+
+
+def _filter_announcements(anns: list | None, retired: set[str]) -> list:
+    """去掉公告分组里指向已退役占位马的名单行；整组空了就丢弃该组。"""
+    out: list = []
+    for a in anns or []:
+        if not isinstance(a, dict):
+            continue
+        aes = [e for e in (a.get("entries") or [])
+               if isinstance(e, dict) and str(e.get("horse_uid") or "") not in retired]
+        if not aes:
+            continue
+        out.append(dict(a, entries=aes))
+    return out
+
+
+def merge_horses(db: list[dict], prev: dict[str, dict],
+                 retired: set[str] | None = None) -> tuple[list[dict], int]:
+    """马匹并集：标量字段一律取 DB，entries 按 `race_uid` 取并集。返回 (列表, 补录数)。
+
+    旧产物里的 `unk-*` 占位马不补录（见 `retired_horse_uids`）。
+    """
+    retired = retired or set()
     got = {h["uid"]: h for h in db}
     carried = 0
     for uid in sorted(prev):
+        if uid in retired:
+            continue
         old = prev[uid]
         cur = got.get(uid)
         if cur is None:
@@ -430,7 +463,7 @@ def merge_horses(db: list[dict], prev: dict[str, dict]) -> tuple[list[dict], int
     return sorted(got.values(), key=lambda h: str(h["uid"])), carried
 
 
-def _carry_announcements(cur: dict, old: dict) -> None:
+def _carry_announcements(cur: dict, old: dict, retired: set[str] | None = None) -> None:
     """按 doc_url 合并上一版的 announcements：本次有该篇就用本次的，旧版独有的整组带过来。
 
     本轮 cache/docs 完整度可能不如上一版（见模块头），旧版里某篇公告的名单组不能因为
@@ -439,6 +472,7 @@ def _carry_announcements(cur: dict, old: dict) -> None:
     old_as = old.get("announcements")
     if not isinstance(old_as, list) or not old_as:
         return
+    old_as = _filter_announcements(old_as, retired or set())
     cur_as = cur.get("announcements")
     if not isinstance(cur_as, list) or not cur_as:
         cur["announcements"] = old_as
@@ -453,33 +487,121 @@ def _carry_announcements(cur: dict, old: dict) -> None:
                                                  str(a.get("doc_url") or "")))
 
 
-def merge_races(db: list[dict], prev: dict[str, dict]) -> tuple[list[dict], int, int]:
+def merge_races(db: list[dict], prev: dict[str, dict],
+                retired: set[str] | None = None,
+                merged_away: set[str] | None = None) -> tuple[list[dict], int, int]:
     """赛事并集：标量字段取 DB，entries 按 `horse_uid` 取并集、按鞍号升序。
 
     唯一的例外是 `source.*.archive_url` —— 它只增不减（见 `_carry_archive`）。
+    旧产物里的 `unk-*` 名单行跳过；旧赛事若只剩这类行（如 2022 年 3 场纯名单公告）
+    说明新解析已判它为空壳，不再补录。被本次 dedupe 合并掉的旧 uid 也跳过。
     返回 (列表, 补录数, 沿用存档条数)。
     """
+    retired = retired or set()
+    merged_away = merged_away or set()
     got = {r["uid"]: r for r in db}
     carried = 0
     kept_arch = 0
     for uid in sorted(prev):
+        if uid in merged_away:
+            continue
         old = prev[uid]
+        old_es = [e for e in (old.get("entries") or [])
+                  if str(e.get("horse_uid") or "") not in retired]
         cur = got.get(uid)
         if cur is None:
+            if not old_es:
+                continue
+            old = dict(old, entries=old_es)
+            if old.get("announcements"):
+                old["announcements"] = _filter_announcements(old.get("announcements"), retired)
             got[uid] = old
             carried += 1
             continue
         kept_arch += _carry_archive(cur, old)
-        es = union_entries(cur.get("entries") or [], old.get("entries") or [],
+        # 已有赛事：旧独有名单行只在「来自本次没有的那篇旧公告」时才带回。
+        # 否则就是同一篇公告被重新解析后按新口径剔掉的行（後備名單 / 退出 / 分段标题），
+        # 无脑并集会把它们搬回来，还会让 announcements 不覆盖并集 entries（check_data H 报错）。
+        cur_uids = {str(e.get("horse_uid") or "") for e in cur.get("entries") or []}
+        extra = [e for e in old_es if str(e.get("horse_uid") or "") not in cur_uids]
+        if extra:
+            new_docs = {str(a.get("doc_url") or "") for a in (cur.get("announcements") or [])
+                        if isinstance(a, dict)}
+            keep_uids: set[str] = set()
+            for a in old.get("announcements") or []:
+                if not isinstance(a, dict):
+                    continue
+                du = str(a.get("doc_url") or "")
+                if du and du not in new_docs:
+                    keep_uids.update(str(e.get("horse_uid") or "")
+                                     for e in a.get("entries") or [] if isinstance(e, dict))
+            extra = [e for e in extra if str(e.get("horse_uid") or "") in keep_uids]
+        else:
+            extra = []
+        es = union_entries(cur.get("entries") or [], extra,
                            "horse_uid", f"赛事 {uid}")
         es.sort(key=_race_entries_key)
         cur["entries"] = es
-        _carry_announcements(cur, old)
+        _carry_announcements(cur, old, retired)
     # 顺序：race_date 倒序 + uid 升序（NULL 日期的排最后，与 SQL 的 DESC 一致）。
     # 两次稳定排序：先 uid 升序，再按日期倒序，同日内自然是 uid 升序。
     out = sorted(got.values(), key=lambda r: str(r["uid"]))
     out.sort(key=lambda r: str(r.get("race_date") or ""), reverse=True)
     return out, carried, kept_arch
+
+
+def prune_carried_orphans(races: list[dict], horses: list[dict], persons: list[dict],
+                          fresh_horses: set[str], fresh_persons: set[str]) -> int:
+    """裁掉并集从旧真源带回来、但本轮解析已不再产出的孤儿实体。返回裁掉的实体数。
+
+    旧版解析把後備名單/分段标题/表头当成马或人物（`WORLD FAMOUS (FR)`、`t-109`、`j-jockey`）。
+    新解析已不再产出，但并集仍会把它们整条搬回来，挂在旧人物的 `horses` 或旧赛事的关联里。
+    只裁「旧版独有」的实体：本轮产出的实体（含历史种子、人工覆盖）一律不动。
+    """
+    ref_h: set[str] = set()
+    ref_p: set[str] = set()
+    for r in races:
+        groups = [r.get("entries") or []]
+        groups += [a.get("entries") or [] for a in (r.get("announcements") or [])
+                   if isinstance(a, dict)]
+        for es in groups:
+            for e in es:
+                hu = str(e.get("horse_uid") or "")
+                if hu:
+                    ref_h.add(hu)
+                for k in ("jockey_uid", "trainer_uid"):
+                    pu = e.get(k)
+                    if pu:
+                        ref_p.add(str(pu))
+    for h in horses:
+        for e in h.get("entries") or []:
+            for k in ("jockey_uid", "trainer_uid"):
+                pu = e.get(k)
+                if pu:
+                    ref_p.add(str(pu))
+
+    gone_h = {str(h["uid"]) for h in horses
+              if str(h["uid"]) not in fresh_horses and str(h["uid"]) not in ref_h}
+    if gone_h:
+        horses[:] = [h for h in horses if str(h["uid"]) not in gone_h]
+        for p in persons:
+            if gone_h & {str(u) for u in (p.get("horses") or [])}:
+                p["horses"] = [str(u) for u in (p.get("horses") or [])
+                               if str(u) not in gone_h]
+    gone_p = {str(p["uid"]) for p in persons
+              if str(p["uid"]) not in fresh_persons
+              and not (p.get("horses") or [])
+              and str(p["uid"]) not in ref_p}
+    if gone_p:
+        persons[:] = [p for p in persons if str(p["uid"]) not in gone_p]
+    # 马匹 entries 引用的赛事必须还在最终赛事列表里（被合并/剔除的旧 race 不能留在马匹页）
+    race_uids = {str(r["uid"]) for r in races}
+    for h in horses:
+        es = h.get("entries") or []
+        kept_es = [e for e in es if str(e.get("race_uid") or "") in race_uids]
+        if len(kept_es) != len(es):
+            h["entries"] = kept_es
+    return len(gone_h) + len(gone_p)
 
 
 def _merged_away_uids() -> set[str]:
@@ -496,11 +618,26 @@ def _merged_away_uids() -> set[str]:
             if str(r.get("old_uid") or "").strip()}
 
 
-def merge_persons(db: list[dict], prev: dict[str, dict]) -> tuple[list[dict], int]:
+def merged_away_race_uids() -> set[str]:
+    """被 s3_parse 的 dedupe_same_race 并进主记录的旧 race_uid（cache/race_merges.csv）。
+
+    并集若把旧产物里的碎片场次带回来，比赛列表会多出一场只有 1 匹马的假赛事
+    （如 2024 打吡第三階段报名公告），所以旧产物里这些 uid 不再补录。
+    """
+    path = C.CACHE / "race_merges.csv"
+    if not path.exists():
+        return set()
+    return {str(r.get("old_uid") or "").strip() for r in C.read_csv(path)
+            if str(r.get("old_uid") or "").strip()}
+
+
+def merge_persons(db: list[dict], prev: dict[str, dict],
+                  retired: set[str] | None = None) -> tuple[list[dict], int]:
     """人物并集：标量字段取 DB，关联马匹取 `sorted(set(旧 ∪ 新))`。
 
-    已被归一的旧 uid 不补录（见 `_merged_away_uids`）。
+    已被归一的旧 uid 不补录（见 `_merged_away_uids`）；已退役的占位马 uid 从关联里滤掉。
     """
+    retired = retired or set()
     got = {p["uid"]: p for p in db}
     gone = _merged_away_uids()
     carried = 0
@@ -508,13 +645,14 @@ def merge_persons(db: list[dict], prev: dict[str, dict]) -> tuple[list[dict], in
         if uid in gone:
             continue
         old = prev[uid]
+        old_horses = [str(u) for u in (old.get("horses") or []) if str(u) not in retired]
         cur = got.get(uid)
         if cur is None:
-            got[uid] = old
+            got[uid] = dict(old, horses=old_horses)
             carried += 1
             continue
         cur["horses"] = sorted({str(u) for u in (cur.get("horses") or [])}
-                               | {str(u) for u in (old.get("horses") or [])})
+                               | set(old_horses))
     return sorted(got.values(), key=lambda p: (str(p.get("role") or ""), str(p["uid"]))), carried
 
 
@@ -642,11 +780,14 @@ def main(argv: list[str] | None = None) -> int:
 
     # 先查覆盖闸，再动 data/。**断崖闸不在这里**：它判的是「真源 vs 已发布产物」，
     # 属于 s6c 的活；这里挡的是「真源被一份更旧的 CSV 覆盖」。
+    # 并集模式（默认）会把上一版的赛事整场带过来，产物覆盖不会因本机 cache 较旧而倒退；
+    # 只有 `--no-carry` 才真的按当前 CSV 全量重写，才需要这道闸。
     cov_dates = F.announce_dates()
-    err = coverage_gate(cov_dates, a.allow_regress)
-    if err:
-        print(err)
-        return 1
+    if a.no_carry:
+        err = coverage_gate(cov_dates, a.allow_regress)
+        if err:
+            print(err)
+            return 1
     names = F.names
 
     # 血统：JBIS 结果留在 cache/jbis.csv（原件不入库）
@@ -989,11 +1130,18 @@ def main(argv: list[str] | None = None) -> int:
                   f"{', '.join(still[:5])}{' 等' if len(still) > 5 else ''}"
                   f"（entity-merges.json 的 merge 已确认，但 s3b_identity.py 没把它清掉；"
                   f"重跑 s3b_identity.py 可消除）")
-        horses, carry["horses"] = merge_horses(horses, prev_ents["horses"])
-        races, carry["races"], kept_arch = merge_races(races, prev_ents["races"])
+        retired = retired_horse_uids(prev_ents["horses"])
+        fresh_horses = {str(h["uid"]) for h in horses}
+        fresh_persons = {str(p["uid"]) for p in persons}
+        horses, carry["horses"] = merge_horses(horses, prev_ents["horses"], retired)
+        races, carry["races"], kept_arch = merge_races(races, prev_ents["races"], retired,
+                                                      merged_away_race_uids())
         if kept_arch:
             print(f"  沿用存档：{kept_arch} 条 archive_url（本次 archive.csv 没有、上一版有）")
-        persons, carry["persons"] = merge_persons(persons, prev_ents["persons"])
+        persons, carry["persons"] = merge_persons(persons, prev_ents["persons"], retired)
+        pruned = prune_carried_orphans(races, horses, persons, fresh_horses, fresh_persons)
+        if pruned:
+            print(f"  清理旧解析孤儿：{pruned} 个（旧版遗留的後備/表头实体，已无引用）")
         refresh_derived(races, horses, persons, race_archive, race_article, archive)
 
     # ── 落盘（真源）──────────────────────────────────────────────────────
@@ -1272,7 +1420,10 @@ def main(argv: list[str] | None = None) -> int:
     ST.write_manifest(manifest)
 
     # 覆盖声明放在最后写：只有整份真源真的落盘了，才有资格说「已发布到哪天」。
-    write_published(cov_dates)
+    # 并集模式会带回上一版的赛事，data_through 必须按落盘后的全量赛事算，
+    # 不能拿本机 cache 的 cov_dates（会把已发布的 12-21 写成 12-04）。
+    write_published(sorted({str(r.get("announce_date")) for r in races
+                            if r.get("announce_date")}) or cov_dates)
 
     files = list(ST.DATA.rglob("*.json")) + list(ST.DATA.rglob("*.jsonl"))
     total = sum(f.stat().st_size for f in files)
