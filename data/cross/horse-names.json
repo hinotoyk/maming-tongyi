@@ -1,8 +1,8 @@
 {
 "_meta": {
 "schema": "cross/horse-names/v1",
-"updated": "2026-12-25",
-"count": 26019,
+"updated": "2026-12-26",
+"count": 26063,
 "fold": "NFKC + lower + 去空白 / . / ・ / · / •",
 "source": "maming-tongyi data/horses（names.original/en/hk/sc + birth_year + pedigree.jbis_id）",
 "note": "跨站马名字典：消费端按 aliases 归一化建索引，值取 sc（简体）、对照取 hk（港译繁体）；同名马以 jbis_id / birth_year 复核，判不了回退原文。"
@@ -155190,13 +155190,13 @@
 "uid": "ger-goliath",
 "hk": "歌利巨人",
 "sc": "歌利巨人",
-"en": "GOLIATH",
-"original": "GOLIATH",
+"en": "Goliath",
+"original": "Goliath",
 "birth_year": 2020,
 "jbis_id": null,
 "origin": "DEU",
 "aliases": [
-"GOLIATH",
+"Goliath",
 "歌利巨人"
 ]
 },
@@ -196520,6 +196520,21 @@
 "aliases": [
 "GLOUNTHAUNE",
 "小谷"
+]
+},
+{
+"uid": "ire-glucksklee",
+"hk": "福氣小草",
+"sc": "福气小草",
+"en": "GLUCKSKLEE",
+"original": "GLUCKSKLEE",
+"birth_year": null,
+"jbis_id": null,
+"origin": "IRL",
+"aliases": [
+"GLUCKSKLEE",
+"福氣小草",
+"福气小草"
 ]
 },
 {
@@ -257139,11 +257154,12 @@
 "hk": "藝超凡",
 "sc": "艺超凡",
 "en": "A PLUS",
-"original": "A PLUS",
-"birth_year": null,
+"original": "エープラス",
+"birth_year": 1992,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"エープラス",
 "A PLUS",
 "藝超凡",
 "艺超凡"
@@ -257870,14 +257886,14 @@
 "uid": "jp-admire-terra",
 "hk": "地球頌",
 "sc": "地球颂",
-"en": "ADMIRE TERRA",
+"en": "Admire Terra",
 "original": "アドマイヤテラ",
 "birth_year": 2021,
 "jbis_id": "0001339049",
 "origin": "JPN",
 "aliases": [
 "アドマイヤテラ",
-"ADMIRE TERRA",
+"Admire Terra",
 "地球頌",
 "地球颂"
 ]
@@ -258831,6 +258847,22 @@
 ]
 },
 {
+"uid": "jp-all-city-king",
+"hk": "眾城尊王",
+"sc": "众城尊王",
+"en": "ALL CITY KING",
+"original": "オールシティキング",
+"birth_year": 2024,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"オールシティキング",
+"ALL CITY KING",
+"眾城尊王",
+"众城尊王"
+]
+},
+{
 "uid": "jp-all-flag",
 "hk": "ALL FLAG (JPN)",
 "sc": "ALL FLAG (JPN)",
@@ -259253,11 +259285,12 @@
 "hk": "花旗星",
 "sc": "花旗星",
 "en": "AMERICAN STAR",
-"original": "AMERICAN STAR",
-"birth_year": null,
+"original": "アメリカンスター",
+"birth_year": 1977,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"アメリカンスター",
 "AMERICAN STAR",
 "花旗星"
 ]
@@ -259321,6 +259354,22 @@
 "Amore Mio",
 "愛根深種",
 "爱根深种"
+]
+},
+{
+"uid": "jp-amp-it-up",
+"hk": "心情激奮",
+"sc": "心情激奋",
+"en": "AMP IT UP",
+"original": "アンプイットアップ",
+"birth_year": 2023,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"アンプイットアップ",
+"AMP IT UP",
+"心情激奮",
+"心情激奋"
 ]
 },
 {
@@ -260857,11 +260906,12 @@
 "hk": "原子勁歌",
 "sc": "原子劲歌",
 "en": "ATOMICA",
-"original": "ATOMICA",
-"birth_year": null,
+"original": "アトミカ",
+"birth_year": 2015,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"アトミカ",
 "ATOMICA",
 "原子勁歌",
 "原子劲歌"
@@ -261099,6 +261149,21 @@
 "AVANTIST",
 "前衛派",
 "前卫派"
+]
+},
+{
+"uid": "jp-aviv",
+"hk": "春令",
+"sc": "春令",
+"en": "AVIV",
+"original": "アヴィーヴ",
+"birth_year": 2024,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"アヴィーヴ",
+"AVIV",
+"春令"
 ]
 },
 {
@@ -261815,14 +261880,14 @@
 "uid": "jp-basse-terre",
 "hk": "海外小城",
 "sc": "海外小城",
-"en": "BASSE TERRE",
+"en": "Basse Terre",
 "original": "バステール",
 "birth_year": 2023,
 "jbis_id": "0001369933",
 "origin": "JPN",
 "aliases": [
 "バステール",
-"BASSE TERRE",
+"Basse Terre",
 "海外小城"
 ]
 },
@@ -262293,11 +262358,12 @@
 "hk": "天嬌蹄",
 "sc": "天娇蹄",
 "en": "BELLE CRESTA",
-"original": "BELLE CRESTA",
-"birth_year": null,
+"original": "ベルクレスタ",
+"birth_year": 2019,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"ベルクレスタ",
 "BELLE CRESTA",
 "天嬌蹄",
 "天娇蹄"
@@ -263998,6 +264064,22 @@
 ]
 },
 {
+"uid": "jp-bright-regina",
+"hk": "輝煌貴后",
+"sc": "辉煌贵后",
+"en": "BRIGHT REGINA",
+"original": "ブライトレジーナ",
+"birth_year": 2024,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ブライトレジーナ",
+"BRIGHT REGINA",
+"輝煌貴后",
+"辉煌贵后"
+]
+},
+{
 "uid": "jp-brightia-lady",
 "hk": "艷壓全場",
 "sc": "艳压全场",
@@ -264669,14 +264751,14 @@
 "uid": "jp-cappuccio",
 "hk": "卡布奇諾",
 "sc": "卡布奇诺",
-"en": "Cappuccio",
+"en": "CAPPUCCIO",
 "original": "カップッチョ",
 "birth_year": 2017,
 "jbis_id": "0001228966",
 "origin": "JPN",
 "aliases": [
 "カップッチョ",
-"Cappuccio",
+"CAPPUCCIO",
 "卡布奇諾",
 "卡布奇诺"
 ]
@@ -265540,6 +265622,21 @@
 ]
 },
 {
+"uid": "jp-chiikama",
+"hk": "芝美味",
+"sc": "芝美味",
+"en": "CHIIKAMA",
+"original": "チイカマ",
+"birth_year": 2024,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"チイカマ",
+"CHIIKAMA",
+"芝美味"
+]
+},
+{
 "uid": "jp-chika-valiente",
 "hk": "勇智嬌",
 "sc": "勇智娇",
@@ -265754,6 +265851,22 @@
 "CHUWANO KISEKI",
 "中和奇蹟",
 "中和奇迹"
+]
+},
+{
+"uid": "jp-cielo-grana",
+"hk": "緋彩天",
+"sc": "绯彩天",
+"en": "CIELO GRANA",
+"original": "シエログラーナ",
+"birth_year": 2024,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"シエログラーナ",
+"CIELO GRANA",
+"緋彩天",
+"绯彩天"
 ]
 },
 {
@@ -266016,6 +266129,22 @@
 "CLOCHETTE NOEL",
 "佳節鈴鐺",
 "佳节铃铛"
+]
+},
+{
+"uid": "jp-close-call",
+"hk": "一髮千鈞",
+"sc": "一发千钧",
+"en": "CLOSE CALL",
+"original": "クローズコール",
+"birth_year": 2024,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"クローズコール",
+"CLOSE CALL",
+"一髮千鈞",
+"一发千钧"
 ]
 },
 {
@@ -266981,11 +267110,12 @@
 "hk": "彩滿籃",
 "sc": "彩满篮",
 "en": "CORBEILLE",
-"original": "CORBEILLE",
-"birth_year": null,
+"original": "コルベイユ",
+"birth_year": 2019,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"コルベイユ",
 "CORBEILLE",
 "彩滿籃",
 "彩满篮"
@@ -267431,14 +267561,14 @@
 "uid": "jp-cosmo-kuranda",
 "hk": "宇宙雨林",
 "sc": "宇宙雨林",
-"en": "COSMO KURANDA",
+"en": "Cosmo Kuranda",
 "original": "コスモキュランダ",
 "birth_year": 2021,
 "jbis_id": "0001338613",
 "origin": "JPN",
 "aliases": [
 "コスモキュランダ",
-"COSMO KURANDA",
+"Cosmo Kuranda",
 "宇宙雨林"
 ]
 },
@@ -267563,6 +267693,21 @@
 "COSMO STACK",
 "宇宙疊見",
 "宇宙叠见"
+]
+},
+{
+"uid": "jp-cosmo-weaving",
+"hk": "宇宙防守",
+"sc": "宇宙防守",
+"en": "COSMO WEAVING",
+"original": "コスモウィービング",
+"birth_year": 2024,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"コスモウィービング",
+"COSMO WEAVING",
+"宇宙防守"
 ]
 },
 {
@@ -267983,14 +268128,14 @@
 "uid": "jp-croix-du-nord",
 "hk": "北十字星",
 "sc": "北十字星",
-"en": "CROIX DU NORD",
+"en": "Croix Du Nord",
 "original": "クロワデュノール",
 "birth_year": 2022,
 "jbis_id": "0001352760",
 "origin": "JPN",
 "aliases": [
 "クロワデュノール",
-"CROIX DU NORD",
+"Croix Du Nord",
 "北十字星"
 ]
 },
@@ -269051,11 +269196,12 @@
 "hk": "DANKE SCHON (JPN)",
 "sc": "DANKE SCHON (JPN)",
 "en": "DANKE SCHON",
-"original": "DANKE SCHON",
-"birth_year": null,
+"original": "ダンケシェン",
+"birth_year": 2006,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"ダンケシェン",
 "DANKE SCHON",
 "DANKE SCHON (JPN)"
 ]
@@ -269110,14 +269256,14 @@
 "uid": "jp-danon-decile",
 "hk": "野田分位",
 "sc": "野田分位",
-"en": "DANON DECILE",
+"en": "Danon Decile",
 "original": "ダノンデサイル",
 "birth_year": 2021,
 "jbis_id": "0001340157",
 "origin": "JPN",
 "aliases": [
 "ダノンデサイル",
-"DANON DECILE",
+"Danon Decile",
 "野田分位"
 ]
 },
@@ -269831,6 +269977,22 @@
 "DARK’N STORMY",
 "暗風暴",
 "暗风暴"
+]
+},
+{
+"uid": "jp-dark-nebula",
+"hk": "星塵暗影",
+"sc": "星尘暗影",
+"en": "DARK NEBULA",
+"original": "ダークネブラ",
+"birth_year": 2024,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ダークネブラ",
+"DARK NEBULA",
+"星塵暗影",
+"星尘暗影"
 ]
 },
 {
@@ -271104,6 +271266,22 @@
 ]
 },
 {
+"uid": "jp-divine-spell",
+"hk": "天威咒語",
+"sc": "天威咒语",
+"en": "DIVINE SPELL",
+"original": "ディヴァインスペル",
+"birth_year": 2024,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ディヴァインスペル",
+"DIVINE SPELL",
+"天威咒語",
+"天威咒语"
+]
+},
+{
 "uid": "jp-divinelight",
 "hk": "神聖之光",
 "sc": "神圣之光",
@@ -271303,6 +271481,21 @@
 "Domain",
 "勢力範圍",
 "势力范围"
+]
+},
+{
+"uid": "jp-dome-tour",
+"hk": "巨蛋巡演",
+"sc": "巨蛋巡演",
+"en": "DOME TOUR",
+"original": "ドームツアー",
+"birth_year": 2024,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ドームツアー",
+"DOME TOUR",
+"巨蛋巡演"
 ]
 },
 {
@@ -272142,14 +272335,14 @@
 "uid": "jp-ecoro-dinos",
 "hk": "大恐龍",
 "sc": "大恐龙",
-"en": "ECORO DINOS",
+"en": "Ecoro Dinos",
 "original": "エコロディノス",
 "birth_year": 2022,
 "jbis_id": "0001353672",
 "origin": "JPN",
 "aliases": [
 "エコロディノス",
-"ECORO DINOS",
+"Ecoro Dinos",
 "大恐龍",
 "大恐龙"
 ]
@@ -272372,6 +272565,21 @@
 "Eifer Epoch",
 "創時代",
 "创时代"
+]
+},
+{
+"uid": "jp-eifer-kind",
+"hk": "善心善行",
+"sc": "善心善行",
+"en": "EIFER KIND",
+"original": "アイファーカインド",
+"birth_year": 2024,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"アイファーカインド",
+"EIFER KIND",
+"善心善行"
 ]
 },
 {
@@ -273772,11 +273980,12 @@
 "hk": "EXULT (JPN)",
 "sc": "EXULT (JPN)",
 "en": "EXULT",
-"original": "EXULT",
-"birth_year": null,
+"original": "イグザルト",
+"birth_year": 2019,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"イグザルト",
 "EXULT",
 "EXULT (JPN)"
 ]
@@ -273810,6 +274019,21 @@
 "Eye Blink",
 "霎眼間",
 "霎眼间"
+]
+},
+{
+"uid": "jp-eye-of-the-tiger",
+"hk": "虎目自威",
+"sc": "虎目自威",
+"en": "EYE OF THE TIGER",
+"original": "アイオブザタイガー",
+"birth_year": 1980,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"アイオブザタイガー",
+"EYE OF THE TIGER",
+"虎目自威"
 ]
 },
 {
@@ -273880,14 +274104,14 @@
 "uid": "jp-family-time",
 "hk": "聚天倫",
 "sc": "聚天伦",
-"en": "FAMILY TIME",
+"en": "Family Time",
 "original": "ファミリータイム",
 "birth_year": 2021,
 "jbis_id": "0001337770",
 "origin": "JPN",
 "aliases": [
 "ファミリータイム",
-"FAMILY TIME",
+"Family Time",
 "聚天倫",
 "聚天伦"
 ]
@@ -274543,6 +274767,22 @@
 "FIORI CHIARI",
 "芳菲潔麗",
 "芳菲洁丽"
+]
+},
+{
+"uid": "jp-fire-bullet",
+"hk": "火子彈",
+"sc": "火子弹",
+"en": "FIRE BULLET",
+"original": "ファイアバレット",
+"birth_year": 2024,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ファイアバレット",
+"FIRE BULLET",
+"火子彈",
+"火子弹"
 ]
 },
 {
@@ -275991,6 +276231,22 @@
 "Gambare Bear",
 "賣力熊",
 "卖力熊"
+]
+},
+{
+"uid": "jp-game-calendar",
+"hk": "遊戲日程",
+"sc": "游戏日程",
+"en": "GAME CALENDAR",
+"original": "ゲームカレンダー",
+"birth_year": 2023,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ゲームカレンダー",
+"GAME CALENDAR",
+"遊戲日程",
+"游戏日程"
 ]
 },
 {
@@ -278466,6 +278722,21 @@
 ]
 },
 {
+"uid": "jp-greater-virtue",
+"hk": "紫冠德高",
+"sc": "紫冠德高",
+"en": "GREATER VIRTUE",
+"original": "グレーターバーチュ",
+"birth_year": 2022,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"グレーターバーチュ",
+"GREATER VIRTUE",
+"紫冠德高"
+]
+},
+{
 "uid": "jp-greatest",
 "hk": "居功至偉",
 "sc": "居功至伟",
@@ -279425,6 +279696,21 @@
 ]
 },
 {
+"uid": "jp-harumaki",
+"hk": "春之卷",
+"sc": "春之卷",
+"en": "HARUMAKI",
+"original": "ハールマーキー",
+"birth_year": 2024,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ハールマーキー",
+"HARUMAKI",
+"春之卷"
+]
+},
+{
 "uid": "jp-harumeki",
 "hk": "春櫻",
 "sc": "春樱",
@@ -279612,6 +279898,21 @@
 "He's In Love",
 "沐浴愛河",
 "沐浴爱河"
+]
+},
+{
+"uid": "jp-healer-s-gold",
+"hk": "愈金石",
+"sc": "愈金石",
+"en": "HEALER’S GOLD",
+"original": "ヒーラーズゴールド",
+"birth_year": 2024,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ヒーラーズゴールド",
+"HEALER’S GOLD",
+"愈金石"
 ]
 },
 {
@@ -280653,6 +280954,21 @@
 ]
 },
 {
+"uid": "jp-ho-o-chante",
+"hk": "好高歌",
+"sc": "好高歌",
+"en": "HO O CHANTE",
+"original": "ホウオウシャンテ",
+"birth_year": 2024,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ホウオウシャンテ",
+"HO O CHANTE",
+"好高歌"
+]
+},
+{
 "uid": "jp-ho-o-dream",
 "hk": "好夢來",
 "sc": "好梦来",
@@ -280898,6 +281214,22 @@
 "Ho O Superior",
 "好優越",
 "好优越"
+]
+},
+{
+"uid": "jp-ho-o-the-royal",
+"hk": "好貴尊",
+"sc": "好贵尊",
+"en": "HO O THE ROYAL",
+"original": "ホウオウザロイヤル",
+"birth_year": 2023,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ホウオウザロイヤル",
+"HO O THE ROYAL",
+"好貴尊",
+"好贵尊"
 ]
 },
 {
@@ -281195,11 +281527,12 @@
 "hk": "HULM (JPN)",
 "sc": "HULM (JPN)",
 "en": "HULM",
-"original": "HULM",
-"birth_year": null,
+"original": "フルム",
+"birth_year": 2019,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"フルム",
 "HULM",
 "HULM (JPN)"
 ]
@@ -281674,11 +282007,12 @@
 "hk": "IHTIFAAL (JPN)",
 "sc": "IHTIFAAL (JPN)",
 "en": "IHTIFAAL",
-"original": "IHTIFAAL",
-"birth_year": null,
+"original": "イフティファール",
+"birth_year": 2018,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"イフティファール",
 "IHTIFAAL",
 "IHTIFAAL (JPN)"
 ]
@@ -282264,11 +282598,12 @@
 "hk": "INVARIANCE (JPN)",
 "sc": "INVARIANCE (JPN)",
 "en": "INVARIANCE",
-"original": "INVARIANCE",
-"birth_year": null,
+"original": "インヴァリアンス",
+"birth_year": 2018,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"インヴァリアンス",
 "INVARIANCE",
 "INVARIANCE (JPN)"
 ]
@@ -282409,6 +282744,22 @@
 "アイアンフラワー",
 "Iron Flower",
 "芳花"
+]
+},
+{
+"uid": "jp-iron-pike",
+"hk": "鐵尖槍",
+"sc": "铁尖枪",
+"en": "IRON PIKE",
+"original": "アイアンパイク",
+"birth_year": 2023,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"アイアンパイク",
+"IRON PIKE",
+"鐵尖槍",
+"铁尖枪"
 ]
 },
 {
@@ -283772,14 +284123,14 @@
 "uid": "jp-juryoku-pierrot",
 "hk": "重力小丑",
 "sc": "重力小丑",
-"en": "JURYOKU PIERROT",
+"en": "Juryoku Pierrot",
 "original": "ジュウリョクピエロ",
 "birth_year": 2023,
 "jbis_id": "0001370089",
 "origin": "JPN",
 "aliases": [
 "ジュウリョクピエロ",
-"JURYOKU PIERROT",
+"Juryoku Pierrot",
 "重力小丑"
 ]
 },
@@ -284049,6 +284400,21 @@
 "ケイツーマルカ",
 "K Two Marka",
 "波赫通行"
+]
+},
+{
+"uid": "jp-k-two-pula",
+"hk": "普拉通行",
+"sc": "普拉通行",
+"en": "K TWO PULA",
+"original": "ケイツープラ",
+"birth_year": 2023,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ケイツープラ",
+"K TWO PULA",
+"普拉通行"
 ]
 },
 {
@@ -284967,11 +285333,12 @@
 "hk": "KEIAI VIRIDIAN (JPN)",
 "sc": "KEIAI VIRIDIAN (JPN)",
 "en": "KEIAI VIRIDIAN",
-"original": "KEIAI VIRIDIAN",
-"birth_year": null,
+"original": "ケイアイビリジアン",
+"birth_year": 2016,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"ケイアイビリジアン",
 "KEIAI VIRIDIAN",
 "KEIAI VIRIDIAN (JPN)"
 ]
@@ -288318,6 +288685,22 @@
 ]
 },
 {
+"uid": "jp-let-s-play",
+"hk": "開始玩",
+"sc": "开始玩",
+"en": "LET’S PLAY",
+"original": "レッツプレイ",
+"birth_year": 2024,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"レッツプレイ",
+"LET’S PLAY",
+"開始玩",
+"开始玩"
+]
+},
+{
 "uid": "jp-letsgotarquin",
 "hk": "大君起駕",
 "sc": "大君起驾",
@@ -288481,11 +288864,12 @@
 "hk": "LIFE LESSONS (JPN)",
 "sc": "LIFE LESSONS (JPN)",
 "en": "LIFE LESSONS",
-"original": "LIFE LESSONS",
-"birth_year": null,
+"original": "ライフレッスンズ",
+"birth_year": 2017,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"ライフレッスンズ",
 "LIFE LESSONS",
 "LIFE LESSONS (JPN)"
 ]
@@ -289801,14 +290185,14 @@
 "uid": "jp-lord-trident",
 "hk": "三戟王",
 "sc": "三戟王",
-"en": "Lord Trident",
+"en": "LORD TRIDENT",
 "original": "ロードトライデント",
 "birth_year": 2023,
 "jbis_id": "0001378420",
 "origin": "JPN",
 "aliases": [
 "ロードトライデント",
-"Lord Trident",
+"LORD TRIDENT",
 "三戟王"
 ]
 },
@@ -289926,14 +290310,14 @@
 "uid": "jp-lovcen",
 "hk": "洛夫琴山",
 "sc": "洛夫琴山",
-"en": "LOVCEN",
+"en": "Lovcen",
 "original": "ロブチェン",
 "birth_year": 2023,
 "jbis_id": "0001374057",
 "origin": "JPN",
 "aliases": [
 "ロブチェン",
-"LOVCEN",
+"Lovcen",
 "洛夫琴山"
 ]
 },
@@ -290620,11 +291004,12 @@
 "hk": "LYRA BOND (JPN)",
 "sc": "LYRA BOND (JPN)",
 "en": "LYRA BOND",
-"original": "LYRA BOND",
-"birth_year": null,
+"original": "ライラボンド",
+"birth_year": 2019,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"ライラボンド",
 "LYRA BOND",
 "LYRA BOND (JPN)"
 ]
@@ -291025,6 +291410,22 @@
 ]
 },
 {
+"uid": "jp-maka-pasion",
+"hk": "萬丈豪情",
+"sc": "万丈豪情",
+"en": "MAKA PASION",
+"original": "マカパシオン",
+"birth_year": 2024,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"マカパシオン",
+"MAKA PASION",
+"萬丈豪情",
+"万丈豪情"
+]
+},
+{
 "uid": "jp-makahiki",
 "hk": "豐收節",
 "sc": "丰收节",
@@ -291252,6 +291653,38 @@
 "Marcellina",
 "瑪莎蓮娜",
 "玛莎莲娜"
+]
+},
+{
+"uid": "jp-margot-desire",
+"hk": "瑪歌所求",
+"sc": "玛歌所求",
+"en": "MARGOT DESIRE",
+"original": "マーゴットデザイア",
+"birth_year": 2024,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"マーゴットデザイア",
+"MARGOT DESIRE",
+"瑪歌所求",
+"玛歌所求"
+]
+},
+{
+"uid": "jp-margot-gioia",
+"hk": "瑪歌歡暢",
+"sc": "玛歌欢畅",
+"en": "MARGOT GIOIA",
+"original": "マーゴットジョイア",
+"birth_year": 2024,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"マーゴットジョイア",
+"MARGOT GIOIA",
+"瑪歌歡暢",
+"玛歌欢畅"
 ]
 },
 {
@@ -291791,14 +292224,14 @@
 "uid": "jp-masquerade-ball",
 "hk": "蒙面舞會",
 "sc": "蒙面舞会",
-"en": "MASQUERADE BALL",
+"en": "Masquerade Ball",
 "original": "マスカレードボール",
 "birth_year": 2022,
 "jbis_id": "0001354311",
 "origin": "JPN",
 "aliases": [
 "マスカレードボール",
-"MASQUERADE BALL",
+"Masquerade Ball",
 "蒙面舞會",
 "蒙面舞会"
 ]
@@ -293423,11 +293856,12 @@
 "hk": "MEISHO HYUMA (JPN)",
 "sc": "MEISHO HYUMA (JPN)",
 "en": "MEISHO HYUMA",
-"original": "MEISHO HYUMA",
-"birth_year": null,
+"original": "メイショウヒューマ",
+"birth_year": 2018,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"メイショウヒューマ",
 "MEISHO HYUMA",
 "MEISHO HYUMA (JPN)"
 ]
@@ -294053,14 +294487,14 @@
 "uid": "jp-meisho-tabaru",
 "hk": "名將田原",
 "sc": "名将田原",
-"en": "MEISHO TABARU",
+"en": "Meisho Tabaru",
 "original": "メイショウタバル",
 "birth_year": 2021,
 "jbis_id": "0001335651",
 "origin": "JPN",
 "aliases": [
 "メイショウタバル",
-"MEISHO TABARU",
+"Meisho Tabaru",
 "名將田原",
 "名将田原"
 ]
@@ -294866,6 +295300,21 @@
 "Mesmeriser",
 "引導入迷",
 "引导入迷"
+]
+},
+{
+"uid": "jp-meta-endo-tsuda",
+"hk": "超先",
+"sc": "超先",
+"en": "META ENDO TSUDA",
+"original": "メタエンドーツダ",
+"birth_year": 2024,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"メタエンドーツダ",
+"META ENDO TSUDA",
+"超先"
 ]
 },
 {
@@ -298376,6 +298825,21 @@
 ]
 },
 {
+"uid": "jp-nine-of-letter",
+"hk": "九封信",
+"sc": "九封信",
+"en": "NINE OF LETTER",
+"original": "ナインオブレター",
+"birth_year": 2022,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ナインオブレター",
+"NINE OF LETTER",
+"九封信"
+]
+},
+{
 "uid": "jp-nine-tails",
 "hk": "九尾狐妖",
 "sc": "九尾狐妖",
@@ -298968,6 +299432,22 @@
 ]
 },
 {
+"uid": "jp-noborifuji",
+"hk": "彩藤上揚",
+"sc": "彩藤上扬",
+"en": "NOBORIFUJI",
+"original": "ノボリフジ",
+"birth_year": 1953,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ノボリフジ",
+"NOBORIFUJI",
+"彩藤上揚",
+"彩藤上扬"
+]
+},
+{
 "uid": "jp-noce",
 "hk": "小合桃",
 "sc": "小合桃",
@@ -299106,6 +299586,21 @@
 "NORMCORE",
 "樸素無華",
 "朴素无华"
+]
+},
+{
+"uid": "jp-norn-s-crown",
+"hk": "天仙妙冠",
+"sc": "天仙妙冠",
+"en": "NORN’S CROWN",
+"original": "ノルンズクラウン",
+"birth_year": 2024,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ノルンズクラウン",
+"NORN’S CROWN",
+"天仙妙冠"
 ]
 },
 {
@@ -300354,11 +300849,12 @@
 "hk": "OVERDELIVER (JPN)",
 "sc": "OVERDELIVER (JPN)",
 "en": "OVERDELIVER",
-"original": "OVERDELIVER",
-"birth_year": null,
+"original": "オーバーディリバー",
+"birth_year": 2016,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"オーバーディリバー",
 "OVERDELIVER",
 "OVERDELIVER (JPN)"
 ]
@@ -301109,6 +301605,22 @@
 "Peisha Owe You",
 "借勢",
 "借势"
+]
+},
+{
+"uid": "jp-peishax",
+"hk": "飆颯星",
+"sc": "飙飒星",
+"en": "PEISHAX",
+"original": "ペイシャックス",
+"birth_year": 2024,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ペイシャックス",
+"PEISHAX",
+"飆颯星",
+"飙飒星"
 ]
 },
 {
@@ -304695,14 +305207,14 @@
 "uid": "jp-redentor",
 "hk": "拯救者",
 "sc": "拯救者",
-"en": "REDENTOR",
+"en": "Redentor",
 "original": "ヘデントール",
 "birth_year": 2021,
 "jbis_id": "0001338065",
 "origin": "JPN",
 "aliases": [
 "ヘデントール",
-"REDENTOR",
+"Redentor",
 "拯救者"
 ]
 },
@@ -304772,14 +305284,14 @@
 "uid": "jp-regaleira",
 "hk": "蕾麗宮",
 "sc": "蕾丽宫",
-"en": "REGALEIRA",
+"en": "Regaleira",
 "original": "レガレイラ",
 "birth_year": 2021,
 "jbis_id": "0001337645",
 "origin": "JPN",
 "aliases": [
 "レガレイラ",
-"REGALEIRA",
+"Regaleira",
 "蕾麗宮",
 "蕾丽宫"
 ]
@@ -305616,11 +306128,12 @@
 "hk": "RIKISAN TRY (JPN)",
 "sc": "RIKISAN TRY (JPN)",
 "en": "RIKISAN TRY",
-"original": "RIKISAN TRY",
-"birth_year": null,
+"original": "リキサントライ",
+"birth_year": 2018,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"リキサントライ",
 "RIKISAN TRY",
 "RIKISAN TRY (JPN)"
 ]
@@ -308129,6 +308642,22 @@
 ]
 },
 {
+"uid": "jp-sasuke-arashi",
+"hk": "狂風",
+"sc": "狂风",
+"en": "SASUKE ARASHI",
+"original": "サスケアラシ",
+"birth_year": 2024,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"サスケアラシ",
+"SASUKE ARASHI",
+"狂風",
+"狂风"
+]
+},
+{
 "uid": "jp-satono-ai",
 "hk": "里見之愛",
 "sc": "里见之爱",
@@ -308188,6 +308717,22 @@
 "SATONO ALEX",
 "里見雅力",
 "里见雅力"
+]
+},
+{
+"uid": "jp-satono-all-in",
+"hk": "里見力搏",
+"sc": "里见力搏",
+"en": "SATONO ALL IN",
+"original": "サトノオールイン",
+"birth_year": 2024,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"サトノオールイン",
+"SATONO ALL IN",
+"里見力搏",
+"里见力搏"
 ]
 },
 {
@@ -309194,6 +309739,21 @@
 "SCHWARZ RITTER",
 "俠客行",
 "侠客行"
+]
+},
+{
+"uid": "jp-schwarz-schild",
+"hk": "黑色盾牌",
+"sc": "黑色盾牌",
+"en": "SCHWARZ SCHILD",
+"original": "シュヴァルツシルト",
+"birth_year": 2008,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"シュヴァルツシルト",
+"SCHWARZ SCHILD",
+"黑色盾牌"
 ]
 },
 {
@@ -312004,6 +312564,22 @@
 ]
 },
 {
+"uid": "jp-sir",
+"hk": "爵爺",
+"sc": "爵爷",
+"en": "SIR",
+"original": "エスアイアン",
+"birth_year": 1975,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"エスアイアン",
+"SIR",
+"爵爺",
+"爵爷"
+]
+},
+{
 "uid": "jp-sirius-colt",
 "hk": "犬星驕子",
 "sc": "犬星骄子",
@@ -313734,6 +314310,22 @@
 ]
 },
 {
+"uid": "jp-spring-more",
+"hk": "春意正濃",
+"sc": "春意正浓",
+"en": "SPRING MORE",
+"original": "スプリングモア",
+"birth_year": 2024,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"スプリングモア",
+"SPRING MORE",
+"春意正濃",
+"春意正浓"
+]
+},
+{
 "uid": "jp-stahl-wind",
 "hk": "鋼鐵風",
 "sc": "钢铁风",
@@ -313824,6 +314416,21 @@
 "スタークニナガ",
 "Star Kuninaga",
 "星耀大地"
+]
+},
+{
+"uid": "jp-star-moon-night",
+"hk": "星月之夜",
+"sc": "星月之夜",
+"en": "STAR MOON NIGHT",
+"original": "スタームーンナイト",
+"birth_year": 2023,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"スタームーンナイト",
+"STAR MOON NIGHT",
+"星月之夜"
 ]
 },
 {
@@ -314187,14 +314794,14 @@
 "uid": "jp-stinger-glass",
 "hk": "杯進酒",
 "sc": "杯进酒",
-"en": "STINGER GLASS",
+"en": "Stinger Glass",
 "original": "スティンガーグラス",
 "birth_year": 2021,
 "jbis_id": "0001338604",
 "origin": "JPN",
 "aliases": [
 "スティンガーグラス",
-"STINGER GLASS",
+"Stinger Glass",
 "杯進酒",
 "杯进酒"
 ]
@@ -314481,6 +315088,22 @@
 "Stunning Rose",
 "艷玫華彩",
 "艳玫华彩"
+]
+},
+{
+"uid": "jp-stunning-scene",
+"hk": "氣壯山河",
+"sc": "气壮山河",
+"en": "STUNNING SCENE",
+"original": "スタニングシーン",
+"birth_year": 2024,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"スタニングシーン",
+"STUNNING SCENE",
+"氣壯山河",
+"气壮山河"
 ]
 },
 {
@@ -315334,6 +315957,21 @@
 "aliases": [
 "SUPER FEATHER",
 "展翼超俗"
+]
+},
+{
+"uid": "jp-superbia",
+"hk": "自尊自傲",
+"sc": "自尊自傲",
+"en": "SUPERBIA",
+"original": "スペルビア",
+"birth_year": 2022,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"スペルビア",
+"SUPERBIA",
+"自尊自傲"
 ]
 },
 {
@@ -316577,11 +317215,12 @@
 "hk": "T O STEALTH (JPN)",
 "sc": "T O STEALTH (JPN)",
 "en": "T O STEALTH",
-"original": "T O STEALTH",
-"birth_year": null,
+"original": "テーオーステルス",
+"birth_year": 2019,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"テーオーステルス",
 "T O STEALTH",
 "T O STEALTH (JPN)"
 ]
@@ -316974,11 +317613,12 @@
 "hk": "TAIKI FORCE (JPN)",
 "sc": "TAIKI FORCE (JPN)",
 "en": "TAIKI FORCE",
-"original": "TAIKI FORCE",
-"birth_year": null,
+"original": "タイキフォース",
+"birth_year": 2018,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"タイキフォース",
 "TAIKI FORCE",
 "TAIKI FORCE (JPN)"
 ]
@@ -318748,6 +319388,21 @@
 ]
 },
 {
+"uid": "jp-tian-bandam",
+"hk": "陶彩姿色",
+"sc": "陶彩姿色",
+"en": "TIAN BANDAM",
+"original": "ティアンバンダム",
+"birth_year": 2024,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"ティアンバンダム",
+"TIAN BANDAM",
+"陶彩姿色"
+]
+},
+{
 "uid": "jp-tibinoscheherazade",
 "hk": "天方美后",
 "sc": "天方美后",
@@ -319389,6 +320044,21 @@
 ]
 },
 {
+"uid": "jp-tomoja-cima",
+"hk": "尖峰",
+"sc": "尖峰",
+"en": "TOMOJA CIMA",
+"original": "トモジャシーマ",
+"birth_year": 2020,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"トモジャシーマ",
+"TOMOJA CIMA",
+"尖峰"
+]
+},
+{
 "uid": "jp-tomoja-dot",
 "hk": "TOMOJA DOT (JPN)",
 "sc": "TOMOJA DOT (JPN)",
@@ -319478,6 +320148,21 @@
 "トップナイフ",
 "TOP KNIFE",
 "技超卓"
+]
+},
+{
+"uid": "jp-top-magician",
+"hk": "大魔法家",
+"sc": "大魔法家",
+"en": "TOP MAGICIAN",
+"original": "トップマジシャン",
+"birth_year": 2023,
+"jbis_id": null,
+"origin": "JPN",
+"aliases": [
+"トップマジシャン",
+"TOP MAGICIAN",
+"大魔法家"
 ]
 },
 {
@@ -324150,14 +324835,14 @@
 "uid": "jp-wurttemberg",
 "hk": "林森處",
 "sc": "林森处",
-"en": "WURTTEMBERG",
+"en": "Wurttemberg",
 "original": "ヴェルテンベルク",
 "birth_year": 2020,
 "jbis_id": "0001318721",
 "origin": "JPN",
 "aliases": [
 "ヴェルテンベルク",
-"WURTTEMBERG",
+"Wurttemberg",
 "林森處",
 "林森处"
 ]
@@ -379367,6 +380052,21 @@
 "Mr Raj",
 "萊傑先生",
 "莱杰先生"
+]
+},
+{
+"uid": "us-mr-tonton",
+"hk": "叮噹少爺",
+"sc": "叮当少爷",
+"en": "MR TONTON",
+"original": "MR TONTON",
+"birth_year": null,
+"jbis_id": null,
+"origin": "USA",
+"aliases": [
+"MR TONTON",
+"叮噹少爺",
+"叮当少爷"
 ]
 },
 {
