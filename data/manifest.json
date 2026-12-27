@@ -5,7 +5,7 @@
   "note": "分桶 JSONL 真源：桶内一行一实体、按 uid 升序；站点产物由 s6c_split_public 拆出来",
   "source": "cache/*.csv（S3 / S4）经 pipeline/facts.py 组装"
  },
- "generated_at": "2026-12-26T21:41:11+00:00",
+ "generated_at": "2026-12-27T22:01:47+00:00",
  "counts": {
   "horses": 26089,
   "races": 3096,
@@ -26,7 +26,7 @@
   "regions": [
    {
     "region": "日本",
-    "announcements": 406,
+    "announcements": 407,
     "status": "curated"
    },
    {
@@ -373,5 +373,5 @@
   "races": 0,
   "persons": 0
  },
- "index_total": 1473
+ "index_total": 1474
 }
