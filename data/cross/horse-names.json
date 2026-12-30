@@ -1,7 +1,7 @@
 {
 "_meta": {
 "schema": "cross/horse-names/v1",
-"updated": "2026-12-29",
+"updated": "2026-12-30",
 "count": 26063,
 "fold": "NFKC + lower + 去空白 / . / ・ / · / •",
 "source": "maming-tongyi data/horses（names.original/en/hk/sc + birth_year + pedigree.jbis_id）",
@@ -260288,11 +260288,12 @@
 "hk": "ASAKA DIONE (JPN)",
 "sc": "ASAKA DIONE (JPN)",
 "en": "ASAKA DIONE",
-"original": "ASAKA DIONE",
-"birth_year": null,
+"original": "アサカディオネ",
+"birth_year": 2017,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"アサカディオネ",
 "ASAKA DIONE",
 "ASAKA DIONE (JPN)"
 ]
@@ -261880,11 +261881,12 @@
 "hk": "BASQUE BERET (JPN)",
 "sc": "BASQUE BERET (JPN)",
 "en": "BASQUE BERET",
-"original": "BASQUE BERET",
-"birth_year": null,
+"original": "バスクベレー",
+"birth_year": 2016,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"バスクベレー",
 "BASQUE BERET",
 "BASQUE BERET (JPN)"
 ]
@@ -262142,11 +262144,12 @@
 "hk": "BEAT THE WINGS (JPN)",
 "sc": "BEAT THE WINGS (JPN)",
 "en": "BEAT THE WINGS",
-"original": "BEAT THE WINGS",
-"birth_year": null,
+"original": "ビートザウイングス",
+"birth_year": 2017,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"ビートザウイングス",
 "BEAT THE WINGS",
 "BEAT THE WINGS (JPN)"
 ]
@@ -265929,11 +265932,12 @@
 "hk": "CIPHER CITY (JPN)",
 "sc": "CIPHER CITY (JPN)",
 "en": "CIPHER CITY",
-"original": "CIPHER CITY",
-"birth_year": null,
+"original": "サイファーシチー",
+"birth_year": 2018,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"サイファーシチー",
 "CIPHER CITY",
 "CIPHER CITY (JPN)"
 ]
@@ -267315,11 +267319,12 @@
 "hk": "COSMO ANGE (JPN)",
 "sc": "COSMO ANGE (JPN)",
 "en": "COSMO ANGE",
-"original": "COSMO ANGE",
-"birth_year": null,
+"original": "コスモアンジェリケ",
+"birth_year": 2010,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"コスモアンジェリケ",
 "COSMO ANGE",
 "COSMO ANGE (JPN)"
 ]
@@ -267436,11 +267441,12 @@
 "hk": "COSMO DJEMILA (JPN)",
 "sc": "COSMO DJEMILA (JPN)",
 "en": "COSMO DJEMILA",
-"original": "COSMO DJEMILA",
-"birth_year": null,
+"original": "コスモジェミラ",
+"birth_year": 2017,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"コスモジェミラ",
 "COSMO DJEMILA",
 "COSMO DJEMILA (JPN)"
 ]
@@ -267916,11 +267922,12 @@
 "hk": "COVER GIRL (JPN)",
 "sc": "COVER GIRL (JPN)",
 "en": "COVER GIRL",
-"original": "COVER GIRL",
-"birth_year": null,
+"original": "カヴァーガール",
+"birth_year": 1996,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"カヴァーガール",
 "COVER GIRL",
 "COVER GIRL (JPN)"
 ]
@@ -268424,11 +268431,12 @@
 "hk": "CURREN LIZ (JPN)",
 "sc": "CURREN LIZ (JPN)",
 "en": "CURREN LIZ",
-"original": "CURREN LIZ",
-"birth_year": null,
+"original": "カレンリズ",
+"birth_year": 2017,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"カレンリズ",
 "CURREN LIZ",
 "CURREN LIZ (JPN)"
 ]
@@ -271230,11 +271238,12 @@
 "hk": "DIVA SUNRISE (JPN)",
 "sc": "DIVA SUNRISE (JPN)",
 "en": "DIVA SUNRISE",
-"original": "DIVA SUNRISE",
-"birth_year": null,
+"original": "ディーバサンライズ",
+"birth_year": 2018,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"ディーバサンライズ",
 "DIVA SUNRISE",
 "DIVA SUNRISE (JPN)"
 ]
@@ -273897,11 +273906,12 @@
 "hk": "眾望一致",
 "sc": "众望一致",
 "en": "EVERYONE BLACK",
-"original": "EVERYONE BLACK",
-"birth_year": null,
+"original": "エブリワンブラック",
+"birth_year": 2017,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"エブリワンブラック",
 "EVERYONE BLACK",
 "眾望一致",
 "众望一致"
@@ -274914,11 +274924,12 @@
 "hk": "登峰之路",
 "sc": "登峰之路",
 "en": "FIRSTBAHN",
-"original": "FIRSTBAHN",
-"birth_year": null,
+"original": "フィルストバーン",
+"birth_year": 2016,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"フィルストバーン",
 "FIRSTBAHN",
 "登峰之路"
 ]
@@ -276471,11 +276482,12 @@
 "hk": "GEMPACHI IRON (JPN)",
 "sc": "GEMPACHI IRON (JPN)",
 "en": "GEMPACHI IRON",
-"original": "GEMPACHI IRON",
-"birth_year": null,
+"original": "ゲンパチアイアン",
+"birth_year": 2017,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"ゲンパチアイアン",
 "GEMPACHI IRON",
 "GEMPACHI IRON (JPN)"
 ]
@@ -277298,11 +277310,12 @@
 "hk": "GO STRAIGHT (JPN)",
 "sc": "GO STRAIGHT (JPN)",
 "en": "GO STRAIGHT",
-"original": "GO STRAIGHT",
-"birth_year": null,
+"original": "ゴーストレート",
+"birth_year": 2018,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"ゴーストレート",
 "GO STRAIGHT",
 "GO STRAIGHT (JPN)"
 ]
@@ -277500,11 +277513,12 @@
 "hk": "GOLD CROSS (JPN)",
 "sc": "GOLD CROSS (JPN)",
 "en": "GOLD CROSS",
-"original": "GOLD CROSS",
-"birth_year": null,
+"original": "ゴールドクロス",
+"birth_year": 1984,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"ゴールドクロス",
 "GOLD CROSS",
 "GOLD CROSS (JPN)"
 ]
@@ -278920,11 +278934,12 @@
 "hk": "GRINDELWALD (JPN)",
 "sc": "GRINDELWALD (JPN)",
 "en": "GRINDELWALD",
-"original": "GRINDELWALD",
-"birth_year": null,
+"original": "グリンデルヴァルト",
+"birth_year": 2017,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"グリンデルヴァルト",
 "GRINDELWALD",
 "GRINDELWALD (JPN)"
 ]
@@ -279209,11 +279224,12 @@
 "hk": "HAGINO KAELA (JPN)",
 "sc": "HAGINO KAELA (JPN)",
 "en": "HAGINO KAELA",
-"original": "HAGINO KAELA",
-"birth_year": null,
+"original": "ハギノカエラ",
+"birth_year": 2013,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"ハギノカエラ",
 "HAGINO KAELA",
 "HAGINO KAELA (JPN)"
 ]
@@ -280037,11 +280053,12 @@
 "hk": "HEAT LIGHTNING (JPN)",
 "sc": "HEAT LIGHTNING (JPN)",
 "en": "HEAT LIGHTNING",
-"original": "HEAT LIGHTNING",
-"birth_year": null,
+"original": "ヒートライトニング",
+"birth_year": 2017,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"ヒートライトニング",
 "HEAT LIGHTNING",
 "HEAT LIGHTNING (JPN)"
 ]
@@ -281712,11 +281729,12 @@
 "hk": "I AM ICHIOSHI (JPN)",
 "sc": "I AM ICHIOSHI (JPN)",
 "en": "I AM ICHIOSHI",
-"original": "I AM ICHIOSHI",
-"birth_year": null,
+"original": "アイアムイチオシ",
+"birth_year": 2017,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"アイアムイチオシ",
 "I AM ICHIOSHI",
 "I AM ICHIOSHI (JPN)"
 ]
@@ -284613,11 +284631,12 @@
 "hk": "KAIAWASE (JPN)",
 "sc": "KAIAWASE (JPN)",
 "en": "KAIAWASE",
-"original": "KAIAWASE",
-"birth_year": null,
+"original": "カイアワセ",
+"birth_year": 2017,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"カイアワセ",
 "KAIAWASE",
 "KAIAWASE (JPN)"
 ]
@@ -285047,11 +285066,12 @@
 "hk": "KASHINO FORWARD (JPN)",
 "sc": "KASHINO FORWARD (JPN)",
 "en": "KASHINO FORWARD",
-"original": "KASHINO FORWARD",
-"birth_year": null,
+"original": "カシノフォワード",
+"birth_year": 2018,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"カシノフォワード",
 "KASHINO FORWARD",
 "KASHINO FORWARD (JPN)"
 ]
@@ -285296,11 +285316,12 @@
 "hk": "KEIAI MALIBU (JPN)",
 "sc": "KEIAI MALIBU (JPN)",
 "en": "KEIAI MALIBU",
-"original": "KEIAI MALIBU",
-"birth_year": null,
+"original": "ケイアイマリブ",
+"birth_year": 2015,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"ケイアイマリブ",
 "KEIAI MALIBU",
 "KEIAI MALIBU (JPN)"
 ]
@@ -285936,11 +285957,12 @@
 "hk": "KING OF DRAGON (JPN)",
 "sc": "KING OF DRAGON (JPN)",
 "en": "KING OF DRAGON",
-"original": "KING OF DRAGON",
-"birth_year": null,
+"original": "キングオブドラゴン",
+"birth_year": 1994,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"キングオブドラゴン",
 "KING OF DRAGON",
 "KING OF DRAGON (JPN)"
 ]
@@ -287030,11 +287052,12 @@
 "hk": "KURINO LEONOR (JPN)",
 "sc": "KURINO LEONOR (JPN)",
 "en": "KURINO LEONOR",
-"original": "KURINO LEONOR",
-"birth_year": null,
+"original": "クリノレオノール",
+"birth_year": 2014,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"クリノレオノール",
 "KURINO LEONOR",
 "KURINO LEONOR (JPN)"
 ]
@@ -287230,11 +287253,12 @@
 "hk": "KUROTCHI (JPN)",
 "sc": "KUROTCHI (JPN)",
 "en": "KUROTCHI",
-"original": "KUROTCHI",
-"birth_year": null,
+"original": "クロッチ",
+"birth_year": 2017,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"クロッチ",
 "KUROTCHI",
 "KUROTCHI (JPN)"
 ]
@@ -287387,11 +287411,12 @@
 "hk": "L’HIVER (JPN)",
 "sc": "L’HIVER (JPN)",
 "en": "L’HIVER",
-"original": "L’HIVER",
-"birth_year": null,
+"original": "リヴェール",
+"birth_year": 2017,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"リヴェール",
 "L’HIVER",
 "L’HIVER (JPN)"
 ]
@@ -288414,11 +288439,12 @@
 "hk": "LE VERSEAU (JPN)",
 "sc": "LE VERSEAU (JPN)",
 "en": "LE VERSEAU",
-"original": "LE VERSEAU",
-"birth_year": null,
+"original": "ルヴェルソー",
+"birth_year": 2017,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"ルヴェルソー",
 "LE VERSEAU",
 "LE VERSEAU (JPN)"
 ]
@@ -289009,11 +289035,12 @@
 "hk": "LIKE A JEWELRY (JPN)",
 "sc": "LIKE A JEWELRY (JPN)",
 "en": "LIKE A JEWELRY",
-"original": "LIKE A JEWELRY",
-"birth_year": null,
+"original": "ライクアジュエリー",
+"birth_year": 2017,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"ライクアジュエリー",
 "LIKE A JEWELRY",
 "LIKE A JEWELRY (JPN)"
 ]
@@ -289691,11 +289718,12 @@
 "hk": "LONGING BIRTH (JPN)",
 "sc": "LONGING BIRTH (JPN)",
 "en": "LONGING BIRTH",
-"original": "LONGING BIRTH",
-"birth_year": null,
+"original": "ロンギングバース",
+"birth_year": 2018,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"ロンギングバース",
 "LONGING BIRTH",
 "LONGING BIRTH (JPN)"
 ]
@@ -290446,11 +290474,12 @@
 "hk": "LOVE KELLY (JPN)",
 "sc": "LOVE KELLY (JPN)",
 "en": "LOVE KELLY",
-"original": "LOVE KELLY",
-"birth_year": null,
+"original": "ラヴケリー",
+"birth_year": 2018,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"ラヴケリー",
 "LOVE KELLY",
 "LOVE KELLY (JPN)"
 ]
@@ -290602,11 +290631,12 @@
 "hk": "LOVINGER (JPN)",
 "sc": "LOVINGER (JPN)",
 "en": "LOVINGER",
-"original": "LOVINGER",
-"birth_year": null,
+"original": "ラヴィンジャー",
+"birth_year": 2016,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"ラヴィンジャー",
 "LOVINGER",
 "LOVINGER (JPN)"
 ]
@@ -292569,11 +292599,12 @@
 "hk": "MATTHIAS (JPN)",
 "sc": "MATTHIAS (JPN)",
 "en": "MATTHIAS",
-"original": "MATTHIAS",
-"birth_year": null,
+"original": "マティアス",
+"birth_year": 2017,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"マティアス",
 "MATTHIAS",
 "MATTHIAS (JPN)"
 ]
@@ -294141,11 +294172,12 @@
 "hk": "MEISHO KOGOMI (JPN)",
 "sc": "MEISHO KOGOMI (JPN)",
 "en": "MEISHO KOGOMI",
-"original": "MEISHO KOGOMI",
-"birth_year": null,
+"original": "メイショウコゴミ",
+"birth_year": 2015,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"メイショウコゴミ",
 "MEISHO KOGOMI",
 "MEISHO KOGOMI (JPN)"
 ]
@@ -296652,11 +296684,12 @@
 "hk": "MON FAVORI (JPN)",
 "sc": "MON FAVORI (JPN)",
 "en": "MON FAVORI",
-"original": "MON FAVORI",
-"birth_year": null,
+"original": "モンファボリ",
+"birth_year": 2018,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"モンファボリ",
 "MON FAVORI",
 "MON FAVORI (JPN)"
 ]
@@ -296999,11 +297032,12 @@
 "hk": "MORINO KAWASEMI (JPN)",
 "sc": "MORINO KAWASEMI (JPN)",
 "en": "MORINO KAWASEMI",
-"original": "MORINO KAWASEMI",
-"birth_year": null,
+"original": "モリノカワセミ",
+"birth_year": 2016,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"モリノカワセミ",
 "MORINO KAWASEMI",
 "MORINO KAWASEMI (JPN)"
 ]
@@ -297261,11 +297295,12 @@
 "hk": "MOZU PING PONG (JPN)",
 "sc": "MOZU PING PONG (JPN)",
 "en": "MOZU PING PONG",
-"original": "MOZU PING PONG",
-"birth_year": null,
+"original": "モズピンポン",
+"birth_year": 2017,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"モズピンポン",
 "MOZU PING PONG",
 "MOZU PING PONG (JPN)"
 ]
@@ -298399,11 +298434,12 @@
 "hk": "NEO STORY (JPN)",
 "sc": "NEO STORY (JPN)",
 "en": "NEO STORY",
-"original": "NEO STORY",
-"birth_year": null,
+"original": "ネオストーリー",
+"birth_year": 2017,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"ネオストーリー",
 "NEO STORY",
 "NEO STORY (JPN)"
 ]
@@ -299120,11 +299156,12 @@
 "hk": "放眼天邊",
 "sc": "放眼天边",
 "en": "NISHINO HORIZON",
-"original": "NISHINO HORIZON",
-"birth_year": null,
+"original": "ニシノホライゾン",
+"birth_year": 2017,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"ニシノホライゾン",
 "NISHINO HORIZON",
 "放眼天邊",
 "放眼天边"
@@ -299372,11 +299409,12 @@
 "hk": "NOBEL PRIZE (JPN)",
 "sc": "NOBEL PRIZE (JPN)",
 "en": "NOBEL PRIZE",
-"original": "NOBEL PRIZE",
-"birth_year": null,
+"original": "ノーベルプライズ",
+"birth_year": 2016,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"ノーベルプライズ",
 "NOBEL PRIZE",
 "NOBEL PRIZE (JPN)"
 ]
@@ -301486,11 +301524,12 @@
 "hk": "PEACE UNIVERSE (JPN)",
 "sc": "PEACE UNIVERSE (JPN)",
 "en": "PEACE UNIVERSE",
-"original": "PEACE UNIVERSE",
-"birth_year": null,
+"original": "ピースユニヴァース",
+"birth_year": 2015,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"ピースユニヴァース",
 "PEACE UNIVERSE",
 "PEACE UNIVERSE (JPN)"
 ]
@@ -301877,11 +301916,12 @@
 "hk": "PERLE D’OR (JPN)",
 "sc": "PERLE D’OR (JPN)",
 "en": "PERLE D’OR",
-"original": "PERLE D’OR",
-"birth_year": null,
+"original": "ペルルドール",
+"birth_year": 2007,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"ペルルドール",
 "PERLE D’OR",
 "PERLE D’OR (JPN)"
 ]
@@ -302978,11 +303018,12 @@
 "hk": "PREFERITA (JPN)",
 "sc": "PREFERITA (JPN)",
 "en": "PREFERITA",
-"original": "PREFERITA",
-"birth_year": null,
+"original": "プレフェリータ",
+"birth_year": 2018,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"プレフェリータ",
 "PREFERITA",
 "PREFERITA (JPN)"
 ]
@@ -304126,11 +304167,12 @@
 "hk": "RAINBOW BEAM (JPN)",
 "sc": "RAINBOW BEAM (JPN)",
 "en": "RAINBOW BEAM",
-"original": "RAINBOW BEAM",
-"birth_year": null,
+"original": "レインボービーム",
+"birth_year": 2017,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"レインボービーム",
 "RAINBOW BEAM",
 "RAINBOW BEAM (JPN)"
 ]
@@ -304952,11 +304994,12 @@
 "hk": "RED KUGEL (JPN)",
 "sc": "RED KUGEL (JPN)",
 "en": "RED KUGEL",
-"original": "RED KUGEL",
-"birth_year": null,
+"original": "レッドクーゲル",
+"birth_year": 2016,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"レッドクーゲル",
 "RED KUGEL",
 "RED KUGEL (JPN)"
 ]
@@ -305281,11 +305324,12 @@
 "hk": "RED VELOCITY (JPN)",
 "sc": "RED VELOCITY (JPN)",
 "en": "RED VELOCITY",
-"original": "RED VELOCITY",
-"birth_year": null,
+"original": "レッドヴェロシティ",
+"birth_year": 2018,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"レッドヴェロシティ",
 "RED VELOCITY",
 "RED VELOCITY (JPN)"
 ]
@@ -305686,11 +305730,12 @@
 "hk": "RESILIENCE BLUE (JPN)",
 "sc": "RESILIENCE BLUE (JPN)",
 "en": "RESILIENCE BLUE",
-"original": "RESILIENCE BLUE",
-"birth_year": null,
+"original": "レジリエンスブルー",
+"birth_year": 2017,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"レジリエンスブルー",
 "RESILIENCE BLUE",
 "RESILIENCE BLUE (JPN)"
 ]
@@ -308404,11 +308449,12 @@
 "hk": "SAMMARU BEST (JPN)",
 "sc": "SAMMARU BEST (JPN)",
 "en": "SAMMARU BEST",
-"original": "SAMMARU BEST",
-"birth_year": null,
+"original": "サンマルベスト",
+"birth_year": 2016,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"サンマルベスト",
 "SAMMARU BEST",
 "SAMMARU BEST (JPN)"
 ]
@@ -309992,11 +310038,12 @@
 "hk": "SEA OF THE MOON (JPN)",
 "sc": "SEA OF THE MOON (JPN)",
 "en": "SEA OF THE MOON",
-"original": "SEA OF THE MOON",
-"birth_year": null,
+"original": "シーオブザムーン",
+"birth_year": 2016,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"シーオブザムーン",
 "SEA OF THE MOON",
 "SEA OF THE MOON (JPN)"
 ]
@@ -310082,11 +310129,12 @@
 "hk": "SEDO AMOR (JPN)",
 "sc": "SEDO AMOR (JPN)",
 "en": "SEDO AMOR",
-"original": "SEDO AMOR",
-"birth_year": null,
+"original": "セイドアモール",
+"birth_year": 2016,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"セイドアモール",
 "SEDO AMOR",
 "SEDO AMOR (JPN)"
 ]
@@ -311640,11 +311688,12 @@
 "hk": "SHISEI TAKERU (JPN)",
 "sc": "SHISEI TAKERU (JPN)",
 "en": "SHISEI TAKERU",
-"original": "SHISEI TAKERU",
-"birth_year": null,
+"original": "シセイタケル",
+"birth_year": 2015,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"シセイタケル",
 "SHISEI TAKERU",
 "SHISEI TAKERU (JPN)"
 ]
@@ -311839,11 +311888,12 @@
 "hk": "SHONAN BARBIE (JPN)",
 "sc": "SHONAN BARBIE (JPN)",
 "en": "SHONAN BARBIE",
-"original": "SHONAN BARBIE",
-"birth_year": null,
+"original": "ショウナンバービー",
+"birth_year": 2017,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"ショウナンバービー",
 "SHONAN BARBIE",
 "SHONAN BARBIE (JPN)"
 ]
@@ -312272,11 +312322,12 @@
 "hk": "SHOW TENSHI (JPN)",
 "sc": "SHOW TENSHI (JPN)",
 "en": "SHOW TENSHI",
-"original": "SHOW TENSHI",
-"birth_year": null,
+"original": "ショーテンシ",
+"birth_year": 2016,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"ショーテンシ",
 "SHOW TENSHI",
 "SHOW TENSHI (JPN)"
 ]
@@ -314281,11 +314332,12 @@
 "hk": "SPEED OF LOVE (JPN)",
 "sc": "SPEED OF LOVE (JPN)",
 "en": "SPEED OF LOVE",
-"original": "SPEED OF LOVE",
-"birth_year": null,
+"original": "スピードオブラブ",
+"birth_year": 2017,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"スピードオブラブ",
 "SPEED OF LOVE",
 "SPEED OF LOVE (JPN)"
 ]
@@ -315976,11 +316028,12 @@
 "hk": "SUNRISE SENNA (JPN)",
 "sc": "SUNRISE SENNA (JPN)",
 "en": "SUNRISE SENNA",
-"original": "SUNRISE SENNA",
-"birth_year": null,
+"original": "サンライズセナ",
+"birth_year": 2015,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"サンライズセナ",
 "SUNRISE SENNA",
 "SUNRISE SENNA (JPN)"
 ]
@@ -316054,11 +316107,12 @@
 "hk": "SUPER AKIRA (JPN)",
 "sc": "SUPER AKIRA (JPN)",
 "en": "SUPER AKIRA",
-"original": "SUPER AKIRA",
-"birth_year": null,
+"original": "スーパーアキラ",
+"birth_year": 2015,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"スーパーアキラ",
 "SUPER AKIRA",
 "SUPER AKIRA (JPN)"
 ]
@@ -316305,11 +316359,12 @@
 "hk": "SUZUKA CROCUS (JPN)",
 "sc": "SUZUKA CROCUS (JPN)",
 "en": "SUZUKA CROCUS",
-"original": "SUZUKA CROCUS",
-"birth_year": null,
+"original": "スズカクローカス",
+"birth_year": 2016,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"スズカクローカス",
 "SUZUKA CROCUS",
 "SUZUKA CROCUS (JPN)"
 ]
@@ -318048,11 +318103,12 @@
 "hk": "TAISEI DREAMER (JPN)",
 "sc": "TAISEI DREAMER (JPN)",
 "en": "TAISEI DREAMER",
-"original": "TAISEI DREAMER",
-"birth_year": null,
+"original": "タイセイドリーマー",
+"birth_year": 2018,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"タイセイドリーマー",
 "TAISEI DREAMER",
 "TAISEI DREAMER (JPN)"
 ]
@@ -320226,11 +320282,12 @@
 "hk": "TOMOJA DOT (JPN)",
 "sc": "TOMOJA DOT (JPN)",
 "en": "TOMOJA DOT",
-"original": "TOMOJA DOT",
-"birth_year": null,
+"original": "トモジャドット",
+"birth_year": 2016,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"トモジャドット",
 "TOMOJA DOT",
 "TOMOJA DOT (JPN)"
 ]
@@ -321198,11 +321255,12 @@
 "hk": "TROPICAL STORM (JPN)",
 "sc": "TROPICAL STORM (JPN)",
 "en": "TROPICAL STORM",
-"original": "TROPICAL STORM",
-"birth_year": null,
+"original": "トロピカルストーム",
+"birth_year": 1996,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"トロピカルストーム",
 "TROPICAL STORM",
 "TROPICAL STORM (JPN)"
 ]
@@ -321979,11 +322037,12 @@
 "hk": "都會獵人",
 "sc": "都会猎人",
 "en": "URBAN JAGER",
-"original": "URBAN JAGER",
-"birth_year": null,
+"original": "アーバンイェーガー",
+"birth_year": 2014,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"アーバンイェーガー",
 "URBAN JAGER",
 "都會獵人",
 "都会猎人"
@@ -324685,11 +324744,12 @@
 "hk": "WITCHCRAFT (JPN)",
 "sc": "WITCHCRAFT (JPN)",
 "en": "WITCHCRAFT",
-"original": "WITCHCRAFT",
-"birth_year": null,
+"original": "ウィッチクラフト",
+"birth_year": 1996,
 "jbis_id": null,
 "origin": "JPN",
 "aliases": [
+"ウィッチクラフト",
 "WITCHCRAFT",
 "WITCHCRAFT (JPN)"
 ]
